@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>Nothing fails silently: Vue for Laravel developers, week 4 day 1 | Vue Playbook</title>
+<meta name="description" content="Day 22 of Vue for Laravel developers: nothing fails silently. Error reports sent to the API, app.config.errorHandler, errors outside Vue, a problem banner, and an error boundary with onErrorCaptured.">
+<link rel="canonical" href="https://sha-hin.dev/vue-playbook/22-no-silent-failures/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Mohamed Shahin">
+<meta name="theme-color" content="#f1f3f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1218" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="Vue Playbook">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Nothing fails silently: Vue for Laravel developers, week 4 day 1 | Vue Playbook">
+<meta property="og:description" content="Day 22 of Vue for Laravel developers: nothing fails silently. Error reports sent to the API, app.config.errorHandler, errors outside Vue, a problem banner, and an error boundary with onErrorCaptured.">
+<meta property="og:url" content="https://sha-hin.dev/vue-playbook/22-no-silent-failures/">
+<meta property="og:image" content="https://sha-hin.dev/vue-playbook/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vue Playbook: Vue for Laravel developers in 6 weeks">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nothing fails silently: Vue for Laravel developers, week 4 day 1 | Vue Playbook">
+<meta name="twitter:description" content="Day 22 of Vue for Laravel developers: nothing fails silently. Error reports sent to the API, app.config.errorHandler, errors outside Vue, a problem banner, and an error boundary with onErrorCaptured.">
+<meta name="twitter:image" content="https://sha-hin.dev/vue-playbook/assets/og.png">
+<link rel="icon" href="../assets/favicon.svg?v=b66b7d823e" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=ffedfe6e66">
+<script defer src="https://static.sha-hin.dev/a.js" data-host-url="https://static.sha-hin.dev" data-website-id="37b7903a-c779-475f-b20f-18fe98cd4d70" data-domains="sha-hin.dev,sha-hin.github.io"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Week 4, Day 1: Nothing fails silently","description":"Day 22 of Vue for Laravel developers: nothing fails silently. Error reports sent to the API, app.config.errorHandler, errors outside Vue, a problem banner, and an error boundary with onErrorCaptured.","url":"https://sha-hin.dev/vue-playbook/22-no-silent-failures/","mainEntityOfPage":"https://sha-hin.dev/vue-playbook/22-no-silent-failures/","image":"https://sha-hin.dev/vue-playbook/assets/og.png","inLanguage":"en","datePublished":"2026-12-08","dateModified":"2026-12-08","author":{"@type":"Person","name":"Mohamed Shahin","url":"https://sha-hin.dev"},"publisher":{"@type":"Person","name":"Mohamed Shahin","url":"https://sha-hin.dev"},"isPartOf":{"@id":"https://sha-hin.dev/vue-playbook/#website"},"about":["onErrorCaptured","app.config.errorHandler","error handling","Vue.js","TypeScript"],"proficiencyLevel":"Beginner"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vue Playbook","item":"https://sha-hin.dev/vue-playbook/"},{"@type":"ListItem","position":2,"name":"Week 4, Day 1: Nothing fails silently","item":"https://sha-hin.dev/vue-playbook/22-no-silent-failures/"}]}]}</script>
+</head>
+<body data-page="22-no-silent-failures" data-prefix="../">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#8a94a3"/></marker>
+<marker id="arx" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#d1453b"/></marker>
+</defs></svg>
+<div class="wrap">
+<div class="topbar">
+<a class="brand" href="../">Vue Playbook</a>
+<div class="tools">
+<button type="button" class="searchbtn" aria-label="Search lessons and concepts (Ctrl K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search</span><span class="keys" aria-hidden="true"><kbd class="k-mod">Ctrl</kbd><kbd>K</kbd></span></button>
+<button type="button" class="iconbtn theme-toggle" aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div>
+</div>
+<main>
+<article class="chapter"><header class="chead">
+<p class="crumbs"><a href="../">Course</a> › Week 4 · Making it production-ready › Day 1 · lesson 22 of 42 · 20 min reading + 45–60 min practice</p>
+<h1>Nothing fails silently</h1>
+<p class="subtitle">Error boundaries with <code>onErrorCaptured</code>, and one global error handler.</p>
+<p class="tags"><span class="ptag">onErrorCaptured</span><span class="ptag">app.config.errorHandler</span><span class="ptag">error handling</span></p>
+</header>
+<details class="toc scene-toc"><summary>On this page</summary><ol><li><a href="#today">Today in the app</a></li><li><a href="#a-report-for-every-error">A report for every error</a></li><li><a href="#the-app-s-error-handler">The app’s error handler</a></li><li><a href="#errors-outside-vue">Errors outside Vue</a></li><li><a href="#an-error-boundary">An error boundary</a></li><li><a href="#php">Coming from PHP</a></li><li><a href="#practice">Practice</a></li><li><a href="#remember">Remember</a></li></ol></details>
+<section class="incident task" id="today" aria-label="What we add today">
+<p class="inc-head"><span class="inc-dot" aria-hidden="true"></span>Today in the app</p>
+<p class="inc-msg">Every error that no code handles is reported to the API and told to staff, and a page that breaks is replaced by a message while the rest of the app keeps working.</p>
+</section>
+<section class="lead"><p>The app handles the failures it expects: a refused change, an API that is down. An error nobody expected, a bug, is another matter. Vue catches it and writes it to the console, and that is all: the page may be half drawn, staff do not know why, and nobody else ever hears of it. Today every such error gets reported, and staff get told.</p></section>
+<section id="a-report-for-every-error"><h2>A report for every error</h2><div class="blocks"><div class="block"><h3>1. The mock API takes reports</h3><div class="codebox changed">
+<div class="filehead"><span class="path">src/mocks/handlers.ts</span><span class="badge">changed since Week 3 · Day 5: <span class="plus">+7</span></span></div>
+<pre class="code diff" data-copy="import { delay, http, HttpResponse } from 'msw'
+import { isBookingStatus } from '../data/bookings'
+import type { Booking, BookingInput } from '../types'
+import { seedBookings } from './seed'
+
+// The mock API's data lives in memory, like a server's database: a reload starts it over.
+const bookings = new Map&lt;number, Booking&gt;(seedBookings().map((booking) =&gt; [booking.id, booking]))
+
+// A real network takes time, and so does the mock: loading states show in development too.
+const LATENCY_MS = 400
+
+// The staff accounts of the mock API. A real API keeps a password hash, never the password; the mock only
+// needs one account to sign in with.
+const STAFF = [{ name: 'Front desk', email: 'staff@example.com', password: 'demo-password' }]
+
+// The tokens the mock API has handed out. They are kept in localStorage, so that reloading the page does
+// not end every session: a real server keeps its sessions too.
+const TOKENS_KEY = 'mock-api.tokens'
+
+function readTokens(): Set&lt;string&gt; {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(TOKENS_KEY) ?? '[]')
+    return new Set(Array.isArray(saved) ? saved.filter((token) =&gt; typeof token === 'string') : [])
+  } catch (error) {
+    console.error('The mock API could not read its tokens:', error)
+    return new Set()
+  }
+}
+
+function saveTokens(tokens: Set&lt;string&gt;): void {
+  try {
+    localStorage.setItem(TOKENS_KEY, JSON.stringify([...tokens]))
+  } catch (error) {
+    console.error('The mock API could not save its tokens:', error)
+  }
+}
+
+// The token a request carries, as \`Authorization: Bearer &lt;token&gt;\`, if the mock API handed it out.
+function tokenOf(request: Request): string | null {
+  const token = request.headers.get('Authorization')?.replace(/^Bearer /, '') ?? null
+  return token !== null &amp;&amp; readTokens().has(token) ? token : null
+}
+
+function unauthorized(): Response {
+  return HttpResponse.json({ message: 'Sign in first.' }, { status: 401 })
+}
+
+const DAY = /^\d{4}-\d{2}-\d{2}$/
+
+type Checked = { input: BookingInput } | { errors: Record&lt;string, string[]&gt; }
+
+// Checks the fields of a booking sent to the API, as a server would. For a change, the fields not sent
+// keep their value in \`current\`.
+function checkInput(body: unknown, current?: Booking): Checked {
+  const sent = typeof body === 'object' &amp;&amp; body !== null ? body : {}
+  const field = (name: keyof BookingInput): unknown =&gt;
+    name in sent ? (sent as Record&lt;string, unknown&gt;)[name] : current?.[name]
+  const guest = field('guest')
+  const room = field('room')
+  const checkIn = field('checkIn')
+  const checkOut = field('checkOut')
+  const rate = field('nightlyRateCents')
+
+  const errors: Record&lt;string, string[]&gt; = {}
+  if (typeof guest !== 'string' || guest.trim() === '') {
+    errors.guest = ['Enter the guest’s name.']
+  }
+  if (typeof room !== 'string' || room.trim() === '') {
+    errors.room = ['Enter the room.']
+  }
+  if (typeof checkIn !== 'string' || !DAY.test(checkIn)) {
+    errors.checkIn = ['Enter the day the guest arrives.']
+  }
+  if (typeof checkOut !== 'string' || !DAY.test(checkOut)) {
+    errors.checkOut = ['Enter the day the guest leaves.']
+  } else if (typeof checkIn === 'string' &amp;&amp; checkOut &lt;= checkIn) {
+    errors.checkOut = ['The guest leaves at least one night after arriving.']
+  }
+  if (typeof rate !== 'number' || !Number.isInteger(rate) || rate &lt;= 0) {
+    errors.nightlyRateCents = ['Enter the price of a night.']
+  }
+  if (
+    Object.keys(errors).length &gt; 0 ||
+    typeof guest !== 'string' ||
+    typeof room !== 'string' ||
+    typeof checkIn !== 'string' ||
+    typeof checkOut !== 'string' ||
+    typeof rate !== 'number'
+  ) {
+    return { errors }
+  }
+
+  const input = {
+    guest: guest.trim(),
+    room: room.trim(),
+    checkIn,
+    checkOut,
+    nightlyRateCents: rate,
+  }
+  // What only the server can know: whether the room is free on those nights.
+  const clash = [...bookings.values()].find(
+    (other) =&gt;
+      other.id !== current?.id &amp;&amp;
+      other.status !== 'cancelled' &amp;&amp;
+      other.room === input.room &amp;&amp;
+      other.checkIn &lt; input.checkOut &amp;&amp;
+      input.checkIn &lt; other.checkOut,
+  )
+  if (clash !== undefined) {
+    return {
+      errors: {
+        room: [
+          `${input.room} is booked from ${clash.checkIn} to ${clash.checkOut}, by ${clash.guest}.`,
+        ],
+      },
+    }
+  }
+  return { input }
+}
+
+function invalid(errors: Record&lt;string, string[]&gt;): Response {
+  return HttpResponse.json({ message: 'Some fields need a change.', errors }, { status: 422 })
+}
+
+export const handlers = [
+  // A real API would store the reports for the team; the mock shows them in this page's console.
+  http.post('/api/errors', async ({ request }) =&gt; {
+    const report: unknown = await request.json().catch(() =&gt; null)
+    console.info('The mock API received an error report:', report)
+    return new HttpResponse(null, { status: 204 })
+  }),
+
+  http.post('/api/login', async ({ request }) =&gt; {
+    await delay(LATENCY_MS)
+    const body: unknown = await request.json().catch(() =&gt; null)
+    const email = typeof body === 'object' &amp;&amp; body !== null &amp;&amp; 'email' in body ? body.email : null
+    const password =
+      typeof body === 'object' &amp;&amp; body !== null &amp;&amp; 'password' in body ? body.password : null
+    if (typeof email !== 'string' || typeof password !== 'string') {
+      return HttpResponse.json({ message: 'An email and a password are needed.' }, { status: 422 })
+    }
+    const account = STAFF.find(
+      (candidate) =&gt;
+        candidate.email === email.trim().toLowerCase() &amp;&amp; candidate.password === password,
+    )
+    if (account === undefined) {
+      return HttpResponse.json({ message: 'The email or the password is wrong.' }, { status: 401 })
+    }
+    const token = crypto.randomUUID()
+    saveTokens(readTokens().add(token))
+    return HttpResponse.json({
+      token,
+      user: { name: account.name, email: account.email },
+    })
+  }),
+
+  http.post('/api/logout', async ({ request }) =&gt; {
+    await delay(LATENCY_MS)
+    const token = tokenOf(request)
+    if (token === null) {
+      return unauthorized()
+    }
+    const tokens = readTokens()
+    tokens.delete(token)
+    saveTokens(tokens)
+    return new HttpResponse(null, { status: 204 })
+  }),
+
+  http.get('/api/bookings', async ({ request }) =&gt; {
+    await delay(LATENCY_MS)
+    if (tokenOf(request) === null) {
+      return unauthorized()
+    }
+    return HttpResponse.json([...bookings.values()])
+  }),
+
+  http.post('/api/bookings', async ({ request }) =&gt; {
+    await delay(LATENCY_MS)
+    if (tokenOf(request) === null) {
+      return unauthorized()
+    }
+    const checked = checkInput(await request.json().catch(() =&gt; null))
+    if ('errors' in checked) {
+      return invalid(checked.errors)
+    }
+    const booking: Booking = {
+      id: Math.max(0, ...bookings.keys()) + 1,
+      ...checked.input,
+      status: 'pending',
+    }
+    bookings.set(booking.id, booking)
+    return HttpResponse.json(booking, { status: 201 })
+  }),
+
+  http.get&lt;{ id: string }&gt;('/api/bookings/:id', async ({ params, request }) =&gt; {
+    await delay(LATENCY_MS)
+    if (tokenOf(request) === null) {
+      return unauthorized()
+    }
+    const booking = bookings.get(Number(params.id))
+    if (booking === undefined) {
+      return HttpResponse.json({ message: `Booking ${params.id} does not exist.` }, { status: 404 })
+    }
+    return HttpResponse.json(booking)
+  }),
+
+  http.patch&lt;{ id: string }&gt;('/api/bookings/:id', async ({ params, request }) =&gt; {
+    await delay(LATENCY_MS)
+    if (tokenOf(request) === null) {
+      return unauthorized()
+    }
+    const booking = bookings.get(Number(params.id))
+    if (booking === undefined) {
+      return HttpResponse.json({ message: `Booking ${params.id} does not exist.` }, { status: 404 })
+    }
+    if (booking.status === 'cancelled') {
+      return HttpResponse.json({ message: 'A cancelled booking cannot change.' }, { status: 409 })
+    }
+    const body: unknown = await request.json().catch(() =&gt; null)
+
+    // A change of status, or of the booking's fields.
+    if (typeof body === 'object' &amp;&amp; body !== null &amp;&amp; 'status' in body) {
+      if (!isBookingStatus(body.status)) {
+        return HttpResponse.json(
+          { message: 'The status must be confirmed, pending or cancelled.' },
+          { status: 422 },
+        )
+      }
+      booking.status = body.status
+      return HttpResponse.json(booking)
+    }
+    const checked = checkInput(body, booking)
+    if ('errors' in checked) {
+      return invalid(checked.errors)
+    }
+    Object.assign(booking, checked.input)
+    return HttpResponse.json(booking)
+  }),
+]"><code><details class="fold"><summary>122 unchanged lines</summary><span class="ln"><span class="k">import</span> { delay, http, <span class="t">HttpResponse</span> } <span class="k">from</span> <span class="s">'msw'</span></span><span class="ln"><span class="k">import</span> { isBookingStatus } <span class="k">from</span> <span class="s">'../data/bookings'</span></span><span class="ln"><span class="k">import</span> <span class="k">type</span> { <span class="t">Booking</span>, <span class="t">BookingInput</span> } <span class="k">from</span> <span class="s">'../types'</span></span><span class="ln"><span class="k">import</span> { seedBookings } <span class="k">from</span> <span class="s">'./seed'</span></span><span class="ln"> </span><span class="ln"><span class="c">// The mock API's data lives in memory, like a server's database: a reload starts it over.</span></span><span class="ln"><span class="k">const</span> bookings = <span class="k">new</span> <span class="t">Map</span>&lt;<span class="k">number</span>, <span class="t">Booking</span>&gt;(<span class="f">seedBookings</span>().<span class="f">map</span>((booking) =&gt; [booking.id, booking]))</span><span class="ln"> </span><span class="ln"><span class="c">// A real network takes time, and so does the mock: loading states show in development too.</span></span><span class="ln"><span class="k">const</span> <span class="t">LATENCY_MS</span> = <span class="n">400</span></span><span class="ln"> </span><span class="ln"><span class="c">// The staff accounts of the mock API. A real API keeps a password hash, never the password; the mock only</span></span><span class="ln"><span class="c">// needs one account to sign in with.</span></span><span class="ln"><span class="k">const</span> <span class="t">STAFF</span> = [{ name: <span class="s">'Front desk'</span>, email: <span class="s">'staff@example.com'</span>, password: <span class="s">'demo-password'</span> }]</span><span class="ln"> </span><span class="ln"><span class="c">// The tokens the mock API has handed out. They are kept in localStorage, so that reloading the page does</span></span><span class="ln"><span class="c">// not end every session: a real server keeps its sessions too.</span></span><span class="ln"><span class="k">const</span> <span class="t">TOKENS_KEY</span> = <span class="s">'mock-api.tokens'</span></span><span class="ln"> </span><span class="ln"><span class="k">function</span> <span class="f">readTokens</span>(): <span class="t">Set</span>&lt;<span class="k">string</span>&gt; {</span><span class="ln">  <span class="k">try</span> {</span><span class="ln">    <span class="k">const</span> saved: <span class="k">unknown</span> = <span class="t">JSON</span>.<span class="f">parse</span>(localStorage.<span class="f">getItem</span>(<span class="t">TOKENS_KEY</span>) ?? <span class="s">'[]'</span>)</span><span class="ln">    <span class="k">return</span> <span class="k">new</span> <span class="t">Set</span>(<span class="t">Array</span>.<span class="f">isArray</span>(saved) ? saved.<span class="f">filter</span>((token) =&gt; <span class="k">typeof</span> token === <span class="s">'string'</span>) : [])</span><span class="ln">  } <span class="k">catch</span> (error) {</span><span class="ln">    console.<span class="f">error</span>(<span class="s">'The mock API could not read its tokens:'</span>, error)</span><span class="ln">    <span class="k">return</span> <span class="k">new</span> <span class="t">Set</span>()</span><span class="ln">  }</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="k">function</span> <span class="f">saveTokens</span>(tokens: <span class="t">Set</span>&lt;<span class="k">string</span>&gt;): <span class="k">void</span> {</span><span class="ln">  <span class="k">try</span> {</span><span class="ln">    localStorage.<span class="f">setItem</span>(<span class="t">TOKENS_KEY</span>, <span class="t">JSON</span>.<span class="f">stringify</span>([...tokens]))</span><span class="ln">  } <span class="k">catch</span> (error) {</span><span class="ln">    console.<span class="f">error</span>(<span class="s">'The mock API could not save its tokens:'</span>, error)</span><span class="ln">  }</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="c">// The token a request carries, as \`Authorization: Bearer &lt;token&gt;\`, if the mock API handed it out.</span></span><span class="ln"><span class="k">function</span> <span class="f">tokenOf</span>(request: <span class="t">Request</span>): <span class="k">string</span> | <span class="k">null</span> {</span><span class="ln">  <span class="k">const</span> token = request.headers.<span class="f">get</span>(<span class="s">'Authorization'</span>)?.<span class="f">replace</span>(/^<span class="t">Bearer</span> /, <span class="s">''</span>) ?? <span class="k">null</span></span><span class="ln">  <span class="k">return</span> token !== <span class="k">null</span> &amp;&amp; <span class="f">readTokens</span>().<span class="f">has</span>(token) ? token : <span class="k">null</span></span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="k">function</span> <span class="f">unauthorized</span>(): <span class="t">Response</span> {</span><span class="ln">  <span class="k">return</span> <span class="t">HttpResponse</span>.<span class="f">json</span>({ message: <span class="s">'Sign in first.'</span> }, { status: <span class="n">401</span> })</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="k">const</span> <span class="t">DAY</span> = /^\d{<span class="n">4</span>}-\d{<span class="n">2</span>}-\d{<span class="n">2</span>}$/</span><span class="ln"> </span><span class="ln"><span class="k">type</span> <span class="t">Checked</span> = { input: <span class="t">BookingInput</span> } | { errors: <span class="t">Record</span>&lt;<span class="k">string</span>, <span class="k">string</span>[]&gt; }</span><span class="ln"> </span><span class="ln"><span class="c">// Checks the fields of a booking sent to the API, as a server would. For a change, the fields not sent</span></span><span class="ln"><span class="c">// keep their value in \`current\`.</span></span><span class="ln"><span class="k">function</span> <span class="f">checkInput</span>(body: <span class="k">unknown</span>, current?: <span class="t">Booking</span>): <span class="t">Checked</span> {</span><span class="ln">  <span class="k">const</span> sent = <span class="k">typeof</span> body === <span class="s">'object'</span> &amp;&amp; body !== <span class="k">null</span> ? body : {}</span><span class="ln">  <span class="k">const</span> field = (name: <span class="k">keyof</span> <span class="t">BookingInput</span>): <span class="k">unknown</span> =&gt;</span><span class="ln">    name <span class="k">in</span> sent ? (sent <span class="k">as</span> <span class="t">Record</span>&lt;<span class="k">string</span>, <span class="k">unknown</span>&gt;)[name] : current?.[name]</span><span class="ln">  <span class="k">const</span> guest = <span class="f">field</span>(<span class="s">'guest'</span>)</span><span class="ln">  <span class="k">const</span> room = <span class="f">field</span>(<span class="s">'room'</span>)</span><span class="ln">  <span class="k">const</span> checkIn = <span class="f">field</span>(<span class="s">'checkIn'</span>)</span><span class="ln">  <span class="k">const</span> checkOut = <span class="f">field</span>(<span class="s">'checkOut'</span>)</span><span class="ln">  <span class="k">const</span> rate = <span class="f">field</span>(<span class="s">'nightlyRateCents'</span>)</span><span class="ln"> </span><span class="ln">  <span class="k">const</span> errors: <span class="t">Record</span>&lt;<span class="k">string</span>, <span class="k">string</span>[]&gt; = {}</span><span class="ln">  <span class="k">if</span> (<span class="k">typeof</span> guest !== <span class="s">'string'</span> || guest.<span class="f">trim</span>() === <span class="s">''</span>) {</span><span class="ln">    errors.guest = [<span class="s">'Enter the guest’s name.'</span>]</span><span class="ln">  }</span><span class="ln">  <span class="k">if</span> (<span class="k">typeof</span> room !== <span class="s">'string'</span> || room.<span class="f">trim</span>() === <span class="s">''</span>) {</span><span class="ln">    errors.room = [<span class="s">'Enter the room.'</span>]</span><span class="ln">  }</span><span class="ln">  <span class="k">if</span> (<span class="k">typeof</span> checkIn !== <span class="s">'string'</span> || !<span class="t">DAY</span>.<span class="f">test</span>(checkIn)) {</span><span class="ln">    errors.checkIn = [<span class="s">'Enter the day the guest arrives.'</span>]</span><span class="ln">  }</span><span class="ln">  <span class="k">if</span> (<span class="k">typeof</span> checkOut !== <span class="s">'string'</span> || !<span class="t">DAY</span>.<span class="f">test</span>(checkOut)) {</span><span class="ln">    errors.checkOut = [<span class="s">'Enter the day the guest leaves.'</span>]</span><span class="ln">  } <span class="k">else</span> <span class="k">if</span> (<span class="k">typeof</span> checkIn === <span class="s">'string'</span> &amp;&amp; checkOut &lt;= checkIn) {</span><span class="ln">    errors.checkOut = [<span class="s">'The guest leaves at least one night after arriving.'</span>]</span><span class="ln">  }</span><span class="ln">  <span class="k">if</span> (<span class="k">typeof</span> rate !== <span class="s">'number'</span> || !<span class="t">Number</span>.<span class="f">isInteger</span>(rate) || rate &lt;= <span class="n">0</span>) {</span><span class="ln">    errors.nightlyRateCents = [<span class="s">'Enter the price of a night.'</span>]</span><span class="ln">  }</span><span class="ln">  <span class="k">if</span> (</span><span class="ln">    <span class="t">Object</span>.<span class="f">keys</span>(errors).length &gt; <span class="n">0</span> ||</span><span class="ln">    <span class="k">typeof</span> guest !== <span class="s">'string'</span> ||</span><span class="ln">    <span class="k">typeof</span> room !== <span class="s">'string'</span> ||</span><span class="ln">    <span class="k">typeof</span> checkIn !== <span class="s">'string'</span> ||</span><span class="ln">    <span class="k">typeof</span> checkOut !== <span class="s">'string'</span> ||</span><span class="ln">    <span class="k">typeof</span> rate !== <span class="s">'number'</span></span><span class="ln">  ) {</span><span class="ln">    <span class="k">return</span> { errors }</span><span class="ln">  }</span><span class="ln"> </span><span class="ln">  <span class="k">const</span> input = {</span><span class="ln">    guest: guest.<span class="f">trim</span>(),</span><span class="ln">    room: room.<span class="f">trim</span>(),</span><span class="ln">    checkIn,</span><span class="ln">    checkOut,</span><span class="ln">    nightlyRateCents: rate,</span><span class="ln">  }</span><span class="ln">  <span class="c">// What only the server can know: whether the room is free on those nights.</span></span><span class="ln">  <span class="k">const</span> clash = [...bookings.<span class="f">values</span>()].<span class="f">find</span>(</span><span class="ln">    (other) =&gt;</span><span class="ln">      other.id !== current?.id &amp;&amp;</span><span class="ln">      other.status !== <span class="s">'cancelled'</span> &amp;&amp;</span><span class="ln">      other.room === input.room &amp;&amp;</span><span class="ln">      other.checkIn &lt; input.checkOut &amp;&amp;</span><span class="ln">      input.checkIn &lt; other.checkOut,</span><span class="ln">  )</span><span class="ln">  <span class="k">if</span> (clash !== <span class="k">undefined</span>) {</span><span class="ln">    <span class="k">return</span> {</span><span class="ln">      errors: {</span><span class="ln">        room: [</span><span class="ln">          <span class="s">`${input.room} is booked from ${clash.checkIn} to ${clash.checkOut}, by ${clash.guest}.`</span>,</span><span class="ln">        ],</span><span class="ln">      },</span><span class="ln">    }</span><span class="ln">  }</span><span class="ln">  <span class="k">return</span> { input }</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="k">function</span> <span class="f">invalid</span>(errors: <span class="t">Record</span>&lt;<span class="k">string</span>, <span class="k">string</span>[]&gt;): <span class="t">Response</span> {</span><span class="ln">  <span class="k">return</span> <span class="t">HttpResponse</span>.<span class="f">json</span>({ message: <span class="s">'Some fields need a change.'</span>, errors }, { status: <span class="n">422</span> })</span></details><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="k">export</span> <span class="k">const</span> handlers = [</span><span class="ln add">  <span class="c">// A real API would store the reports for the team; the mock shows them in this page's console.</span></span><span class="ln add">  http.<span class="f">post</span>(<span class="s">'/api/errors'</span>, <span class="k">async</span> ({ request }) =&gt; {</span><span class="ln add">    <span class="k">const</span> report: <span class="k">unknown</span> = <span class="k">await</span> request.<span class="f">json</span>().<span class="k">catch</span>(() =&gt; <span class="k">null</span>)</span><span class="ln add">    console.<span class="f">info</span>(<span class="s">'The mock API received an error report:'</span>, report)</span><span class="ln add">    <span class="k">return</span> <span class="k">new</span> <span class="t">HttpResponse</span>(<span class="k">null</span>, { status: <span class="n">204</span> })</span><span class="ln add">  }),</span><span class="ln add"> </span><span class="ln">  http.<span class="f">post</span>(<span class="s">'/api/login'</span>, <span class="k">async</span> ({ request }) =&gt; {</span><span class="ln">    <span class="k">await</span> <span class="f">delay</span>(<span class="t">LATENCY_MS</span>)</span><span class="ln">    <span class="k">const</span> body: <span class="k">unknown</span> = <span class="k">await</span> request.<span class="f">json</span>().<span class="k">catch</span>(() =&gt; <span class="k">null</span>)</span><details class="fold"><summary>104 unchanged lines</summary><span class="ln">    <span class="k">const</span> email = <span class="k">typeof</span> body === <span class="s">'object'</span> &amp;&amp; body !== <span class="k">null</span> &amp;&amp; <span class="s">'email'</span> <span class="k">in</span> body ? body.email : <span class="k">null</span></span><span class="ln">    <span class="k">const</span> password =</span><span class="ln">      <span class="k">typeof</span> body === <span class="s">'object'</span> &amp;&amp; body !== <span class="k">null</span> &amp;&amp; <span class="s">'password'</span> <span class="k">in</span> body ? body.password : <span class="k">null</span></span><span class="ln">    <span class="k">if</span> (<span class="k">typeof</span> email !== <span class="s">'string'</span> || <span class="k">typeof</span> password !== <span class="s">'string'</span>) {</span><span class="ln">      <span class="k">return</span> <span class="t">HttpResponse</span>.<span class="f">json</span>({ message: <span class="s">'An email and a password are needed.'</span> }, { status: <span class="n">422</span> })</span><span class="ln">    }</span><span class="ln">    <span class="k">const</span> account = <span class="t">STAFF</span>.<span class="f">find</span>(</span><span class="ln">      (candidate) =&gt;</span><span class="ln">        candidate.email === email.<span class="f">trim</span>().<span class="f">toLowerCase</span>() &amp;&amp; candidate.password === password,</span><span class="ln">    )</span><span class="ln">    <span class="k">if</span> (account === <span class="k">undefined</span>) {</span><span class="ln">      <span class="k">return</span> <span class="t">HttpResponse</span>.<span class="f">json</span>({ message: <span class="s">'The email or the password is wrong.'</span> }, { status: <span class="n">401</span> })</span><span class="ln">    }</span><span class="ln">    <span class="k">const</span> token = crypto.<span class="f">randomUUID</span>()</span><span class="ln">    <span class="f">saveTokens</span>(<span class="f">readTokens</span>().<span class="f">add</span>(token))</span><span class="ln">    <span class="k">return</span> <span class="t">HttpResponse</span>.<span class="f">json</span>({</span><span class="ln">      token,</span><span class="ln">      user: { name: account.name, email: account.email },</span><span class="ln">    })</span><span class="ln">  }),</span><span class="ln"> </span><span class="ln">  http.<span class="f">post</span>(<span class="s">'/api/logout'</span>, <span class="k">async</span> ({ request }) =&gt; {</span><span class="ln">    <span class="k">await</span> <span class="f">delay</span>(<span class="t">LATENCY_MS</span>)</span><span class="ln">    <span class="k">const</span> token = <span class="f">tokenOf</span>(request)</span><span class="ln">    <span class="k">if</span> (token === <span class="k">null</span>) {</span><span class="ln">      <span class="k">return</span> <span class="f">unauthorized</span>()</span><span class="ln">    }</span><span class="ln">    <span class="k">const</span> tokens = <span class="f">readTokens</span>()</span><span class="ln">    tokens.<span class="k">delete</span>(token)</span><span class="ln">    <span class="f">saveTokens</span>(tokens)</span><span class="ln">    <span class="k">return</span> <span class="k">new</span> <span class="t">HttpResponse</span>(<span class="k">null</span>, { status: <span class="n">204</span> })</span><span class="ln">  }),</span><span class="ln"> </span><span class="ln">  http.<span class="f">get</span>(<span class="s">'/api/bookings'</span>, <span class="k">async</span> ({ request }) =&gt; {</span><span class="ln">    <span class="k">await</span> <span class="f">delay</span>(<span class="t">LATENCY_MS</span>)</span><span class="ln">    <span class="k">if</span> (<span class="f">tokenOf</span>(request) === <span class="k">null</span>) {</span><span class="ln">      <span class="k">return</span> <span class="f">unauthorized</span>()</span><span class="ln">    }</span><span class="ln">    <span class="k">return</span> <span class="t">HttpResponse</span>.<span class="f">json</span>([...bookings.<span class="f">values</span>()])</span><span class="ln">  }),</span><span class="ln"> </span><span class="ln">  http.<span class="f">post</span>(<span class="s">'/api/bookings'</span>, <span class="k">async</span> ({ request }) =&gt; {</span><span class="ln">    <span class="k">await</span> <span class="f">delay</span>(<span class="t">LATENCY_MS</span>)</span><span class="ln">    <span class="k">if</span> (<span class="f">tokenOf</span>(request) === <span class="k">null</span>) {</span><span class="ln">      <span class="k">return</span> <span class="f">unauthorized</span>()</span><span class="ln">    }</span><span class="ln">    <span class="k">const</span> checked = <span class="f">checkInput</span>(<span class="k">await</span> request.<span class="f">json</span>().<span class="k">catch</span>(() =&gt; <span class="k">null</span>))</span><span class="ln">    <span class="k">if</span> (<span class="s">'errors'</span> <span class="k">in</span> checked) {</span><span class="ln">      <span class="k">return</span> <span class="f">invalid</span>(checked.errors)</span><span class="ln">    }</span><span class="ln">    <span class="k">const</span> booking: <span class="t">Booking</span> = {</span><span class="ln">      id: <span class="t">Math</span>.<span class="f">max</span>(<span class="n">0</span>, ...bookings.<span class="f">keys</span>()) + <span class="n">1</span>,</span><span class="ln">      ...checked.input,</span><span class="ln">      status: <span class="s">'pending'</span>,</span><span class="ln">    }</span><span class="ln">    bookings.<span class="f">set</span>(booking.id, booking)</span><span class="ln">    <span class="k">return</span> <span class="t">HttpResponse</span>.<span class="f">json</span>(booking, { status: <span class="n">201</span> })</span><span class="ln">  }),</span><span class="ln"> </span><span class="ln">  http.<span class="f">get</span>&lt;{ id: <span class="k">string</span> }&gt;(<span class="s">'/api/bookings/:id'</span>, <span class="k">async</span> ({ params, request }) =&gt; {</span><span class="ln">    <span class="k">await</span> <span class="f">delay</span>(<span class="t">LATENCY_MS</span>)</span><span class="ln">    <span class="k">if</span> (<span class="f">tokenOf</span>(request) === <span class="k">null</span>) {</span><span class="ln">      <span class="k">return</span> <span class="f">unauthorized</span>()</span><span class="ln">    }</span><span class="ln">    <span class="k">const</span> booking = bookings.<span class="f">get</span>(<span class="t">Number</span>(params.id))</span><span class="ln">    <span class="k">if</span> (booking === <span class="k">undefined</span>) {</span><span class="ln">      <span class="k">return</span> <span class="t">HttpResponse</span>.<span class="f">json</span>({ message: <span class="s">`Booking ${params.id} does not exist.`</span> }, { status: <span class="n">404</span> })</span><span class="ln">    }</span><span class="ln">    <span class="k">return</span> <span class="t">HttpResponse</span>.<span class="f">json</span>(booking)</span><span class="ln">  }),</span><span class="ln"> </span><span class="ln">  http.<span class="f">patch</span>&lt;{ id: <span class="k">string</span> }&gt;(<span class="s">'/api/bookings/:id'</span>, <span class="k">async</span> ({ params, request }) =&gt; {</span><span class="ln">    <span class="k">await</span> <span class="f">delay</span>(<span class="t">LATENCY_MS</span>)</span><span class="ln">    <span class="k">if</span> (<span class="f">tokenOf</span>(request) === <span class="k">null</span>) {</span><span class="ln">      <span class="k">return</span> <span class="f">unauthorized</span>()</span><span class="ln">    }</span><span class="ln">    <span class="k">const</span> booking = bookings.<span class="f">get</span>(<span class="t">Number</span>(params.id))</span><span class="ln">    <span class="k">if</span> (booking === <span class="k">undefined</span>) {</span><span class="ln">      <span class="k">return</span> <span class="t">HttpResponse</span>.<span class="f">json</span>({ message: <span class="s">`Booking ${params.id} does not exist.`</span> }, { status: <span class="n">404</span> })</span><span class="ln">    }</span><span class="ln">    <span class="k">if</span> (booking.status === <span class="s">'cancelled'</span>) {</span><span class="ln">      <span class="k">return</span> <span class="t">HttpResponse</span>.<span class="f">json</span>({ message: <span class="s">'A cancelled booking cannot change.'</span> }, { status: <span class="n">409</span> })</span><span class="ln">    }</span><span class="ln">    <span class="k">const</span> body: <span class="k">unknown</span> = <span class="k">await</span> request.<span class="f">json</span>().<span class="k">catch</span>(() =&gt; <span class="k">null</span>)</span><span class="ln"> </span><span class="ln">    <span class="c">// A change of status, or of the booking's fields.</span></span><span class="ln">    <span class="k">if</span> (<span class="k">typeof</span> body === <span class="s">'object'</span> &amp;&amp; body !== <span class="k">null</span> &amp;&amp; <span class="s">'status'</span> <span class="k">in</span> body) {</span><span class="ln">      <span class="k">if</span> (!<span class="f">isBookingStatus</span>(body.status)) {</span><span class="ln">        <span class="k">return</span> <span class="t">HttpResponse</span>.<span class="f">json</span>(</span><span class="ln">          { message: <span class="s">'The status must be confirmed, pending or cancelled.'</span> },</span><span class="ln">          { status: <span class="n">422</span> },</span><span class="ln">        )</span><span class="ln">      }</span><span class="ln">      booking.status = body.status</span><span class="ln">      <span class="k">return</span> <span class="t">HttpResponse</span>.<span class="f">json</span>(booking)</span><span class="ln">    }</span><span class="ln">    <span class="k">const</span> checked = <span class="f">checkInput</span>(body, booking)</span><span class="ln">    <span class="k">if</span> (<span class="s">'errors'</span> <span class="k">in</span> checked) {</span><span class="ln">      <span class="k">return</span> <span class="f">invalid</span>(checked.errors)</span><span class="ln">    }</span><span class="ln">    <span class="t">Object</span>.<span class="f">assign</span>(booking, checked.input)</span><span class="ln">    <span class="k">return</span> <span class="t">HttpResponse</span>.<span class="f">json</span>(booking)</span><span class="ln">  }),</span><span class="ln">]</span></details></code></pre>
+</div><p>No token is needed: an error can happen before anyone signs in.</p></div><div class="block"><h3>2. reportError</h3><p>One function reports an error: it logs it, and sends what the team needs to find it, the message, the stack and the page:</p><div class="codebox">
+<div class="filehead"><span class="path">src/errors.ts</span><span class="badge new">new file</span></div>
+<pre class="code"><code><span class="k">export</span> <span class="k">interface</span> <span class="t">ErrorReport</span> {
+  message: <span class="k">string</span>
+  <span class="c">/** Where in the app the error was caught. */</span>
+  where: <span class="k">string</span>
+  page: <span class="k">string</span>
+  stack: <span class="k">string</span> | <span class="k">null</span>
+}
+
+<span class="c">/**</span>
+<span class="c"> * For an error no code handled: logs it, and sends it to the API so the team hears of it. Never throws,</span>
+<span class="c"> * and does not use api.ts: reporting must work even when that is what broke.</span>
+<span class="c"> */</span>
+<span class="k">export</span> <span class="k">function</span> <span class="f">reportError</span>(error: <span class="k">unknown</span>, where: <span class="k">string</span>): <span class="k">void</span> {
+  console.<span class="f">error</span>(<span class="s">`Unhandled error (${where}):`</span>, error)
+  <span class="k">const</span> report: <span class="t">ErrorReport</span> = {
+    message: error <span class="k">instanceof</span> <span class="t">Error</span> ? error.message : <span class="t">String</span>(error),
+    where,
+    page: window.location.href,
+    stack: error <span class="k">instanceof</span> <span class="t">Error</span> ? (error.stack ?? <span class="k">null</span>) : <span class="k">null</span>,
+  }
+  <span class="c">// keepalive lets the report leave even if the page is being closed.</span>
+  <span class="f">fetch</span>(<span class="s">'/api/errors'</span>, {
+    method: <span class="s">'POST'</span>,
+    headers: { <span class="s">'Content-Type'</span>: <span class="s">'application/json'</span> },
+    body: <span class="t">JSON</span>.<span class="f">stringify</span>(report),
+    keepalive: <span class="k">true</span>,
+  })
+    .<span class="f">then</span>((response) =&gt; {
+      <span class="k">if</span> (!response.ok) {
+        console.<span class="f">error</span>(<span class="s">`The API refused the error report: ${response.status}.`</span>)
+      }
+    })
+    .<span class="k">catch</span>((sendError: <span class="k">unknown</span>) =&gt; {
+      console.<span class="f">error</span>(<span class="s">'The error report could not be sent:'</span>, sendError)
+    })
+}</code></pre>
+</div><p>It calls <code>fetch</code> itself, without the token and the 401 handling of <code>request</code>. A report sent through the code that may have failed could fail with it, and a report that fails is only logged: reporting an error must never cause another one.</p></div></div></section>
+<section id="the-app-s-error-handler"><h2>The app’s error handler</h2><div class="blocks"><div class="block"><h3>3. Something to show staff</h3><p>A small store holds the problem to show, and a banner shows it:</p><div class="codebox">
+<div class="filehead"><span class="path">src/stores/problems.ts</span><span class="badge new">new file</span></div>
+<pre class="code"><code><span class="k">import</span> { defineStore } <span class="k">from</span> <span class="s">'pinia'</span>
+<span class="k">import</span> { ref } <span class="k">from</span> <span class="s">'vue'</span>
+
+<span class="c">/** A problem staff should know about, shown at the top of every page until they dismiss it. */</span>
+<span class="k">export</span> <span class="k">const</span> useProblemsStore = <span class="f">defineStore</span>(<span class="s">'problems'</span>, () =&gt; {
+  <span class="k">const</span> message = <span class="f">ref</span>&lt;<span class="k">string</span> | <span class="k">null</span>&gt;(<span class="k">null</span>)
+
+  <span class="k">function</span> <span class="f">show</span>(text: <span class="k">string</span>): <span class="k">void</span> {
+    message.value = text
+  }
+
+  <span class="k">function</span> <span class="f">dismiss</span>(): <span class="k">void</span> {
+    message.value = <span class="k">null</span>
+  }
+
+  <span class="k">return</span> { message, show, dismiss }
+})</code></pre>
+</div></div><div class="block"><div class="codebox">
+<div class="filehead"><span class="path">src/components/ProblemBanner.vue</span><span class="badge new">new file</span></div>
+<pre class="code"><code><span class="k">&lt;script</span> <span class="v">setup</span> <span class="v">lang</span>=<span class="s">&quot;ts&quot;</span><span class="k">&gt;</span>
+<span class="k">import</span> { storeToRefs } <span class="k">from</span> <span class="s">'pinia'</span>
+<span class="k">import</span> { useProblemsStore } <span class="k">from</span> <span class="s">'../stores/problems'</span>
+
+<span class="k">const</span> problems = <span class="f">useProblemsStore</span>()
+<span class="k">const</span> { message } = <span class="f">storeToRefs</span>(problems)
+<span class="k">&lt;/script</span><span class="k">&gt;</span>
+
+<span class="k">&lt;template</span><span class="k">&gt;</span>
+  <span class="k">&lt;div</span> <span class="f">v-if</span>=<span class="s">&quot;message !== null&quot;</span> <span class="v">class</span>=<span class="s">&quot;problem&quot;</span> <span class="v">role</span>=<span class="s">&quot;alert&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ message }}</span><span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;button</span> <span class="v">type</span>=<span class="s">&quot;button&quot;</span> <span class="f">@click</span>=<span class="s">&quot;problems.dismiss()&quot;</span><span class="k">&gt;</span>Dismiss<span class="k">&lt;/button</span><span class="k">&gt;</span>
+  <span class="k">&lt;/div</span><span class="k">&gt;</span>
+<span class="k">&lt;/template</span><span class="k">&gt;</span>
+
+<span class="k">&lt;style</span> <span class="v">scoped</span><span class="k">&gt;</span>
+.problem {
+  <span class="t">display</span>: flex;
+  <span class="t">flex-wrap</span>: wrap;
+  <span class="t">align-items</span>: center;
+  <span class="t">justify-content</span>: space-between;
+  <span class="t">gap</span>: <span class="n">12px</span>;
+  <span class="t">margin-bottom</span>: <span class="n">16px</span>;
+  <span class="t">padding</span>: <span class="n">10px</span> <span class="n">14px</span>;
+  <span class="t">border-radius</span>: <span class="n">8px</span>;
+  <span class="t">background</span>: <span class="n">#fdecea</span>;
+  <span class="t">color</span>: <span class="n">#a12a21</span>;
+}
+
+p {
+  <span class="t">margin</span>: <span class="n">0</span>;
+}
+<span class="k">&lt;/style</span><span class="k">&gt;</span></code></pre>
+</div></div><div class="block"><p>It sits in <code>App.vue</code>, above every page, the sign-in page included:</p><div class="codebox changed">
+<div class="filehead"><span class="path">src/App.vue</span><span class="badge">changed since Week 3 · Day 3: <span class="plus">+2</span></span></div>
+<pre class="code diff" data-copy="&lt;script setup lang=&quot;ts&quot;&gt;
+import { provide, readonly, ref, watch } from 'vue'
+import { RouterView } from 'vue-router'
+import ProblemBanner from './components/ProblemBanner.vue'
+import { themeKey } from './theme'
+import type { Theme } from './theme'
+
+const theme = ref&lt;Theme&gt;('light')
+
+provide(themeKey, {
+  theme: readonly(theme),
+  toggle: () =&gt; {
+    theme.value = theme.value === 'light' ? 'dark' : 'light'
+  },
+})
+
+// The theme lives on &lt;html&gt;, where main.css reads it: the page outside the app follows too.
+watch(
+  theme,
+  (value) =&gt; {
+    document.documentElement.dataset.theme = value
+  },
+  { immediate: true },
+)
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;ProblemBanner /&gt;
+  &lt;RouterView /&gt;
+&lt;/template&gt;"><code><span class="ln"><span class="k">&lt;script</span> <span class="v">setup</span> <span class="v">lang</span>=<span class="s">&quot;ts&quot;</span><span class="k">&gt;</span></span><span class="ln"><span class="k">import</span> { provide, <span class="k">readonly</span>, ref, watch } <span class="k">from</span> <span class="s">'vue'</span></span><span class="ln"><span class="k">import</span> { <span class="t">RouterView</span> } <span class="k">from</span> <span class="s">'vue-router'</span></span><span class="ln add"><span class="k">import</span> <span class="t">ProblemBanner</span> <span class="k">from</span> <span class="s">'./components/ProblemBanner.vue'</span></span><span class="ln"><span class="k">import</span> { themeKey } <span class="k">from</span> <span class="s">'./theme'</span></span><span class="ln"><span class="k">import</span> <span class="k">type</span> { <span class="t">Theme</span> } <span class="k">from</span> <span class="s">'./theme'</span></span><span class="ln"> </span><details class="fold"><summary>17 unchanged lines</summary><span class="ln"><span class="k">const</span> theme = <span class="f">ref</span>&lt;<span class="t">Theme</span>&gt;(<span class="s">'light'</span>)</span><span class="ln"> </span><span class="ln"><span class="f">provide</span>(themeKey, {</span><span class="ln">  theme: <span class="k">readonly</span>(theme),</span><span class="ln">  toggle: () =&gt; {</span><span class="ln">    theme.value = theme.value === <span class="s">'light'</span> ? <span class="s">'dark'</span> : <span class="s">'light'</span></span><span class="ln">  },</span><span class="ln">})</span><span class="ln"> </span><span class="ln"><span class="c">// The theme lives on &lt;html&gt;, where main.css reads it: the page outside the app follows too.</span></span><span class="ln"><span class="f">watch</span>(</span><span class="ln">  theme,</span><span class="ln">  (value) =&gt; {</span><span class="ln">    document.documentElement.dataset.theme = value</span><span class="ln">  },</span><span class="ln">  { immediate: <span class="k">true</span> },</span><span class="ln">)</span></details><span class="ln"><span class="k">&lt;/script</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;template</span><span class="k">&gt;</span></span><span class="ln add">  <span class="k">&lt;ProblemBanner</span> <span class="k">/&gt;</span></span><span class="ln">  <span class="k">&lt;RouterView</span> <span class="k">/&gt;</span></span><span class="ln"><span class="k">&lt;/template</span><span class="k">&gt;</span></span></code></pre>
+</div></div><div class="block"><h3>4. app.config.errorHandler</h3><p>Vue catches errors thrown in a component’s setup, its render, its watchers, its lifecycle hooks and its event handlers, a promise returned by an <code>@click</code> handler included. <code>app.config.errorHandler</code> is called with each one that no component handled:</p><div class="codebox changed">
+<div class="filehead"><span class="path">src/main.ts</span><span class="badge">changed since Week 3 · Day 4: <span class="plus">+14</span></span></div>
+<pre class="code diff" data-copy="import './assets/main.css'
+
+import { createPinia } from 'pinia'
+import { createApp } from 'vue'
+import { configureApi } from './api'
+import App from './App.vue'
+import { reportError } from './errors'
+import { router } from './router'
+import { useProblemsStore } from './stores/problems'
+import { useSessionStore } from './stores/session'
+
+// The mock API answers /api requests in the browser when VITE_MOCK_API is &quot;true&quot; (see .env). It starts
+// before the app, so that the very first request already reaches it.
+async function startMockApi(): Promise&lt;void&gt; {
+  if (import.meta.env.VITE_MOCK_API !== 'true') {
+    return
+  }
+  const { worker } = await import('./mocks/browser')
+  await worker.start({
+    serviceWorker: { url: `${import.meta.env.BASE_URL}mockServiceWorker.js` },
+    onUnhandledFrame: 'bypass',
+  })
+}
+
+try {
+  await startMockApi()
+} catch (error) {
+  console.error('The mock API did not start; requests go to the network:', error)
+}
+
+const app = createApp(App)
+const pinia = createPinia()
+app.use(pinia)
+
+// An error nobody handled is reported, and staff are told: a page that broke halfway must not look fine.
+const problems = useProblemsStore(pinia)
+
+function unhandled(error: unknown, where: string): void {
+  reportError(error, where)
+  problems.show('Something went wrong. It has been reported; if the page stops working, reload it.')
+}
+
+app.config.errorHandler = (error, _instance, info) =&gt; {
+  unhandled(error, `Vue: ${info}`)
+}
+
+// Every request carries the signed-in staff member's token. When the API refuses it, the session is
+// over: it is forgotten, and the sign-in page brings staff back to the page they were on.
+const session = useSessionStore(pinia)
+configureApi({
+  token: () =&gt; session.token,
+  onUnauthorized: () =&gt; {
+    session.forgetSession()
+    const current = router.currentRoute.value
+    if (current.name !== 'login') {
+      void router.push({ name: 'login', query: { redirect: current.fullPath } })
+    }
+  },
+})
+
+app.use(router)
+app.mount('#app')"><code><span class="ln"><span class="k">import</span> <span class="s">'./assets/main.css'</span></span><span class="ln"> </span><span class="ln"><span class="k">import</span> { createPinia } <span class="k">from</span> <span class="s">'pinia'</span></span><span class="ln"><span class="k">import</span> { createApp } <span class="k">from</span> <span class="s">'vue'</span></span><span class="ln"><span class="k">import</span> { configureApi } <span class="k">from</span> <span class="s">'./api'</span></span><span class="ln"><span class="k">import</span> <span class="t">App</span> <span class="k">from</span> <span class="s">'./App.vue'</span></span><span class="ln add"><span class="k">import</span> { reportError } <span class="k">from</span> <span class="s">'./errors'</span></span><span class="ln"><span class="k">import</span> { router } <span class="k">from</span> <span class="s">'./router'</span></span><span class="ln add"><span class="k">import</span> { useProblemsStore } <span class="k">from</span> <span class="s">'./stores/problems'</span></span><span class="ln"><span class="k">import</span> { useSessionStore } <span class="k">from</span> <span class="s">'./stores/session'</span></span><span class="ln"> </span><span class="ln"><span class="c">// The mock API answers /api requests in the browser when VITE_MOCK_API is &quot;true&quot; (see .env). It starts</span></span><details class="fold"><summary>19 unchanged lines</summary><span class="ln"><span class="c">// before the app, so that the very first request already reaches it.</span></span><span class="ln"><span class="k">async</span> <span class="k">function</span> <span class="f">startMockApi</span>(): <span class="t">Promise</span>&lt;<span class="k">void</span>&gt; {</span><span class="ln">  <span class="k">if</span> (<span class="k">import</span>.meta.env.<span class="t">VITE_MOCK_API</span> !== <span class="s">'true'</span>) {</span><span class="ln">    <span class="k">return</span></span><span class="ln">  }</span><span class="ln">  <span class="k">const</span> { worker } = <span class="k">await</span> <span class="k">import</span>(<span class="s">'./mocks/browser'</span>)</span><span class="ln">  <span class="k">await</span> worker.<span class="f">start</span>({</span><span class="ln">    serviceWorker: { url: <span class="s">`${import.meta.env.BASE_URL}mockServiceWorker.js`</span> },</span><span class="ln">    onUnhandledFrame: <span class="s">'bypass'</span>,</span><span class="ln">  })</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="k">try</span> {</span><span class="ln">  <span class="k">await</span> <span class="f">startMockApi</span>()</span><span class="ln">} <span class="k">catch</span> (error) {</span><span class="ln">  console.<span class="f">error</span>(<span class="s">'The mock API did not start; requests go to the network:'</span>, error)</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="k">const</span> app = <span class="f">createApp</span>(<span class="t">App</span>)</span></details><span class="ln"><span class="k">const</span> pinia = <span class="f">createPinia</span>()</span><span class="ln">app.<span class="f">use</span>(pinia)</span><span class="ln"> </span><span class="ln add"><span class="c">// An error nobody handled is reported, and staff are told: a page that broke halfway must not look fine.</span></span><span class="ln add"><span class="k">const</span> problems = <span class="f">useProblemsStore</span>(pinia)</span><span class="ln add"> </span><span class="ln add"><span class="k">function</span> <span class="f">unhandled</span>(error: <span class="k">unknown</span>, where: <span class="k">string</span>): <span class="k">void</span> {</span><span class="ln add">  <span class="f">reportError</span>(error, where)</span><span class="ln add">  problems.<span class="f">show</span>(<span class="s">'Something went wrong. It has been reported; if the page stops working, reload it.'</span>)</span><span class="ln add">}</span><span class="ln add"> </span><span class="ln add">app.config.errorHandler = (error, _instance, info) =&gt; {</span><span class="ln add">  <span class="f">unhandled</span>(error, <span class="s">`Vue: ${info}`</span>)</span><span class="ln add">}</span><span class="ln add"> </span><span class="ln"><span class="c">// Every request carries the signed-in staff member's token. When the API refuses it, the session is</span></span><span class="ln"><span class="c">// over: it is forgotten, and the sign-in page brings staff back to the page they were on.</span></span><span class="ln"><span class="k">const</span> session = <span class="f">useSessionStore</span>(pinia)</span><details class="fold"><summary>13 unchanged lines</summary><span class="ln"><span class="f">configureApi</span>({</span><span class="ln">  token: () =&gt; session.token,</span><span class="ln">  onUnauthorized: () =&gt; {</span><span class="ln">    session.<span class="f">forgetSession</span>()</span><span class="ln">    <span class="k">const</span> current = router.currentRoute.value</span><span class="ln">    <span class="k">if</span> (current.name !== <span class="s">'login'</span>) {</span><span class="ln">      <span class="k">void</span> router.<span class="f">push</span>({ name: <span class="s">'login'</span>, query: { redirect: current.fullPath } })</span><span class="ln">    }</span><span class="ln">  },</span><span class="ln">})</span><span class="ln"> </span><span class="ln">app.<span class="f">use</span>(router)</span><span class="ln">app.<span class="f">mount</span>(<span class="s">'#app'</span>)</span></details></code></pre>
+</div><p><code>info</code> says where the error was caught. A development build gives a phrase such as <code>render function</code>; a production build gives a link to Vue’s error reference instead, such as <code>https://vuejs.org/error-reference/#runtime-1</code>, to keep the build small.</p><p>Once a handler is set, Vue no longer writes these errors to the console itself: the handler has taken over that job, and <code>reportError</code> does it.</p></div></div></section>
+<section id="errors-outside-vue"><h2>Errors outside Vue</h2><div class="blocks"><div class="block"><h3>5. Promises nobody waited for</h3><p>Some code runs outside any component. <code>void router.replace(…)</code> in the search’s setter starts a promise and does not wait for it: if it rejects, no component sees it. The browser fires <code>unhandledrejection</code> for it, and <code>error</code> for a script that throws outside Vue:</p><div class="codebox changed">
+<div class="filehead"><span class="path">src/main.ts</span><span class="badge">changed since the version above: <span class="plus">+8</span></span></div>
+<pre class="code diff" data-copy="import './assets/main.css'
+
+import { createPinia } from 'pinia'
+import { createApp } from 'vue'
+import { configureApi } from './api'
+import App from './App.vue'
+import { reportError } from './errors'
+import { router } from './router'
+import { useProblemsStore } from './stores/problems'
+import { useSessionStore } from './stores/session'
+
+// The mock API answers /api requests in the browser when VITE_MOCK_API is &quot;true&quot; (see .env). It starts
+// before the app, so that the very first request already reaches it.
+async function startMockApi(): Promise&lt;void&gt; {
+  if (import.meta.env.VITE_MOCK_API !== 'true') {
+    return
+  }
+  const { worker } = await import('./mocks/browser')
+  await worker.start({
+    serviceWorker: { url: `${import.meta.env.BASE_URL}mockServiceWorker.js` },
+    onUnhandledFrame: 'bypass',
+  })
+}
+
+try {
+  await startMockApi()
+} catch (error) {
+  console.error('The mock API did not start; requests go to the network:', error)
+}
+
+const app = createApp(App)
+const pinia = createPinia()
+app.use(pinia)
+
+// An error nobody handled is reported, and staff are told: a page that broke halfway must not look fine.
+const problems = useProblemsStore(pinia)
+
+function unhandled(error: unknown, where: string): void {
+  reportError(error, where)
+  problems.show('Something went wrong. It has been reported; if the page stops working, reload it.')
+}
+
+app.config.errorHandler = (error, _instance, info) =&gt; {
+  unhandled(error, `Vue: ${info}`)
+}
+
+// Errors outside any component: a promise nobody waited for, or a script that failed.
+window.addEventListener('unhandledrejection', (event) =&gt; {
+  unhandled(event.reason, 'unhandled promise')
+})
+window.addEventListener('error', (event) =&gt; {
+  unhandled(event.error ?? event.message, 'script')
+})
+
+// Every request carries the signed-in staff member's token. When the API refuses it, the session is
+// over: it is forgotten, and the sign-in page brings staff back to the page they were on.
+const session = useSessionStore(pinia)
+configureApi({
+  token: () =&gt; session.token,
+  onUnauthorized: () =&gt; {
+    session.forgetSession()
+    const current = router.currentRoute.value
+    if (current.name !== 'login') {
+      void router.push({ name: 'login', query: { redirect: current.fullPath } })
+    }
+  },
+})
+
+app.use(router)
+app.mount('#app')"><code><details class="fold"><summary>43 unchanged lines</summary><span class="ln"><span class="k">import</span> <span class="s">'./assets/main.css'</span></span><span class="ln"> </span><span class="ln"><span class="k">import</span> { createPinia } <span class="k">from</span> <span class="s">'pinia'</span></span><span class="ln"><span class="k">import</span> { createApp } <span class="k">from</span> <span class="s">'vue'</span></span><span class="ln"><span class="k">import</span> { configureApi } <span class="k">from</span> <span class="s">'./api'</span></span><span class="ln"><span class="k">import</span> <span class="t">App</span> <span class="k">from</span> <span class="s">'./App.vue'</span></span><span class="ln"><span class="k">import</span> { reportError } <span class="k">from</span> <span class="s">'./errors'</span></span><span class="ln"><span class="k">import</span> { router } <span class="k">from</span> <span class="s">'./router'</span></span><span class="ln"><span class="k">import</span> { useProblemsStore } <span class="k">from</span> <span class="s">'./stores/problems'</span></span><span class="ln"><span class="k">import</span> { useSessionStore } <span class="k">from</span> <span class="s">'./stores/session'</span></span><span class="ln"> </span><span class="ln"><span class="c">// The mock API answers /api requests in the browser when VITE_MOCK_API is &quot;true&quot; (see .env). It starts</span></span><span class="ln"><span class="c">// before the app, so that the very first request already reaches it.</span></span><span class="ln"><span class="k">async</span> <span class="k">function</span> <span class="f">startMockApi</span>(): <span class="t">Promise</span>&lt;<span class="k">void</span>&gt; {</span><span class="ln">  <span class="k">if</span> (<span class="k">import</span>.meta.env.<span class="t">VITE_MOCK_API</span> !== <span class="s">'true'</span>) {</span><span class="ln">    <span class="k">return</span></span><span class="ln">  }</span><span class="ln">  <span class="k">const</span> { worker } = <span class="k">await</span> <span class="k">import</span>(<span class="s">'./mocks/browser'</span>)</span><span class="ln">  <span class="k">await</span> worker.<span class="f">start</span>({</span><span class="ln">    serviceWorker: { url: <span class="s">`${import.meta.env.BASE_URL}mockServiceWorker.js`</span> },</span><span class="ln">    onUnhandledFrame: <span class="s">'bypass'</span>,</span><span class="ln">  })</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="k">try</span> {</span><span class="ln">  <span class="k">await</span> <span class="f">startMockApi</span>()</span><span class="ln">} <span class="k">catch</span> (error) {</span><span class="ln">  console.<span class="f">error</span>(<span class="s">'The mock API did not start; requests go to the network:'</span>, error)</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="k">const</span> app = <span class="f">createApp</span>(<span class="t">App</span>)</span><span class="ln"><span class="k">const</span> pinia = <span class="f">createPinia</span>()</span><span class="ln">app.<span class="f">use</span>(pinia)</span><span class="ln"> </span><span class="ln"><span class="c">// An error nobody handled is reported, and staff are told: a page that broke halfway must not look fine.</span></span><span class="ln"><span class="k">const</span> problems = <span class="f">useProblemsStore</span>(pinia)</span><span class="ln"> </span><span class="ln"><span class="k">function</span> <span class="f">unhandled</span>(error: <span class="k">unknown</span>, where: <span class="k">string</span>): <span class="k">void</span> {</span><span class="ln">  <span class="f">reportError</span>(error, where)</span><span class="ln">  problems.<span class="f">show</span>(<span class="s">'Something went wrong. It has been reported; if the page stops working, reload it.'</span>)</span><span class="ln">}</span><span class="ln"> </span><span class="ln">app.config.errorHandler = (error, _instance, info) =&gt; {</span></details><span class="ln">  <span class="f">unhandled</span>(error, <span class="s">`Vue: ${info}`</span>)</span><span class="ln">}</span><span class="ln"> </span><span class="ln add"><span class="c">// Errors outside any component: a promise nobody waited for, or a script that failed.</span></span><span class="ln add">window.<span class="f">addEventListener</span>(<span class="s">'unhandledrejection'</span>, (event) =&gt; {</span><span class="ln add">  <span class="f">unhandled</span>(event.reason, <span class="s">'unhandled promise'</span>)</span><span class="ln add">})</span><span class="ln add">window.<span class="f">addEventListener</span>(<span class="s">'error'</span>, (event) =&gt; {</span><span class="ln add">  <span class="f">unhandled</span>(event.error ?? event.message, <span class="s">'script'</span>)</span><span class="ln add">})</span><span class="ln add"> </span><span class="ln"><span class="c">// Every request carries the signed-in staff member's token. When the API refuses it, the session is</span></span><span class="ln"><span class="c">// over: it is forgotten, and the sign-in page brings staff back to the page they were on.</span></span><span class="ln"><span class="k">const</span> session = <span class="f">useSessionStore</span>(pinia)</span><details class="fold"><summary>13 unchanged lines</summary><span class="ln"><span class="f">configureApi</span>({</span><span class="ln">  token: () =&gt; session.token,</span><span class="ln">  onUnauthorized: () =&gt; {</span><span class="ln">    session.<span class="f">forgetSession</span>()</span><span class="ln">    <span class="k">const</span> current = router.currentRoute.value</span><span class="ln">    <span class="k">if</span> (current.name !== <span class="s">'login'</span>) {</span><span class="ln">      <span class="k">void</span> router.<span class="f">push</span>({ name: <span class="s">'login'</span>, query: { redirect: current.fullPath } })</span><span class="ln">    }</span><span class="ln">  },</span><span class="ln">})</span><span class="ln"> </span><span class="ln">app.<span class="f">use</span>(router)</span><span class="ln">app.<span class="f">mount</span>(<span class="s">'#app'</span>)</span></details></code></pre>
+</div></div></div></section>
+<section id="an-error-boundary"><h2>An error boundary</h2><div class="blocks"><div class="block"><h3>6. onErrorCaptured</h3><p>A banner is enough for an error in a button. A page whose render throws is worse: it shows nothing, or half of itself. <code>onErrorCaptured</code> lets a component catch the errors of every component inside it, the way a <code>try</code> block catches the errors of the code inside it.</p><p>A component that does this for its slot is an <b>error boundary</b>. This one shows a message in place of its content when the content fails:</p><div class="codebox">
+<div class="filehead"><span class="path">src/components/ErrorBoundary.vue</span><span class="badge new">new file</span></div>
+<pre class="code"><code><span class="k">&lt;script</span> <span class="v">setup</span> <span class="v">lang</span>=<span class="s">&quot;ts&quot;</span><span class="k">&gt;</span>
+<span class="k">import</span> { onErrorCaptured, ref } <span class="k">from</span> <span class="s">'vue'</span>
+<span class="k">import</span> { reportError } <span class="k">from</span> <span class="s">'../errors'</span>
+
+<span class="k">const</span> failed = <span class="f">ref</span>(<span class="k">false</span>)
+
+<span class="f">onErrorCaptured</span>((error, _instance, info) =&gt; {
+  <span class="f">reportError</span>(error, <span class="s">`page: ${info}`</span>)
+  failed.value = <span class="k">true</span>
+  <span class="c">// Handled here: the app's error handler does not get it as well.</span>
+  <span class="k">return</span> <span class="k">false</span>
+})
+<span class="k">&lt;/script</span><span class="k">&gt;</span>
+
+<span class="k">&lt;template</span><span class="k">&gt;</span>
+  <span class="k">&lt;div</span> <span class="f">v-if</span>=<span class="s">&quot;failed&quot;</span> <span class="v">class</span>=<span class="s">&quot;failed&quot;</span> <span class="v">role</span>=<span class="s">&quot;alert&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;h2</span><span class="k">&gt;</span>This page could not be shown<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span><span class="k">&gt;</span>The problem has been reported. The menu still works, and you can try the page again.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;button</span> <span class="v">type</span>=<span class="s">&quot;button&quot;</span> <span class="f">@click</span>=<span class="s">&quot;failed = false&quot;</span><span class="k">&gt;</span>Try again<span class="k">&lt;/button</span><span class="k">&gt;</span>
+  <span class="k">&lt;/div</span><span class="k">&gt;</span>
+  <span class="k">&lt;slot</span> <span class="f">v-else</span> <span class="k">/&gt;</span>
+<span class="k">&lt;/template</span><span class="k">&gt;</span>
+
+<span class="k">&lt;style</span> <span class="v">scoped</span><span class="k">&gt;</span>
+.failed {
+  <span class="t">padding</span>: <span class="n">20px</span>;
+  <span class="t">border</span>: <span class="n">1px</span> solid <span class="f">var</span>(--line);
+  <span class="t">border-radius</span>: <span class="n">8px</span>;
+  <span class="t">background</span>: <span class="f">var</span>(--card);
+}
+
+h2 {
+  <span class="t">margin</span>: <span class="n">0</span> <span class="n">0</span> <span class="n">8px</span>;
+  <span class="t">font-size</span>: <span class="n">20px</span>;
+}
+<span class="k">&lt;/style</span><span class="k">&gt;</span></code></pre>
+</div><p>Returning <code>false</code> stops the error there: it does not go up to the parents, nor to the app’s error handler, so the boundary reports it itself. “Try again” sets <code>failed</code> back to <code>false</code>, which builds the slot’s content again.</p></div><div class="block"><h3>7. Around every page</h3><p>The layout puts the boundary around <code>&lt;RouterView /&gt;</code>. A page that fails leaves the header and the menu working:</p><div class="codebox changed">
+<div class="filehead"><span class="path">src/layouts/DashboardLayout.vue</span><span class="badge">changed since Week 3 · Day 6: <span class="plus">+6</span> <span class="minus">−2</span></span></div>
+<pre class="code diff" data-copy="&lt;script setup lang=&quot;ts&quot;&gt;
+import { storeToRefs } from 'pinia'
+import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
+import AppHeader from '../components/AppHeader.vue'
+import ErrorBoundary from '../components/ErrorBoundary.vue'
+import { useSessionStore } from '../stores/session'
+
+const route = useRoute()
+const router = useRouter()
+const session = useSessionStore()
+const { currentUser } = storeToRefs(session)
+
+function leave(): void {
+  session.signOut()
+  void router.push({ name: 'login' })
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;AppHeader&gt;
+    &lt;span v-if=&quot;currentUser !== null&quot; class=&quot;user&quot;&gt;{{ currentUser.name }}&lt;/span&gt;
+    &lt;button type=&quot;button&quot; @click=&quot;leave&quot;&gt;Sign out&lt;/button&gt;
+  &lt;/AppHeader&gt;
+  &lt;nav aria-label=&quot;Main&quot;&gt;
+    &lt;RouterLink :to=&quot;{ name: 'bookings' }&quot;&gt;Bookings&lt;/RouterLink&gt;
+    &lt;RouterLink :to=&quot;{ name: 'guests' }&quot;&gt;Guests&lt;/RouterLink&gt;
+  &lt;/nav&gt;
+  &lt;main&gt;
+    &lt;ErrorBoundary :key=&quot;route.path&quot;&gt;
+      &lt;RouterView /&gt;
+    &lt;/ErrorBoundary&gt;
+  &lt;/main&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+nav {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+nav a[aria-current='page'] {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.user {
+  color: var(--muted);
+}
+&lt;/style&gt;"><code><span class="ln"><span class="k">&lt;script</span> <span class="v">setup</span> <span class="v">lang</span>=<span class="s">&quot;ts&quot;</span><span class="k">&gt;</span></span><span class="ln"><span class="k">import</span> { storeToRefs } <span class="k">from</span> <span class="s">'pinia'</span></span><span class="ln del"><span class="k">import</span> { <span class="t">RouterLink</span>, <span class="t">RouterView</span>, useRouter } <span class="k">from</span> <span class="s">'vue-router'</span></span><span class="ln add"><span class="k">import</span> { <span class="t">RouterLink</span>, <span class="t">RouterView</span>, useRoute, useRouter } <span class="k">from</span> <span class="s">'vue-router'</span></span><span class="ln"><span class="k">import</span> <span class="t">AppHeader</span> <span class="k">from</span> <span class="s">'../components/AppHeader.vue'</span></span><span class="ln add"><span class="k">import</span> <span class="t">ErrorBoundary</span> <span class="k">from</span> <span class="s">'../components/ErrorBoundary.vue'</span></span><span class="ln"><span class="k">import</span> { useSessionStore } <span class="k">from</span> <span class="s">'../stores/session'</span></span><span class="ln"> </span><span class="ln add"><span class="k">const</span> route = <span class="f">useRoute</span>()</span><span class="ln"><span class="k">const</span> router = <span class="f">useRouter</span>()</span><span class="ln"><span class="k">const</span> session = <span class="f">useSessionStore</span>()</span><span class="ln"><span class="k">const</span> { currentUser } = <span class="f">storeToRefs</span>(session)</span><details class="fold"><summary>14 unchanged lines</summary><span class="ln"> </span><span class="ln"><span class="k">function</span> <span class="f">leave</span>(): <span class="k">void</span> {</span><span class="ln">  session.<span class="f">signOut</span>()</span><span class="ln">  <span class="k">void</span> router.<span class="f">push</span>({ name: <span class="s">'login'</span> })</span><span class="ln">}</span><span class="ln"><span class="k">&lt;/script</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;template</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;AppHeader</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;span</span> <span class="f">v-if</span>=<span class="s">&quot;currentUser !== null&quot;</span> <span class="v">class</span>=<span class="s">&quot;user&quot;</span><span class="k">&gt;</span><span class="v">{{ currentUser.name }}</span><span class="k">&lt;/span</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;button</span> <span class="v">type</span>=<span class="s">&quot;button&quot;</span> <span class="f">@click</span>=<span class="s">&quot;leave&quot;</span><span class="k">&gt;</span>Sign out<span class="k">&lt;/button</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/AppHeader</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;nav</span> <span class="v">aria-label</span>=<span class="s">&quot;Main&quot;</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;RouterLink</span> <span class="f">:to</span>=<span class="s">&quot;{ name: 'bookings' }&quot;</span><span class="k">&gt;</span>Bookings<span class="k">&lt;/RouterLink</span><span class="k">&gt;</span></span></details><span class="ln">    <span class="k">&lt;RouterLink</span> <span class="f">:to</span>=<span class="s">&quot;{ name: 'guests' }&quot;</span><span class="k">&gt;</span>Guests<span class="k">&lt;/RouterLink</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/nav</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;main</span><span class="k">&gt;</span></span><span class="ln del">    <span class="k">&lt;RouterView</span> <span class="k">/&gt;</span></span><span class="ln add">    <span class="k">&lt;ErrorBoundary</span> <span class="f">:key</span>=<span class="s">&quot;route.path&quot;</span><span class="k">&gt;</span></span><span class="ln add">      <span class="k">&lt;RouterView</span> <span class="k">/&gt;</span></span><span class="ln add">    <span class="k">&lt;/ErrorBoundary</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/main</span><span class="k">&gt;</span></span><span class="ln"><span class="k">&lt;/template</span><span class="k">&gt;</span></span><span class="ln"> </span><details class="fold"><summary>16 unchanged lines</summary><span class="ln"><span class="k">&lt;style</span> <span class="v">scoped</span><span class="k">&gt;</span></span><span class="ln">nav {</span><span class="ln">  <span class="t">display</span>: flex;</span><span class="ln">  <span class="t">gap</span>: <span class="n">16px</span>;</span><span class="ln">  <span class="t">margin-bottom</span>: <span class="n">16px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">nav a[aria-current=<span class="s">'page'</span>] {</span><span class="ln">  <span class="t">font-weight</span>: <span class="n">600</span>;</span><span class="ln">  <span class="t">text-decoration</span>: none;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.user {</span><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--muted);</span><span class="ln">}</span><span class="ln"><span class="k">&lt;/style</span><span class="k">&gt;</span></span></details></code></pre>
+</div><p><code>:key=&quot;route.path&quot;</code> gives each page a boundary of its own. Without it, a page that failed would leave the boundary showing its message on the next page too.</p></div><div class="block"><h3>8. Seeing it work</h3><p>To see the boundary at work, here is a mistake the type checker cannot catch. Someone gave <code>formatCents</code> a currency, and typed <code>'EURO'</code> for the default; the currency code is <code>'EUR'</code>. <code>Intl.NumberFormat</code> throws a <code>RangeError</code> the first time a price is drawn:</p><div class="codebox changed">
+<div class="filehead"><span class="path">src/money.ts</span><span class="badge">changed since Week 1 · Day 3: <span class="plus">+3</span> <span class="minus">−5</span></span></div>
+<pre class="code diff" data-copy="/** Shows a whole number of cents in a currency, euros unless told otherwise, such as €285.00. */
+export function formatCents(cents: number, currency = 'EURO'): string {
+  return new Intl.NumberFormat('en-IE', { style: 'currency', currency }).format(cents / 100)
+}"><code><span class="ln del"><span class="k">const</span> euros = <span class="k">new</span> <span class="t">Intl</span>.<span class="t">NumberFormat</span>(<span class="s">'en-IE'</span>, { style: <span class="s">'currency'</span>, currency: <span class="s">'EUR'</span> })</span><span class="ln del"> </span><span class="ln del"><span class="c">/** Shows a whole number of cents as euros, such as €285.00. */</span></span><span class="ln del"><span class="k">export</span> <span class="k">function</span> <span class="f">formatCents</span>(cents: <span class="k">number</span>): <span class="k">string</span> {</span><span class="ln del">  <span class="k">return</span> euros.<span class="f">format</span>(cents / <span class="n">100</span>)</span><span class="ln add"><span class="c">/** Shows a whole number of cents in a currency, euros unless told otherwise, such as €285.00. */</span></span><span class="ln add"><span class="k">export</span> <span class="k">function</span> <span class="f">formatCents</span>(cents: <span class="k">number</span>, currency = <span class="s">'EURO'</span>): <span class="k">string</span> {</span><span class="ln add">  <span class="k">return</span> <span class="k">new</span> <span class="t">Intl</span>.<span class="t">NumberFormat</span>(<span class="s">'en-IE'</span>, { style: <span class="s">'currency'</span>, currency }).<span class="f">format</span>(cents / <span class="n">100</span>)</span><span class="ln">}</span></code></pre>
+</div><div class="demo wrong"><span>The app now, with the bug: try it<a href="../demos/006a170fea8a03f8/" target="_blank" rel="noopener">open in a new tab ↗</a></span>
+<div class="frame"><iframe src="../demos/006a170fea8a03f8/" title="The bookings app at this point of the lesson" loading="lazy" scrolling="no" style="height:1100px"></iframe></div><p class="demo-note">Sign in with staff@example.com and demo-password: the list cannot draw its prices, and the boundary replaces it. Open Guests: it has no prices, and works. With the console open, you see the report the mock API received.</p></div></div></div></section>
+<section id="php" class="laravel"><h2>Coming from PHP</h2><p>In plain PHP, one handler catches what nothing else did, logs it, and shows a page of its own:</p><div class="blocks"><div class="block"><div class="codebox">
+<div class="filehead"><span class="path">bootstrap.php</span></div>
+<pre class="code"><code><span class="f">set_exception_handler</span>(<span class="k">function</span> (<span class="t">Throwable</span> <span class="v">$error</span>): <span class="k">void</span> {
+    <span class="f">error_log</span>((<span class="k">string</span>) <span class="v">$error</span>);
+    <span class="f">http_response_code</span>(<span class="n">500</span>);
+    <span class="k">require</span> <span class="s">'error-page.php'</span>;
+});</code></pre>
+</div><p>The same job in the same place, with a difference. In PHP an uncaught error ends the request, and the next request starts clean. In the browser the page goes on running after the error, in whatever state it was left: so the handler also tells staff, a boundary takes the broken part off the screen, and the report has to travel to the server, because the error happened on someone else’s computer.</p></div></div></section>
+<section class="tests" id="practice"><details><summary><span>Practice</span><small>Two reference pages and one exercise</small></summary>
+<div class="testbody"><p>Read <a href="https://vuejs.org/api/composition-api-lifecycle#onerrorcaptured">onErrorCaptured()</a> and <a href="https://vuejs.org/api/application#app-config-errorhandler">app.config.errorHandler</a> in the Vue API reference.</p><p><b>Exercise.</b> An error in a watcher can happen every time the watcher runs, and each time <code>reportError</code> sends a report. Send each error, the same message from the same place, once per page load.</p><div class="blocks"><div class="block"><details class="solution"><summary>Show the solution</summary><div class="codebox changed">
+<div class="filehead"><span class="path">src/errors.ts</span><span class="badge">changed since the version above: <span class="plus">+9</span></span></div>
+<pre class="code diff" data-copy="export interface ErrorReport {
+  message: string
+  /** Where in the app the error was caught. */
+  where: string
+  page: string
+  stack: string | null
+}
+
+// The errors reported since the page loaded. An error in a watcher or a render can happen again and
+// again; the team needs it once, not a thousand times.
+const reported = new Set&lt;string&gt;()
+
+/**
+ * For an error no code handled: logs it, and sends it to the API so the team hears of it. Never throws,
+ * and does not use api.ts: reporting must work even when that is what broke.
+ */
+export function reportError(error: unknown, where: string): void {
+  console.error(`Unhandled error (${where}):`, error)
+  const report: ErrorReport = {
+    message: error instanceof Error ? error.message : String(error),
+    where,
+    page: window.location.href,
+    stack: error instanceof Error ? (error.stack ?? null) : null,
+  }
+  const key = `${report.where}: ${report.message}`
+  if (reported.has(key)) {
+    return
+  }
+  reported.add(key)
+  // keepalive lets the report leave even if the page is being closed.
+  fetch('/api/errors', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(report),
+    keepalive: true,
+  })
+    .then((response) =&gt; {
+      if (!response.ok) {
+        console.error(`The API refused the error report: ${response.status}.`)
+      }
+    })
+    .catch((sendError: unknown) =&gt; {
+      console.error('The error report could not be sent:', sendError)
+    })
+}"><code><span class="ln"><span class="k">export</span> <span class="k">interface</span> <span class="t">ErrorReport</span> {</span><span class="ln">  message: <span class="k">string</span></span><span class="ln">  <span class="c">/** Where in the app the error was caught. */</span></span><span class="ln">  where: <span class="k">string</span></span><span class="ln">  page: <span class="k">string</span></span><span class="ln">  stack: <span class="k">string</span> | <span class="k">null</span></span><span class="ln">}</span><span class="ln"> </span><span class="ln add"><span class="c">// The errors reported since the page loaded. An error in a watcher or a render can happen again and</span></span><span class="ln add"><span class="c">// again; the team needs it once, not a thousand times.</span></span><span class="ln add"><span class="k">const</span> reported = <span class="k">new</span> <span class="t">Set</span>&lt;<span class="k">string</span>&gt;()</span><span class="ln add"> </span><span class="ln"><span class="c">/**</span></span><span class="ln"><span class="c"> * For an error no code handled: logs it, and sends it to the API so the team hears of it. Never throws,</span></span><span class="ln"><span class="c"> * and does not use api.ts: reporting must work even when that is what broke.</span></span><details class="fold"><summary>6 unchanged lines</summary><span class="ln"><span class="c"> */</span></span><span class="ln"><span class="k">export</span> <span class="k">function</span> <span class="f">reportError</span>(error: <span class="k">unknown</span>, where: <span class="k">string</span>): <span class="k">void</span> {</span><span class="ln">  console.<span class="f">error</span>(<span class="s">`Unhandled error (${where}):`</span>, error)</span><span class="ln">  <span class="k">const</span> report: <span class="t">ErrorReport</span> = {</span><span class="ln">    message: error <span class="k">instanceof</span> <span class="t">Error</span> ? error.message : <span class="t">String</span>(error),</span><span class="ln">    where,</span></details><span class="ln">    page: window.location.href,</span><span class="ln">    stack: error <span class="k">instanceof</span> <span class="t">Error</span> ? (error.stack ?? <span class="k">null</span>) : <span class="k">null</span>,</span><span class="ln">  }</span><span class="ln add">  <span class="k">const</span> key = <span class="s">`${report.where}: ${report.message}`</span></span><span class="ln add">  <span class="k">if</span> (reported.<span class="f">has</span>(key)) {</span><span class="ln add">    <span class="k">return</span></span><span class="ln add">  }</span><span class="ln add">  reported.<span class="f">add</span>(key)</span><span class="ln">  <span class="c">// keepalive lets the report leave even if the page is being closed.</span></span><span class="ln">  <span class="f">fetch</span>(<span class="s">'/api/errors'</span>, {</span><span class="ln">    method: <span class="s">'POST'</span>,</span><details class="fold"><summary>13 unchanged lines</summary><span class="ln">    headers: { <span class="s">'Content-Type'</span>: <span class="s">'application/json'</span> },</span><span class="ln">    body: <span class="t">JSON</span>.<span class="f">stringify</span>(report),</span><span class="ln">    keepalive: <span class="k">true</span>,</span><span class="ln">  })</span><span class="ln">    .<span class="f">then</span>((response) =&gt; {</span><span class="ln">      <span class="k">if</span> (!response.ok) {</span><span class="ln">        console.<span class="f">error</span>(<span class="s">`The API refused the error report: ${response.status}.`</span>)</span><span class="ln">      }</span><span class="ln">    })</span><span class="ln">    .<span class="k">catch</span>((sendError: <span class="k">unknown</span>) =&gt; {</span><span class="ln">      console.<span class="f">error</span>(<span class="s">'The error report could not be sent:'</span>, sendError)</span><span class="ln">    })</span><span class="ln">}</span></details></code></pre>
+</div><p>The console still gets every one, for whoever is debugging; the API gets each one once.</p></details></div></div></div></details></section>
+<section class="remember" id="remember"><h2>Remember</h2><ul><li>Set <code>app.config.errorHandler</code> and listen for <code>unhandledrejection</code>: every error nobody handled is reported and told to staff.</li><li>Wrap each page in an error boundary, so one broken page leaves the rest of the app working.</li><li>Reporting an error must never cause another: it uses its own plain <code>fetch</code>, and only logs when it fails.</li></ul>
+<button type="button" class="donebtn" data-scene="22" hidden>Mark this day as done</button></section>
+<section class="nextup"><p>Tomorrow: thousands of bookings, and keeping the app fast with them.</p><nav class="pager" aria-label="Lessons">
+<a rel="prev" href="../21-checkpoint-3/"><small>← Week 3 · Day 7</small>Week 3 checkpoint</a>
+<span class="soon"><small>Week 4 · Day 2, coming soon</small>Thousands of bookings, smoothly</span>
+</nav></section></article>
+</main>
+<footer class="credit">By <a href="https://sha-hin.dev" data-umami-event="Visit portfolio">Mohamed Shahin</a> · PHP / Laravel developer · <a href="https://github.com/sha-hin/vue-playbook" data-umami-event="View source">Source on GitHub</a></footer>
+</div>
+<script id="course-data" type="application/json">{"lessons":[{"n":0,"title":"Day 0: Set up your machine","tags":["Node.js","npm","Vue (Official)","Vue DevTools"],"slug":"00-setup","ready":true,"label":"Day 0"},{"n":1,"title":"Create the app","tags":["create-vue","Vite","single-file components","\u003cscript setup>","{{ }} interpolation","vue-tsc","scoped styles"],"slug":"01-create-the-app","ready":true,"label":"Week 1 · Day 1"},{"n":2,"title":"A live rooms counter","tags":["ref",".value","reactivity","Ref\u003cT>","union types"],"slug":"02-rooms-counter","ready":true,"label":"Week 1 · Day 2"},{"n":3,"title":"Booking details","tags":["interface","import type","reactive","destructuring","computed"],"slug":"03-booking-details","ready":true,"label":"Week 1 · Day 3"},{"n":4,"title":"The bookings list","tags":["literal types","v-for",":key","v-bind",":class","v-if","v-show"],"slug":"04-bookings-list","ready":true,"label":"Week 1 · Day 4"},{"n":5,"title":"Search and filters","tags":["@click","event modifiers","v-model","watch","localStorage"],"slug":"05-search-and-filters","ready":true,"label":"Week 1 · Day 5"},{"n":6,"title":"Build the arrivals board","tags":["v-model","computed","v-for",":disabled"],"slug":"06-build-arrivals-board","ready":true,"label":"Week 1 · Day 6"},{"n":7,"title":"Week 1 checkpoint","tags":["reactivity","computed","watch"],"slug":"07-checkpoint-1","ready":true,"label":"Week 1 · Day 7"},{"n":8,"title":"A BookingCard component","tags":["components","defineProps","props","one-way data flow"],"slug":"08-booking-card","ready":true,"label":"Week 2 · Day 1"},{"n":9,"title":"Card actions and a date picker","tags":["defineEmits","emits","defineModel","v-model on components"],"slug":"09-card-actions-date-picker","ready":true,"label":"Week 2 · Day 2"},{"n":10,"title":"A modal and a table for any content","tags":["slots","named slots","scoped slots"],"slug":"10-modal-and-table","ready":true,"label":"Week 2 · Day 3"},{"n":11,"title":"Focus, click-outside and a theme","tags":["onMounted","onUnmounted","useTemplateRef","provide","inject","InjectionKey"],"slug":"11-focus-and-theme","ready":true,"label":"Week 2 · Day 4"},{"n":12,"title":"useFetch and useDebounce","tags":["composables","generics","MaybeRefOrGetter","toValue"],"slug":"12-composables","ready":true,"label":"Week 2 · Day 5"},{"n":13,"title":"Build the booking drawer","tags":["components","slots","emits"],"slug":"13-build-booking-drawer","ready":true,"label":"Week 2 · Day 6"},{"n":14,"title":"Week 2 checkpoint","tags":["props","emits","lifecycle"],"slug":"14-checkpoint-2","ready":true,"label":"Week 2 · Day 7"},{"n":15,"title":"Bookings from an API","tags":["fetch","mock API","AbortController","loading states"],"slug":"15-bookings-from-an-api","ready":true,"label":"Week 3 · Day 1"},{"n":16,"title":"The list and details pages","tags":["Vue Router","routes","route params","query strings","RouterLink"],"slug":"16-list-and-details-pages","ready":true,"label":"Week 3 · Day 2"},{"n":17,"title":"A dashboard layout and a protected area","tags":["nested routes","lazy routes","navigation guards","beforeEach"],"slug":"17-layout-and-protected-area","ready":true,"label":"Week 3 · Day 3"},{"n":18,"title":"The signed-in user and shared state","tags":["Pinia","defineStore","getters","actions","storeToRefs","401"],"slug":"18-shared-state","ready":true,"label":"Week 3 · Day 4"},{"n":19,"title":"The booking form","tags":["forms","validation errors","422","Partial","Pick"],"slug":"19-booking-form","ready":true,"label":"Week 3 · Day 5"},{"n":20,"title":"Build the guests pages","tags":["Vue Router","Pinia","fetch"],"slug":"20-build-guests-pages","ready":true,"label":"Week 3 · Day 6"},{"n":21,"title":"Week 3 checkpoint","tags":["failure handling","race conditions"],"slug":"21-checkpoint-3","ready":true,"label":"Week 3 · Day 7"},{"n":22,"title":"Nothing fails silently","tags":["onErrorCaptured","app.config.errorHandler","error handling"],"slug":"22-no-silent-failures","ready":true,"label":"Week 4 · Day 1"},{"n":23,"title":"Thousands of bookings, smoothly","tags":["shallowRef","v-memo","KeepAlive","defineAsyncComponent","bundle size"],"slug":"23-thousands-of-bookings","ready":false,"label":"Week 4 · Day 2"},{"n":24,"title":"Async pages and accessible forms","tags":["Suspense","async setup","accessibility","focus management"],"slug":"24-async-pages-accessible-forms","ready":false,"label":"Week 4 · Day 3"},{"n":25,"title":"A test suite","tags":["Vitest","Vue Test Utils","mount","testing composables","testing Pinia"],"slug":"25-test-suite","ready":false,"label":"Week 4 · Day 4"},{"n":26,"title":"Deploy the SPA","tags":["import.meta.env","vite build","static hosting","SPA fallback"],"slug":"26-deploy-the-spa","ready":false,"label":"Week 4 · Day 5"},{"n":27,"title":"Build the occupancy report","tags":["performance","Vitest","accessibility"],"slug":"27-build-occupancy-report","ready":false,"label":"Week 4 · Day 6"},{"n":28,"title":"Week 4 checkpoint","tags":["testing","error handling"],"slug":"28-checkpoint-4","ready":false,"label":"Week 4 · Day 7"},{"n":29,"title":"Public pages rendered on the server","tags":["SSR","createSSRApp","renderToString","CSR vs SSR"],"slug":"29-server-rendered-pages","ready":false,"label":"Week 5 · Day 1"},{"n":30,"title":"The Vite SSR build","tags":["Vite SSR","entry-server","entry-client","ssrLoadModule"],"slug":"30-vite-ssr-build","ready":false,"label":"Week 5 · Day 2"},{"n":31,"title":"Hydration and browser-only code","tags":["hydration","hydration mismatch","browser-only code"],"slug":"31-hydration","ready":false,"label":"Week 5 · Day 3"},{"n":32,"title":"Router and store on the server","tags":["app per request","state serialization","router on the server","Pinia SSR"],"slug":"32-state-per-request","ready":false,"label":"Week 5 · Day 4"},{"n":33,"title":"SEO for the public pages","tags":["head management","meta tags","SEO","Nuxt"],"slug":"33-seo","ready":false,"label":"Week 5 · Day 5"},{"n":34,"title":"Build the public room pages","tags":["SSR","hydration","SEO"],"slug":"34-build-public-room-pages","ready":false,"label":"Week 5 · Day 6"},{"n":35,"title":"Week 5 checkpoint","tags":["state per request","hydration"],"slug":"35-checkpoint-5","ready":false,"label":"Week 5 · Day 7"},{"n":36,"title":"The app on Laravel with Inertia","tags":["Inertia","createInertiaApp","Inertia::render","persistent layouts"],"slug":"36-laravel-and-inertia","ready":false,"label":"Week 6 · Day 1"},{"n":37,"title":"Navigation, shared data and typed routes","tags":["Link","router.visit","prefetching","HandleInertiaRequests","Wayfinder"],"slug":"37-navigation-and-shared-data","ready":false,"label":"Week 6 · Day 2"},{"n":38,"title":"Forms and data loading","tags":["useForm","Form component","partial reloads","deferred props","polling"],"slug":"38-forms-and-data-loading","ready":false,"label":"Week 6 · Day 3"},{"n":39,"title":"Optimistic updates and permissions","tags":["optimistic updates","useHttp","policies","authorization"],"slug":"39-optimistic-updates-and-permissions","ready":false,"label":"Week 6 · Day 4"},{"n":40,"title":"SSR, tests and the final deploy","tags":["Inertia SSR","assertInertia","deployment","asset versioning"],"slug":"40-ssr-tests-and-deploy","ready":false,"label":"Week 6 · Day 5"},{"n":41,"title":"Build the guests area on Inertia","tags":["Inertia","policies","useForm"],"slug":"41-build-guests-on-inertia","ready":false,"label":"Week 6 · Day 6"},{"n":42,"title":"Week 6 checkpoint","tags":["assertInertia","architecture"],"slug":"42-checkpoint-6","ready":false,"label":"Week 6 · Day 7"}],"concepts":[{"name":"create-vue","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"Vite","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"single-file components","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"\u003cscript setup>","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"{{ }} interpolation","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"vue-tsc","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"scoped styles","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"ref","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":".value","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"reactivity","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"Ref\u003cT>","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"union types","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"interface","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"import type","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"reactive","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"destructuring","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"computed","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"literal types","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-for","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":":key","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-bind","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":":class","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-if","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-show","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"@click","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"event modifiers","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"v-model","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"watch","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"localStorage","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":":disabled","lesson":6,"title":"Build the arrivals board","slug":"06-build-arrivals-board","ready":true},{"name":"components","lesson":8,"title":"A BookingCard component","slug":"08-booking-card","ready":true},{"name":"defineProps","lesson":8,"title":"A BookingCard component","slug":"08-booking-card","ready":true},{"name":"props","lesson":8,"title":"A BookingCard component","slug":"08-booking-card","ready":true},{"name":"one-way data flow","lesson":8,"title":"A BookingCard component","slug":"08-booking-card","ready":true},{"name":"defineEmits","lesson":9,"title":"Card actions and a date picker","slug":"09-card-actions-date-picker","ready":true},{"name":"emits","lesson":9,"title":"Card actions and a date picker","slug":"09-card-actions-date-picker","ready":true},{"name":"defineModel","lesson":9,"title":"Card actions and a date picker","slug":"09-card-actions-date-picker","ready":true},{"name":"v-model on components","lesson":9,"title":"Card actions and a date picker","slug":"09-card-actions-date-picker","ready":true},{"name":"slots","lesson":10,"title":"A modal and a table for any content","slug":"10-modal-and-table","ready":true},{"name":"named slots","lesson":10,"title":"A modal and a table for any content","slug":"10-modal-and-table","ready":true},{"name":"scoped slots","lesson":10,"title":"A modal and a table for any content","slug":"10-modal-and-table","ready":true},{"name":"onMounted","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"onUnmounted","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"useTemplateRef","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"provide","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"inject","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"InjectionKey","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"composables","lesson":12,"title":"useFetch and useDebounce","slug":"12-composables","ready":true},{"name":"generics","lesson":12,"title":"useFetch and useDebounce","slug":"12-composables","ready":true},{"name":"MaybeRefOrGetter","lesson":12,"title":"useFetch and useDebounce","slug":"12-composables","ready":true},{"name":"toValue","lesson":12,"title":"useFetch and useDebounce","slug":"12-composables","ready":true},{"name":"lifecycle","lesson":14,"title":"Week 2 checkpoint","slug":"14-checkpoint-2","ready":true},{"name":"fetch","lesson":15,"title":"Bookings from an API","slug":"15-bookings-from-an-api","ready":true},{"name":"mock API","lesson":15,"title":"Bookings from an API","slug":"15-bookings-from-an-api","ready":true},{"name":"AbortController","lesson":15,"title":"Bookings from an API","slug":"15-bookings-from-an-api","ready":true},{"name":"loading states","lesson":15,"title":"Bookings from an API","slug":"15-bookings-from-an-api","ready":true},{"name":"Vue Router","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"routes","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"route params","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"query strings","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"RouterLink","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"nested routes","lesson":17,"title":"A dashboard layout and a protected area","slug":"17-layout-and-protected-area","ready":true},{"name":"lazy routes","lesson":17,"title":"A dashboard layout and a protected area","slug":"17-layout-and-protected-area","ready":true},{"name":"navigation guards","lesson":17,"title":"A dashboard layout and a protected area","slug":"17-layout-and-protected-area","ready":true},{"name":"beforeEach","lesson":17,"title":"A dashboard layout and a protected area","slug":"17-layout-and-protected-area","ready":true},{"name":"Pinia","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"defineStore","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"getters","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"actions","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"storeToRefs","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"401","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"forms","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"validation errors","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"422","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"Partial","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"Pick","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"failure handling","lesson":21,"title":"Week 3 checkpoint","slug":"21-checkpoint-3","ready":true},{"name":"race conditions","lesson":21,"title":"Week 3 checkpoint","slug":"21-checkpoint-3","ready":true},{"name":"onErrorCaptured","lesson":22,"title":"Nothing fails silently","slug":"22-no-silent-failures","ready":true},{"name":"app.config.errorHandler","lesson":22,"title":"Nothing fails silently","slug":"22-no-silent-failures","ready":true},{"name":"error handling","lesson":22,"title":"Nothing fails silently","slug":"22-no-silent-failures","ready":true},{"name":"shallowRef","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":false},{"name":"v-memo","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":false},{"name":"KeepAlive","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":false},{"name":"defineAsyncComponent","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":false},{"name":"bundle size","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":false},{"name":"Suspense","lesson":24,"title":"Async pages and accessible forms","slug":"24-async-pages-accessible-forms","ready":false},{"name":"async setup","lesson":24,"title":"Async pages and accessible forms","slug":"24-async-pages-accessible-forms","ready":false},{"name":"accessibility","lesson":24,"title":"Async pages and accessible forms","slug":"24-async-pages-accessible-forms","ready":false},{"name":"focus management","lesson":24,"title":"Async pages and accessible forms","slug":"24-async-pages-accessible-forms","ready":false},{"name":"Vitest","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":false},{"name":"Vue Test Utils","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":false},{"name":"mount","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":false},{"name":"testing composables","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":false},{"name":"testing Pinia","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":false},{"name":"import.meta.env","lesson":26,"title":"Deploy the SPA","slug":"26-deploy-the-spa","ready":false},{"name":"vite build","lesson":26,"title":"Deploy the SPA","slug":"26-deploy-the-spa","ready":false},{"name":"static hosting","lesson":26,"title":"Deploy the SPA","slug":"26-deploy-the-spa","ready":false},{"name":"SPA fallback","lesson":26,"title":"Deploy the SPA","slug":"26-deploy-the-spa","ready":false},{"name":"performance","lesson":27,"title":"Build the occupancy report","slug":"27-build-occupancy-report","ready":false},{"name":"testing","lesson":28,"title":"Week 4 checkpoint","slug":"28-checkpoint-4","ready":false},{"name":"SSR","lesson":29,"title":"Public pages rendered on the server","slug":"29-server-rendered-pages","ready":false},{"name":"createSSRApp","lesson":29,"title":"Public pages rendered on the server","slug":"29-server-rendered-pages","ready":false},{"name":"renderToString","lesson":29,"title":"Public pages rendered on the server","slug":"29-server-rendered-pages","ready":false},{"name":"CSR vs SSR","lesson":29,"title":"Public pages rendered on the server","slug":"29-server-rendered-pages","ready":false},{"name":"Vite SSR","lesson":30,"title":"The Vite SSR build","slug":"30-vite-ssr-build","ready":false},{"name":"entry-server","lesson":30,"title":"The Vite SSR build","slug":"30-vite-ssr-build","ready":false},{"name":"entry-client","lesson":30,"title":"The Vite SSR build","slug":"30-vite-ssr-build","ready":false},{"name":"ssrLoadModule","lesson":30,"title":"The Vite SSR build","slug":"30-vite-ssr-build","ready":false},{"name":"hydration","lesson":31,"title":"Hydration and browser-only code","slug":"31-hydration","ready":false},{"name":"hydration mismatch","lesson":31,"title":"Hydration and browser-only code","slug":"31-hydration","ready":false},{"name":"browser-only code","lesson":31,"title":"Hydration and browser-only code","slug":"31-hydration","ready":false},{"name":"app per request","lesson":32,"title":"Router and store on the server","slug":"32-state-per-request","ready":false},{"name":"state serialization","lesson":32,"title":"Router and store on the server","slug":"32-state-per-request","ready":false},{"name":"router on the server","lesson":32,"title":"Router and store on the server","slug":"32-state-per-request","ready":false},{"name":"Pinia SSR","lesson":32,"title":"Router and store on the server","slug":"32-state-per-request","ready":false},{"name":"head management","lesson":33,"title":"SEO for the public pages","slug":"33-seo","ready":false},{"name":"meta tags","lesson":33,"title":"SEO for the public pages","slug":"33-seo","ready":false},{"name":"SEO","lesson":33,"title":"SEO for the public pages","slug":"33-seo","ready":false},{"name":"Nuxt","lesson":33,"title":"SEO for the public pages","slug":"33-seo","ready":false},{"name":"state per request","lesson":35,"title":"Week 5 checkpoint","slug":"35-checkpoint-5","ready":false},{"name":"Inertia","lesson":36,"title":"The app on Laravel with Inertia","slug":"36-laravel-and-inertia","ready":false},{"name":"createInertiaApp","lesson":36,"title":"The app on Laravel with Inertia","slug":"36-laravel-and-inertia","ready":false},{"name":"Inertia::render","lesson":36,"title":"The app on Laravel with Inertia","slug":"36-laravel-and-inertia","ready":false},{"name":"persistent layouts","lesson":36,"title":"The app on Laravel with Inertia","slug":"36-laravel-and-inertia","ready":false},{"name":"Link","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"router.visit","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"prefetching","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"HandleInertiaRequests","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"Wayfinder","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"useForm","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"Form component","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"partial reloads","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"deferred props","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"polling","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"optimistic updates","lesson":39,"title":"Optimistic updates and permissions","slug":"39-optimistic-updates-and-permissions","ready":false},{"name":"useHttp","lesson":39,"title":"Optimistic updates and permissions","slug":"39-optimistic-updates-and-permissions","ready":false},{"name":"policies","lesson":39,"title":"Optimistic updates and permissions","slug":"39-optimistic-updates-and-permissions","ready":false},{"name":"authorization","lesson":39,"title":"Optimistic updates and permissions","slug":"39-optimistic-updates-and-permissions","ready":false},{"name":"Inertia SSR","lesson":40,"title":"SSR, tests and the final deploy","slug":"40-ssr-tests-and-deploy","ready":false},{"name":"assertInertia","lesson":40,"title":"SSR, tests and the final deploy","slug":"40-ssr-tests-and-deploy","ready":false},{"name":"deployment","lesson":40,"title":"SSR, tests and the final deploy","slug":"40-ssr-tests-and-deploy","ready":false},{"name":"asset versioning","lesson":40,"title":"SSR, tests and the final deploy","slug":"40-ssr-tests-and-deploy","ready":false},{"name":"architecture","lesson":42,"title":"Week 6 checkpoint","slug":"42-checkpoint-6","ready":false}]}</script>
+<script src="../assets/site.js?v=9ff7050848" defer></script>
+</body>
+</html>
