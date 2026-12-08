@@ -721,5 +721,35 @@
  },
  "2e0f2b33939ede2f": {
   "ok": true
+ },
+ "55c60dea0d96303a": {
+  "ok": true
+ },
+ "b10867a52ad727f6": {
+  "ok": true,
+  "demo": true
+ },
+ "b7fa4e10dd635d1c": {
+  "ok": true
+ },
+ "0ef4d81746e2cd45": {
+  "ok": true
+ },
+ "5f31cda7d80c183d": {
+  "deferred": true
+ },
+ "ec638f6db3856967": {
+  "deferred": true
+ },
+ "96efa561654354bd": {
+  "ok": true,
+  "demo": true
+ },
+ "043005f5429850c4": {
+  "ok": true,
+  "build": "vite v8.4.2 building client environment for production...\ntransforming...\n✓ 165 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                      1.38 kB │ gzip:   0.51 kB\ndist/assets/GuestPage-iZrovltT.css                   0.13 kB │ gzip:   0.11 kB\ndist/assets/EditBookingPage-hpqJhsio.css             0.22 kB │ gzip:   0.16 kB\ndist/assets/NewBookingPage-DQlrOtji.css              0.22 kB │ gzip:   0.16 kB\ndist/assets/useSave-CGITK1FK.css                     0.29 kB │ gzip:   0.19 kB\ndist/assets/StatusBadge-BACWilQX.css                 0.31 kB │ gzip:   0.19 kB\ndist/assets/BaseModal-Dcb91EEh.css                   0.40 kB │ gzip:   0.27 kB\ndist/assets/LoginPage-DZ6UwQNQ.css                   0.41 kB │ gzip:   0.23 kB\ndist/assets/GuestsPage-DrkblF0z.css                  0.45 kB │ gzip:   0.25 kB\ndist/assets/BookingsTable-1xrD5kjN.css               0.56 kB │ gzip:   0.30 kB\ndist/assets/BookingPage-BYCIRAyA.css                 0.79 kB │ gzip:   0.37 kB\ndist/assets/index-CxJ83baH.css                       1.63 kB │ gzip:   0.73 kB\ndist/assets/BookingsPage-CualG5Yt.css                1.91 kB │ gzip:   0.61 kB\ndist/assets/BookingsTable-Dcb6PVm7.js                0.05 kB │ gzip:   0.07 kB\ndist/assets/_plugin-vue_export-helper-BDNMzG2s.js    0.08 kB │ gzip:   0.09 kB\ndist/assets/money-SsBjYaKa.js                        0.11 kB │ gzip:   0.12 kB\ndist/assets/useApi--qCRhwkd-ptUU1V5t.js              0.19 kB │ gzip:   0.16 kB\ndist/assets/dates-x6AVZDsr.js                        0.34 kB │ gzip:   0.26 kB\ndist/assets/StatusBadge-BaEuEmpR.js                  0.36 kB │ gzip:   0.28 kB\ndist/assets/NotFoundPage-B1wq0YP8.js                 0.48 kB │ gzip:   0.34 kB\ndist/assets/useFetch-ViVNfNv2.js                     0.48 kB │ gzip:   0.33 kB\ndist/assets/bookings-BoETcrAL.js                     0.72 kB │ gzip:   0.36 kB\ndist/assets/injectionSymbols-B38fr3Ur-DB_Nkb1d.js    0.75 kB │ gzip:   0.41 kB\ndist/assets/NewBookingPage-CioMhn9K.js               1.09 kB │ gzip:   0.69 kB\ndist/assets/BookingsTable-Bj54hx9C.js                1.13 kB │ gzip:   0.59 kB\ndist/assets/BaseModal-dtmGtxN1.js                    1.14 kB │ gzip:   0.65 kB\ndist/assets/session-BJkOpi1y.js                      1.42 kB │ gzip:   0.72 kB\ndist/assets/LoginPage-CgJJQFrv.js                    1.48 kB │ gzip:   0.84 kB\ndist/assets/EditBookingPage-BlOk0qLt.js              1.57 kB │ gzip:   0.88 kB\ndist/assets/preload-helper-DdBB-4Xk.js               1.71 kB │ gzip:   0.88 kB\ndist/assets/GuestPage-CxM-QWkb.js                    1.74 kB │ gzip:   0.92 kB\ndist/assets/GuestsPage-CYxbDz3z.js                   1.91 kB │ gzip:   1.09 kB\ndist/assets/BookingPage-D2qW-lx8.js                  3.37 kB │ gzip:   1.47 kB\ndist/assets/useSave-C08LTmSr.js                      3.77 kB │ gzip:   1.34 kB\ndist/assets/RouterLink-CPUnr16d-O_GrgcbW.js          4.57 kB │ gzip:   2.12 kB\ndist/assets/bookings-DJhOeobB.js                     8.62 kB │ gzip:   3.93 kB\ndist/assets/BookingsPage-D5sX79k1.js                 8.62 kB │ gzip:   3.31 kB\ndist/assets/runtime-dom.esm-bundler-Bqw1ZYcG.js      9.28 kB │ gzip:   4.09 kB\ndist/assets/index-BjAviSkm.js                       26.84 kB │ gzip:  10.79 kB\ndist/assets/runtime-core.esm-bundler-BJHjVA67.js    66.50 kB │ gzip:  26.01 kB\ndist/assets/browser-DmbnXEgV.js                    413.64 kB │ gzip: 160.08 kB\n\n✓ built in 371ms"
+ },
+ "541676a1ad477a63": {
+  "ok": true
  }
 }
