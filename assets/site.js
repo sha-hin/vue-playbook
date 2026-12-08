@@ -182,18 +182,22 @@
 
   /* ── Demos: each frame fits the app inside it (same origin), and follows it as it grows or shrinks ── */
   document.querySelectorAll('.demo iframe').forEach(frame => {
+    // The height of the frame's <html>: its content, plus the margins of <body> and of anything whose
+    // margin collapses through it (an <h1> at the top of a page without styles).
     const fit = () => {
       try {
-        const body = frame.contentDocument && frame.contentDocument.body;
-        if (!body) return;
-        const css = frame.contentWindow.getComputedStyle(body);
-        const h = Math.ceil(body.scrollHeight + parseFloat(css.marginTop) + parseFloat(css.marginBottom));
-        frame.style.height = Math.max(60, h) + 'px';
+        const root = frame.contentDocument && frame.contentDocument.documentElement;
+        if (!root || !frame.contentDocument.body) return;
+        frame.style.height = Math.max(60, Math.ceil(root.getBoundingClientRect().height)) + 'px';
       } catch (e) {}
     };
     const watch = () => {
       fit();
-      try { new ResizeObserver(fit).observe(frame.contentDocument.body); } catch (e) {}
+      try {
+        const ro = new ResizeObserver(fit);
+        ro.observe(frame.contentDocument.documentElement);
+        ro.observe(frame.contentDocument.body);
+      } catch (e) {}
     };
     frame.addEventListener('load', watch);
     if (frame.contentDocument && frame.contentDocument.readyState === 'complete' && frame.contentDocument.body && frame.contentDocument.body.childElementCount) watch();
