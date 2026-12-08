@@ -6,7 +6,8 @@ A free, day-by-day Vue 3 + TypeScript course for PHP and Laravel developers. You
 empty project to production, a bookings dashboard that grows a feature a day, and in the last week you
 move the same app onto Laravel with Inertia.
 
-- 6 weeks, 5 days each, 2 to 3 hours a day
+- 6 weeks, 7 days each, 2 to 3 hours a day
+- Days 1–5 teach one small concept at a time, Day 6 builds a feature alone, Day 7 is the checkpoint
 - Weeks 1–5 are Vue alone: components, reactivity, routing, Pinia, forms, tests, server-side rendering
 - Week 6: the app on Laravel with Inertia v3
 - Every file of the app is shown whole, with what changed since its last version marked

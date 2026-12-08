@@ -1,8 +1,10 @@
 # CLAUDE.md: writing Vue Playbook lessons
 
 ## The course
-- Follows the 6-week plan in `content/course.mjs`: 5 days a week, one lesson page a day. Do not add, drop
-  or reorder weeks, days or topics without asking the author first.
+- Follows the 6-week plan in `content/course.mjs`, the same shape as Go Playbook: Days 1–5 teach, Day 6 is
+  a build day (a feature built alone from a brief, then one way to build it), Day 7 is the checkpoint
+  (broken versions of the app to fix and explain). Do not add, drop or reorder weeks, days or topics
+  without asking the author first.
 - The reader is a PHP / Laravel developer who has never written Vue. Weeks 1–5 are Vue alone, with no
   Laravel in them: Laravel and Inertia appear only in Week 6. “Coming from PHP” compares with plain PHP,
   not with Blade or other Laravel features.
@@ -34,6 +36,8 @@
 - `demo: true` or `{ height, caption, wrong }` builds the app at that point and runs it in the page.
   `wrong: true` marks a demo that shows a bug on purpose; the caption says what to try.
 - A practice solution is `aside: true`: checked like the rest, but the app goes on without it.
+- On a checkpoint, a broken version has `noDiff: true` (change marks would point at the bug) and its folded
+  fix has `against: 'previous'`, so the fix is shown as a change to the broken version.
 - Production quality even when small: strict types, return types on functions, every failure handled or
   reported (a feature that degrades logs why), accessible markup (labels, `type="button"`, real elements).
 - Every report on the site is the tool’s real output, recorded by `build/check.mjs`; never write vue-tsc or

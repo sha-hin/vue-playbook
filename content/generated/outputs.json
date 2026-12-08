@@ -127,57 +127,95 @@
  "601b0f415fd1fdb1": {
   "ok": true
  },
- "1c97b9cafccceaf9": {
+ "9c69cfc19eedbe86": {
   "ok": true,
   "demo": true
  },
- "c209bfa34b9063dc": {
+ "1a661c0399bb3123": {
   "ok": true,
   "demo": true
  },
- "56129d06ca492661": {
+ "ed05034cbb95bbd3": {
   "types": "src/App.vue:24:13 - error TS2339: Property 'booking' does not exist on type 'ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any>'.\n\n24       v-if=\"booking.status !== 'cancelled'\"\n               ~~~~~~~\n\nFound 1 error.",
   "lint": "src/App.vue\n  24:7  error  The 'bookings' variable inside 'v-for' directive should be replaced with a computed property that returns filtered array instead. You should not mix 'v-for' with 'v-if'  vue/no-use-v-if-with-v-for\n\n✖ 1 problem (1 error, 0 warnings)"
  },
- "4cbd26d910e1529c": {
+ "5fae468393d2ff09": {
   "ok": true,
   "demo": true
  },
- "cc1e1892d1ad201d": {
+ "e96e518663d80fb7": {
   "ok": true
  },
- "8810e8881f8aef3f": {
+ "333fa969fc1eca5c": {
   "ok": true
  },
- "e50bd009fde950e2": {
+ "0e71b917d2ac3008": {
   "ok": true,
   "demo": true
  },
- "7cb46ee43712ab86": {
+ "891103d175c7aacb": {
   "ok": true,
   "demo": true
  },
- "2a16f5f630dcad4f": {
+ "e1c94b433ca4cb82": {
   "ok": true,
   "demo": true
  },
- "8052564b93c162b0": {
+ "84ec8c0aadc03310": {
   "ok": true,
   "demo": true
  },
- "c0bd05ef0bc5f900": {
+ "bc2d81ba5d010e66": {
   "ok": true,
   "demo": true
  },
- "791da15a73da0697": {
+ "8a801938fe4217c5": {
   "ok": true,
   "demo": true
  },
- "b1ac185fa7e7b501": {
+ "e88e3792dfe480b9": {
   "ok": true,
   "demo": true
  },
- "8c5fe6f96fe2845c": {
+ "51db12f7e1e83ba4": {
   "ok": true
+ },
+ "481436f69d6b1763": {
+  "ok": true,
+  "demo": true
+ },
+ "9d58e7feed389ad2": {
+  "ok": true
+ },
+ "1c10676ec79e1962": {
+  "ok": true,
+  "demo": true
+ },
+ "d61556f4c3428928": {
+  "ok": true,
+  "demo": true
+ },
+ "945132112e0fd6a6": {
+  "ok": true
+ },
+ "2f1938b9e8e9efe7": {
+  "types": "src/App.vue:74:7 - error TS2367: This comparison appears to be unintentional because the types 'Ref<string, string>' and 'string' have no overlap.\n\n74   if (day === '') {\n         ~~~~~~~~~~\n\nFound 1 error.",
+  "lint": "src/App.vue\n  74:7  error  Must use `.value` to read or write the value wrapped by `ref()`  vue/no-ref-as-operand\n\n✖ 1 problem (1 error, 0 warnings)\n  1 error and 0 warnings potentially fixable with the `--fix` option."
+ },
+ "cba039fa2ab356a8": {
+  "ok": true
+ },
+ "3ccb9f7a3d921e2d": {
+  "lint": "src/App.vue\n  68:36  error  Must use `.value` to read or write the value wrapped by `ref()`  vue/no-ref-as-operand\n\n✖ 1 problem (1 error, 0 warnings)\n  1 error and 0 warnings potentially fixable with the `--fix` option."
+ },
+ "8626f43350489b4a": {
+  "ok": true
+ },
+ "47878a32348c2cc4": {
+  "types": "src/App.vue:36:7 - error TS2769: No overload matches this call.\n  The last overload gave the following error.\n    Argument of type 'string' is not assignable to parameter of type 'object'.\n\n36 watch(search.value, saveSearch)\n         ~~~~~~~~~~~~\n\n  node_modules/@vue/runtime-core/dist/runtime-core.d.ts:1534:25\n    1534 export declare function watch<T extends object, Immediate extends Readonly<boolean> = false>(source: T, cb: WatchCallback<T, MaybeUndefined<T, Immediate>>, options?: WatchOptions<Immediate>): WatchHandle;\n                                 ~~~~~\n    The last overload is declared here.\n\nFound 1 error."
+ },
+ "77e80fd56a9b07ef": {
+  "ok": true,
+  "demo": true
  }
 }

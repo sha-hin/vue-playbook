@@ -196,6 +196,7 @@ const STYLE_STATUS = String.raw`${STYLE_LIST}
 
 .row {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;

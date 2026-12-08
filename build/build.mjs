@@ -58,11 +58,18 @@ if (missing.length) throw new Error(`Run node build/check.mjs first. No recorded
 // the scaffold's version the first time. A broken block or a practice solution is compared too, but the
 // next block is compared with the last version that worked.
 const SCAFFOLD = scaffoldFiles();
+// On a checkpoint, a broken version is shown without marks (`noDiff`: the marks would point at the bug),
+// and its solution is compared with the broken version (`against: 'previous'`).
 const lastSeen = new Map(Object.entries(SCAFFOLD).map(([p, code]) => [p, { code, where: 'the scaffold' }]));
+const lastShown = new Map();
 for (const [, body, where] of pages) {
   for (const b of codeBlocks(body)) {
     if (!isProject(b) || b.hideCode) continue;
     const key = filePathOf(b);
+    const shown = lastShown.get(key);
+    lastShown.set(key, b.code);
+    if (b.noDiff) continue;
+    if (b.against === 'previous') { if (shown !== undefined && shown !== b.code) { b.prev = shown; b.prevWhere = 'the broken version'; } continue; }
     const seen = lastSeen.get(key);
     const same = seen && seen.code.replace(/\n$/, '') === b.code.replace(/\n$/, '');
     if (seen && !same) { b.prev = seen.code; b.prevWhere = seen.where === where ? 'the version above' : seen.where === 'the scaffold' ? 'the scaffold' : seen.where; }
@@ -176,6 +183,8 @@ function codeBlock(b) {
 <pre class="code${broken ? ' rejected' : ''}"><code>${html}</code></pre>
 </div>`;
   }
+  // A checkpoint's broken version: the report or the demo is the clue, the whole file is one click away.
+  if (b.collapse) box = `<details class="solution"><summary>${esc(`Show the whole ${path}, ${code.replace(/\n$/, '').split('\n').length} lines`)}</summary>${box}</details>`;
   return box + resultHtml(b);
 }
 
@@ -195,7 +204,7 @@ function demoHtml(b) {
   const d = b.demo === true ? {} : b.demo;
   const label = d.wrong ? 'The app now, with the bug: try it' : 'The app now: built from the code above, try it';
   return `<div class="demo${d.wrong ? ' wrong' : ''}"><span>${esc(label)}<a href="../demos/${b.key}/" target="_blank" rel="noopener">open in a new tab ↗</a></span>
-<div class="frame"><iframe src="../demos/${b.key}/" title="${esc(d.title || 'The bookings app at this point of the lesson')}" loading="lazy" style="height:${d.height || 160}px"></iframe></div>${d.caption ? `<p class="demo-note">${inline(d.caption)}</p>` : ''}</div>`;
+<div class="frame"><iframe src="../demos/${b.key}/" title="${esc(d.title || 'The bookings app at this point of the lesson')}" loading="lazy" scrolling="no" style="height:${d.height || 160}px"></iframe></div>${d.caption ? `<p class="demo-note">${inline(d.caption)}</p>` : ''}</div>`;
 }
 const outputBox = (label, html, kind) => `<div class="output${kind ? ` ${kind}` : ''}"><span>${esc(label)}</span><pre><code>${html}</code></pre></div>`;
 
@@ -248,7 +257,7 @@ function minutesOf(body) {
     if (Array.isArray(o)) return o.forEach(x => walk(x, skip));
     if (typeof o === 'string') { if (!skip) words += o.split(/\s+/).length; return; }
     if (!o || typeof o !== 'object') return;
-    if (typeof o.code === 'string' && !skip && !o.hideCode) lines += o.prev !== undefined ? Math.min(o.code.split('\n').length, 15) : o.code.split('\n').length;
+    if (typeof o.code === 'string' && !skip && !o.hideCode) lines += o.collapse ? 20 : o.prev !== undefined ? Math.min(o.code.split('\n').length, 15) : o.code.split('\n').length;
     if (o.demo && !skip) demos++;
     for (const [k, v] of Object.entries(o)) if (!['code', 'prev', 'result', 'files', 'key', 'path', 'expect', 'remove', 'demo', 'lang', 'prevWhere'].includes(k)) walk(v, skip || k === 'practice');
   };
@@ -308,7 +317,8 @@ ${sections.map(sectionHtml).join('\n')}
 function hubHtml() {
   const weeks = WEEKS.map(w => {
     const rows = LESSONS.filter(l => l.week === w.n).map(l => {
-      const inner = `<span class="cn">${l.day}</span><span class="ct"><span class="ttl">${inline(l.title)}</span><small>${inline(l.learn)}</small></span>`;
+      const kind = l.kind === 'build' ? 'Build day' : l.kind === 'checkpoint' ? 'Checkpoint' : '';
+      const inner = `<span class="cn">${l.day}</span><span class="ct"><span class="ttl">${inline(l.title)}${kind ? `<em class="kind">${kind}</em>` : ''}</span><small>${inline(l.learn)}</small></span>`;
       return l.ready
         ? `<li><a class="crow" href="${l.slug}/" data-scene="${l.n}" data-umami-event="Open lesson" data-umami-event-lesson="${l.n}">${inner}<span class="cs go">${duration(minutesOf(BODY[l.slug]))}</span></a></li>`
         : `<li><div class="crow off">${inner}<span class="cs">Soon</span></div></li>`;
@@ -329,7 +339,7 @@ function hubHtml() {
 <div><b>4. Try it</b>The app at that point, built from the code above it and running in the page.</div>
 </section>
 <section id="chapters" class="course"><h2>The plan</h2>
-<p class="hint">2 to 3 hours a day, five days a week. Weeks 1–5 are Vue alone; Laravel joins in Week 6, with Inertia. Every file on this site is type-checked with vue-tsc, linted with ESLint and oxlint and formatted with Prettier, and every demo is the app built from the code above it. ${ready.length} of ${TOTAL} days are published.</p>
+<p class="hint">2 to 3 hours a day. Days 1–5 teach, Day 6 is a feature you build alone, Day 7 is the checkpoint. Weeks 1–5 are Vue alone; Laravel joins in Week 6, with Inertia. Every file on this site is type-checked with vue-tsc, linted with ESLint and oxlint and formatted with Prettier, and every demo is the app built from the code above it. ${ready.length} of ${TOTAL} days are published.</p>
 <a class="crow found" href="${SETUP.slug}/"><span class="cn">0</span><span class="ct">${esc(SETUP.title)}<small>${inline(SETUP.learn)}</small></span><span class="cs go">Read</span></a>
 ${weeks}
 </section>
@@ -354,7 +364,7 @@ writeFileSync(join(ROOT, 'index.html'), page({
         '@type': 'Course', name: 'Vue for Laravel developers in 6 weeks', description: hubDescription, url: SITE,
         inLanguage: 'en', provider: person, isAccessibleForFree: true, educationalLevel: 'Beginner',
         teaches: CONCEPTS.map(c => c.name),
-        hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: 'PT75H' },
+        hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: 'PT105H' },
         offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', category: 'Free' },
       },
       {

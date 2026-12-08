@@ -297,7 +297,7 @@ export default {
           demo: { wrong: true, caption: 'Click “One night more”: the departure day stays the same. vue-tsc and ESLint both pass.' },
           after: [
             '`const { checkOut } = booking` copies the string that is in the field at that moment into a new, plain variable. Later writes change `booking.checkOut`, not the copy, and the template reads the copy.',
-            'Reactivity lives in the object, in its fields, not in the values you take out of it. Read `booking.checkOut` where you need it, every time. When you really need separate reactive pieces, `toRefs(booking)` turns each field into a ref linked to the object; [the composables lesson](L#10) uses it.',
+            'Reactivity lives in the object, in its fields, not in the values you take out of it. Read `booking.checkOut` where you need it, every time. When you really need separate reactive pieces, `toRefs(booking)` turns each field into a ref linked to the object; [the composables lesson](L#12) uses it.',
           ],
         },
         {

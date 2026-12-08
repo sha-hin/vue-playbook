@@ -147,12 +147,14 @@ p {
 
 .filters {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 16px;
 }
 
 .filters input {
-  flex: 1;
+  flex: 1 1 12rem;
+  min-width: 0;
 }
 
 .bookings {
@@ -177,6 +179,7 @@ h2 {
 
 .row {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
@@ -216,6 +219,9 @@ h2 {
 }`;
 
 const NO_MATCH = 'No bookings match the search.';
+
+// The pieces of the finished App.vue, for the build day and the checkpoint.
+export const parts = { sfc, IMPORTS, TOTAL, CANCEL, CLEAR, SHOWN_BOTH, SAVED, HEADER_SHOWN, list, filters, SEARCH_INPUT, STATUS_SELECT, CLEAR_BUTTON, STYLE, NO_MATCH };
 
 export default {
   description: 'Day 5 of Vue for Laravel developers: click handlers with arguments, v-model on inputs and selects, a filtered list with computed, form submits with .prevent, key modifiers, and watch to save the search in localStorage.',
@@ -459,7 +465,7 @@ button:hover {
             ['`.number`', '`v-model`', 'Converts the text to a number when it can'],
           ],
           after: [
-            'That is Week 1: one component, with reactive state, values worked out from it, a list, conditions, events and a side effect. It is also close to 200 lines long, styles included, and that is next week’s problem.',
+            'That is everything Week 1 teaches: one component, with reactive state, values worked out from it, a list, conditions, events and a side effect. It is also close to 200 lines long, styles included, and that is Week 2’s problem.',
           ],
         },
       ],
@@ -514,5 +520,5 @@ $shown = array_filter(
       },
     ],
   },
-  next: 'Next week: the 200-line component comes apart into small, typed components, starting with a card for one booking.',
+  next: 'Tomorrow: a feature you build alone, with only what this week taught: the arrivals board.',
 };
