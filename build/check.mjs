@@ -11,6 +11,10 @@
 //   - once the app has tests (a vitest.config.ts and files in src/__tests__/), `vitest run` must pass for
 //     every block; `test: true` records its report, and `broken: 'test'` must type-check and lint but
 //     fail a test, with `expect` (a test's name) in the report;
+//   - in an app with a server (server.ts, src/entry-server.ts), a block with `serve: [paths]` builds it,
+//     starts the server in production and records what it sends for each path; its demo is the pages
+//     the server renders, saved as files (`demo.paths`, '/' always included);
+//   - a block with `run: 'node <file>'` runs it in the app with Node.js and records what it prints;
 //   - a block with `build: true` also records what `npm run build-only` (vite build) prints, to show the
 //     chunks it makes.
 // The recorded output goes to content/generated/outputs.json, and the site shows exactly that text.
@@ -22,7 +26,7 @@
 import { writeFileSync, readFileSync, mkdirSync, rmSync, existsSync, cpSync, symlinkSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { ROOT, SCAFFOLD, codeBlocks, isProject, timeline, scaffoldFiles } from './blocks.mjs';
@@ -30,6 +34,8 @@ import { SETUP, LESSONS } from '../content/course.mjs';
 
 // On a failure, what was checked before it is kept, so the next run starts from there.
 let keepProgress = () => {};
+// A server a check started, stopped if the check fails while it runs.
+let activeServer = null;
 const OUT = join(ROOT, 'content', 'generated', 'outputs.json');
 const DEMOS = join(ROOT, 'demos');
 const DEMO_BASE = '/vue-playbook/demos/';
@@ -104,7 +110,46 @@ function writeApp(files) {
   symlinkSync(join(DEPS, 'node_modules'), join(WORK, 'node_modules'), 'dir');
 }
 
-const fail = (where, msg, out) => { keepProgress(); console.error(`\n✗ ${where}: ${msg}${out ? `\n\n${out}\n` : ''}`); process.exit(1); };
+const fail = (where, msg, out) => { keepProgress(); activeServer?.kill(); console.error(`\n✗ ${where}: ${msg}${out ? `\n\n${out}\n` : ''}`); process.exit(1); };
+
+// The client and the server build of an app with a server, into its dist/, for `base`.
+function ssrBuild(where, base, mode) {
+  for (const args of [['--outDir', 'dist/client'], ['--ssr', 'src/entry-server.ts', '--outDir', 'dist/server']]) {
+    const built = sh('vite', ['build', ...mode, '--base', base, ...args, '--emptyOutDir', '--logLevel', 'warn']);
+    if (built.exit !== 0) fail(where, 'vite build fails', built.out);
+    if (built.out) fail(where, 'vite build warns', built.out);
+  }
+}
+
+// Starts the app's server in production, asks it for each path, and hands each answer to `use`. Any
+// answer that is not a 200, and anything the server logs besides its start line, fails the check.
+async function servePages(where, base, paths, use) {
+  const port = 5300 + Math.floor(Math.random() * 600);
+  const server = spawn(process.execPath, ['server.ts'], { cwd: WORK, env: { ...process.env, NODE_ENV: 'production', PORT: String(port), BASE: base } });
+  activeServer = server;
+  let log = '';
+  server.stdout.on('data', d => { log += d; });
+  server.stderr.on('data', d => { log += d; });
+  try {
+    for (let i = 0; !log.includes('Server started') && i < 100; i++) await new Promise(r => setTimeout(r, 100));
+    if (!log.includes('Server started')) fail(where, 'the server does not start', log);
+    const out = [];
+    for (const path of paths) {
+      const response = await fetch(`http://localhost:${port}${base.replace(/\/$/, '')}${path}`);
+      if (response.status !== 200) fail(where, `the server answers ${response.status} for ${path}`, `${await response.text()}\n\n${log}`);
+      const used = await use(path, response);
+      if (used !== null) out.push(used);
+    }
+    const extra = log.split('\n').filter(line => line.trim() !== '' && !line.startsWith('Server started'));
+    if (extra.length) fail(where, 'the server logs while it renders', extra.join('\n'));
+    return out.join('\n\n');
+  } finally {
+    server.kill();
+    activeServer = null;
+  }
+}
+
+const htmlFiles = dir => existsSync(dir) ? readdirSync(dir, { recursive: true }).filter(f => f.endsWith('index.html')).map(f => join(dir, f)) : [];
 
 for (const [name, body] of pages) {
   for (const b of codeBlocks(body)) {
@@ -171,6 +216,15 @@ for (const [name, body] of pages) {
       }
     }
 
+    if (b.run) {
+      // A command the lesson runs in the app, such as a Node.js script: what it prints is shown.
+      const [cmd, ...args] = b.run.split(' ');
+      if (cmd !== 'node') fail(where, `run only supports node, not ${cmd}`);
+      const ran = spawnSync(process.execPath, args, { cwd: WORK, encoding: 'utf8', env: { ...process.env, NO_COLOR: '1' } });
+      if (ran.status !== 0) fail(where, `${b.run} fails`, `${ran.stdout}${ran.stderr}`);
+      result.run = clean(`${ran.stdout}${ran.stderr}`).trim();
+    }
+
     if (b.build) {
       // Into the app's own dist/, as npm run build-only does; only the time it took varies between runs.
       const built = sh('vite', ['build']);
@@ -179,17 +233,41 @@ for (const [name, body] of pages) {
       result.build = built.out.trim();
     }
 
+    // An app with a server (server.ts and src/entry-server.ts) is built and served the way its own
+    // npm run build and npm run preview do, and what the server sends is what the lesson shows.
+    const ssr = 'server.ts' in b.files && 'src/entry-server.ts' in b.files;
+    const mode = '.env.demo' in b.files ? ['--mode', 'demo'] : [];
+    if (b.serve) {
+      if (!ssr) fail(where, 'serve needs an app with server.ts and src/entry-server.ts');
+      ssrBuild(where, '/', []);
+      result.serve = await servePages(where, '/', b.serve, async (path, response) => `$ curl -s http://localhost:5173${path}\n${await response.text()}`);
+    }
+
     if (b.demo) {
       const outDir = join(DEMOS, b.key);
-      // Built for the folder it is served from, so the router's history and absolute urls work in it.
-      // In the app's demo mode once it has one (.env.demo): a production build has no mock API to answer.
-      const mode = '.env.demo' in b.files ? ['--mode', 'demo'] : [];
-      const built = sh('vite', ['build', ...mode, '--base', `${DEMO_BASE}${b.key}/`, '--outDir', outDir, '--emptyOutDir', '--logLevel', 'warn']);
-      if (built.exit !== 0) fail(where, 'vite build fails', built.out);
-      if (built.out) fail(where, 'vite build warns', built.out);
+      const base = `${DEMO_BASE}${b.key}/`;
+      if (ssr) {
+        // On a static host there is no server: the pages are rendered once, the way the server renders
+        // them, and saved as files (static generation). The browser then hydrates them as usual.
+        ssrBuild(where, base, mode);
+        rmSync(outDir, { recursive: true, force: true });
+        cpSync(join(WORK, 'dist', 'client'), outDir, { recursive: true });
+        const paths = ['/', ...((b.demo.paths || []).filter(p => p !== '/'))];
+        await servePages(where, base, paths, async (path, response) => {
+          const file = join(outDir, ...path.split('/').filter(Boolean), 'index.html');
+          mkdirSync(dirname(file), { recursive: true });
+          writeFileSync(file, await response.text());
+          return null;
+        });
+      } else {
+        // Built for the folder it is served from, so the router's history and absolute urls work in it.
+        // In the app's demo mode once it has one (.env.demo): a production build has no mock API to answer.
+        const built = sh('vite', ['build', ...mode, '--base', base, '--outDir', outDir, '--emptyOutDir', '--logLevel', 'warn']);
+        if (built.exit !== 0) fail(where, 'vite build fails', built.out);
+        if (built.out) fail(where, 'vite build warns', built.out);
+      }
       // A demo is part of a lesson, not a page of its own: search engines leave it out.
-      const index = join(outDir, 'index.html');
-      writeFileSync(index, readFileSync(index, 'utf8').replace('<head>', '<head>\n    <meta name="robots" content="noindex">'));
+      for (const index of htmlFiles(outDir)) writeFileSync(index, readFileSync(index, 'utf8').replace('<head>', '<head>\n    <meta name="robots" content="noindex">'));
       result.demo = true;
     }
     results[b.key] = result;

@@ -15,12 +15,19 @@
     "format": "prettier --write --experimental-cli src/"
   },
   "dependencies": {
+    "@unhead/vue": "^3.5.5",
+    "compression": "^1.8.2",
+    "devalue": "^6.0.4",
+    "express": "^5.3.0",
     "pinia": "^4.1.0",
+    "sirv": "^3.0.2",
     "vue": "^3.5.42",
     "vue-router": "^5.6.1"
   },
   "devDependencies": {
     "@tsconfig/node24": "^24.0.5",
+    "@types/compression": "^1.8.1",
+    "@types/express": "^5.0.6",
     "@types/jsdom": "^30.0.0",
     "@types/node": "^24.13.4",
     "@vitejs/plugin-vue": "^6.0.8",
@@ -28,6 +35,7 @@
     "@vue/eslint-config-typescript": "^14.9.0",
     "@vue/test-utils": "^2.6.0",
     "@vue/tsconfig": "^0.9.1",
+    "cross-env": "^10.1.0",
     "eslint": "^10.10.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-oxlint": "~1.82.0",
@@ -48,5 +56,5 @@
   "engines": {
     "node": "^22.18.0 || >=24.12.0"
   },
-  "description": "Everything any version of the course app installs: the scaffold, plus vue-router, pinia and msw, and the Vitest packages create-vue adds with --vitest. build/check.mjs installs this once and links it into every version of the app."
+  "description": "Everything any version of the course app installs: the scaffold, plus vue-router, pinia and msw, the Vitest packages create-vue adds with --vitest, and the server packages of Vite's SSR template (express, compression, sirv, cross-env), @unhead/vue and devalue. build/check.mjs installs this once and links it into every version of the app."
 }

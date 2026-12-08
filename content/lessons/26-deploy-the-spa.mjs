@@ -96,6 +96,8 @@ const HEADER_MODE = await pretty(edit(DAY17.header,
   ['h1 a {\n  color: inherit;\n  text-decoration: none;\n}', 'h1 a {\n  color: inherit;\n  text-decoration: none;\n}\n\n.mode {\n  padding: 2px 8px;\n  border-radius: 999px;\n  background: #fff4dc;\n  color: #8a5a00;\n  font-size: 13px;\n  text-transform: capitalize;\n}'],
 ), 'vue');
 
+export const DAY26 = { main: MAIN, api: API, errors: ERRORS, config: CONFIG, env: ENV, envDts: ENV_DTS };
+
 export default {
   description: 'Day 26 of Vue for Laravel developers: deploy the SPA. Environment variables and modes, a config module that checks them, the production build, the server’s fallback to index.html, and a reload after a deploy.',
   practiceTime: '45–60 min',

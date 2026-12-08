@@ -30,4 +30,6 @@ export default {
   26: ['`.env` values with `VITE_` are fixed at build time and public: never a secret in them.', 'Check settings once, in one module, so a broken deploy stops at start.', 'The server answers every path with `index.html`; hashed assets are cached forever, `index.html` never.', 'Reload once on `vite:preloadError`, with a guard against reloading forever.'],
   27: ['Keep the arithmetic of a report in plain functions, and test the edges: month ends, leap years, empty rooms.', 'A table of numbers gets a caption, row and column headers, and a total row in `<tfoot>`.'],
   28: ['A test you have never seen fail proves nothing: break the code on purpose, and watch it fail.', 'Test what the screen depends on, such as a watcher seeing a change, not only the state a test can read.'],
+  29: ['Public pages need their content in the HTML the server sends; pages behind a sign-in can be drawn in the browser.', 'On the server a component runs its setup and renders once: browser-only code goes in `onMounted`.'],
+  30: ['A server renders many requests in one process: make a new app, router and stores for each one.', 'The client entry hydrates what the server rendered and draws the rest; the server entry renders only the pages meant for it.'],
 };

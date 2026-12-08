@@ -196,6 +196,8 @@ function resultHtml(b) {
   let html = '';
   if (r.types) html += outputBox('$ npx vue-tsc --build', codeHtml(r.types, 'tsc'), 'compiler');
   if (r.lint) html += outputBox('$ npx eslint .', codeHtml(r.lint, 'eslint'), 'compiler');
+  if (r.serve) html += outputBox('$ npm run build && npm run preview', codeHtml(r.serve, 'html'), '');
+  if (r.run) html += outputBox(`$ ${b.run}`, codeHtml(r.run, 'text'), '');
   if (r.build) html += outputBox('$ npm run build-only', codeHtml(r.build, 'vite'), '');
   if (r.test) html += outputBox('$ npm run test:unit -- --run --reporter=verbose', codeHtml(r.test, 'vitest'), r.testFailed ? 'compiler' : '');
   if (r.demo) html += demoHtml(b);
@@ -205,8 +207,10 @@ function resultHtml(b) {
 function demoHtml(b) {
   const d = b.demo === true ? {} : b.demo;
   const label = d.wrong ? 'The app now, with the bug: try it' : 'The app now: built from the code above, try it';
-  return `<div class="demo${d.wrong ? ' wrong' : ''}"><span>${esc(label)}<a href="../demos/${b.key}/" target="_blank" rel="noopener">open in a new tab ↗</a></span>
-<div class="frame"><iframe src="../demos/${b.key}/" title="${esc(d.title || 'The bookings app at this point of the lesson')}" loading="lazy" scrolling="no" style="height:${d.height || 160}px"></iframe></div>${d.caption ? `<p class="demo-note">${inline(d.caption)}</p>` : ''}</div>`;
+  // `open`: the page the demo starts on, such as rooms/ for a page the server rendered.
+  const src = `../demos/${b.key}/${d.open || ''}`;
+  return `<div class="demo${d.wrong ? ' wrong' : ''}"><span>${esc(label)}<a href="${src}" target="_blank" rel="noopener">open in a new tab ↗</a></span>
+<div class="frame"><iframe src="${src}" title="${esc(d.title || 'The bookings app at this point of the lesson')}" loading="lazy" scrolling="no" style="height:${d.height || 160}px"></iframe></div>${d.caption ? `<p class="demo-note">${inline(d.caption)}</p>` : ''}</div>`;
 }
 const outputBox = (label, html, kind) => `<div class="output${kind ? ` ${kind}` : ''}"><span>${esc(label)}</span><pre><code>${html}</code></pre></div>`;
 

@@ -332,7 +332,7 @@ describe('the bookings store', () => {
   })
 })`, 'ts');
 
-export const DAY25 = { storeTest: STORE_TEST, debounceTest: DEBOUNCE_TEST, cardTest: CARD_TEST, datesTest: DATES_TEST };
+export const DAY25 = { pkg: PACKAGE_JSON, storeTest: STORE_TEST, debounceTest: DEBOUNCE_TEST, cardTest: CARD_TEST, datesTest: DATES_TEST };
 
 export default {
   description: 'Day 25 of Vue for Laravel developers: a test suite. Vitest as create-vue sets it up, tests for functions, a component with Vue Test Utils, a composable with fake timers, and a Pinia store with a mocked API.',
