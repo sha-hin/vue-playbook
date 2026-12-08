@@ -1,0 +1,1 @@
+var e=new Intl.NumberFormat(`en-IE`,{style:`currency`,currency:`EUR`});function t(t){return e.format(t/100)}export{t};

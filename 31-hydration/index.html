@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>Hydration and browser-only code: Vue for Laravel developers, week 5 day 3 | Vue Playbook</title>
+<meta name="description" content="Day 31 of Vue for Laravel developers: hydration and browser-only code. What hydration does, a mismatch made by reading localStorage too early, mismatch details in demo builds, and where browser-only code goes.">
+<link rel="canonical" href="https://sha-hin.dev/vue-playbook/31-hydration/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Mohamed Shahin">
+<meta name="theme-color" content="#f1f3f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1218" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="Vue Playbook">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hydration and browser-only code: Vue for Laravel developers, week 5 day 3 | Vue Playbook">
+<meta property="og:description" content="Day 31 of Vue for Laravel developers: hydration and browser-only code. What hydration does, a mismatch made by reading localStorage too early, mismatch details in demo builds, and where browser-only code goes.">
+<meta property="og:url" content="https://sha-hin.dev/vue-playbook/31-hydration/">
+<meta property="og:image" content="https://sha-hin.dev/vue-playbook/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vue Playbook: Vue for Laravel developers in 6 weeks">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hydration and browser-only code: Vue for Laravel developers, week 5 day 3 | Vue Playbook">
+<meta name="twitter:description" content="Day 31 of Vue for Laravel developers: hydration and browser-only code. What hydration does, a mismatch made by reading localStorage too early, mismatch details in demo builds, and where browser-only code goes.">
+<meta name="twitter:image" content="https://sha-hin.dev/vue-playbook/assets/og.png">
+<link rel="icon" href="../assets/favicon.svg?v=b66b7d823e" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=ffedfe6e66">
+<script defer src="https://static.sha-hin.dev/a.js" data-host-url="https://static.sha-hin.dev" data-website-id="37b7903a-c779-475f-b20f-18fe98cd4d70" data-domains="sha-hin.dev,sha-hin.github.io"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Week 5, Day 3: Hydration and browser-only code","description":"Day 31 of Vue for Laravel developers: hydration and browser-only code. What hydration does, a mismatch made by reading localStorage too early, mismatch details in demo builds, and where browser-only code goes.","url":"https://sha-hin.dev/vue-playbook/31-hydration/","mainEntityOfPage":"https://sha-hin.dev/vue-playbook/31-hydration/","image":"https://sha-hin.dev/vue-playbook/assets/og.png","inLanguage":"en","datePublished":"2026-12-08","dateModified":"2026-12-08","author":{"@type":"Person","name":"Mohamed Shahin","url":"https://sha-hin.dev"},"publisher":{"@type":"Person","name":"Mohamed Shahin","url":"https://sha-hin.dev"},"isPartOf":{"@id":"https://sha-hin.dev/vue-playbook/#website"},"about":["hydration","hydration mismatch","browser-only code","Vue.js","TypeScript"],"proficiencyLevel":"Beginner"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vue Playbook","item":"https://sha-hin.dev/vue-playbook/"},{"@type":"ListItem","position":2,"name":"Week 5, Day 3: Hydration and browser-only code","item":"https://sha-hin.dev/vue-playbook/31-hydration/"}]}]}</script>
+</head>
+<body data-page="31-hydration" data-prefix="../">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#8a94a3"/></marker>
+<marker id="arx" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#d1453b"/></marker>
+</defs></svg>
+<div class="wrap">
+<div class="topbar">
+<a class="brand" href="../">Vue Playbook</a>
+<div class="tools">
+<button type="button" class="searchbtn" aria-label="Search lessons and concepts (Ctrl K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search</span><span class="keys" aria-hidden="true"><kbd class="k-mod">Ctrl</kbd><kbd>K</kbd></span></button>
+<button type="button" class="iconbtn theme-toggle" aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div>
+</div>
+<main>
+<article class="chapter"><header class="chead">
+<p class="crumbs"><a href="../">Course</a> › Week 5 · Rendering on the server › Day 3 · lesson 31 of 42 · 15 min reading + 45–60 min practice</p>
+<h1>Hydration and browser-only code</h1>
+<p class="subtitle">How hydration works, fixing mismatches, and code that must only run in the browser.</p>
+<p class="tags"><span class="ptag">hydration</span><span class="ptag">hydration mismatch</span><span class="ptag">browser-only code</span></p>
+</header>
+<details class="toc scene-toc"><summary>On this page</summary><ol><li><a href="#today">Today in the app</a></li><li><a href="#hydration">Hydration</a></li><li><a href="#a-choice-only-the-browser-knows">A choice only the browser knows</a></li><li><a href="#browser-only-code">Browser-only code</a></li><li><a href="#php">Coming from PHP</a></li><li><a href="#practice">Practice</a></li><li><a href="#remember">Remember</a></li></ol></details>
+<section class="incident task" id="today" aria-label="What we add today">
+<p class="inc-head"><span class="inc-dot" aria-hidden="true"></span>Today in the app</p>
+<p class="inc-msg">The rooms page shows prices for the stay a guest picked, kept for their next visit, and hydrates without a single mismatch.</p>
+</section>
+<section class="lead"><p>The server sends the rooms as HTML; the browser then runs the same components and <b>hydrates</b> the page. Hydration only works if both sides draw the same thing. Today the rooms page gets a choice that only the browser knows, the length of the guest’s stay, and with it the most common way to break hydration, and the way to avoid it.</p></section>
+<section id="hydration"><h2>Hydration</h2><div class="blocks"><div class="block"><h3>1. What the browser does with the HTML</h3><p>When the client entry calls <code>mount</code> on an app made with <code>createSSRApp</code>, Vue does not draw the page. It runs every component as usual, and walks the HTML that is already there alongside what the components would draw: element by element, text by text, using the <code>&lt;!--[--&gt;</code> markers for fragments. It keeps the elements, attaches the event listeners to them, and from then on the page is an app.</p><p>A <b>hydration mismatch</b> is a place where the two differ. Vue repairs text it finds different, but not every mismatch: a different element, or a <code>v-if</code> that went the other way, makes it throw away that part of the page and draw it again, and an attribute that differs is left as the server made it. In each case the guest sees the page change as it loads, and work was done twice.</p></div><div class="block"><h3>2. Mismatches worth reading</h3><p>In development, Vue says what differs. A production build only says that something did, to stay small. Vue’s <code>__VUE_PROD_HYDRATION_MISMATCH_DETAILS__</code> flag puts the details back; here it is on for every build but the production one, the demos included. The config becomes a function, to know the mode:</p><div class="codebox changed">
+<div class="filehead"><span class="path">vite.config.ts</span><span class="badge">changed since the scaffold: <span class="plus">+7</span> <span class="minus">−2</span></span></div>
+<pre class="code diff" data-copy="import { fileURLToPath, URL } from 'node:url'
+
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import vueDevTools from 'vite-plugin-vue-devtools'
+
+// https://vite.dev/config/
+export default defineConfig(({ mode }) =&gt; ({
+  plugins: [
+    vue(),
+    vueDevTools(),
+  ],
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
+  },
+  define: {
+    // A production build only says that hydration found mismatches. Every build but the production one
+    // says which, the way development does.
+    __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: mode !== 'production',
+  },
+}))"><code><span class="ln"><span class="k">import</span> { fileURLToPath, <span class="t">URL</span> } <span class="k">from</span> <span class="s">'node:url'</span></span><span class="ln"> </span><span class="ln"><span class="k">import</span> { defineConfig } <span class="k">from</span> <span class="s">'vite'</span></span><span class="ln"><span class="k">import</span> vue <span class="k">from</span> <span class="s">'@vitejs/plugin-vue'</span></span><span class="ln"><span class="k">import</span> vueDevTools <span class="k">from</span> <span class="s">'vite-plugin-vue-devtools'</span></span><span class="ln"> </span><span class="ln"><span class="c">// https://vite.dev/config/</span></span><span class="ln del"><span class="k">export</span> <span class="k">default</span> <span class="f">defineConfig</span>({</span><span class="ln add"><span class="k">export</span> <span class="k">default</span> <span class="f">defineConfig</span>(({ mode }) =&gt; ({</span><span class="ln">  plugins: [</span><span class="ln">    <span class="f">vue</span>(),</span><span class="ln">    <span class="f">vueDevTools</span>(),</span><span class="ln">  ],</span><span class="ln">  resolve: {</span><span class="ln">    alias: {</span><span class="ln">      <span class="s">'@'</span>: <span class="f">fileURLToPath</span>(<span class="k">new</span> <span class="t">URL</span>(<span class="s">'./src'</span>, <span class="k">import</span>.meta.url)),</span><span class="ln">    },</span><span class="ln">  },</span><span class="ln del">})</span><span class="ln add">  define: {</span><span class="ln add">    <span class="c">// A production build only says that hydration found mismatches. Every build but the production one</span></span><span class="ln add">    <span class="c">// says which, the way development does.</span></span><span class="ln add">    __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: mode !== <span class="s">'production'</span>,</span><span class="ln add">  },</span><span class="ln add">}))</span></code></pre>
+</div></div><div class="block"><p>The test config builds on the Vite config, so it calls that function too:</p><div class="codebox changed">
+<div class="filehead"><span class="path">vitest.config.ts</span><span class="badge">changed since Week 4 · Day 4: <span class="plus">+11</span> <span class="minus">−9</span></span></div>
+<pre class="code diff" data-copy="import { fileURLToPath } from 'node:url'
+import { mergeConfig, defineConfig, configDefaults } from 'vitest/config'
+import viteConfig from './vite.config.ts'
+
+export default defineConfig((configEnv) =&gt;
+  mergeConfig(
+    viteConfig(configEnv),
+    defineConfig({
+      test: {
+        environment: 'jsdom',
+        exclude: [...configDefaults.exclude, 'e2e/**'],
+        root: fileURLToPath(new URL('./', import.meta.url)),
+      },
+    }),
+  ),
+)"><code><span class="ln"><span class="k">import</span> { fileURLToPath } <span class="k">from</span> <span class="s">'node:url'</span></span><span class="ln"><span class="k">import</span> { mergeConfig, defineConfig, configDefaults } <span class="k">from</span> <span class="s">'vitest/config'</span></span><span class="ln"><span class="k">import</span> viteConfig <span class="k">from</span> <span class="s">'./vite.config.ts'</span></span><span class="ln"> </span><span class="ln del"><span class="k">export</span> <span class="k">default</span> <span class="f">mergeConfig</span>(</span><span class="ln del">  viteConfig,</span><span class="ln del">  <span class="f">defineConfig</span>({</span><span class="ln del">    test: {</span><span class="ln del">      environment: <span class="s">'jsdom'</span>,</span><span class="ln del">      exclude: [...configDefaults.exclude, <span class="s">'e2e/**'</span>],</span><span class="ln del">      root: <span class="f">fileURLToPath</span>(<span class="k">new</span> <span class="t">URL</span>(<span class="s">'./'</span>, <span class="k">import</span>.meta.url)),</span><span class="ln del">    },</span><span class="ln del">  }),</span><span class="ln add"><span class="k">export</span> <span class="k">default</span> <span class="f">defineConfig</span>((configEnv) =&gt;</span><span class="ln add">  <span class="f">mergeConfig</span>(</span><span class="ln add">    <span class="f">viteConfig</span>(configEnv),</span><span class="ln add">    <span class="f">defineConfig</span>({</span><span class="ln add">      test: {</span><span class="ln add">        environment: <span class="s">'jsdom'</span>,</span><span class="ln add">        exclude: [...configDefaults.exclude, <span class="s">'e2e/**'</span>],</span><span class="ln add">        root: <span class="f">fileURLToPath</span>(<span class="k">new</span> <span class="t">URL</span>(<span class="s">'./'</span>, <span class="k">import</span>.meta.url)),</span><span class="ln add">      },</span><span class="ln add">    }),</span><span class="ln add">  ),</span><span class="ln">)</span></code></pre>
+</div></div></div></section>
+<section id="a-choice-only-the-browser-knows"><h2>A choice only the browser knows</h2><div class="blocks"><div class="block"><h3>3. Prices for a stay, read too early</h3><p>Guests want the price of their stay, not of one night. The page gets a choice of stays, kept in <code>localStorage</code> for the next visit. A first version reads it in setup, with one night for the server, which has no <code>localStorage</code>:</p><div class="codebox changed">
+<div class="filehead"><span class="path">src/pages/RoomsPage.vue</span><span class="badge">changed since Week 5 · Day 2: <span class="plus">+34</span> <span class="minus">−1</span></span></div>
+<pre class="code diff" data-copy="&lt;script setup lang=&quot;ts&quot;&gt;
+import { ref, watch } from 'vue'
+import { ROOMS } from '../data/rooms'
+import { nightsLabel } from '../dates'
+import { formatCents } from '../money'
+
+const STAYS = [1, 2, 3, 4, 5, 6, 7, 14]
+
+// The length of stay the prices are for, kept for the guest's next visit. The server has no
+// localStorage, so it uses one night.
+function savedNights(): number {
+  if (import.meta.env.SSR) {
+    return 1
+  }
+  const saved = Number(localStorage.getItem('rooms.nights'))
+  return STAYS.includes(saved) ? saved : 1
+}
+
+const nights = ref(savedNights())
+watch(nights, (value) =&gt; {
+  localStorage.setItem('rooms.nights', String(value))
+})
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;h1&gt;Our rooms&lt;/h1&gt;
+  &lt;label class=&quot;stay&quot;&gt;
+    Prices for
+    &lt;select v-model.number=&quot;nights&quot;&gt;
+      &lt;option v-for=&quot;stay in STAYS&quot; :key=&quot;stay&quot; :value=&quot;stay&quot;&gt;{{ nightsLabel(stay) }}&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/label&gt;
+  &lt;ul class=&quot;rooms&quot;&gt;
+    &lt;li v-for=&quot;room in ROOMS&quot; :key=&quot;room.slug&quot;&gt;
+      &lt;h2&gt;{{ room.name }}&lt;/h2&gt;
+      &lt;p&gt;{{ room.description }}&lt;/p&gt;
+      &lt;p class=&quot;facts&quot;&gt;
+        Sleeps {{ room.sleeps }} · {{ formatCents(room.nightlyRateCents * nights) }} for
+        {{ nightsLabel(nights) }}
+      &lt;/p&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+.stay {
+  display: inline-flex;
+  gap: 8px;
+  align-items: baseline;
+  margin-bottom: 16px;
+}
+
+.rooms {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rooms li {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+p {
+  margin: 0;
+}
+
+.facts {
+  margin-top: 8px;
+  color: var(--muted);
+}
+&lt;/style&gt;"><code><span class="ln"><span class="k">&lt;script</span> <span class="v">setup</span> <span class="v">lang</span>=<span class="s">&quot;ts&quot;</span><span class="k">&gt;</span></span><span class="ln add"><span class="k">import</span> { ref, watch } <span class="k">from</span> <span class="s">'vue'</span></span><span class="ln"><span class="k">import</span> { <span class="t">ROOMS</span> } <span class="k">from</span> <span class="s">'../data/rooms'</span></span><span class="ln add"><span class="k">import</span> { nightsLabel } <span class="k">from</span> <span class="s">'../dates'</span></span><span class="ln"><span class="k">import</span> { formatCents } <span class="k">from</span> <span class="s">'../money'</span></span><span class="ln add"> </span><span class="ln add"><span class="k">const</span> <span class="t">STAYS</span> = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>, <span class="n">5</span>, <span class="n">6</span>, <span class="n">7</span>, <span class="n">14</span>]</span><span class="ln add"> </span><span class="ln add"><span class="c">// The length of stay the prices are for, kept for the guest's next visit. The server has no</span></span><span class="ln add"><span class="c">// localStorage, so it uses one night.</span></span><span class="ln add"><span class="k">function</span> <span class="f">savedNights</span>(): <span class="k">number</span> {</span><span class="ln add">  <span class="k">if</span> (<span class="k">import</span>.meta.env.<span class="t">SSR</span>) {</span><span class="ln add">    <span class="k">return</span> <span class="n">1</span></span><span class="ln add">  }</span><span class="ln add">  <span class="k">const</span> saved = <span class="t">Number</span>(localStorage.<span class="f">getItem</span>(<span class="s">'rooms.nights'</span>))</span><span class="ln add">  <span class="k">return</span> <span class="t">STAYS</span>.<span class="f">includes</span>(saved) ? saved : <span class="n">1</span></span><span class="ln add">}</span><span class="ln add"> </span><span class="ln add"><span class="k">const</span> nights = <span class="f">ref</span>(<span class="f">savedNights</span>())</span><span class="ln add"><span class="f">watch</span>(nights, (value) =&gt; {</span><span class="ln add">  localStorage.<span class="f">setItem</span>(<span class="s">'rooms.nights'</span>, <span class="t">String</span>(value))</span><span class="ln add">})</span><span class="ln"><span class="k">&lt;/script</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;template</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;h1</span><span class="k">&gt;</span>Our rooms<span class="k">&lt;/h1</span><span class="k">&gt;</span></span><span class="ln add">  <span class="k">&lt;label</span> <span class="v">class</span>=<span class="s">&quot;stay&quot;</span><span class="k">&gt;</span></span><span class="ln add">    Prices for</span><span class="ln add">    <span class="k">&lt;select</span> <span class="f">v-model.number</span>=<span class="s">&quot;nights&quot;</span><span class="k">&gt;</span></span><span class="ln add">      <span class="k">&lt;option</span> <span class="f">v-for</span>=<span class="s">&quot;stay in STAYS&quot;</span> <span class="f">:key</span>=<span class="s">&quot;stay&quot;</span> <span class="f">:value</span>=<span class="s">&quot;stay&quot;</span><span class="k">&gt;</span><span class="v">{{ nightsLabel(stay) }}</span><span class="k">&lt;/option</span><span class="k">&gt;</span></span><span class="ln add">    <span class="k">&lt;/select</span><span class="k">&gt;</span></span><span class="ln add">  <span class="k">&lt;/label</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;ul</span> <span class="v">class</span>=<span class="s">&quot;rooms&quot;</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;li</span> <span class="f">v-for</span>=<span class="s">&quot;room in ROOMS&quot;</span> <span class="f">:key</span>=<span class="s">&quot;room.slug&quot;</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;h2</span><span class="k">&gt;</span><span class="v">{{ room.name }}</span><span class="k">&lt;/h2</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ room.description }}</span><span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;p</span> <span class="v">class</span>=<span class="s">&quot;facts&quot;</span><span class="k">&gt;</span></span><span class="ln del">        Sleeps <span class="v">{{ room.sleeps }}</span> · <span class="v">{{ formatCents(room.nightlyRateCents) }}</span> a night</span><span class="ln add">        Sleeps <span class="v">{{ room.sleeps }}</span> · <span class="v">{{ formatCents(room.nightlyRateCents * nights) }}</span> for</span><span class="ln add">        <span class="v">{{ nightsLabel(nights) }}</span></span><span class="ln">      <span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;/li</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/ul</span><span class="k">&gt;</span></span><span class="ln"><span class="k">&lt;/template</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;style</span> <span class="v">scoped</span><span class="k">&gt;</span></span><span class="ln add">.stay {</span><span class="ln add">  <span class="t">display</span>: inline-flex;</span><span class="ln add">  <span class="t">gap</span>: <span class="n">8px</span>;</span><span class="ln add">  <span class="t">align-items</span>: baseline;</span><span class="ln add">  <span class="t">margin-bottom</span>: <span class="n">16px</span>;</span><span class="ln add">}</span><span class="ln add"> </span><span class="ln">.rooms {</span><span class="ln">  <span class="t">display</span>: grid;</span><span class="ln">  <span class="t">gap</span>: <span class="n">12px</span>;</span><details class="fold"><summary>26 unchanged lines</summary><span class="ln">  <span class="t">margin</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">padding</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">list-style</span>: none;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.rooms li {</span><span class="ln">  <span class="t">padding</span>: <span class="n">16px</span>;</span><span class="ln">  <span class="t">border</span>: <span class="n">1px</span> solid <span class="f">var</span>(--line);</span><span class="ln">  <span class="t">border-radius</span>: <span class="n">8px</span>;</span><span class="ln">  <span class="t">background</span>: <span class="f">var</span>(--card);</span><span class="ln">}</span><span class="ln"> </span><span class="ln">h2 {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span> <span class="n">0</span> <span class="n">4px</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">20px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">p {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.facts {</span><span class="ln">  <span class="t">margin-top</span>: <span class="n">8px</span>;</span><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--muted);</span><span class="ln">}</span><span class="ln"><span class="k">&lt;/style</span><span class="k">&gt;</span></span></details></code></pre>
+</div><div class="demo wrong"><span>The app now, with the bug: try it<a href="../demos/923388368cac868e/rooms/" target="_blank" rel="noopener">open in a new tab ↗</a></span>
+<div class="frame"><iframe src="../demos/923388368cac868e/rooms/" title="The bookings app at this point of the lesson" loading="lazy" scrolling="no" style="height:1000px"></iframe></div><p class="demo-note">Open the demo in a new tab with the console open, pick 3 nights, and reload: the server sent prices for 1 night, the browser drew 3, and the console lists every difference.</p></div><p>It works on the first visit. On the next one, the server renders one night and the browser three: every price is a mismatch, and the page shows one-night prices until the JavaScript has run. <code>import.meta.env.SSR</code> made the server side safe, but not the same.</p></div><div class="block"><h3>4. Read after mounting</h3><p>The rule: the first render in the browser must be the server’s render. Anything only the browser knows is applied after mounting, in <code>onMounted</code>, which the server never runs. A composable keeps that in one place:</p><div class="codebox">
+<div class="filehead"><span class="path">src/composables/useSavedNumber.ts</span><span class="badge new">new file</span></div>
+<pre class="code"><code><span class="k">import</span> { onMounted, ref, watch } <span class="k">from</span> <span class="s">'vue'</span>
+<span class="k">import</span> <span class="k">type</span> { <span class="t">Ref</span> } <span class="k">from</span> <span class="s">'vue'</span>
+
+<span class="c">/**</span>
+<span class="c"> * A number the visitor chose, kept in localStorage for their next visit. The first render, on the server</span>
+<span class="c"> * and in the browser alike, uses `fallback`; the saved value takes over once the page is mounted, so</span>
+<span class="c"> * hydration finds the HTML the server made.</span>
+<span class="c"> */</span>
+<span class="k">export</span> <span class="k">function</span> <span class="f">useSavedNumber</span>(
+  key: <span class="k">string</span>,
+  fallback: <span class="k">number</span>,
+  isValid: (value: <span class="k">number</span>) =&gt; <span class="k">boolean</span>,
+): <span class="t">Ref</span>&lt;<span class="k">number</span>&gt; {
+  <span class="k">const</span> value = <span class="f">ref</span>(fallback)
+
+  <span class="f">onMounted</span>(() =&gt; {
+    <span class="k">try</span> {
+      <span class="k">const</span> saved = <span class="t">Number</span>(localStorage.<span class="f">getItem</span>(key))
+      <span class="k">if</span> (<span class="f">isValid</span>(saved)) {
+        value.value = saved
+      }
+    } <span class="k">catch</span> (error) {
+      console.<span class="f">error</span>(<span class="s">`Could not read ${key}; the page starts from ${fallback}:`</span>, error)
+    }
+    <span class="c">// Saved from now on: before mounting, the value is only the fallback.</span>
+    <span class="f">watch</span>(value, (next) =&gt; {
+      <span class="k">try</span> {
+        localStorage.<span class="f">setItem</span>(key, <span class="t">String</span>(next))
+      } <span class="k">catch</span> (error) {
+        console.<span class="f">error</span>(<span class="s">`Could not save ${key}; it lasts until the page is closed:`</span>, error)
+      }
+    })
+  })
+
+  <span class="k">return</span> value
+}</code></pre>
+</div><p>The watcher that saves starts after the saved value is read, so reading it does not write it back.</p></div><div class="block"><div class="codebox changed">
+<div class="filehead"><span class="path">src/pages/RoomsPage.vue</span><span class="badge">changed since Week 5 · Day 2: <span class="plus">+22</span> <span class="minus">−1</span></span></div>
+<pre class="code diff" data-copy="&lt;script setup lang=&quot;ts&quot;&gt;
+import { useSavedNumber } from '../composables/useSavedNumber'
+import { ROOMS } from '../data/rooms'
+import { nightsLabel } from '../dates'
+import { formatCents } from '../money'
+
+const STAYS = [1, 2, 3, 4, 5, 6, 7, 14]
+
+// The length of stay the prices are for, kept for the guest's next visit.
+const nights = useSavedNumber('rooms.nights', 1, (value) =&gt; STAYS.includes(value))
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;h1&gt;Our rooms&lt;/h1&gt;
+  &lt;label class=&quot;stay&quot;&gt;
+    Prices for
+    &lt;select v-model.number=&quot;nights&quot;&gt;
+      &lt;option v-for=&quot;stay in STAYS&quot; :key=&quot;stay&quot; :value=&quot;stay&quot;&gt;{{ nightsLabel(stay) }}&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/label&gt;
+  &lt;ul class=&quot;rooms&quot;&gt;
+    &lt;li v-for=&quot;room in ROOMS&quot; :key=&quot;room.slug&quot;&gt;
+      &lt;h2&gt;{{ room.name }}&lt;/h2&gt;
+      &lt;p&gt;{{ room.description }}&lt;/p&gt;
+      &lt;p class=&quot;facts&quot;&gt;
+        Sleeps {{ room.sleeps }} · {{ formatCents(room.nightlyRateCents * nights) }} for
+        {{ nightsLabel(nights) }}
+      &lt;/p&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+.stay {
+  display: inline-flex;
+  gap: 8px;
+  align-items: baseline;
+  margin-bottom: 16px;
+}
+
+.rooms {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rooms li {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+p {
+  margin: 0;
+}
+
+.facts {
+  margin-top: 8px;
+  color: var(--muted);
+}
+&lt;/style&gt;"><code><span class="ln"><span class="k">&lt;script</span> <span class="v">setup</span> <span class="v">lang</span>=<span class="s">&quot;ts&quot;</span><span class="k">&gt;</span></span><span class="ln add"><span class="k">import</span> { useSavedNumber } <span class="k">from</span> <span class="s">'../composables/useSavedNumber'</span></span><span class="ln"><span class="k">import</span> { <span class="t">ROOMS</span> } <span class="k">from</span> <span class="s">'../data/rooms'</span></span><span class="ln add"><span class="k">import</span> { nightsLabel } <span class="k">from</span> <span class="s">'../dates'</span></span><span class="ln"><span class="k">import</span> { formatCents } <span class="k">from</span> <span class="s">'../money'</span></span><span class="ln add"> </span><span class="ln add"><span class="k">const</span> <span class="t">STAYS</span> = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>, <span class="n">5</span>, <span class="n">6</span>, <span class="n">7</span>, <span class="n">14</span>]</span><span class="ln add"> </span><span class="ln add"><span class="c">// The length of stay the prices are for, kept for the guest's next visit.</span></span><span class="ln add"><span class="k">const</span> nights = <span class="f">useSavedNumber</span>(<span class="s">'rooms.nights'</span>, <span class="n">1</span>, (value) =&gt; <span class="t">STAYS</span>.<span class="f">includes</span>(value))</span><span class="ln"><span class="k">&lt;/script</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;template</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;h1</span><span class="k">&gt;</span>Our rooms<span class="k">&lt;/h1</span><span class="k">&gt;</span></span><span class="ln add">  <span class="k">&lt;label</span> <span class="v">class</span>=<span class="s">&quot;stay&quot;</span><span class="k">&gt;</span></span><span class="ln add">    Prices for</span><span class="ln add">    <span class="k">&lt;select</span> <span class="f">v-model.number</span>=<span class="s">&quot;nights&quot;</span><span class="k">&gt;</span></span><span class="ln add">      <span class="k">&lt;option</span> <span class="f">v-for</span>=<span class="s">&quot;stay in STAYS&quot;</span> <span class="f">:key</span>=<span class="s">&quot;stay&quot;</span> <span class="f">:value</span>=<span class="s">&quot;stay&quot;</span><span class="k">&gt;</span><span class="v">{{ nightsLabel(stay) }}</span><span class="k">&lt;/option</span><span class="k">&gt;</span></span><span class="ln add">    <span class="k">&lt;/select</span><span class="k">&gt;</span></span><span class="ln add">  <span class="k">&lt;/label</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;ul</span> <span class="v">class</span>=<span class="s">&quot;rooms&quot;</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;li</span> <span class="f">v-for</span>=<span class="s">&quot;room in ROOMS&quot;</span> <span class="f">:key</span>=<span class="s">&quot;room.slug&quot;</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;h2</span><span class="k">&gt;</span><span class="v">{{ room.name }}</span><span class="k">&lt;/h2</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ room.description }}</span><span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;p</span> <span class="v">class</span>=<span class="s">&quot;facts&quot;</span><span class="k">&gt;</span></span><span class="ln del">        Sleeps <span class="v">{{ room.sleeps }}</span> · <span class="v">{{ formatCents(room.nightlyRateCents) }}</span> a night</span><span class="ln add">        Sleeps <span class="v">{{ room.sleeps }}</span> · <span class="v">{{ formatCents(room.nightlyRateCents * nights) }}</span> for</span><span class="ln add">        <span class="v">{{ nightsLabel(nights) }}</span></span><span class="ln">      <span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;/li</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/ul</span><span class="k">&gt;</span></span><span class="ln"><span class="k">&lt;/template</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;style</span> <span class="v">scoped</span><span class="k">&gt;</span></span><span class="ln add">.stay {</span><span class="ln add">  <span class="t">display</span>: inline-flex;</span><span class="ln add">  <span class="t">gap</span>: <span class="n">8px</span>;</span><span class="ln add">  <span class="t">align-items</span>: baseline;</span><span class="ln add">  <span class="t">margin-bottom</span>: <span class="n">16px</span>;</span><span class="ln add">}</span><span class="ln add"> </span><span class="ln">.rooms {</span><span class="ln">  <span class="t">display</span>: grid;</span><span class="ln">  <span class="t">gap</span>: <span class="n">12px</span>;</span><details class="fold"><summary>26 unchanged lines</summary><span class="ln">  <span class="t">margin</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">padding</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">list-style</span>: none;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.rooms li {</span><span class="ln">  <span class="t">padding</span>: <span class="n">16px</span>;</span><span class="ln">  <span class="t">border</span>: <span class="n">1px</span> solid <span class="f">var</span>(--line);</span><span class="ln">  <span class="t">border-radius</span>: <span class="n">8px</span>;</span><span class="ln">  <span class="t">background</span>: <span class="f">var</span>(--card);</span><span class="ln">}</span><span class="ln"> </span><span class="ln">h2 {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span> <span class="n">0</span> <span class="n">4px</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">20px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">p {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.facts {</span><span class="ln">  <span class="t">margin-top</span>: <span class="n">8px</span>;</span><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--muted);</span><span class="ln">}</span><span class="ln"><span class="k">&lt;/style</span><span class="k">&gt;</span></span></details></code></pre>
+</div><div class="demo"><span>The app now: built from the code above, try it<a href="../demos/dc7bbcbc6bd6ca7f/rooms/" target="_blank" rel="noopener">open in a new tab ↗</a></span>
+<div class="frame"><iframe src="../demos/dc7bbcbc6bd6ca7f/rooms/" title="The bookings app at this point of the lesson" loading="lazy" scrolling="no" style="height:1000px"></iframe></div><p class="demo-note">Pick 3 nights and reload with the console open: the page arrives with one-night prices, hydrates without a warning, and then shows 3 nights.</p></div><p>The page hydrates as the server made it, then changes to the saved stay as an ordinary update. The guest still sees the one-night prices for a moment, but nothing is drawn twice, and nothing goes wrong.</p></div></div></section>
+<section id="browser-only-code"><h2>Browser-only code</h2><div class="blocks"><div class="block"><h3>5. Where it goes</h3><div class="tablewrap"><table><thead><tr><th scope="col">Code that needs</th><th scope="col">Goes</th></tr></thead>
+<tbody><tr><th scope="row"><code>window</code>, <code>document</code>, <code>localStorage</code>, the size of the screen</th><td>In <code>onMounted</code>, in a component or a composable</td></tr><tr><th scope="row">A value that may differ between the server and the browser, such as the time</th><td>In <code>onMounted</code> too, or in an element marked <code>data-allow-mismatch</code> when the difference is expected</td></tr><tr><th scope="row">A module that is only for one side, such as the mock API’s browser worker</th><td>Behind <code>import.meta.env.SSR</code>, which Vite sets at build time, so the other build leaves the code out</td></tr><tr><th scope="row">A library that touches <code>window</code> as soon as it is imported</th><td>A dynamic <code>import()</code> inside <code>onMounted</code></td></tr></tbody></table></div><p>The staff pages break these rules freely: the session store reads <code>localStorage</code> as it is made. That is safe only because the server never renders them, as the <a href="../30-vite-ssr-build/">server entry</a> makes sure. A page that moves to the server needs the same care as the rooms page.</p></div></div></section>
+<section id="php" class="laravel"><h2>Coming from PHP</h2><p>A PHP page that the browser’s JavaScript improves has the same split:</p><div class="blocks"><div class="block"><div class="codebox">
+<div class="filehead"><span class="path">rooms.php</span></div>
+<pre class="code"><code>&lt;select id=<span class="s">&quot;nights&quot;</span>&gt;
+    &lt;option value=<span class="s">&quot;1&quot;</span> selected&gt;<span class="n">1</span> night&lt;/option&gt;
+    &lt;option value=<span class="s">&quot;3&quot;</span>&gt;<span class="n">3</span> nights&lt;/option&gt;
+&lt;/select&gt;
+&lt;script&gt;
+    <span class="c">// Only the browser knows what the guest picked last time.</span>
+    nights.value = localStorage.<span class="f">getItem</span>(<span class="s">'rooms.nights'</span>) ?? <span class="s">'1'</span>
+&lt;/script&gt;</code></pre>
+</div><p>PHP cannot know the saved choice either, so it renders the default and a script applies the choice afterwards: the fix of today, by hand. The difference is that a script there changes whatever HTML it finds, and Vue expects to find exactly the HTML it would make itself.</p></div></div></section>
+<section class="tests" id="practice"><details><summary><span>Practice</span><small>One guide page and one exercise</small></summary>
+<div class="testbody"><p>Read the <a href="https://vuejs.org/guide/scaling-up/ssr#client-hydration">Client Hydration</a> and <a href="https://vuejs.org/guide/scaling-up/ssr#writing-ssr-friendly-code">Writing SSR-friendly Code</a> parts of the SSR guide.</p><p><b>Exercise.</b> Above the choice of stay, say from which day the stay starts: “For a stay from tonight, Wednesday 9 December.”, in the guest’s own time zone. The server may be on another day, near midnight, and that must not count as a mismatch.</p><div class="blocks"><div class="block"><details class="solution"><summary>Show the solution</summary><div class="codebox changed">
+<div class="filehead"><span class="path">src/pages/RoomsPage.vue</span><span class="badge">changed since the version above: <span class="plus">+9</span></span></div>
+<pre class="code diff" data-copy="&lt;script setup lang=&quot;ts&quot;&gt;
+import { useSavedNumber } from '../composables/useSavedNumber'
+import { ROOMS } from '../data/rooms'
+import { nightsLabel } from '../dates'
+import { formatCents } from '../money'
+
+const STAYS = [1, 2, 3, 4, 5, 6, 7, 14]
+
+// Today in the guest's own time zone. The server, in its time zone and a moment earlier, may be on
+// another day: the text is allowed to differ, and the browser's version wins.
+const tonight = new Intl.DateTimeFormat('en-IE', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+}).format(new Date())
+
+// The length of stay the prices are for, kept for the guest's next visit.
+const nights = useSavedNumber('rooms.nights', 1, (value) =&gt; STAYS.includes(value))
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;h1&gt;Our rooms&lt;/h1&gt;
+  &lt;p data-allow-mismatch=&quot;text&quot;&gt;For a stay from tonight, {{ tonight }}.&lt;/p&gt;
+  &lt;label class=&quot;stay&quot;&gt;
+    Prices for
+    &lt;select v-model.number=&quot;nights&quot;&gt;
+      &lt;option v-for=&quot;stay in STAYS&quot; :key=&quot;stay&quot; :value=&quot;stay&quot;&gt;{{ nightsLabel(stay) }}&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/label&gt;
+  &lt;ul class=&quot;rooms&quot;&gt;
+    &lt;li v-for=&quot;room in ROOMS&quot; :key=&quot;room.slug&quot;&gt;
+      &lt;h2&gt;{{ room.name }}&lt;/h2&gt;
+      &lt;p&gt;{{ room.description }}&lt;/p&gt;
+      &lt;p class=&quot;facts&quot;&gt;
+        Sleeps {{ room.sleeps }} · {{ formatCents(room.nightlyRateCents * nights) }} for
+        {{ nightsLabel(nights) }}
+      &lt;/p&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+.stay {
+  display: inline-flex;
+  gap: 8px;
+  align-items: baseline;
+  margin-bottom: 16px;
+}
+
+.rooms {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rooms li {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+p {
+  margin: 0;
+}
+
+.facts {
+  margin-top: 8px;
+  color: var(--muted);
+}
+&lt;/style&gt;"><code><span class="ln"><span class="k">&lt;script</span> <span class="v">setup</span> <span class="v">lang</span>=<span class="s">&quot;ts&quot;</span><span class="k">&gt;</span></span><span class="ln"><span class="k">import</span> { useSavedNumber } <span class="k">from</span> <span class="s">'../composables/useSavedNumber'</span></span><span class="ln"><span class="k">import</span> { <span class="t">ROOMS</span> } <span class="k">from</span> <span class="s">'../data/rooms'</span></span><span class="ln"><span class="k">import</span> { nightsLabel } <span class="k">from</span> <span class="s">'../dates'</span></span><span class="ln"><span class="k">import</span> { formatCents } <span class="k">from</span> <span class="s">'../money'</span></span><span class="ln"> </span><span class="ln"><span class="k">const</span> <span class="t">STAYS</span> = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>, <span class="n">5</span>, <span class="n">6</span>, <span class="n">7</span>, <span class="n">14</span>]</span><span class="ln"> </span><span class="ln add"><span class="c">// Today in the guest's own time zone. The server, in its time zone and a moment earlier, may be on</span></span><span class="ln add"><span class="c">// another day: the text is allowed to differ, and the browser's version wins.</span></span><span class="ln add"><span class="k">const</span> tonight = <span class="k">new</span> <span class="t">Intl</span>.<span class="t">DateTimeFormat</span>(<span class="s">'en-IE'</span>, {</span><span class="ln add">  weekday: <span class="s">'long'</span>,</span><span class="ln add">  day: <span class="s">'numeric'</span>,</span><span class="ln add">  month: <span class="s">'long'</span>,</span><span class="ln add">}).<span class="f">format</span>(<span class="k">new</span> <span class="t">Date</span>())</span><span class="ln add"> </span><span class="ln"><span class="c">// The length of stay the prices are for, kept for the guest's next visit.</span></span><span class="ln"><span class="k">const</span> nights = <span class="f">useSavedNumber</span>(<span class="s">'rooms.nights'</span>, <span class="n">1</span>, (value) =&gt; <span class="t">STAYS</span>.<span class="f">includes</span>(value))</span><span class="ln"><span class="k">&lt;/script</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;template</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;h1</span><span class="k">&gt;</span>Our rooms<span class="k">&lt;/h1</span><span class="k">&gt;</span></span><span class="ln add">  <span class="k">&lt;p</span> <span class="v">data-allow-mismatch</span>=<span class="s">&quot;text&quot;</span><span class="k">&gt;</span>For a stay from tonight, <span class="v">{{ tonight }}</span>.<span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;label</span> <span class="v">class</span>=<span class="s">&quot;stay&quot;</span><span class="k">&gt;</span></span><span class="ln">    Prices for</span><span class="ln">    <span class="k">&lt;select</span> <span class="f">v-model.number</span>=<span class="s">&quot;nights&quot;</span><span class="k">&gt;</span></span><details class="fold"><summary>52 unchanged lines</summary><span class="ln">      <span class="k">&lt;option</span> <span class="f">v-for</span>=<span class="s">&quot;stay in STAYS&quot;</span> <span class="f">:key</span>=<span class="s">&quot;stay&quot;</span> <span class="f">:value</span>=<span class="s">&quot;stay&quot;</span><span class="k">&gt;</span><span class="v">{{ nightsLabel(stay) }}</span><span class="k">&lt;/option</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;/select</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/label</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;ul</span> <span class="v">class</span>=<span class="s">&quot;rooms&quot;</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;li</span> <span class="f">v-for</span>=<span class="s">&quot;room in ROOMS&quot;</span> <span class="f">:key</span>=<span class="s">&quot;room.slug&quot;</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;h2</span><span class="k">&gt;</span><span class="v">{{ room.name }}</span><span class="k">&lt;/h2</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ room.description }}</span><span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;p</span> <span class="v">class</span>=<span class="s">&quot;facts&quot;</span><span class="k">&gt;</span></span><span class="ln">        Sleeps <span class="v">{{ room.sleeps }}</span> · <span class="v">{{ formatCents(room.nightlyRateCents * nights) }}</span> for</span><span class="ln">        <span class="v">{{ nightsLabel(nights) }}</span></span><span class="ln">      <span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;/li</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/ul</span><span class="k">&gt;</span></span><span class="ln"><span class="k">&lt;/template</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;style</span> <span class="v">scoped</span><span class="k">&gt;</span></span><span class="ln">.stay {</span><span class="ln">  <span class="t">display</span>: inline-flex;</span><span class="ln">  <span class="t">gap</span>: <span class="n">8px</span>;</span><span class="ln">  <span class="t">align-items</span>: baseline;</span><span class="ln">  <span class="t">margin-bottom</span>: <span class="n">16px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.rooms {</span><span class="ln">  <span class="t">display</span>: grid;</span><span class="ln">  <span class="t">gap</span>: <span class="n">12px</span>;</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">padding</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">list-style</span>: none;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.rooms li {</span><span class="ln">  <span class="t">padding</span>: <span class="n">16px</span>;</span><span class="ln">  <span class="t">border</span>: <span class="n">1px</span> solid <span class="f">var</span>(--line);</span><span class="ln">  <span class="t">border-radius</span>: <span class="n">8px</span>;</span><span class="ln">  <span class="t">background</span>: <span class="f">var</span>(--card);</span><span class="ln">}</span><span class="ln"> </span><span class="ln">h2 {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span> <span class="n">0</span> <span class="n">4px</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">20px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">p {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.facts {</span><span class="ln">  <span class="t">margin-top</span>: <span class="n">8px</span>;</span><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--muted);</span><span class="ln">}</span><span class="ln"><span class="k">&lt;/style</span><span class="k">&gt;</span></span></details></code></pre>
+</div><p><code>data-allow-mismatch=&quot;text&quot;</code> tells hydration that this element’s text may differ, and to take the browser’s. It also takes <code>children</code>, <code>class</code>, <code>style</code> and <code>attribute</code>; without a value, any of them. Use it for differences that are expected, never to silence one that is a bug.</p></details></div></div></div></details></section>
+<section class="remember" id="remember"><h2>Remember</h2><ul><li>The first render in the browser must match the server’s: apply what only the browser knows in <code>onMounted</code>.</li><li>Turn on mismatch details outside production, and treat every hydration warning as a bug.</li><li>Mark an expected difference with <code>data-allow-mismatch</code>, never a real one.</li></ul>
+<button type="button" class="donebtn" data-scene="31" hidden>Mark this day as done</button></section>
+<section class="nextup"><p>Tomorrow: the rooms come from the API, loaded on the server, and their data travels to the browser with the page.</p><nav class="pager" aria-label="Lessons">
+<a rel="prev" href="../30-vite-ssr-build/"><small>← Week 5 · Day 2</small>The Vite SSR build</a>
+<span class="soon"><small>Week 5 · Day 4, coming soon</small>Router and store on the server</span>
+</nav></section></article>
+</main>
+<footer class="credit">By <a href="https://sha-hin.dev" data-umami-event="Visit portfolio">Mohamed Shahin</a> · PHP / Laravel developer · <a href="https://github.com/sha-hin/vue-playbook" data-umami-event="View source">Source on GitHub</a></footer>
+</div>
+<script id="course-data" type="application/json">{"lessons":[{"n":0,"title":"Day 0: Set up your machine","tags":["Node.js","npm","Vue (Official)","Vue DevTools"],"slug":"00-setup","ready":true,"label":"Day 0"},{"n":1,"title":"Create the app","tags":["create-vue","Vite","single-file components","\u003cscript setup>","{{ }} interpolation","vue-tsc","scoped styles"],"slug":"01-create-the-app","ready":true,"label":"Week 1 · Day 1"},{"n":2,"title":"A live rooms counter","tags":["ref",".value","reactivity","Ref\u003cT>","union types"],"slug":"02-rooms-counter","ready":true,"label":"Week 1 · Day 2"},{"n":3,"title":"Booking details","tags":["interface","import type","reactive","destructuring","computed"],"slug":"03-booking-details","ready":true,"label":"Week 1 · Day 3"},{"n":4,"title":"The bookings list","tags":["literal types","v-for",":key","v-bind",":class","v-if","v-show"],"slug":"04-bookings-list","ready":true,"label":"Week 1 · Day 4"},{"n":5,"title":"Search and filters","tags":["@click","event modifiers","v-model","watch","localStorage"],"slug":"05-search-and-filters","ready":true,"label":"Week 1 · Day 5"},{"n":6,"title":"Build the arrivals board","tags":["v-model","computed","v-for",":disabled"],"slug":"06-build-arrivals-board","ready":true,"label":"Week 1 · Day 6"},{"n":7,"title":"Week 1 checkpoint","tags":["reactivity","computed","watch"],"slug":"07-checkpoint-1","ready":true,"label":"Week 1 · Day 7"},{"n":8,"title":"A BookingCard component","tags":["components","defineProps","props","one-way data flow"],"slug":"08-booking-card","ready":true,"label":"Week 2 · Day 1"},{"n":9,"title":"Card actions and a date picker","tags":["defineEmits","emits","defineModel","v-model on components"],"slug":"09-card-actions-date-picker","ready":true,"label":"Week 2 · Day 2"},{"n":10,"title":"A modal and a table for any content","tags":["slots","named slots","scoped slots"],"slug":"10-modal-and-table","ready":true,"label":"Week 2 · Day 3"},{"n":11,"title":"Focus, click-outside and a theme","tags":["onMounted","onUnmounted","useTemplateRef","provide","inject","InjectionKey"],"slug":"11-focus-and-theme","ready":true,"label":"Week 2 · Day 4"},{"n":12,"title":"useFetch and useDebounce","tags":["composables","generics","MaybeRefOrGetter","toValue"],"slug":"12-composables","ready":true,"label":"Week 2 · Day 5"},{"n":13,"title":"Build the booking drawer","tags":["components","slots","emits"],"slug":"13-build-booking-drawer","ready":true,"label":"Week 2 · Day 6"},{"n":14,"title":"Week 2 checkpoint","tags":["props","emits","lifecycle"],"slug":"14-checkpoint-2","ready":true,"label":"Week 2 · Day 7"},{"n":15,"title":"Bookings from an API","tags":["fetch","mock API","AbortController","loading states"],"slug":"15-bookings-from-an-api","ready":true,"label":"Week 3 · Day 1"},{"n":16,"title":"The list and details pages","tags":["Vue Router","routes","route params","query strings","RouterLink"],"slug":"16-list-and-details-pages","ready":true,"label":"Week 3 · Day 2"},{"n":17,"title":"A dashboard layout and a protected area","tags":["nested routes","lazy routes","navigation guards","beforeEach"],"slug":"17-layout-and-protected-area","ready":true,"label":"Week 3 · Day 3"},{"n":18,"title":"The signed-in user and shared state","tags":["Pinia","defineStore","getters","actions","storeToRefs","401"],"slug":"18-shared-state","ready":true,"label":"Week 3 · Day 4"},{"n":19,"title":"The booking form","tags":["forms","validation errors","422","Partial","Pick"],"slug":"19-booking-form","ready":true,"label":"Week 3 · Day 5"},{"n":20,"title":"Build the guests pages","tags":["Vue Router","Pinia","fetch"],"slug":"20-build-guests-pages","ready":true,"label":"Week 3 · Day 6"},{"n":21,"title":"Week 3 checkpoint","tags":["failure handling","race conditions"],"slug":"21-checkpoint-3","ready":true,"label":"Week 3 · Day 7"},{"n":22,"title":"Nothing fails silently","tags":["onErrorCaptured","app.config.errorHandler","error handling"],"slug":"22-no-silent-failures","ready":true,"label":"Week 4 · Day 1"},{"n":23,"title":"Thousands of bookings, smoothly","tags":["shallowRef","v-memo","KeepAlive","defineAsyncComponent","bundle size"],"slug":"23-thousands-of-bookings","ready":true,"label":"Week 4 · Day 2"},{"n":24,"title":"Async pages and accessible forms","tags":["Suspense","async setup","accessibility","focus management"],"slug":"24-async-pages-accessible-forms","ready":true,"label":"Week 4 · Day 3"},{"n":25,"title":"A test suite","tags":["Vitest","Vue Test Utils","mount","testing composables","testing Pinia"],"slug":"25-test-suite","ready":true,"label":"Week 4 · Day 4"},{"n":26,"title":"Deploy the SPA","tags":["import.meta.env","vite build","static hosting","SPA fallback"],"slug":"26-deploy-the-spa","ready":true,"label":"Week 4 · Day 5"},{"n":27,"title":"Build the occupancy report","tags":["performance","Vitest","accessibility"],"slug":"27-build-occupancy-report","ready":true,"label":"Week 4 · Day 6"},{"n":28,"title":"Week 4 checkpoint","tags":["testing","error handling"],"slug":"28-checkpoint-4","ready":true,"label":"Week 4 · Day 7"},{"n":29,"title":"Public pages rendered on the server","tags":["SSR","createSSRApp","renderToString","CSR vs SSR"],"slug":"29-server-rendered-pages","ready":true,"label":"Week 5 · Day 1"},{"n":30,"title":"The Vite SSR build","tags":["Vite SSR","entry-server","entry-client","ssrLoadModule"],"slug":"30-vite-ssr-build","ready":true,"label":"Week 5 · Day 2"},{"n":31,"title":"Hydration and browser-only code","tags":["hydration","hydration mismatch","browser-only code"],"slug":"31-hydration","ready":true,"label":"Week 5 · Day 3"},{"n":32,"title":"Router and store on the server","tags":["app per request","state serialization","router on the server","Pinia SSR"],"slug":"32-state-per-request","ready":false,"label":"Week 5 · Day 4"},{"n":33,"title":"SEO for the public pages","tags":["head management","meta tags","SEO","Nuxt"],"slug":"33-seo","ready":false,"label":"Week 5 · Day 5"},{"n":34,"title":"Build the public room pages","tags":["SSR","hydration","SEO"],"slug":"34-build-public-room-pages","ready":false,"label":"Week 5 · Day 6"},{"n":35,"title":"Week 5 checkpoint","tags":["state per request","hydration"],"slug":"35-checkpoint-5","ready":false,"label":"Week 5 · Day 7"},{"n":36,"title":"The app on Laravel with Inertia","tags":["Inertia","createInertiaApp","Inertia::render","persistent layouts"],"slug":"36-laravel-and-inertia","ready":false,"label":"Week 6 · Day 1"},{"n":37,"title":"Navigation, shared data and typed routes","tags":["Link","router.visit","prefetching","HandleInertiaRequests","Wayfinder"],"slug":"37-navigation-and-shared-data","ready":false,"label":"Week 6 · Day 2"},{"n":38,"title":"Forms and data loading","tags":["useForm","Form component","partial reloads","deferred props","polling"],"slug":"38-forms-and-data-loading","ready":false,"label":"Week 6 · Day 3"},{"n":39,"title":"Optimistic updates and permissions","tags":["optimistic updates","useHttp","policies","authorization"],"slug":"39-optimistic-updates-and-permissions","ready":false,"label":"Week 6 · Day 4"},{"n":40,"title":"SSR, tests and the final deploy","tags":["Inertia SSR","assertInertia","deployment","asset versioning"],"slug":"40-ssr-tests-and-deploy","ready":false,"label":"Week 6 · Day 5"},{"n":41,"title":"Build the guests area on Inertia","tags":["Inertia","policies","useForm"],"slug":"41-build-guests-on-inertia","ready":false,"label":"Week 6 · Day 6"},{"n":42,"title":"Week 6 checkpoint","tags":["assertInertia","architecture"],"slug":"42-checkpoint-6","ready":false,"label":"Week 6 · Day 7"}],"concepts":[{"name":"create-vue","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"Vite","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"single-file components","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"\u003cscript setup>","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"{{ }} interpolation","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"vue-tsc","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"scoped styles","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"ref","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":".value","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"reactivity","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"Ref\u003cT>","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"union types","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"interface","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"import type","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"reactive","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"destructuring","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"computed","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"literal types","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-for","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":":key","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-bind","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":":class","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-if","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-show","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"@click","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"event modifiers","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"v-model","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"watch","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"localStorage","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":":disabled","lesson":6,"title":"Build the arrivals board","slug":"06-build-arrivals-board","ready":true},{"name":"components","lesson":8,"title":"A BookingCard component","slug":"08-booking-card","ready":true},{"name":"defineProps","lesson":8,"title":"A BookingCard component","slug":"08-booking-card","ready":true},{"name":"props","lesson":8,"title":"A BookingCard component","slug":"08-booking-card","ready":true},{"name":"one-way data flow","lesson":8,"title":"A BookingCard component","slug":"08-booking-card","ready":true},{"name":"defineEmits","lesson":9,"title":"Card actions and a date picker","slug":"09-card-actions-date-picker","ready":true},{"name":"emits","lesson":9,"title":"Card actions and a date picker","slug":"09-card-actions-date-picker","ready":true},{"name":"defineModel","lesson":9,"title":"Card actions and a date picker","slug":"09-card-actions-date-picker","ready":true},{"name":"v-model on components","lesson":9,"title":"Card actions and a date picker","slug":"09-card-actions-date-picker","ready":true},{"name":"slots","lesson":10,"title":"A modal and a table for any content","slug":"10-modal-and-table","ready":true},{"name":"named slots","lesson":10,"title":"A modal and a table for any content","slug":"10-modal-and-table","ready":true},{"name":"scoped slots","lesson":10,"title":"A modal and a table for any content","slug":"10-modal-and-table","ready":true},{"name":"onMounted","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"onUnmounted","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"useTemplateRef","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"provide","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"inject","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"InjectionKey","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"composables","lesson":12,"title":"useFetch and useDebounce","slug":"12-composables","ready":true},{"name":"generics","lesson":12,"title":"useFetch and useDebounce","slug":"12-composables","ready":true},{"name":"MaybeRefOrGetter","lesson":12,"title":"useFetch and useDebounce","slug":"12-composables","ready":true},{"name":"toValue","lesson":12,"title":"useFetch and useDebounce","slug":"12-composables","ready":true},{"name":"lifecycle","lesson":14,"title":"Week 2 checkpoint","slug":"14-checkpoint-2","ready":true},{"name":"fetch","lesson":15,"title":"Bookings from an API","slug":"15-bookings-from-an-api","ready":true},{"name":"mock API","lesson":15,"title":"Bookings from an API","slug":"15-bookings-from-an-api","ready":true},{"name":"AbortController","lesson":15,"title":"Bookings from an API","slug":"15-bookings-from-an-api","ready":true},{"name":"loading states","lesson":15,"title":"Bookings from an API","slug":"15-bookings-from-an-api","ready":true},{"name":"Vue Router","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"routes","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"route params","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"query strings","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"RouterLink","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"nested routes","lesson":17,"title":"A dashboard layout and a protected area","slug":"17-layout-and-protected-area","ready":true},{"name":"lazy routes","lesson":17,"title":"A dashboard layout and a protected area","slug":"17-layout-and-protected-area","ready":true},{"name":"navigation guards","lesson":17,"title":"A dashboard layout and a protected area","slug":"17-layout-and-protected-area","ready":true},{"name":"beforeEach","lesson":17,"title":"A dashboard layout and a protected area","slug":"17-layout-and-protected-area","ready":true},{"name":"Pinia","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"defineStore","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"getters","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"actions","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"storeToRefs","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"401","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"forms","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"validation errors","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"422","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"Partial","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"Pick","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"failure handling","lesson":21,"title":"Week 3 checkpoint","slug":"21-checkpoint-3","ready":true},{"name":"race conditions","lesson":21,"title":"Week 3 checkpoint","slug":"21-checkpoint-3","ready":true},{"name":"onErrorCaptured","lesson":22,"title":"Nothing fails silently","slug":"22-no-silent-failures","ready":true},{"name":"app.config.errorHandler","lesson":22,"title":"Nothing fails silently","slug":"22-no-silent-failures","ready":true},{"name":"error handling","lesson":22,"title":"Nothing fails silently","slug":"22-no-silent-failures","ready":true},{"name":"shallowRef","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"v-memo","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"KeepAlive","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"defineAsyncComponent","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"bundle size","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"Suspense","lesson":24,"title":"Async pages and accessible forms","slug":"24-async-pages-accessible-forms","ready":true},{"name":"async setup","lesson":24,"title":"Async pages and accessible forms","slug":"24-async-pages-accessible-forms","ready":true},{"name":"accessibility","lesson":24,"title":"Async pages and accessible forms","slug":"24-async-pages-accessible-forms","ready":true},{"name":"focus management","lesson":24,"title":"Async pages and accessible forms","slug":"24-async-pages-accessible-forms","ready":true},{"name":"Vitest","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"Vue Test Utils","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"mount","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"testing composables","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"testing Pinia","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"import.meta.env","lesson":26,"title":"Deploy the SPA","slug":"26-deploy-the-spa","ready":true},{"name":"vite build","lesson":26,"title":"Deploy the SPA","slug":"26-deploy-the-spa","ready":true},{"name":"static hosting","lesson":26,"title":"Deploy the SPA","slug":"26-deploy-the-spa","ready":true},{"name":"SPA fallback","lesson":26,"title":"Deploy the SPA","slug":"26-deploy-the-spa","ready":true},{"name":"performance","lesson":27,"title":"Build the occupancy report","slug":"27-build-occupancy-report","ready":true},{"name":"testing","lesson":28,"title":"Week 4 checkpoint","slug":"28-checkpoint-4","ready":true},{"name":"SSR","lesson":29,"title":"Public pages rendered on the server","slug":"29-server-rendered-pages","ready":true},{"name":"createSSRApp","lesson":29,"title":"Public pages rendered on the server","slug":"29-server-rendered-pages","ready":true},{"name":"renderToString","lesson":29,"title":"Public pages rendered on the server","slug":"29-server-rendered-pages","ready":true},{"name":"CSR vs SSR","lesson":29,"title":"Public pages rendered on the server","slug":"29-server-rendered-pages","ready":true},{"name":"Vite SSR","lesson":30,"title":"The Vite SSR build","slug":"30-vite-ssr-build","ready":true},{"name":"entry-server","lesson":30,"title":"The Vite SSR build","slug":"30-vite-ssr-build","ready":true},{"name":"entry-client","lesson":30,"title":"The Vite SSR build","slug":"30-vite-ssr-build","ready":true},{"name":"ssrLoadModule","lesson":30,"title":"The Vite SSR build","slug":"30-vite-ssr-build","ready":true},{"name":"hydration","lesson":31,"title":"Hydration and browser-only code","slug":"31-hydration","ready":true},{"name":"hydration mismatch","lesson":31,"title":"Hydration and browser-only code","slug":"31-hydration","ready":true},{"name":"browser-only code","lesson":31,"title":"Hydration and browser-only code","slug":"31-hydration","ready":true},{"name":"app per request","lesson":32,"title":"Router and store on the server","slug":"32-state-per-request","ready":false},{"name":"state serialization","lesson":32,"title":"Router and store on the server","slug":"32-state-per-request","ready":false},{"name":"router on the server","lesson":32,"title":"Router and store on the server","slug":"32-state-per-request","ready":false},{"name":"Pinia SSR","lesson":32,"title":"Router and store on the server","slug":"32-state-per-request","ready":false},{"name":"head management","lesson":33,"title":"SEO for the public pages","slug":"33-seo","ready":false},{"name":"meta tags","lesson":33,"title":"SEO for the public pages","slug":"33-seo","ready":false},{"name":"SEO","lesson":33,"title":"SEO for the public pages","slug":"33-seo","ready":false},{"name":"Nuxt","lesson":33,"title":"SEO for the public pages","slug":"33-seo","ready":false},{"name":"state per request","lesson":35,"title":"Week 5 checkpoint","slug":"35-checkpoint-5","ready":false},{"name":"Inertia","lesson":36,"title":"The app on Laravel with Inertia","slug":"36-laravel-and-inertia","ready":false},{"name":"createInertiaApp","lesson":36,"title":"The app on Laravel with Inertia","slug":"36-laravel-and-inertia","ready":false},{"name":"Inertia::render","lesson":36,"title":"The app on Laravel with Inertia","slug":"36-laravel-and-inertia","ready":false},{"name":"persistent layouts","lesson":36,"title":"The app on Laravel with Inertia","slug":"36-laravel-and-inertia","ready":false},{"name":"Link","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"router.visit","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"prefetching","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"HandleInertiaRequests","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"Wayfinder","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"useForm","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"Form component","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"partial reloads","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"deferred props","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"polling","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"optimistic updates","lesson":39,"title":"Optimistic updates and permissions","slug":"39-optimistic-updates-and-permissions","ready":false},{"name":"useHttp","lesson":39,"title":"Optimistic updates and permissions","slug":"39-optimistic-updates-and-permissions","ready":false},{"name":"policies","lesson":39,"title":"Optimistic updates and permissions","slug":"39-optimistic-updates-and-permissions","ready":false},{"name":"authorization","lesson":39,"title":"Optimistic updates and permissions","slug":"39-optimistic-updates-and-permissions","ready":false},{"name":"Inertia SSR","lesson":40,"title":"SSR, tests and the final deploy","slug":"40-ssr-tests-and-deploy","ready":false},{"name":"assertInertia","lesson":40,"title":"SSR, tests and the final deploy","slug":"40-ssr-tests-and-deploy","ready":false},{"name":"deployment","lesson":40,"title":"SSR, tests and the final deploy","slug":"40-ssr-tests-and-deploy","ready":false},{"name":"asset versioning","lesson":40,"title":"SSR, tests and the final deploy","slug":"40-ssr-tests-and-deploy","ready":false},{"name":"architecture","lesson":42,"title":"Week 6 checkpoint","slug":"42-checkpoint-6","ready":false}]}</script>
+<script src="../assets/site.js?v=9ff7050848" defer></script>
+</body>
+</html>
