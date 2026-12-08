@@ -1,0 +1,1 @@
+var e=864e5;function t(e){let t=Date.parse(e);if(!/^\d{4}-\d{2}-\d{2}$/.test(e)||Number.isNaN(t))throw Error(`Not a YYYY-MM-DD date: ${e}`);return t}function n(n,r){return new Date(t(n)+r*e).toISOString().slice(0,10)}function r(n,r){return Math.round((t(r)-t(n))/e)}function i(e){return e===1?`1 night`:`${e} nights`}export{r as n,i as r,n as t};

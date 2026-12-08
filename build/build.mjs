@@ -196,7 +196,7 @@ function resultHtml(b) {
   let html = '';
   if (r.types) html += outputBox('$ npx vue-tsc --build', codeHtml(r.types, 'tsc'), 'compiler');
   if (r.lint) html += outputBox('$ npx eslint .', codeHtml(r.lint, 'eslint'), 'compiler');
-  if (r.serve) html += outputBox(b.serveLabel || '$ npm run build && npm run preview', codeHtml(r.serve, 'html'), '');
+  if (r.serve) html += outputBox(b.serveLabel || '$ npm run build && npm run preview', codeHtml(r.serve, 'html'), b.broken === 'server' ? 'compiler' : '');
   if (r.run) html += outputBox(`$ ${b.run}`, codeHtml(r.run, 'text'), '');
   if (r.build) html += outputBox('$ npm run build-only', codeHtml(r.build, 'vite'), '');
   if (r.test) html += outputBox('$ npm run test:unit -- --run --reporter=verbose', codeHtml(r.test, 'vitest'), r.testFailed ? 'compiler' : '');

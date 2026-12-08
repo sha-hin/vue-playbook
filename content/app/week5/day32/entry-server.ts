@@ -29,7 +29,8 @@ export interface RenderedPage {
  */
 export async function render(url: string, apiOrigin: string): Promise<RenderedPage> {
   configureApiOrigin(apiOrigin)
-  const { app, router, pinia } = createApp(createMemoryHistory(), true)
+  // The same base as the browser's history, so links point where they do in the browser.
+  const { app, router, pinia } = createApp(createMemoryHistory(import.meta.env.BASE_URL), true)
   // Only the public pages are rendered here. The others are left to the browser before anything of them
   // runs: the staff area's guard reads a session that only the browser has.
   if (router.resolve(url).meta.serverRendered !== true) {
@@ -37,8 +38,18 @@ export async function render(url: string, apiOrigin: string): Promise<RenderedPa
   }
   await router.push(url)
   await router.isReady()
+  // An error in a component does not stop renderToString: Vue logs it and renders the rest, and the page
+  // would go out half empty with a 200. The first one is kept, and thrown once the render is done, so the
+  // server answers 500.
+  let failure: unknown = null
+  app.config.errorHandler = (error) => {
+    failure ??= error
+  }
   const context: PageContext = {}
   const html = await renderToString(app, context)
+  if (failure !== null) {
+    throw failure
+  }
   // What the stores hold after the render, for the browser to start from. devalue writes it as JSON
   // that cannot end the <script> early: a `<` in the data is written as \u003C.
   const state = stringify(pinia.state.value)

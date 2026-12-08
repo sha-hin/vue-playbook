@@ -173,7 +173,10 @@ export default {
           noFormat: true,
           defer: true,
           code: ENTRY_SERVER,
-          after: ['The state goes in a `<script type="application/json">`: data the browser does not run, only reads.'],
+          after: [
+            'The state goes in a `<script type="application/json">`: data the browser does not run, only reads.',
+            'An error thrown in a component, in its setup or its render, does not make `renderToString` fail: Vue logs it and renders the rest. Without the `errorHandler`, the server would send a page with a hole in it, with a 200. With it, the render throws, and the server answers 500 and logs the error.',
+          ],
         },
         {
           path: 'server.ts',

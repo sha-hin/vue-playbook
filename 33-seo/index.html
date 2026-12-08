@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>SEO for the public pages: Vue for Laravel developers, week 5 day 5 | Vue Playbook</title>
+<meta name="description" content="Day 33 of Vue for Laravel developers: SEO for the public pages. A title and meta tags for every page with @unhead/vue, rendered on the server, the staff area kept out of search engines, and where Nuxt fits.">
+<link rel="canonical" href="https://sha-hin.dev/vue-playbook/33-seo/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Mohamed Shahin">
+<meta name="theme-color" content="#f1f3f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1218" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="Vue Playbook">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SEO for the public pages: Vue for Laravel developers, week 5 day 5 | Vue Playbook">
+<meta property="og:description" content="Day 33 of Vue for Laravel developers: SEO for the public pages. A title and meta tags for every page with @unhead/vue, rendered on the server, the staff area kept out of search engines, and where Nuxt fits.">
+<meta property="og:url" content="https://sha-hin.dev/vue-playbook/33-seo/">
+<meta property="og:image" content="https://sha-hin.dev/vue-playbook/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vue Playbook: Vue for Laravel developers in 6 weeks">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SEO for the public pages: Vue for Laravel developers, week 5 day 5 | Vue Playbook">
+<meta name="twitter:description" content="Day 33 of Vue for Laravel developers: SEO for the public pages. A title and meta tags for every page with @unhead/vue, rendered on the server, the staff area kept out of search engines, and where Nuxt fits.">
+<meta name="twitter:image" content="https://sha-hin.dev/vue-playbook/assets/og.png">
+<link rel="icon" href="../assets/favicon.svg?v=b66b7d823e" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=ffedfe6e66">
+<script defer src="https://static.sha-hin.dev/a.js" data-host-url="https://static.sha-hin.dev" data-website-id="37b7903a-c779-475f-b20f-18fe98cd4d70" data-domains="sha-hin.dev,sha-hin.github.io"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Week 5, Day 5: SEO for the public pages","description":"Day 33 of Vue for Laravel developers: SEO for the public pages. A title and meta tags for every page with @unhead/vue, rendered on the server, the staff area kept out of search engines, and where Nuxt fits.","url":"https://sha-hin.dev/vue-playbook/33-seo/","mainEntityOfPage":"https://sha-hin.dev/vue-playbook/33-seo/","image":"https://sha-hin.dev/vue-playbook/assets/og.png","inLanguage":"en","datePublished":"2026-12-08","dateModified":"2026-12-08","author":{"@type":"Person","name":"Mohamed Shahin","url":"https://sha-hin.dev"},"publisher":{"@type":"Person","name":"Mohamed Shahin","url":"https://sha-hin.dev"},"isPartOf":{"@id":"https://sha-hin.dev/vue-playbook/#website"},"about":["head management","meta tags","SEO","Nuxt","Vue.js","TypeScript"],"proficiencyLevel":"Beginner"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vue Playbook","item":"https://sha-hin.dev/vue-playbook/"},{"@type":"ListItem","position":2,"name":"Week 5, Day 5: SEO for the public pages","item":"https://sha-hin.dev/vue-playbook/33-seo/"}]}]}</script>
+</head>
+<body data-page="33-seo" data-prefix="../">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#8a94a3"/></marker>
+<marker id="arx" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#d1453b"/></marker>
+</defs></svg>
+<div class="wrap">
+<div class="topbar">
+<a class="brand" href="../">Vue Playbook</a>
+<div class="tools">
+<button type="button" class="searchbtn" aria-label="Search lessons and concepts (Ctrl K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search</span><span class="keys" aria-hidden="true"><kbd class="k-mod">Ctrl</kbd><kbd>K</kbd></span></button>
+<button type="button" class="iconbtn theme-toggle" aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div>
+</div>
+<main>
+<article class="chapter"><header class="chead">
+<p class="crumbs"><a href="../">Course</a> › Week 5 · Rendering on the server › Day 5 · lesson 33 of 42 · 15 min reading + 45–60 min practice</p>
+<h1>SEO for the public pages</h1>
+<p class="subtitle">Titles and meta tags per page, and where Nuxt fits.</p>
+<p class="tags"><span class="ptag">head management</span><span class="ptag">meta tags</span><span class="ptag">SEO</span><span class="ptag">Nuxt</span></p>
+</header>
+<details class="toc scene-toc"><summary>On this page</summary><ol><li><a href="#today">Today in the app</a></li><li><a href="#a-head-for-every-page">A head for every page</a></li><li><a href="#titles">Titles</a></li><li><a href="#where-nuxt-fits">Where Nuxt fits</a></li><li><a href="#php">Coming from PHP</a></li><li><a href="#practice">Practice</a></li><li><a href="#remember">Remember</a></li></ol></details>
+<section class="incident task" id="today" aria-label="What we add today">
+<p class="inc-head"><span class="inc-dot" aria-hidden="true"></span>Today in the app</p>
+<p class="inc-msg">Every page has a title of its own, the public pages arrive with their title, description and link-preview tags in the HTML, and the staff pages ask search engines to stay out.</p>
+</section>
+<section class="lead"><p>A search engine and a link preview read a page’s <code>&lt;head&gt;</code>: its title, its description, a few tags for previews. The rooms page has the rooms in its HTML now, but its head still says “Bookings”, the same for every page, set by JavaScript after the page has loaded. Today each page gets its own head, written by the page itself and rendered on the server.</p></section>
+<section id="a-head-for-every-page"><h2>A head for every page</h2><div class="blocks"><div class="block"><h3>1. What a head needs</h3><div class="tablewrap"><table><thead><tr><th scope="col">Tag</th><th scope="col">Read by</th></tr></thead>
+<tbody><tr><th scope="row"><code>&lt;title&gt;</code></th><td>The browser’s tab and history, screen readers, and search results, as the link</td></tr><tr><th scope="row"><code>&lt;meta name=&quot;description&quot;&gt;</code></th><td>Search results, as the text under the link</td></tr><tr><th scope="row"><code>&lt;meta property=&quot;og:title&quot;&gt;</code>, <code>og:description</code>, <code>og:type</code></th><td>Link previews in chat and social apps (the Open Graph tags)</td></tr><tr><th scope="row"><code>&lt;meta name=&quot;robots&quot; content=&quot;noindex&quot;&gt;</code></th><td>Search engines: leave this page out of the results</td></tr></tbody></table></div><p>In the browser, <code>document.title = …</code> is enough, as the router has done so far. On the server there is no <code>document</code>; the tags must be collected while the page renders and written into the HTML. <b>unhead</b> does both: components declare their head, and it writes the tags on the server and keeps them up to date in the browser. Nuxt uses it for the same job.</p></div><div class="block"><div class="codebox">
+<div class="filehead"><span class="path">terminal</span></div>
+<pre class="code"><code><span class="f">npm</span> install @unhead/vue</code></pre>
+</div></div><div class="block"><div class="codebox changed">
+<div class="filehead"><span class="path">package.json</span><span class="badge">changed since Week 5 · Day 4: <span class="plus">+1</span></span></div>
+<pre class="code diff" data-copy="{
+  &quot;name&quot;: &quot;bookings&quot;,
+  &quot;version&quot;: &quot;0.0.0&quot;,
+  &quot;private&quot;: true,
+  &quot;type&quot;: &quot;module&quot;,
+  &quot;scripts&quot;: {
+    &quot;dev&quot;: &quot;node server.ts&quot;,
+    &quot;build&quot;: &quot;run-p type-check \&quot;build-only -- {@}\&quot; --&quot;,
+    &quot;preview&quot;: &quot;cross-env NODE_ENV=production node server.ts&quot;,
+    &quot;test:unit&quot;: &quot;vitest&quot;,
+    &quot;build-only&quot;: &quot;run-s \&quot;build:client -- {@}\&quot; \&quot;build:server -- {@}\&quot; --&quot;,
+    &quot;build:client&quot;: &quot;vite build --outDir dist/client&quot;,
+    &quot;build:server&quot;: &quot;vite build --ssr src/entry-server.ts --outDir dist/server&quot;,
+    &quot;type-check&quot;: &quot;vue-tsc --build&quot;,
+    &quot;lint&quot;: &quot;run-s \&quot;lint:*\&quot;&quot;,
+    &quot;lint:oxlint&quot;: &quot;oxlint . --fix&quot;,
+    &quot;lint:eslint&quot;: &quot;eslint . --fix --cache&quot;,
+    &quot;format&quot;: &quot;prettier --write --experimental-cli src/&quot;
+  },
+  &quot;dependencies&quot;: {
+    &quot;@unhead/vue&quot;: &quot;^3.5.5&quot;,
+    &quot;compression&quot;: &quot;^1.8.1&quot;,
+    &quot;devalue&quot;: &quot;^6.0.4&quot;,
+    &quot;express&quot;: &quot;^5.2.1&quot;,
+    &quot;pinia&quot;: &quot;^4.1.0&quot;,
+    &quot;sirv&quot;: &quot;^3.0.2&quot;,
+    &quot;vue&quot;: &quot;^3.5.42&quot;,
+    &quot;vue-router&quot;: &quot;^5.6.1&quot;
+  },
+  &quot;devDependencies&quot;: {
+    &quot;@tsconfig/node24&quot;: &quot;^24.0.5&quot;,
+    &quot;@types/compression&quot;: &quot;^1.8.1&quot;,
+    &quot;@types/express&quot;: &quot;^5.0.6&quot;,
+    &quot;@types/jsdom&quot;: &quot;^30.0.0&quot;,
+    &quot;@types/node&quot;: &quot;^24.13.4&quot;,
+    &quot;@vitejs/plugin-vue&quot;: &quot;^6.0.8&quot;,
+    &quot;@vitest/eslint-plugin&quot;: &quot;^1.6.27&quot;,
+    &quot;@vue/eslint-config-typescript&quot;: &quot;^14.9.0&quot;,
+    &quot;@vue/test-utils&quot;: &quot;^2.5.0&quot;,
+    &quot;@vue/tsconfig&quot;: &quot;^0.9.1&quot;,
+    &quot;cross-env&quot;: &quot;^10.1.0&quot;,
+    &quot;eslint&quot;: &quot;^10.10.0&quot;,
+    &quot;eslint-config-prettier&quot;: &quot;^10.1.8&quot;,
+    &quot;eslint-plugin-oxlint&quot;: &quot;~1.82.0&quot;,
+    &quot;eslint-plugin-vue&quot;: &quot;~10.11.0&quot;,
+    &quot;jiti&quot;: &quot;^2.7.0&quot;,
+    &quot;jsdom&quot;: &quot;^30.0.1&quot;,
+    &quot;msw&quot;: &quot;^3.0.10&quot;,
+    &quot;npm-run-all2&quot;: &quot;^9.0.3&quot;,
+    &quot;oxlint&quot;: &quot;~1.82.0&quot;,
+    &quot;prettier&quot;: &quot;3.9.6&quot;,
+    &quot;typescript&quot;: &quot;~6.0.0&quot;,
+    &quot;vite&quot;: &quot;^8.2.2&quot;,
+    &quot;vite-plugin-vue-devtools&quot;: &quot;^8.2.1&quot;,
+    &quot;vitest&quot;: &quot;^4.1.11&quot;,
+    &quot;vue-eslint-parser&quot;: &quot;^10.4.1&quot;,
+    &quot;vue-tsc&quot;: &quot;^3.3.11&quot;
+  },
+  &quot;engines&quot;: {
+    &quot;node&quot;: &quot;^22.18.0 || &gt;=24.12.0&quot;
+  },
+  &quot;msw&quot;: {
+    &quot;workerDirectory&quot;: [
+      &quot;public&quot;
+    ]
+  }
+}"><code><details class="fold"><summary>17 unchanged lines</summary><span class="ln">{</span><span class="ln">  <span class="t">&quot;name&quot;</span>: <span class="s">&quot;bookings&quot;</span>,</span><span class="ln">  <span class="t">&quot;version&quot;</span>: <span class="s">&quot;0.0.0&quot;</span>,</span><span class="ln">  <span class="t">&quot;private&quot;</span>: <span class="k">true</span>,</span><span class="ln">  <span class="t">&quot;type&quot;</span>: <span class="s">&quot;module&quot;</span>,</span><span class="ln">  <span class="t">&quot;scripts&quot;</span>: {</span><span class="ln">    <span class="t">&quot;dev&quot;</span>: <span class="s">&quot;node server.ts&quot;</span>,</span><span class="ln">    <span class="t">&quot;build&quot;</span>: <span class="s">&quot;run-p type-check \&quot;build-only -- {@}\&quot; --&quot;</span>,</span><span class="ln">    <span class="t">&quot;preview&quot;</span>: <span class="s">&quot;cross-env NODE_ENV=production node server.ts&quot;</span>,</span><span class="ln">    <span class="t">&quot;test:unit&quot;</span>: <span class="s">&quot;vitest&quot;</span>,</span><span class="ln">    <span class="t">&quot;build-only&quot;</span>: <span class="s">&quot;run-s \&quot;build:client -- {@}\&quot; \&quot;build:server -- {@}\&quot; --&quot;</span>,</span><span class="ln">    <span class="t">&quot;build:client&quot;</span>: <span class="s">&quot;vite build --outDir dist/client&quot;</span>,</span><span class="ln">    <span class="t">&quot;build:server&quot;</span>: <span class="s">&quot;vite build --ssr src/entry-server.ts --outDir dist/server&quot;</span>,</span><span class="ln">    <span class="t">&quot;type-check&quot;</span>: <span class="s">&quot;vue-tsc --build&quot;</span>,</span><span class="ln">    <span class="t">&quot;lint&quot;</span>: <span class="s">&quot;run-s \&quot;lint:*\&quot;&quot;</span>,</span><span class="ln">    <span class="t">&quot;lint:oxlint&quot;</span>: <span class="s">&quot;oxlint . --fix&quot;</span>,</span><span class="ln">    <span class="t">&quot;lint:eslint&quot;</span>: <span class="s">&quot;eslint . --fix --cache&quot;</span>,</span></details><span class="ln">    <span class="t">&quot;format&quot;</span>: <span class="s">&quot;prettier --write --experimental-cli src/&quot;</span></span><span class="ln">  },</span><span class="ln">  <span class="t">&quot;dependencies&quot;</span>: {</span><span class="ln add">    <span class="t">&quot;@unhead/vue&quot;</span>: <span class="s">&quot;^3.5.5&quot;</span>,</span><span class="ln">    <span class="t">&quot;compression&quot;</span>: <span class="s">&quot;^1.8.1&quot;</span>,</span><span class="ln">    <span class="t">&quot;devalue&quot;</span>: <span class="s">&quot;^6.0.4&quot;</span>,</span><span class="ln">    <span class="t">&quot;express&quot;</span>: <span class="s">&quot;^5.2.1&quot;</span>,</span><details class="fold"><summary>43 unchanged lines</summary><span class="ln">    <span class="t">&quot;pinia&quot;</span>: <span class="s">&quot;^4.1.0&quot;</span>,</span><span class="ln">    <span class="t">&quot;sirv&quot;</span>: <span class="s">&quot;^3.0.2&quot;</span>,</span><span class="ln">    <span class="t">&quot;vue&quot;</span>: <span class="s">&quot;^3.5.42&quot;</span>,</span><span class="ln">    <span class="t">&quot;vue-router&quot;</span>: <span class="s">&quot;^5.6.1&quot;</span></span><span class="ln">  },</span><span class="ln">  <span class="t">&quot;devDependencies&quot;</span>: {</span><span class="ln">    <span class="t">&quot;@tsconfig/node24&quot;</span>: <span class="s">&quot;^24.0.5&quot;</span>,</span><span class="ln">    <span class="t">&quot;@types/compression&quot;</span>: <span class="s">&quot;^1.8.1&quot;</span>,</span><span class="ln">    <span class="t">&quot;@types/express&quot;</span>: <span class="s">&quot;^5.0.6&quot;</span>,</span><span class="ln">    <span class="t">&quot;@types/jsdom&quot;</span>: <span class="s">&quot;^30.0.0&quot;</span>,</span><span class="ln">    <span class="t">&quot;@types/node&quot;</span>: <span class="s">&quot;^24.13.4&quot;</span>,</span><span class="ln">    <span class="t">&quot;@vitejs/plugin-vue&quot;</span>: <span class="s">&quot;^6.0.8&quot;</span>,</span><span class="ln">    <span class="t">&quot;@vitest/eslint-plugin&quot;</span>: <span class="s">&quot;^1.6.27&quot;</span>,</span><span class="ln">    <span class="t">&quot;@vue/eslint-config-typescript&quot;</span>: <span class="s">&quot;^14.9.0&quot;</span>,</span><span class="ln">    <span class="t">&quot;@vue/test-utils&quot;</span>: <span class="s">&quot;^2.5.0&quot;</span>,</span><span class="ln">    <span class="t">&quot;@vue/tsconfig&quot;</span>: <span class="s">&quot;^0.9.1&quot;</span>,</span><span class="ln">    <span class="t">&quot;cross-env&quot;</span>: <span class="s">&quot;^10.1.0&quot;</span>,</span><span class="ln">    <span class="t">&quot;eslint&quot;</span>: <span class="s">&quot;^10.10.0&quot;</span>,</span><span class="ln">    <span class="t">&quot;eslint-config-prettier&quot;</span>: <span class="s">&quot;^10.1.8&quot;</span>,</span><span class="ln">    <span class="t">&quot;eslint-plugin-oxlint&quot;</span>: <span class="s">&quot;~1.82.0&quot;</span>,</span><span class="ln">    <span class="t">&quot;eslint-plugin-vue&quot;</span>: <span class="s">&quot;~10.11.0&quot;</span>,</span><span class="ln">    <span class="t">&quot;jiti&quot;</span>: <span class="s">&quot;^2.7.0&quot;</span>,</span><span class="ln">    <span class="t">&quot;jsdom&quot;</span>: <span class="s">&quot;^30.0.1&quot;</span>,</span><span class="ln">    <span class="t">&quot;msw&quot;</span>: <span class="s">&quot;^3.0.10&quot;</span>,</span><span class="ln">    <span class="t">&quot;npm-run-all2&quot;</span>: <span class="s">&quot;^9.0.3&quot;</span>,</span><span class="ln">    <span class="t">&quot;oxlint&quot;</span>: <span class="s">&quot;~1.82.0&quot;</span>,</span><span class="ln">    <span class="t">&quot;prettier&quot;</span>: <span class="s">&quot;3.9.6&quot;</span>,</span><span class="ln">    <span class="t">&quot;typescript&quot;</span>: <span class="s">&quot;~6.0.0&quot;</span>,</span><span class="ln">    <span class="t">&quot;vite&quot;</span>: <span class="s">&quot;^8.2.2&quot;</span>,</span><span class="ln">    <span class="t">&quot;vite-plugin-vue-devtools&quot;</span>: <span class="s">&quot;^8.2.1&quot;</span>,</span><span class="ln">    <span class="t">&quot;vitest&quot;</span>: <span class="s">&quot;^4.1.11&quot;</span>,</span><span class="ln">    <span class="t">&quot;vue-eslint-parser&quot;</span>: <span class="s">&quot;^10.4.1&quot;</span>,</span><span class="ln">    <span class="t">&quot;vue-tsc&quot;</span>: <span class="s">&quot;^3.3.11&quot;</span></span><span class="ln">  },</span><span class="ln">  <span class="t">&quot;engines&quot;</span>: {</span><span class="ln">    <span class="t">&quot;node&quot;</span>: <span class="s">&quot;^22.18.0 || &gt;=24.12.0&quot;</span></span><span class="ln">  },</span><span class="ln">  <span class="t">&quot;msw&quot;</span>: {</span><span class="ln">    <span class="t">&quot;workerDirectory&quot;</span>: [</span><span class="ln">      <span class="s">&quot;public&quot;</span></span><span class="ln">    ]</span><span class="ln">  }</span><span class="ln">}</span></details></code></pre>
+</div></div><div class="block"><h3>2. A head on each side</h3><p>Like the stores, the head is made for each request on the server. <code>createHead</code> from <code>@unhead/vue/server</code> collects the tags; after the render, <code>renderSSRHead</code> writes them as HTML, which goes into the page’s head with the state:</p><div class="codebox changed">
+<div class="filehead"><span class="path">src/entry-server.ts</span><span class="badge">changed since Week 5 · Day 4: <span class="plus">+14</span> <span class="minus">−3</span></span></div>
+<pre class="code diff" data-copy="import { createHead, renderSSRHead } from '@unhead/vue/server'
+import { stringify } from 'devalue'
+import { renderToString } from 'vue/server-renderer'
+import { createMemoryHistory } from 'vue-router'
+import { configureApiOrigin } from './api'
+import { createApp } from './app'
+
+// The mock API answers the server's own requests too, when it answers the browser's.
+if (import.meta.env.VITE_MOCK_API === 'true') {
+  await import('./mocks/node')
+}
+
+/** What a page tells the server while it renders, through useSSRContext(). */
+export interface PageContext {
+  /** The HTTP status for the page, when it is not 200. */
+  status?: number
+}
+
+export interface RenderedPage {
+  /** The app's HTML for the page, or null for a page the browser draws itself, such as the staff area. */
+  html: string | null
+  /** Tags for the page's &lt;head&gt;: its title and meta tags, and the state of its stores. */
+  head: string
+  status: number
+}
+
+/**
+ * Renders the page at `url`, a path such as /rooms, with an app of its own. `apiOrigin` is where this
+ * server reaches the API, such as http://localhost:5173.
+ */
+export async function render(url: string, apiOrigin: string): Promise&lt;RenderedPage&gt; {
+  configureApiOrigin(apiOrigin)
+  // The same base as the browser's history, so links point where they do in the browser.
+  const { app, router, pinia } = createApp(createMemoryHistory(import.meta.env.BASE_URL), true)
+  // The page's title and meta tags, collected while it renders. index.html has the charset and the
+  // viewport already: no defaults.
+  const head = createHead({ disableDefaults: true })
+  app.use(head)
+  // Only the public pages are rendered here. The others are left to the browser before anything of them
+  // runs: the staff area's guard reads a session that only the browser has.
+  if (router.resolve(url).meta.serverRendered !== true) {
+    // Its title until the browser sets the page's own, and no search engine in the staff area.
+    return {
+      html: null,
+      head: '&lt;title&gt;Bookings&lt;/title&gt;\n&lt;meta name=&quot;robots&quot; content=&quot;noindex&quot;&gt;',
+      status: 200,
+    }
+  }
+  await router.push(url)
+  await router.isReady()
+  // An error in a component does not stop renderToString: Vue logs it and renders the rest, and the page
+  // would go out half empty with a 200. The first one is kept, and thrown once the render is done, so the
+  // server answers 500.
+  let failure: unknown = null
+  app.config.errorHandler = (error) =&gt; {
+    failure ??= error
+  }
+  const context: PageContext = {}
+  const html = await renderToString(app, context)
+  if (failure !== null) {
+    throw failure
+  }
+  // What the stores hold after the render, for the browser to start from. devalue writes it as JSON
+  // that cannot end the &lt;script&gt; early: a `&lt;` in the data is written as \u003C.
+  const state = stringify(pinia.state.value)
+  const { headTags } = renderSSRHead(head)
+  return {
+    html,
+    head: `${headTags}\n&lt;script id=&quot;app-state&quot; type=&quot;application/json&quot;&gt;${state}&lt;/script&gt;`,
+    status: context.status ?? 200,
+  }
+}"><code><span class="ln add"><span class="k">import</span> { createHead, renderSSRHead } <span class="k">from</span> <span class="s">'@unhead/vue/server'</span></span><span class="ln"><span class="k">import</span> { stringify } <span class="k">from</span> <span class="s">'devalue'</span></span><span class="ln"><span class="k">import</span> { renderToString } <span class="k">from</span> <span class="s">'vue/server-renderer'</span></span><span class="ln"><span class="k">import</span> { createMemoryHistory } <span class="k">from</span> <span class="s">'vue-router'</span></span><details class="fold"><summary>14 unchanged lines</summary><span class="ln"><span class="k">import</span> { configureApiOrigin } <span class="k">from</span> <span class="s">'./api'</span></span><span class="ln"><span class="k">import</span> { createApp } <span class="k">from</span> <span class="s">'./app'</span></span><span class="ln"> </span><span class="ln"><span class="c">// The mock API answers the server's own requests too, when it answers the browser's.</span></span><span class="ln"><span class="k">if</span> (<span class="k">import</span>.meta.env.<span class="t">VITE_MOCK_API</span> === <span class="s">'true'</span>) {</span><span class="ln">  <span class="k">await</span> <span class="k">import</span>(<span class="s">'./mocks/node'</span>)</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="c">/** What a page tells the server while it renders, through useSSRContext(). */</span></span><span class="ln"><span class="k">export</span> <span class="k">interface</span> <span class="t">PageContext</span> {</span><span class="ln">  <span class="c">/** The HTTP status for the page, when it is not 200. */</span></span><span class="ln">  status?: <span class="k">number</span></span><span class="ln">}</span><span class="ln"> </span></details><span class="ln"><span class="k">export</span> <span class="k">interface</span> <span class="t">RenderedPage</span> {</span><span class="ln">  <span class="c">/** The app's HTML for the page, or null for a page the browser draws itself, such as the staff area. */</span></span><span class="ln">  html: <span class="k">string</span> | <span class="k">null</span></span><span class="ln del">  <span class="c">/** Tags for the page's &lt;head&gt;: here, the state of its stores. */</span></span><span class="ln add">  <span class="c">/** Tags for the page's &lt;head&gt;: its title and meta tags, and the state of its stores. */</span></span><span class="ln">  head: <span class="k">string</span></span><span class="ln">  status: <span class="k">number</span></span><span class="ln">}</span><details class="fold"><summary>6 unchanged lines</summary><span class="ln"> </span><span class="ln"><span class="c">/**</span></span><span class="ln"><span class="c"> * Renders the page at `url`, a path such as /rooms, with an app of its own. `apiOrigin` is where this</span></span><span class="ln"><span class="c"> * server reaches the API, such as http://localhost:5173.</span></span><span class="ln"><span class="c"> */</span></span><span class="ln"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="f">render</span>(url: <span class="k">string</span>, apiOrigin: <span class="k">string</span>): <span class="t">Promise</span>&lt;<span class="t">RenderedPage</span>&gt; {</span></details><span class="ln">  <span class="f">configureApiOrigin</span>(apiOrigin)</span><span class="ln">  <span class="c">// The same base as the browser's history, so links point where they do in the browser.</span></span><span class="ln">  <span class="k">const</span> { app, router, pinia } = <span class="f">createApp</span>(<span class="f">createMemoryHistory</span>(<span class="k">import</span>.meta.env.<span class="t">BASE_URL</span>), <span class="k">true</span>)</span><span class="ln add">  <span class="c">// The page's title and meta tags, collected while it renders. index.html has the charset and the</span></span><span class="ln add">  <span class="c">// viewport already: no defaults.</span></span><span class="ln add">  <span class="k">const</span> head = <span class="f">createHead</span>({ disableDefaults: <span class="k">true</span> })</span><span class="ln add">  app.<span class="f">use</span>(head)</span><span class="ln">  <span class="c">// Only the public pages are rendered here. The others are left to the browser before anything of them</span></span><span class="ln">  <span class="c">// runs: the staff area's guard reads a session that only the browser has.</span></span><span class="ln">  <span class="k">if</span> (router.<span class="f">resolve</span>(url).meta.serverRendered !== <span class="k">true</span>) {</span><span class="ln del">    <span class="k">return</span> { html: <span class="k">null</span>, head: <span class="s">''</span>, status: <span class="n">200</span> }</span><span class="ln add">    <span class="c">// Its title until the browser sets the page's own, and no search engine in the staff area.</span></span><span class="ln add">    <span class="k">return</span> {</span><span class="ln add">      html: <span class="k">null</span>,</span><span class="ln add">      head: <span class="s">'&lt;title&gt;Bookings&lt;/title&gt;\n&lt;meta name=&quot;robots&quot; content=&quot;noindex&quot;&gt;'</span>,</span><span class="ln add">      status: <span class="n">200</span>,</span><span class="ln add">    }</span><span class="ln">  }</span><span class="ln">  <span class="k">await</span> router.<span class="f">push</span>(url)</span><span class="ln">  <span class="k">await</span> router.<span class="f">isReady</span>()</span><details class="fold"><summary>12 unchanged lines</summary><span class="ln">  <span class="c">// An error in a component does not stop renderToString: Vue logs it and renders the rest, and the page</span></span><span class="ln">  <span class="c">// would go out half empty with a 200. The first one is kept, and thrown once the render is done, so the</span></span><span class="ln">  <span class="c">// server answers 500.</span></span><span class="ln">  <span class="k">let</span> failure: <span class="k">unknown</span> = <span class="k">null</span></span><span class="ln">  app.config.errorHandler = (error) =&gt; {</span><span class="ln">    failure ??= error</span><span class="ln">  }</span><span class="ln">  <span class="k">const</span> context: <span class="t">PageContext</span> = {}</span><span class="ln">  <span class="k">const</span> html = <span class="k">await</span> <span class="f">renderToString</span>(app, context)</span><span class="ln">  <span class="k">if</span> (failure !== <span class="k">null</span>) {</span><span class="ln">    <span class="k">throw</span> failure</span><span class="ln">  }</span></details><span class="ln">  <span class="c">// What the stores hold after the render, for the browser to start from. devalue writes it as JSON</span></span><span class="ln">  <span class="c">// that cannot end the &lt;script&gt; early: a `&lt;` in the data is written as \u003C.</span></span><span class="ln">  <span class="k">const</span> state = <span class="f">stringify</span>(pinia.state.value)</span><span class="ln add">  <span class="k">const</span> { headTags } = <span class="f">renderSSRHead</span>(head)</span><span class="ln">  <span class="k">return</span> {</span><span class="ln">    html,</span><span class="ln del">    head: <span class="s">`&lt;script id=&quot;app-state&quot; type=&quot;application/json&quot;&gt;${state}&lt;/script&gt;`</span>,</span><span class="ln add">    head: <span class="s">`${headTags}\n&lt;script id=&quot;app-state&quot; type=&quot;application/json&quot;&gt;${state}&lt;/script&gt;`</span>,</span><span class="ln">    status: context.status ?? <span class="n">200</span>,</span><span class="ln">  }</span><span class="ln">}</span></code></pre>
+</div><p>A page the browser draws gets a plain title and the robots tag from the server, so even the empty staff shell is named and kept out of search results.</p></div><div class="block"><p>In the browser, <code>createHead</code> from <code>@unhead/vue/client</code> takes over the tags the server wrote and changes them as the pages change:</p><div class="codebox changed">
+<div class="filehead"><span class="path">src/entry-client.ts</span><span class="badge">changed since Week 5 · Day 4: <span class="plus">+3</span></span></div>
+<pre class="code diff" data-copy="import './assets/main.css'
+
+import { createHead } from '@unhead/vue/client'
+import { parse } from 'devalue'
+import { createWebHistory } from 'vue-router'
+import { configureApi } from './api'
+import { createApp } from './app'
+import { reportError } from './errors'
+import { useProblemsStore } from './stores/problems'
+import { useSessionStore } from './stores/session'
+
+// The mock API answers /api requests in the browser when VITE_MOCK_API is &quot;true&quot; (see .env). It starts
+// before the app, so that the very first request already reaches it.
+async function startMockApi(): Promise&lt;void&gt; {
+  if (import.meta.env.VITE_MOCK_API !== 'true') {
+    return
+  }
+  const { worker } = await import('./mocks/browser')
+  await worker.start({
+    serviceWorker: { url: `${import.meta.env.BASE_URL}mockServiceWorker.js` },
+    onUnhandledFrame: 'bypass',
+  })
+}
+
+try {
+  await startMockApi()
+} catch (error) {
+  console.error('The mock API did not start; requests go to the network:', error)
+}
+
+const container = document.querySelector('#app')
+if (container === null) {
+  throw new Error('index.html has no element with the id app.')
+}
+// A page the server rendered has its HTML in #app already: the app hydrates it. Any other page, such as
+// the staff area, is drawn here, as before.
+const { app, router, pinia } = createApp(
+  createWebHistory(import.meta.env.BASE_URL),
+  container.hasChildNodes(),
+)
+// The page's title and meta tags, kept up to date as the pages change.
+app.use(createHead())
+
+// The stores start from what they held on the server, so the first render matches the HTML.
+const state = document.querySelector('#app-state')?.textContent
+if (state !== undefined &amp;&amp; state !== null) {
+  pinia.state.value = parse(state) as typeof pinia.state.value
+}
+
+// An error nobody handled is reported, and staff are told: a page that broke halfway must not look fine.
+const problems = useProblemsStore(pinia)
+
+function unhandled(error: unknown, where: string): void {
+  reportError(error, where)
+  problems.show('Something went wrong. It has been reported; if the page stops working, reload it.')
+}
+
+app.config.errorHandler = (error, _instance, info) =&gt; {
+  unhandled(error, `Vue: ${info}`)
+}
+
+// Errors outside any component: a promise nobody waited for, or a script that failed.
+window.addEventListener('unhandledrejection', (event) =&gt; {
+  unhandled(event.reason, 'unhandled promise')
+})
+window.addEventListener('error', (event) =&gt; {
+  unhandled(event.error ?? event.message, 'script')
+})
+
+// Every request carries the signed-in staff member's token. When the API refuses it, the session is
+// over: it is forgotten, and the sign-in page brings staff back to the page they were on.
+const session = useSessionStore(pinia)
+configureApi({
+  token: () =&gt; session.token,
+  onUnauthorized: () =&gt; {
+    session.forgetSession()
+    const current = router.currentRoute.value
+    if (current.name !== 'login') {
+      void router.push({ name: 'login', query: { redirect: current.fullPath } })
+    }
+  },
+})
+
+// After a new deploy, a tab opened before it asks for page files that are gone, and Vite reports
+// vite:preloadError. Reloading gets the new version. At most once a minute: a file missing for any
+// other reason must not reload the page forever, and then the error goes on to the handlers above.
+const RELOADED_AT = 'bookings.reloaded-at'
+
+function reloadForNewVersion(): boolean {
+  try {
+    if (Date.now() - Number(sessionStorage.getItem(RELOADED_AT)) &lt; 60_000) {
+      return false
+    }
+    sessionStorage.setItem(RELOADED_AT, String(Date.now()))
+  } catch (error) {
+    console.error('Cannot remember a reload, so the page is not reloaded:', error)
+    return false
+  }
+  window.location.reload()
+  return true
+}
+
+window.addEventListener('vite:preloadError', (event) =&gt; {
+  if (reloadForNewVersion()) {
+    event.preventDefault()
+  }
+})
+
+// The first page is matched, and its code loaded, before the app is mounted: hydration needs the page
+// the server rendered.
+await router.isReady()
+app.mount(container)"><code><span class="ln"><span class="k">import</span> <span class="s">'./assets/main.css'</span></span><span class="ln"> </span><span class="ln add"><span class="k">import</span> { createHead } <span class="k">from</span> <span class="s">'@unhead/vue/client'</span></span><span class="ln"><span class="k">import</span> { parse } <span class="k">from</span> <span class="s">'devalue'</span></span><span class="ln"><span class="k">import</span> { createWebHistory } <span class="k">from</span> <span class="s">'vue-router'</span></span><span class="ln"><span class="k">import</span> { configureApi } <span class="k">from</span> <span class="s">'./api'</span></span><details class="fold"><summary>31 unchanged lines</summary><span class="ln"><span class="k">import</span> { createApp } <span class="k">from</span> <span class="s">'./app'</span></span><span class="ln"><span class="k">import</span> { reportError } <span class="k">from</span> <span class="s">'./errors'</span></span><span class="ln"><span class="k">import</span> { useProblemsStore } <span class="k">from</span> <span class="s">'./stores/problems'</span></span><span class="ln"><span class="k">import</span> { useSessionStore } <span class="k">from</span> <span class="s">'./stores/session'</span></span><span class="ln"> </span><span class="ln"><span class="c">// The mock API answers /api requests in the browser when VITE_MOCK_API is &quot;true&quot; (see .env). It starts</span></span><span class="ln"><span class="c">// before the app, so that the very first request already reaches it.</span></span><span class="ln"><span class="k">async</span> <span class="k">function</span> <span class="f">startMockApi</span>(): <span class="t">Promise</span>&lt;<span class="k">void</span>&gt; {</span><span class="ln">  <span class="k">if</span> (<span class="k">import</span>.meta.env.<span class="t">VITE_MOCK_API</span> !== <span class="s">'true'</span>) {</span><span class="ln">    <span class="k">return</span></span><span class="ln">  }</span><span class="ln">  <span class="k">const</span> { worker } = <span class="k">await</span> <span class="k">import</span>(<span class="s">'./mocks/browser'</span>)</span><span class="ln">  <span class="k">await</span> worker.<span class="f">start</span>({</span><span class="ln">    serviceWorker: { url: <span class="s">`${import.meta.env.BASE_URL}mockServiceWorker.js`</span> },</span><span class="ln">    onUnhandledFrame: <span class="s">'bypass'</span>,</span><span class="ln">  })</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="k">try</span> {</span><span class="ln">  <span class="k">await</span> <span class="f">startMockApi</span>()</span><span class="ln">} <span class="k">catch</span> (error) {</span><span class="ln">  console.<span class="f">error</span>(<span class="s">'The mock API did not start; requests go to the network:'</span>, error)</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="k">const</span> container = document.<span class="f">querySelector</span>(<span class="s">'#app'</span>)</span><span class="ln"><span class="k">if</span> (container === <span class="k">null</span>) {</span><span class="ln">  <span class="k">throw</span> <span class="k">new</span> <span class="t">Error</span>(<span class="s">'index.html has no element with the id app.'</span>)</span><span class="ln">}</span><span class="ln"><span class="c">// A page the server rendered has its HTML in #app already: the app hydrates it. Any other page, such as</span></span><span class="ln"><span class="c">// the staff area, is drawn here, as before.</span></span><span class="ln"><span class="k">const</span> { app, router, pinia } = <span class="f">createApp</span>(</span></details><span class="ln">  <span class="f">createWebHistory</span>(<span class="k">import</span>.meta.env.<span class="t">BASE_URL</span>),</span><span class="ln">  container.<span class="f">hasChildNodes</span>(),</span><span class="ln">)</span><span class="ln add"><span class="c">// The page's title and meta tags, kept up to date as the pages change.</span></span><span class="ln add">app.<span class="f">use</span>(<span class="f">createHead</span>())</span><span class="ln"> </span><span class="ln"><span class="c">// The stores start from what they held on the server, so the first render matches the HTML.</span></span><span class="ln"><span class="k">const</span> state = document.<span class="f">querySelector</span>(<span class="s">'#app-state'</span>)?.textContent</span><details class="fold"><summary>67 unchanged lines</summary><span class="ln"><span class="k">if</span> (state !== <span class="k">undefined</span> &amp;&amp; state !== <span class="k">null</span>) {</span><span class="ln">  pinia.state.value = <span class="f">parse</span>(state) <span class="k">as</span> <span class="k">typeof</span> pinia.state.value</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="c">// An error nobody handled is reported, and staff are told: a page that broke halfway must not look fine.</span></span><span class="ln"><span class="k">const</span> problems = <span class="f">useProblemsStore</span>(pinia)</span><span class="ln"> </span><span class="ln"><span class="k">function</span> <span class="f">unhandled</span>(error: <span class="k">unknown</span>, where: <span class="k">string</span>): <span class="k">void</span> {</span><span class="ln">  <span class="f">reportError</span>(error, where)</span><span class="ln">  problems.<span class="f">show</span>(<span class="s">'Something went wrong. It has been reported; if the page stops working, reload it.'</span>)</span><span class="ln">}</span><span class="ln"> </span><span class="ln">app.config.errorHandler = (error, _instance, info) =&gt; {</span><span class="ln">  <span class="f">unhandled</span>(error, <span class="s">`Vue: ${info}`</span>)</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="c">// Errors outside any component: a promise nobody waited for, or a script that failed.</span></span><span class="ln">window.<span class="f">addEventListener</span>(<span class="s">'unhandledrejection'</span>, (event) =&gt; {</span><span class="ln">  <span class="f">unhandled</span>(event.reason, <span class="s">'unhandled promise'</span>)</span><span class="ln">})</span><span class="ln">window.<span class="f">addEventListener</span>(<span class="s">'error'</span>, (event) =&gt; {</span><span class="ln">  <span class="f">unhandled</span>(event.error ?? event.message, <span class="s">'script'</span>)</span><span class="ln">})</span><span class="ln"> </span><span class="ln"><span class="c">// Every request carries the signed-in staff member's token. When the API refuses it, the session is</span></span><span class="ln"><span class="c">// over: it is forgotten, and the sign-in page brings staff back to the page they were on.</span></span><span class="ln"><span class="k">const</span> session = <span class="f">useSessionStore</span>(pinia)</span><span class="ln"><span class="f">configureApi</span>({</span><span class="ln">  token: () =&gt; session.token,</span><span class="ln">  onUnauthorized: () =&gt; {</span><span class="ln">    session.<span class="f">forgetSession</span>()</span><span class="ln">    <span class="k">const</span> current = router.currentRoute.value</span><span class="ln">    <span class="k">if</span> (current.name !== <span class="s">'login'</span>) {</span><span class="ln">      <span class="k">void</span> router.<span class="f">push</span>({ name: <span class="s">'login'</span>, query: { redirect: current.fullPath } })</span><span class="ln">    }</span><span class="ln">  },</span><span class="ln">})</span><span class="ln"> </span><span class="ln"><span class="c">// After a new deploy, a tab opened before it asks for page files that are gone, and Vite reports</span></span><span class="ln"><span class="c">// vite:preloadError. Reloading gets the new version. At most once a minute: a file missing for any</span></span><span class="ln"><span class="c">// other reason must not reload the page forever, and then the error goes on to the handlers above.</span></span><span class="ln"><span class="k">const</span> <span class="t">RELOADED_AT</span> = <span class="s">'bookings.reloaded-at'</span></span><span class="ln"> </span><span class="ln"><span class="k">function</span> <span class="f">reloadForNewVersion</span>(): <span class="k">boolean</span> {</span><span class="ln">  <span class="k">try</span> {</span><span class="ln">    <span class="k">if</span> (<span class="t">Date</span>.<span class="f">now</span>() - <span class="t">Number</span>(sessionStorage.<span class="f">getItem</span>(<span class="t">RELOADED_AT</span>)) &lt; <span class="n">60_000</span>) {</span><span class="ln">      <span class="k">return</span> <span class="k">false</span></span><span class="ln">    }</span><span class="ln">    sessionStorage.<span class="f">setItem</span>(<span class="t">RELOADED_AT</span>, <span class="t">String</span>(<span class="t">Date</span>.<span class="f">now</span>()))</span><span class="ln">  } <span class="k">catch</span> (error) {</span><span class="ln">    console.<span class="f">error</span>(<span class="s">'Cannot remember a reload, so the page is not reloaded:'</span>, error)</span><span class="ln">    <span class="k">return</span> <span class="k">false</span></span><span class="ln">  }</span><span class="ln">  window.location.<span class="f">reload</span>()</span><span class="ln">  <span class="k">return</span> <span class="k">true</span></span><span class="ln">}</span><span class="ln"> </span><span class="ln">window.<span class="f">addEventListener</span>(<span class="s">'vite:preloadError'</span>, (event) =&gt; {</span><span class="ln">  <span class="k">if</span> (<span class="f">reloadForNewVersion</span>()) {</span><span class="ln">    event.<span class="f">preventDefault</span>()</span><span class="ln">  }</span><span class="ln">})</span><span class="ln"> </span><span class="ln"><span class="c">// The first page is matched, and its code loaded, before the app is mounted: hydration needs the page</span></span><span class="ln"><span class="c">// the server rendered.</span></span><span class="ln"><span class="k">await</span> router.<span class="f">isReady</span>()</span><span class="ln">app.<span class="f">mount</span>(container)</span></details></code></pre>
+</div></div><div class="block"><p>The title is now the head’s job, on every page, so <code>index.html</code> no longer has one of its own:</p><div class="codebox changed">
+<div class="filehead"><span class="path">index.html</span><span class="badge">changed since Week 5 · Day 2: <span class="plus">+0</span> <span class="minus">−1</span></span></div>
+<pre class="code diff" data-copy="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;link rel=&quot;icon&quot; href=&quot;/favicon.ico&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;!--app-head--&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div id=&quot;app&quot;&gt;&lt;!--app-html--&gt;&lt;/div&gt;
+    &lt;script type=&quot;module&quot; src=&quot;/src/entry-client.ts&quot;&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;"><code><span class="ln">&lt;!DOCTYPE html<span class="k">&gt;</span></span><span class="ln"><span class="k">&lt;html</span> <span class="v">lang</span>=<span class="s">&quot;en&quot;</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;head</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;meta</span> <span class="v">charset</span>=<span class="s">&quot;UTF-8&quot;</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;icon&quot;</span> <span class="v">href</span>=<span class="s">&quot;/favicon.ico&quot;</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;meta</span> <span class="v">name</span>=<span class="s">&quot;viewport&quot;</span> <span class="v">content</span>=<span class="s">&quot;width=device-width, initial-scale=1.0&quot;</span><span class="k">&gt;</span></span><span class="ln del">    <span class="k">&lt;title</span><span class="k">&gt;</span>Bookings<span class="k">&lt;/title</span><span class="k">&gt;</span></span><span class="ln">    <span class="c">&lt;!--app-head--&gt;</span></span><span class="ln">  <span class="k">&lt;/head</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;body</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;div</span> <span class="v">id</span>=<span class="s">&quot;app&quot;</span><span class="k">&gt;</span><span class="c">&lt;!--app-html--&gt;</span><span class="k">&lt;/div</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;script</span> <span class="v">type</span>=<span class="s">&quot;module&quot;</span> <span class="v">src</span>=<span class="s">&quot;/src/entry-client.ts&quot;</span><span class="k">&gt;</span><span class="k">&lt;/script</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/body</span><span class="k">&gt;</span></span><span class="ln"><span class="k">&lt;/html</span><span class="k">&gt;</span></span></code></pre>
+</div></div></div></section>
+<section id="titles"><h2>Titles</h2><div class="blocks"><div class="block"><h3>3. useHead</h3><p><code>useHead({ … })</code> in a component adds to the page’s head while the component is on the page. A value can be a function: unhead calls it again when what it reads changes. <code>App.vue</code> gives every page the title from its route, and keeps search engines out of every page that is not public:</p><div class="codebox changed">
+<div class="filehead"><span class="path">src/App.vue</span><span class="badge">changed since Week 5 · Day 2: <span class="plus">+13</span> <span class="minus">−1</span></span></div>
+<pre class="code diff" data-copy="&lt;script setup lang=&quot;ts&quot;&gt;
+import { onMounted, provide, readonly, ref, watch } from 'vue'
+import { useHead } from '@unhead/vue'
+import { RouterView, useRoute } from 'vue-router'
+import ProblemBanner from './components/ProblemBanner.vue'
+import { themeKey } from './theme'
+import type { Theme } from './theme'
+
+const route = useRoute()
+
+// Every page has a title of its own: the browser's tab, its history and screen readers name it. A page
+// can set its own with useHead; otherwise it comes from its route. Search engines are kept out of every
+// page but the public ones.
+useHead({
+  title: () =&gt; route.meta.title,
+  titleTemplate: (title) =&gt; (title === undefined ? 'Bookings' : `${title} · Bookings`),
+  meta: () =&gt; (route.meta.serverRendered === true ? [] : [{ name: 'robots', content: 'noindex' }]),
+})
+
+const theme = ref&lt;Theme&gt;('light')
+
+provide(themeKey, {
+  theme: readonly(theme),
+  toggle: () =&gt; {
+    theme.value = theme.value === 'light' ? 'dark' : 'light'
+  },
+})
+
+// The theme lives on &lt;html&gt;, where main.css reads it: the page outside the app follows too. Only the
+// browser has a page, so it is set once the app is mounted, and on every change after that.
+onMounted(() =&gt; {
+  document.documentElement.dataset.theme = theme.value
+})
+watch(theme, (value) =&gt; {
+  document.documentElement.dataset.theme = value
+})
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;ProblemBanner /&gt;
+  &lt;RouterView /&gt;
+&lt;/template&gt;"><code><span class="ln"><span class="k">&lt;script</span> <span class="v">setup</span> <span class="v">lang</span>=<span class="s">&quot;ts&quot;</span><span class="k">&gt;</span></span><span class="ln"><span class="k">import</span> { onMounted, provide, <span class="k">readonly</span>, ref, watch } <span class="k">from</span> <span class="s">'vue'</span></span><span class="ln del"><span class="k">import</span> { <span class="t">RouterView</span> } <span class="k">from</span> <span class="s">'vue-router'</span></span><span class="ln add"><span class="k">import</span> { useHead } <span class="k">from</span> <span class="s">'@unhead/vue'</span></span><span class="ln add"><span class="k">import</span> { <span class="t">RouterView</span>, useRoute } <span class="k">from</span> <span class="s">'vue-router'</span></span><span class="ln"><span class="k">import</span> <span class="t">ProblemBanner</span> <span class="k">from</span> <span class="s">'./components/ProblemBanner.vue'</span></span><span class="ln"><span class="k">import</span> { themeKey } <span class="k">from</span> <span class="s">'./theme'</span></span><span class="ln"><span class="k">import</span> <span class="k">type</span> { <span class="t">Theme</span> } <span class="k">from</span> <span class="s">'./theme'</span></span><span class="ln"> </span><span class="ln add"><span class="k">const</span> route = <span class="f">useRoute</span>()</span><span class="ln add"> </span><span class="ln add"><span class="c">// Every page has a title of its own: the browser's tab, its history and screen readers name it. A page</span></span><span class="ln add"><span class="c">// can set its own with useHead; otherwise it comes from its route. Search engines are kept out of every</span></span><span class="ln add"><span class="c">// page but the public ones.</span></span><span class="ln add"><span class="f">useHead</span>({</span><span class="ln add">  title: () =&gt; route.meta.title,</span><span class="ln add">  titleTemplate: (title) =&gt; (title === <span class="k">undefined</span> ? <span class="s">'Bookings'</span> : <span class="s">`${title} · Bookings`</span>),</span><span class="ln add">  meta: () =&gt; (route.meta.serverRendered === <span class="k">true</span> ? [] : [{ name: <span class="s">'robots'</span>, content: <span class="s">'noindex'</span> }]),</span><span class="ln add">})</span><span class="ln add"> </span><span class="ln"><span class="k">const</span> theme = <span class="f">ref</span>&lt;<span class="t">Theme</span>&gt;(<span class="s">'light'</span>)</span><span class="ln"> </span><span class="ln"><span class="f">provide</span>(themeKey, {</span><details class="fold"><summary>20 unchanged lines</summary><span class="ln">  theme: <span class="k">readonly</span>(theme),</span><span class="ln">  toggle: () =&gt; {</span><span class="ln">    theme.value = theme.value === <span class="s">'light'</span> ? <span class="s">'dark'</span> : <span class="s">'light'</span></span><span class="ln">  },</span><span class="ln">})</span><span class="ln"> </span><span class="ln"><span class="c">// The theme lives on &lt;html&gt;, where main.css reads it: the page outside the app follows too. Only the</span></span><span class="ln"><span class="c">// browser has a page, so it is set once the app is mounted, and on every change after that.</span></span><span class="ln"><span class="f">onMounted</span>(() =&gt; {</span><span class="ln">  document.documentElement.dataset.theme = theme.value</span><span class="ln">})</span><span class="ln"><span class="f">watch</span>(theme, (value) =&gt; {</span><span class="ln">  document.documentElement.dataset.theme = value</span><span class="ln">})</span><span class="ln"><span class="k">&lt;/script</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;template</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;ProblemBanner</span> <span class="k">/&gt;</span></span><span class="ln">  <span class="k">&lt;RouterView</span> <span class="k">/&gt;</span></span><span class="ln"><span class="k">&lt;/template</span><span class="k">&gt;</span></span></details></code></pre>
+</div><p><code>titleTemplate</code> wraps whatever title the page ends up with: “Guests · Bookings”.</p></div><div class="block"><p>The router’s <code>afterEach</code> that set <code>document.title</code> goes:</p><div class="codebox changed">
+<div class="filehead"><span class="path">src/router/index.ts</span><span class="badge">changed since Week 5 · Day 2: <span class="plus">+1</span> <span class="minus">−17</span></span></div>
+<pre class="code diff" data-copy="import { createRouter } from 'vue-router'
+import type { Router, RouteRecordRaw, RouterHistory } from 'vue-router'
+import DashboardLayout from '../layouts/DashboardLayout.vue'
+import { useSessionStore } from '../stores/session'
+
+// What the routes may carry in `meta`, for the type checker.
+declare module 'vue-router' {
+  interface RouteMeta {
+    /** Only signed-in staff may see this route and every route nested in it. */
+    requiresAuth?: boolean
+    /** The page's title, shown in the browser's tab and read out by screen readers. */
+    title?: string
+    /** The server renders this route and every route nested in it; the browser hydrates it. */
+    serverRendered?: boolean
+  }
+}
+
+const routes: RouteRecordRaw[] = [
+  {
+    path: '/rooms',
+    component: () =&gt; import('../layouts/PublicLayout.vue'),
+    meta: { serverRendered: true },
+    children: [{ path: '', name: 'rooms', component: () =&gt; import('../pages/RoomsPage.vue') }],
+  },
+  {
+    path: '/login',
+    name: 'login',
+    meta: { title: 'Sign in' },
+    component: () =&gt; import('../pages/LoginPage.vue'),
+  },
+  {
+    path: '/',
+    component: DashboardLayout,
+    meta: { requiresAuth: true },
+    children: [
+      { path: '', name: 'bookings', component: () =&gt; import('../pages/BookingsPage.vue') },
+      {
+        path: 'bookings/new',
+        name: 'new-booking',
+        meta: { title: 'New booking' },
+        component: () =&gt; import('../pages/NewBookingPage.vue'),
+      },
+      {
+        path: 'bookings/:id(\\d+)',
+        name: 'booking',
+        meta: { title: 'Booking' },
+        component: () =&gt; import('../pages/BookingPage.vue'),
+        props: (route) =&gt; ({ id: Number(route.params.id) }),
+      },
+      {
+        path: 'bookings/:id(\\d+)/edit',
+        name: 'edit-booking',
+        meta: { title: 'Edit booking' },
+        component: () =&gt; import('../pages/EditBookingPage.vue'),
+        props: (route) =&gt; ({ id: Number(route.params.id) }),
+      },
+      {
+        path: 'guests',
+        name: 'guests',
+        meta: { title: 'Guests' },
+        component: () =&gt; import('../pages/GuestsPage.vue'),
+      },
+      {
+        path: 'reports/occupancy',
+        name: 'occupancy',
+        meta: { title: 'Occupancy' },
+        component: () =&gt; import('../pages/OccupancyPage.vue'),
+      },
+      {
+        path: 'guests/:name',
+        name: 'guest',
+        meta: { title: 'Guest' },
+        component: () =&gt; import('../pages/GuestPage.vue'),
+        props: true,
+      },
+    ],
+  },
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'not-found',
+    meta: { title: 'Page not found' },
+    component: () =&gt; import('../pages/NotFoundPage.vue'),
+  },
+]
+
+/** The app's router, with the history of where it runs: the browser's, or one in memory on the server. */
+export function createAppRouter(history: RouterHistory): Router {
+  const router = createRouter({ history, routes })
+
+  // Before every navigation: a protected page sends staff who are not signed in to the sign-in page, which
+  // brings them back to it afterwards.
+  router.beforeEach((to) =&gt; {
+    if (to.meta.requiresAuth === true &amp;&amp; !useSessionStore().signedIn) {
+      return { name: 'login', query: { redirect: to.fullPath } }
+    }
+    return true
+  })
+
+  return router
+}"><code><details class="fold"><summary>19 unchanged lines</summary><span class="ln"><span class="k">import</span> { createRouter } <span class="k">from</span> <span class="s">'vue-router'</span></span><span class="ln"><span class="k">import</span> <span class="k">type</span> { <span class="t">Router</span>, <span class="t">RouteRecordRaw</span>, <span class="t">RouterHistory</span> } <span class="k">from</span> <span class="s">'vue-router'</span></span><span class="ln"><span class="k">import</span> <span class="t">DashboardLayout</span> <span class="k">from</span> <span class="s">'../layouts/DashboardLayout.vue'</span></span><span class="ln"><span class="k">import</span> { useSessionStore } <span class="k">from</span> <span class="s">'../stores/session'</span></span><span class="ln"> </span><span class="ln"><span class="c">// What the routes may carry in `meta`, for the type checker.</span></span><span class="ln">declare module <span class="s">'vue-router'</span> {</span><span class="ln">  <span class="k">interface</span> <span class="t">RouteMeta</span> {</span><span class="ln">    <span class="c">/** Only signed-in staff may see this route and every route nested in it. */</span></span><span class="ln">    requiresAuth?: <span class="k">boolean</span></span><span class="ln">    <span class="c">/** The page's title, shown in the browser's tab and read out by screen readers. */</span></span><span class="ln">    title?: <span class="k">string</span></span><span class="ln">    <span class="c">/** The server renders this route and every route nested in it; the browser hydrates it. */</span></span><span class="ln">    serverRendered?: <span class="k">boolean</span></span><span class="ln">  }</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="k">const</span> routes: <span class="t">RouteRecordRaw</span>[] = [</span><span class="ln">  {</span></details><span class="ln">    path: <span class="s">'/rooms'</span>,</span><span class="ln">    component: () =&gt; <span class="k">import</span>(<span class="s">'../layouts/PublicLayout.vue'</span>),</span><span class="ln">    meta: { serverRendered: <span class="k">true</span> },</span><span class="ln del">    children: [</span><span class="ln del">      {</span><span class="ln del">        path: <span class="s">''</span>,</span><span class="ln del">        name: <span class="s">'rooms'</span>,</span><span class="ln del">        meta: { title: <span class="s">'Our rooms'</span> },</span><span class="ln del">        component: () =&gt; <span class="k">import</span>(<span class="s">'../pages/RoomsPage.vue'</span>),</span><span class="ln del">      },</span><span class="ln del">    ],</span><span class="ln add">    children: [{ path: <span class="s">''</span>, name: <span class="s">'rooms'</span>, component: () =&gt; <span class="k">import</span>(<span class="s">'../pages/RoomsPage.vue'</span>) }],</span><span class="ln">  },</span><span class="ln">  {</span><span class="ln">    path: <span class="s">'/login'</span>,</span><details class="fold"><summary>69 unchanged lines</summary><span class="ln">    name: <span class="s">'login'</span>,</span><span class="ln">    meta: { title: <span class="s">'Sign in'</span> },</span><span class="ln">    component: () =&gt; <span class="k">import</span>(<span class="s">'../pages/LoginPage.vue'</span>),</span><span class="ln">  },</span><span class="ln">  {</span><span class="ln">    path: <span class="s">'/'</span>,</span><span class="ln">    component: <span class="t">DashboardLayout</span>,</span><span class="ln">    meta: { requiresAuth: <span class="k">true</span> },</span><span class="ln">    children: [</span><span class="ln">      { path: <span class="s">''</span>, name: <span class="s">'bookings'</span>, component: () =&gt; <span class="k">import</span>(<span class="s">'../pages/BookingsPage.vue'</span>) },</span><span class="ln">      {</span><span class="ln">        path: <span class="s">'bookings/new'</span>,</span><span class="ln">        name: <span class="s">'new-booking'</span>,</span><span class="ln">        meta: { title: <span class="s">'New booking'</span> },</span><span class="ln">        component: () =&gt; <span class="k">import</span>(<span class="s">'../pages/NewBookingPage.vue'</span>),</span><span class="ln">      },</span><span class="ln">      {</span><span class="ln">        path: <span class="s">'bookings/:id(\\d+)'</span>,</span><span class="ln">        name: <span class="s">'booking'</span>,</span><span class="ln">        meta: { title: <span class="s">'Booking'</span> },</span><span class="ln">        component: () =&gt; <span class="k">import</span>(<span class="s">'../pages/BookingPage.vue'</span>),</span><span class="ln">        props: (route) =&gt; ({ id: <span class="t">Number</span>(route.params.id) }),</span><span class="ln">      },</span><span class="ln">      {</span><span class="ln">        path: <span class="s">'bookings/:id(\\d+)/edit'</span>,</span><span class="ln">        name: <span class="s">'edit-booking'</span>,</span><span class="ln">        meta: { title: <span class="s">'Edit booking'</span> },</span><span class="ln">        component: () =&gt; <span class="k">import</span>(<span class="s">'../pages/EditBookingPage.vue'</span>),</span><span class="ln">        props: (route) =&gt; ({ id: <span class="t">Number</span>(route.params.id) }),</span><span class="ln">      },</span><span class="ln">      {</span><span class="ln">        path: <span class="s">'guests'</span>,</span><span class="ln">        name: <span class="s">'guests'</span>,</span><span class="ln">        meta: { title: <span class="s">'Guests'</span> },</span><span class="ln">        component: () =&gt; <span class="k">import</span>(<span class="s">'../pages/GuestsPage.vue'</span>),</span><span class="ln">      },</span><span class="ln">      {</span><span class="ln">        path: <span class="s">'reports/occupancy'</span>,</span><span class="ln">        name: <span class="s">'occupancy'</span>,</span><span class="ln">        meta: { title: <span class="s">'Occupancy'</span> },</span><span class="ln">        component: () =&gt; <span class="k">import</span>(<span class="s">'../pages/OccupancyPage.vue'</span>),</span><span class="ln">      },</span><span class="ln">      {</span><span class="ln">        path: <span class="s">'guests/:name'</span>,</span><span class="ln">        name: <span class="s">'guest'</span>,</span><span class="ln">        meta: { title: <span class="s">'Guest'</span> },</span><span class="ln">        component: () =&gt; <span class="k">import</span>(<span class="s">'../pages/GuestPage.vue'</span>),</span><span class="ln">        props: <span class="k">true</span>,</span><span class="ln">      },</span><span class="ln">    ],</span><span class="ln">  },</span><span class="ln">  {</span><span class="ln">    path: <span class="s">'/:pathMatch(.*)*'</span>,</span><span class="ln">    name: <span class="s">'not-found'</span>,</span><span class="ln">    meta: { title: <span class="s">'Page not found'</span> },</span><span class="ln">    component: () =&gt; <span class="k">import</span>(<span class="s">'../pages/NotFoundPage.vue'</span>),</span><span class="ln">  },</span><span class="ln">]</span><span class="ln"> </span><span class="ln"><span class="c">/** The app's router, with the history of where it runs: the browser's, or one in memory on the server. */</span></span><span class="ln"><span class="k">export</span> <span class="k">function</span> <span class="f">createAppRouter</span>(history: <span class="t">RouterHistory</span>): <span class="t">Router</span> {</span><span class="ln">  <span class="k">const</span> router = <span class="f">createRouter</span>({ history, routes })</span><span class="ln"> </span><span class="ln">  <span class="c">// Before every navigation: a protected page sends staff who are not signed in to the sign-in page, which</span></span><span class="ln">  <span class="c">// brings them back to it afterwards.</span></span><span class="ln">  router.<span class="f">beforeEach</span>((to) =&gt; {</span><span class="ln">    <span class="k">if</span> (to.meta.requiresAuth === <span class="k">true</span> &amp;&amp; !<span class="f">useSessionStore</span>().signedIn) {</span><span class="ln">      <span class="k">return</span> { name: <span class="s">'login'</span>, query: { redirect: to.fullPath } }</span><span class="ln">    }</span></details><span class="ln">    <span class="k">return</span> <span class="k">true</span></span><span class="ln">  })</span><span class="ln"> </span><span class="ln del">  <span class="c">// Every page has a title of its own: the browser's tab, its history and screen readers name it.</span></span><span class="ln del">  router.<span class="f">afterEach</span>((to) =&gt; {</span><span class="ln del">    <span class="c">// The server has no document: the title of a page it renders comes later this week.</span></span><span class="ln del">    <span class="k">if</span> (<span class="k">import</span>.meta.env.<span class="t">SSR</span>) {</span><span class="ln del">      <span class="k">return</span></span><span class="ln del">    }</span><span class="ln del">    document.title = to.meta.title === <span class="k">undefined</span> ? <span class="s">'Bookings'</span> : <span class="s">`${to.meta.title} · Bookings`</span></span><span class="ln del">  })</span><span class="ln del"> </span><span class="ln">  <span class="k">return</span> router</span><span class="ln">}</span></code></pre>
+</div></div><div class="block"><h3>4. A title template for the public pages</h3><p>The public pages carry the name guests know. A component deeper in the page wins over <code>App.vue</code>, so the public layout sets its own template:</p><div class="codebox changed">
+<div class="filehead"><span class="path">src/layouts/PublicLayout.vue</span><span class="badge">changed since Week 5 · Day 2: <span class="plus">+4</span></span></div>
+<pre class="code diff" data-copy="&lt;script setup lang=&quot;ts&quot;&gt;
+import { useHead } from '@unhead/vue'
+import { RouterView } from 'vue-router'
+
+// The public pages carry the name guests know, not the dashboard's.
+useHead({ titleTemplate: '%s · Rooms to stay' })
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;header class=&quot;public-header&quot;&gt;
+    &lt;p class=&quot;name&quot;&gt;Rooms to stay&lt;/p&gt;
+  &lt;/header&gt;
+  &lt;main&gt;
+    &lt;RouterView /&gt;
+  &lt;/main&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+.public-header {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+}
+
+.name {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+&lt;/style&gt;"><code><span class="ln"><span class="k">&lt;script</span> <span class="v">setup</span> <span class="v">lang</span>=<span class="s">&quot;ts&quot;</span><span class="k">&gt;</span></span><span class="ln add"><span class="k">import</span> { useHead } <span class="k">from</span> <span class="s">'@unhead/vue'</span></span><span class="ln"><span class="k">import</span> { <span class="t">RouterView</span> } <span class="k">from</span> <span class="s">'vue-router'</span></span><span class="ln add"> </span><span class="ln add"><span class="c">// The public pages carry the name guests know, not the dashboard's.</span></span><span class="ln add"><span class="f">useHead</span>({ titleTemplate: <span class="s">'%s · Rooms to stay'</span> })</span><span class="ln"><span class="k">&lt;/script</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;template</span><span class="k">&gt;</span></span><details class="fold"><summary>21 unchanged lines</summary><span class="ln">  <span class="k">&lt;header</span> <span class="v">class</span>=<span class="s">&quot;public-header&quot;</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;p</span> <span class="v">class</span>=<span class="s">&quot;name&quot;</span><span class="k">&gt;</span>Rooms to stay<span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/header</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;main</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;RouterView</span> <span class="k">/&gt;</span></span><span class="ln">  <span class="k">&lt;/main</span><span class="k">&gt;</span></span><span class="ln"><span class="k">&lt;/template</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;style</span> <span class="v">scoped</span><span class="k">&gt;</span></span><span class="ln">.public-header {</span><span class="ln">  <span class="t">border-bottom</span>: <span class="n">1px</span> solid <span class="f">var</span>(--line);</span><span class="ln">  <span class="t">margin-bottom</span>: <span class="n">16px</span>;</span><span class="ln">  <span class="t">padding-bottom</span>: <span class="n">8px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.name {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">22px</span>;</span><span class="ln">  <span class="t">font-weight</span>: <span class="n">600</span>;</span><span class="ln">}</span><span class="ln"><span class="k">&lt;/style</span><span class="k">&gt;</span></span></details></code></pre>
+</div></div><div class="block"><h3>5. useSeoMeta</h3><p><code>useSeoMeta</code> is <code>useHead</code> for the meta tags search engines and previews read, with one typed key for each: <code>description</code>, <code>ogTitle</code>, <code>ogDescription</code>, <code>ogType</code>. A typo in a key is a type error, where a hand-written <code>&lt;meta property=&quot;og:titel&quot;&gt;</code> would silently do nothing:</p><div class="codebox changed">
+<div class="filehead"><span class="path">src/pages/RoomsPage.vue</span><span class="badge">changed since Week 5 · Day 4: <span class="plus">+11</span></span></div>
+<pre class="code diff" data-copy="&lt;script setup lang=&quot;ts&quot;&gt;
+import { useSeoMeta } from '@unhead/vue'
+import { storeToRefs } from 'pinia'
+import { onMounted, onServerPrefetch, useSSRContext } from 'vue'
+import { useSavedNumber } from '../composables/useSavedNumber'
+import { nightsLabel } from '../dates'
+import { formatCents } from '../money'
+import type { PageContext } from '../entry-server'
+import { useRoomsStore } from '../stores/rooms'
+
+const store = useRoomsStore()
+const { rooms, loaded, error } = storeToRefs(store)
+
+// The server waits for the rooms before it renders the page. In the browser they are already there,
+// with the page; they are only loaded when the page was not rendered on the server.
+const page = import.meta.env.SSR ? useSSRContext&lt;PageContext&gt;() : undefined
+onServerPrefetch(async () =&gt; {
+  await store.load()
+  // A page without its rooms is not one to keep: caches and search engines are told to come back.
+  if (!loaded.value &amp;&amp; page !== undefined) {
+    page.status = 503
+  }
+})
+onMounted(() =&gt; {
+  void store.load()
+})
+
+// What search engines and link previews show for this page.
+useSeoMeta({
+  title: 'Our rooms',
+  description: 'Five rooms by the bay, from a garden double to a loft for four, with their prices.',
+  ogTitle: 'Our rooms',
+  ogDescription:
+    'Five rooms by the bay, from a garden double to a loft for four, with their prices.',
+  ogType: 'website',
+})
+
+const STAYS = [1, 2, 3, 4, 5, 6, 7, 14]
+
+// The length of stay the prices are for, kept for the guest's next visit.
+const nights = useSavedNumber('rooms.nights', 1, (value) =&gt; STAYS.includes(value))
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;h1&gt;Our rooms&lt;/h1&gt;
+  &lt;label class=&quot;stay&quot;&gt;
+    Prices for
+    &lt;select v-model.number=&quot;nights&quot;&gt;
+      &lt;option v-for=&quot;stay in STAYS&quot; :key=&quot;stay&quot; :value=&quot;stay&quot;&gt;{{ nightsLabel(stay) }}&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/label&gt;
+  &lt;p v-if=&quot;!loaded &amp;&amp; error === null&quot; class=&quot;state&quot;&gt;Loading the rooms…&lt;/p&gt;
+  &lt;p v-else-if=&quot;!loaded&quot; class=&quot;state&quot; role=&quot;alert&quot;&gt;The rooms could not be loaded: {{ error }}&lt;/p&gt;
+  &lt;ul v-else class=&quot;rooms&quot;&gt;
+    &lt;li v-for=&quot;room in rooms&quot; :key=&quot;room.slug&quot;&gt;
+      &lt;h2&gt;{{ room.name }}&lt;/h2&gt;
+      &lt;p&gt;{{ room.description }}&lt;/p&gt;
+      &lt;p class=&quot;facts&quot;&gt;
+        Sleeps {{ room.sleeps }} · {{ formatCents(room.nightlyRateCents * nights) }} for
+        {{ nightsLabel(nights) }}
+      &lt;/p&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+.state {
+  padding: 24px 0;
+  color: var(--muted);
+}
+
+.stay {
+  display: inline-flex;
+  gap: 8px;
+  align-items: baseline;
+  margin-bottom: 16px;
+}
+
+.rooms {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rooms li {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+p {
+  margin: 0;
+}
+
+.facts {
+  margin-top: 8px;
+  color: var(--muted);
+}
+&lt;/style&gt;"><code><span class="ln"><span class="k">&lt;script</span> <span class="v">setup</span> <span class="v">lang</span>=<span class="s">&quot;ts&quot;</span><span class="k">&gt;</span></span><span class="ln add"><span class="k">import</span> { useSeoMeta } <span class="k">from</span> <span class="s">'@unhead/vue'</span></span><span class="ln"><span class="k">import</span> { storeToRefs } <span class="k">from</span> <span class="s">'pinia'</span></span><span class="ln"><span class="k">import</span> { onMounted, onServerPrefetch, useSSRContext } <span class="k">from</span> <span class="s">'vue'</span></span><span class="ln"><span class="k">import</span> { useSavedNumber } <span class="k">from</span> <span class="s">'../composables/useSavedNumber'</span></span><details class="fold"><summary>19 unchanged lines</summary><span class="ln"><span class="k">import</span> { nightsLabel } <span class="k">from</span> <span class="s">'../dates'</span></span><span class="ln"><span class="k">import</span> { formatCents } <span class="k">from</span> <span class="s">'../money'</span></span><span class="ln"><span class="k">import</span> <span class="k">type</span> { <span class="t">PageContext</span> } <span class="k">from</span> <span class="s">'../entry-server'</span></span><span class="ln"><span class="k">import</span> { useRoomsStore } <span class="k">from</span> <span class="s">'../stores/rooms'</span></span><span class="ln"> </span><span class="ln"><span class="k">const</span> store = <span class="f">useRoomsStore</span>()</span><span class="ln"><span class="k">const</span> { rooms, loaded, error } = <span class="f">storeToRefs</span>(store)</span><span class="ln"> </span><span class="ln"><span class="c">// The server waits for the rooms before it renders the page. In the browser they are already there,</span></span><span class="ln"><span class="c">// with the page; they are only loaded when the page was not rendered on the server.</span></span><span class="ln"><span class="k">const</span> page = <span class="k">import</span>.meta.env.<span class="t">SSR</span> ? <span class="f">useSSRContext</span>&lt;<span class="t">PageContext</span>&gt;() : <span class="k">undefined</span></span><span class="ln"><span class="f">onServerPrefetch</span>(<span class="k">async</span> () =&gt; {</span><span class="ln">  <span class="k">await</span> store.<span class="f">load</span>()</span><span class="ln">  <span class="c">// A page without its rooms is not one to keep: caches and search engines are told to come back.</span></span><span class="ln">  <span class="k">if</span> (!loaded.value &amp;&amp; page !== <span class="k">undefined</span>) {</span><span class="ln">    page.status = <span class="n">503</span></span><span class="ln">  }</span><span class="ln">})</span><span class="ln"><span class="f">onMounted</span>(() =&gt; {</span></details><span class="ln">  <span class="k">void</span> store.<span class="f">load</span>()</span><span class="ln">})</span><span class="ln"> </span><span class="ln add"><span class="c">// What search engines and link previews show for this page.</span></span><span class="ln add"><span class="f">useSeoMeta</span>({</span><span class="ln add">  title: <span class="s">'Our rooms'</span>,</span><span class="ln add">  description: <span class="s">'Five rooms by the bay, from a garden double to a loft for four, with their prices.'</span>,</span><span class="ln add">  ogTitle: <span class="s">'Our rooms'</span>,</span><span class="ln add">  ogDescription:</span><span class="ln add">    <span class="s">'Five rooms by the bay, from a garden double to a loft for four, with their prices.'</span>,</span><span class="ln add">  ogType: <span class="s">'website'</span>,</span><span class="ln add">})</span><span class="ln add"> </span><span class="ln"><span class="k">const</span> <span class="t">STAYS</span> = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>, <span class="n">5</span>, <span class="n">6</span>, <span class="n">7</span>, <span class="n">14</span>]</span><span class="ln"> </span><span class="ln"><span class="c">// The length of stay the prices are for, kept for the guest's next visit.</span></span><details class="fold"><summary>67 unchanged lines</summary><span class="ln"><span class="k">const</span> nights = <span class="f">useSavedNumber</span>(<span class="s">'rooms.nights'</span>, <span class="n">1</span>, (value) =&gt; <span class="t">STAYS</span>.<span class="f">includes</span>(value))</span><span class="ln"><span class="k">&lt;/script</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;template</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;h1</span><span class="k">&gt;</span>Our rooms<span class="k">&lt;/h1</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;label</span> <span class="v">class</span>=<span class="s">&quot;stay&quot;</span><span class="k">&gt;</span></span><span class="ln">    Prices for</span><span class="ln">    <span class="k">&lt;select</span> <span class="f">v-model.number</span>=<span class="s">&quot;nights&quot;</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;option</span> <span class="f">v-for</span>=<span class="s">&quot;stay in STAYS&quot;</span> <span class="f">:key</span>=<span class="s">&quot;stay&quot;</span> <span class="f">:value</span>=<span class="s">&quot;stay&quot;</span><span class="k">&gt;</span><span class="v">{{ nightsLabel(stay) }}</span><span class="k">&lt;/option</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;/select</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/label</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;p</span> <span class="f">v-if</span>=<span class="s">&quot;!loaded &amp;&amp; error === null&quot;</span> <span class="v">class</span>=<span class="s">&quot;state&quot;</span><span class="k">&gt;</span>Loading the rooms…<span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;p</span> <span class="f">v-else-if</span>=<span class="s">&quot;!loaded&quot;</span> <span class="v">class</span>=<span class="s">&quot;state&quot;</span> <span class="v">role</span>=<span class="s">&quot;alert&quot;</span><span class="k">&gt;</span>The rooms could not be loaded: <span class="v">{{ error }}</span><span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;ul</span> <span class="f">v-else</span> <span class="v">class</span>=<span class="s">&quot;rooms&quot;</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;li</span> <span class="f">v-for</span>=<span class="s">&quot;room in rooms&quot;</span> <span class="f">:key</span>=<span class="s">&quot;room.slug&quot;</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;h2</span><span class="k">&gt;</span><span class="v">{{ room.name }}</span><span class="k">&lt;/h2</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ room.description }}</span><span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;p</span> <span class="v">class</span>=<span class="s">&quot;facts&quot;</span><span class="k">&gt;</span></span><span class="ln">        Sleeps <span class="v">{{ room.sleeps }}</span> · <span class="v">{{ formatCents(room.nightlyRateCents * nights) }}</span> for</span><span class="ln">        <span class="v">{{ nightsLabel(nights) }}</span></span><span class="ln">      <span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;/li</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/ul</span><span class="k">&gt;</span></span><span class="ln"><span class="k">&lt;/template</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;style</span> <span class="v">scoped</span><span class="k">&gt;</span></span><span class="ln">.state {</span><span class="ln">  <span class="t">padding</span>: <span class="n">24px</span> <span class="n">0</span>;</span><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--muted);</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.stay {</span><span class="ln">  <span class="t">display</span>: inline-flex;</span><span class="ln">  <span class="t">gap</span>: <span class="n">8px</span>;</span><span class="ln">  <span class="t">align-items</span>: baseline;</span><span class="ln">  <span class="t">margin-bottom</span>: <span class="n">16px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.rooms {</span><span class="ln">  <span class="t">display</span>: grid;</span><span class="ln">  <span class="t">gap</span>: <span class="n">12px</span>;</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">padding</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">list-style</span>: none;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.rooms li {</span><span class="ln">  <span class="t">padding</span>: <span class="n">16px</span>;</span><span class="ln">  <span class="t">border</span>: <span class="n">1px</span> solid <span class="f">var</span>(--line);</span><span class="ln">  <span class="t">border-radius</span>: <span class="n">8px</span>;</span><span class="ln">  <span class="t">background</span>: <span class="f">var</span>(--card);</span><span class="ln">}</span><span class="ln"> </span><span class="ln">h2 {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span> <span class="n">0</span> <span class="n">4px</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">20px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">p {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.facts {</span><span class="ln">  <span class="t">margin-top</span>: <span class="n">8px</span>;</span><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--muted);</span><span class="ln">}</span><span class="ln"><span class="k">&lt;/style</span><span class="k">&gt;</span></span></details></code></pre>
+</div><div class="output"><span>$ npm run build -- --mode demo &amp;&amp; npm run preview</span><pre><code>$ curl -s http://localhost:5173/rooms
+&lt;!DOCTYPE html<span class="k">&gt;</span>
+<span class="k">&lt;html</span> <span class="v">lang</span>=<span class="s">&quot;en&quot;</span><span class="k">&gt;</span>
+  <span class="k">&lt;head</span><span class="k">&gt;</span>
+    <span class="k">&lt;meta</span> <span class="v">charset</span>=<span class="s">&quot;UTF-8&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;icon&quot;</span> <span class="v">href</span>=<span class="s">&quot;/favicon.ico&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;meta</span> <span class="v">name</span>=<span class="s">&quot;viewport&quot;</span> <span class="v">content</span>=<span class="s">&quot;width=device-width, initial-scale=1.0&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;title</span><span class="k">&gt;</span>Our rooms · Rooms to stay<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;meta</span> <span class="v">name</span>=<span class="s">&quot;description&quot;</span> <span class="v">content</span>=<span class="s">&quot;Five rooms by the bay, from a garden double to a loft for four, with their prices.&quot;</span><span class="k">&gt;</span>
+<span class="k">&lt;meta</span> <span class="v">property</span>=<span class="s">&quot;og:title&quot;</span> <span class="v">content</span>=<span class="s">&quot;Our rooms&quot;</span><span class="k">&gt;</span>
+<span class="k">&lt;meta</span> <span class="v">property</span>=<span class="s">&quot;og:description&quot;</span> <span class="v">content</span>=<span class="s">&quot;Five rooms by the bay, from a garden double to a loft for four, with their prices.&quot;</span><span class="k">&gt;</span>
+<span class="k">&lt;meta</span> <span class="v">property</span>=<span class="s">&quot;og:type&quot;</span> <span class="v">content</span>=<span class="s">&quot;website&quot;</span><span class="k">&gt;</span>
+<span class="k">&lt;script</span> <span class="v">id</span>=<span class="s">&quot;app-state&quot;</span> <span class="v">type</span>=<span class="s">&quot;application/json&quot;</span><span class="k">&gt;</span>[{&quot;problems&quot;:1,&quot;rooms&quot;:3},{&quot;message&quot;:2},null,{&quot;rooms&quot;:4,&quot;loaded&quot;:31,&quot;error&quot;:2},[5,11,15,21,25],{&quot;slug&quot;:6,&quot;name&quot;:7,&quot;sleeps&quot;:8,&quot;nightlyRateCents&quot;:9,&quot;description&quot;:10},&quot;garden-1&quot;,&quot;Garden 1&quot;,2,9500,&quot;A quiet double on the ground floor, with a door to the garden.&quot;,{&quot;slug&quot;:12,&quot;name&quot;:13,&quot;sleeps&quot;:8,&quot;nightlyRateCents&quot;:9,&quot;description&quot;:14},&quot;garden-2&quot;,&quot;Garden 2&quot;,&quot;The twin of Garden 1, with two single beds.&quot;,{&quot;slug&quot;:16,&quot;name&quot;:17,&quot;sleeps&quot;:18,&quot;nightlyRateCents&quot;:19,&quot;description&quot;:20},&quot;sea-view-1&quot;,&quot;Sea View 1&quot;,3,14500,&quot;A double and a sofa bed, with a balcony over the bay.&quot;,{&quot;slug&quot;:22,&quot;name&quot;:23,&quot;sleeps&quot;:18,&quot;nightlyRateCents&quot;:19,&quot;description&quot;:24},&quot;sea-view-2&quot;,&quot;Sea View 2&quot;,&quot;The corner room, with windows on two sides of the bay.&quot;,{&quot;slug&quot;:26,&quot;name&quot;:27,&quot;sleeps&quot;:28,&quot;nightlyRateCents&quot;:29,&quot;description&quot;:30},&quot;loft&quot;,&quot;Loft&quot;,4,18000,&quot;The top floor: two bedrooms under the roof and a kitchen.&quot;,true]<span class="k">&lt;/script</span><span class="k">&gt;</span>
+    <span class="k">&lt;script</span> <span class="v">type</span>=<span class="s">&quot;module&quot;</span> <span class="v">crossorigin</span> <span class="v">src</span>=<span class="s">&quot;/assets/index-CX3bG0ic.js&quot;</span><span class="k">&gt;</span><span class="k">&lt;/script</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;modulepreload&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/runtime-core.esm-bundler-CvxObYyh.js&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;modulepreload&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/vue.CRUyf2JW-DAyI-VZ5.js&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;modulepreload&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/injectionSymbols-B38fr3Ur-DB_Nkb1d.js&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;modulepreload&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/RouterLink-CPUnr16d-CCajRN1i.js&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;modulepreload&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/RouterView-CuTPa8eW-CkL0RIs-.js&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;modulepreload&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/pinia-DXG0rOS2.js&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;modulepreload&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/runtime-dom.esm-bundler-DBD_9RF0.js&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;modulepreload&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/useApi--qCRhwkd-D6h-B-wi.js&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;modulepreload&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/_plugin-vue_export-helper-BDNMzG2s.js&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;modulepreload&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/bookings-BoETcrAL.js&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;modulepreload&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/dates-x6AVZDsr.js&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;modulepreload&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/bookings-EgF6WIq5.js&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;modulepreload&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/session-CNm-uce3.js&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;modulepreload&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/preload-helper-DdBB-4Xk.js&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;stylesheet&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/index-DPU_rY3y.css&quot;</span><span class="k">&gt;</span>
+  <span class="k">&lt;/head</span><span class="k">&gt;</span>
+  <span class="k">&lt;body</span><span class="k">&gt;</span>
+    <span class="k">&lt;div</span> <span class="v">id</span>=<span class="s">&quot;app&quot;</span><span class="k">&gt;</span><span class="c">&lt;!--[--&gt;</span><span class="c">&lt;!----&gt;</span><span class="c">&lt;!--[--&gt;</span><span class="k">&lt;header</span> <span class="v">class</span>=<span class="s">&quot;public-header&quot;</span> <span class="v">data-v-e7e0fdbf</span><span class="k">&gt;</span><span class="k">&lt;p</span> <span class="v">class</span>=<span class="s">&quot;name&quot;</span> <span class="v">data-v-e7e0fdbf</span><span class="k">&gt;</span>Rooms to stay<span class="k">&lt;/p</span><span class="k">&gt;</span><span class="k">&lt;/header</span><span class="k">&gt;</span><span class="k">&lt;main</span> <span class="v">data-v-e7e0fdbf</span><span class="k">&gt;</span><span class="c">&lt;!--[--&gt;</span><span class="k">&lt;h1</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span>Our rooms<span class="k">&lt;/h1</span><span class="k">&gt;</span><span class="k">&lt;label</span> <span class="v">class</span>=<span class="s">&quot;stay&quot;</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span> Prices for <span class="k">&lt;select</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span><span class="c">&lt;!--[--&gt;</span><span class="k">&lt;option</span> <span class="v">value</span>=<span class="s">&quot;1&quot;</span> <span class="v">data-v-cdacdec2</span> <span class="v">selected</span><span class="k">&gt;</span>1 night<span class="k">&lt;/option</span><span class="k">&gt;</span><span class="k">&lt;option</span> <span class="v">value</span>=<span class="s">&quot;2&quot;</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span>2 nights<span class="k">&lt;/option</span><span class="k">&gt;</span><span class="k">&lt;option</span> <span class="v">value</span>=<span class="s">&quot;3&quot;</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span>3 nights<span class="k">&lt;/option</span><span class="k">&gt;</span><span class="k">&lt;option</span> <span class="v">value</span>=<span class="s">&quot;4&quot;</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span>4 nights<span class="k">&lt;/option</span><span class="k">&gt;</span><span class="k">&lt;option</span> <span class="v">value</span>=<span class="s">&quot;5&quot;</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span>5 nights<span class="k">&lt;/option</span><span class="k">&gt;</span><span class="k">&lt;option</span> <span class="v">value</span>=<span class="s">&quot;6&quot;</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span>6 nights<span class="k">&lt;/option</span><span class="k">&gt;</span><span class="k">&lt;option</span> <span class="v">value</span>=<span class="s">&quot;7&quot;</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span>7 nights<span class="k">&lt;/option</span><span class="k">&gt;</span><span class="k">&lt;option</span> <span class="v">value</span>=<span class="s">&quot;14&quot;</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span>14 nights<span class="k">&lt;/option</span><span class="k">&gt;</span><span class="c">&lt;!--]--&gt;</span><span class="k">&lt;/select</span><span class="k">&gt;</span><span class="k">&lt;/label</span><span class="k">&gt;</span><span class="k">&lt;ul</span> <span class="v">class</span>=<span class="s">&quot;rooms&quot;</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span><span class="c">&lt;!--[--&gt;</span><span class="k">&lt;li</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span><span class="k">&lt;h2</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span>Garden 1<span class="k">&lt;/h2</span><span class="k">&gt;</span><span class="k">&lt;p</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span>A quiet double on the ground floor, with a door to the garden.<span class="k">&lt;/p</span><span class="k">&gt;</span><span class="k">&lt;p</span> <span class="v">class</span>=<span class="s">&quot;facts&quot;</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span> Sleeps 2 · €95.00 for 1 night<span class="k">&lt;/p</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span><span class="k">&lt;li</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span><span class="k">&lt;h2</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span>Garden 2<span class="k">&lt;/h2</span><span class="k">&gt;</span><span class="k">&lt;p</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span>The twin of Garden 1, with two single beds.<span class="k">&lt;/p</span><span class="k">&gt;</span><span class="k">&lt;p</span> <span class="v">class</span>=<span class="s">&quot;facts&quot;</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span> Sleeps 2 · €95.00 for 1 night<span class="k">&lt;/p</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span><span class="k">&lt;li</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span><span class="k">&lt;h2</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span>Sea View 1<span class="k">&lt;/h2</span><span class="k">&gt;</span><span class="k">&lt;p</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span>A double and a sofa bed, with a balcony over the bay.<span class="k">&lt;/p</span><span class="k">&gt;</span><span class="k">&lt;p</span> <span class="v">class</span>=<span class="s">&quot;facts&quot;</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span> Sleeps 3 · €145.00 for 1 night<span class="k">&lt;/p</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span><span class="k">&lt;li</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span><span class="k">&lt;h2</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span>Sea View 2<span class="k">&lt;/h2</span><span class="k">&gt;</span><span class="k">&lt;p</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span>The corner room, with windows on two sides of the bay.<span class="k">&lt;/p</span><span class="k">&gt;</span><span class="k">&lt;p</span> <span class="v">class</span>=<span class="s">&quot;facts&quot;</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span> Sleeps 3 · €145.00 for 1 night<span class="k">&lt;/p</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span><span class="k">&lt;li</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span><span class="k">&lt;h2</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span>Loft<span class="k">&lt;/h2</span><span class="k">&gt;</span><span class="k">&lt;p</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span>The top floor: two bedrooms under the roof and a kitchen.<span class="k">&lt;/p</span><span class="k">&gt;</span><span class="k">&lt;p</span> <span class="v">class</span>=<span class="s">&quot;facts&quot;</span> <span class="v">data-v-cdacdec2</span><span class="k">&gt;</span> Sleeps 4 · €180.00 for 1 night<span class="k">&lt;/p</span><span class="k">&gt;</span><span class="k">&lt;/li</span><span class="k">&gt;</span><span class="c">&lt;!--]--&gt;</span><span class="k">&lt;/ul</span><span class="k">&gt;</span><span class="c">&lt;!--]--&gt;</span><span class="k">&lt;/main</span><span class="k">&gt;</span><span class="c">&lt;!--]--&gt;</span><span class="c">&lt;!--]--&gt;</span><span class="k">&lt;/div</span><span class="k">&gt;</span>
+  <span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span>
+
+
+$ curl -s http://localhost:5173/
+&lt;!DOCTYPE html<span class="k">&gt;</span>
+<span class="k">&lt;html</span> <span class="v">lang</span>=<span class="s">&quot;en&quot;</span><span class="k">&gt;</span>
+  <span class="k">&lt;head</span><span class="k">&gt;</span>
+    <span class="k">&lt;meta</span> <span class="v">charset</span>=<span class="s">&quot;UTF-8&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;icon&quot;</span> <span class="v">href</span>=<span class="s">&quot;/favicon.ico&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;meta</span> <span class="v">name</span>=<span class="s">&quot;viewport&quot;</span> <span class="v">content</span>=<span class="s">&quot;width=device-width, initial-scale=1.0&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;title</span><span class="k">&gt;</span>Bookings<span class="k">&lt;/title</span><span class="k">&gt;</span>
+<span class="k">&lt;meta</span> <span class="v">name</span>=<span class="s">&quot;robots&quot;</span> <span class="v">content</span>=<span class="s">&quot;noindex&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;script</span> <span class="v">type</span>=<span class="s">&quot;module&quot;</span> <span class="v">crossorigin</span> <span class="v">src</span>=<span class="s">&quot;/assets/index-CX3bG0ic.js&quot;</span><span class="k">&gt;</span><span class="k">&lt;/script</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;modulepreload&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/runtime-core.esm-bundler-CvxObYyh.js&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;modulepreload&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/vue.CRUyf2JW-DAyI-VZ5.js&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;modulepreload&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/injectionSymbols-B38fr3Ur-DB_Nkb1d.js&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;modulepreload&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/RouterLink-CPUnr16d-CCajRN1i.js&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;modulepreload&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/RouterView-CuTPa8eW-CkL0RIs-.js&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;modulepreload&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/pinia-DXG0rOS2.js&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;modulepreload&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/runtime-dom.esm-bundler-DBD_9RF0.js&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;modulepreload&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/useApi--qCRhwkd-D6h-B-wi.js&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;modulepreload&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/_plugin-vue_export-helper-BDNMzG2s.js&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;modulepreload&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/bookings-BoETcrAL.js&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;modulepreload&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/dates-x6AVZDsr.js&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;modulepreload&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/bookings-EgF6WIq5.js&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;modulepreload&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/session-CNm-uce3.js&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;modulepreload&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/preload-helper-DdBB-4Xk.js&quot;</span><span class="k">&gt;</span>
+    <span class="k">&lt;link</span> <span class="v">rel</span>=<span class="s">&quot;stylesheet&quot;</span> <span class="v">crossorigin</span> <span class="v">href</span>=<span class="s">&quot;/assets/index-DPU_rY3y.css&quot;</span><span class="k">&gt;</span>
+  <span class="k">&lt;/head</span><span class="k">&gt;</span>
+  <span class="k">&lt;body</span><span class="k">&gt;</span>
+    <span class="k">&lt;div</span> <span class="v">id</span>=<span class="s">&quot;app&quot;</span><span class="k">&gt;</span><span class="k">&lt;/div</span><span class="k">&gt;</span>
+  <span class="k">&lt;/body</span><span class="k">&gt;</span>
+<span class="k">&lt;/html</span><span class="k">&gt;</span>
+</code></pre></div><div class="demo"><span>The app now: built from the code above, try it<a href="../demos/cc739d9d399a7b52/rooms/" target="_blank" rel="noopener">open in a new tab ↗</a></span>
+<div class="frame"><iframe src="../demos/cc739d9d399a7b52/rooms/" title="The bookings app at this point of the lesson" loading="lazy" scrolling="no" style="height:1000px"></iframe></div><p class="demo-note">Open the demo in a new tab and look at the page source: the title, the description and the Open Graph tags are in the HTML.</p></div><p>The rooms page in the report arrives with its title, description and Open Graph tags; the staff shell with its plain title and the robots tag. The rooms route lost its <code>meta.title</code>: the page sets its own title now.</p></div></div></section>
+<section id="where-nuxt-fits"><h2>Where Nuxt fits</h2><div class="blocks"><div class="block"><h3>6. What this week built by hand</h3><p><b>Nuxt</b> is a framework on top of Vue that does all of this week for you, and is how most Vue apps that need server rendering are built. Each part of this week has its Nuxt counterpart:</p><div class="tablewrap"><table><thead><tr><th scope="col">Built here</th><th scope="col">In Nuxt</th></tr></thead>
+<tbody><tr><th scope="row"><code>server.ts</code>, <code>entry-server.ts</code>, <code>entry-client.ts</code></th><td>Built in: server rendering is on by default</td></tr><tr><th scope="row">A router made for each request, from a list of routes</th><td>Routes from the files in <code>pages/</code>, made for each request</td></tr><tr><th scope="row"><code>onServerPrefetch</code>, a store, the state sent with devalue</th><td><code>useFetch</code> and <code>useAsyncData</code>: data loaded on the server and sent with the page</td></tr><tr><th scope="row"><code>meta.serverRendered</code> on the public routes</th><td><code>routeRules</code>: rendered on the server, prerendered at build, or drawn in the browser, per route</td></tr><tr><th scope="row">@unhead/vue, set up on both sides</th><td><code>useHead</code> and <code>useSeoMeta</code>, available everywhere</td></tr><tr><th scope="row">The mock API and its handlers</th><td>Server routes in <code>server/</code>, the app’s own API next to it</td></tr></tbody></table></div><p>Nuxt is worth it for an app whose public side is most of it. For this app, a dashboard with a few public pages, the hand-built version is small, and knowing it is what makes Nuxt make sense: every Nuxt feature in that table is one of this week’s problems, solved for you. The next week takes another route again: Laravel renders the pages, with Inertia.</p></div></div></section>
+<section id="php" class="laravel"><h2>Coming from PHP</h2><p>In a PHP template, the head is written with the page:</p><div class="blocks"><div class="block"><div class="codebox">
+<div class="filehead"><span class="path">rooms.php</span></div>
+<pre class="code"><code>&lt;head&gt;
+    &lt;title&gt;<span class="t">Our</span> rooms · <span class="t">Rooms</span> to stay&lt;/title&gt;
+    &lt;meta name=<span class="s">&quot;description&quot;</span> content=<span class="s">&quot;&lt;?= htmlspecialchars($description) ?&gt;&quot;</span>&gt;
+    &lt;meta property=<span class="s">&quot;og:title&quot;</span> content=<span class="s">&quot;Our rooms&quot;</span>&gt;
+&lt;/head&gt;</code></pre>
+</div><p>The same tags. The difference is who knows them: in PHP the layout writes the head, and a page passes its title up to it, often through a variable set before the layout is included. With unhead, any component on the page adds to the head, and the deepest one wins, on the server and later in the browser.</p></div></div></section>
+<section class="tests" id="practice"><details><summary><span>Practice</span><small>Two guide pages and one exercise</small></summary>
+<div class="testbody"><p>Read <a href="https://unhead.unjs.io/docs/vue/head/api/composables/use-head">useHead()</a> and <a href="https://unhead.unjs.io/docs/vue/head/api/composables/use-seo-meta">useSeoMeta()</a> in the unhead documentation.</p><p><b>Exercise.</b> The sign-in page has the title “Sign in · Bookings” from its route. Give the not-found page a title that says which address was not found, “No page at /something · Bookings”, from the page itself.</p><div class="blocks"><div class="block"><details class="solution"><summary>Show the solution</summary><div class="codebox changed">
+<div class="filehead"><span class="path">src/pages/NotFoundPage.vue</span><span class="badge">changed since Week 3 · Day 2: <span class="plus">+6</span> <span class="minus">−1</span></span></div>
+<pre class="code diff" data-copy="&lt;script setup lang=&quot;ts&quot;&gt;
+import { useHead } from '@unhead/vue'
+import { RouterLink, useRoute } from 'vue-router'
+
+const route = useRoute()
+
+useHead({ title: () =&gt; `No page at ${route.path}` })
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;h2&gt;Page not found&lt;/h2&gt;
+  &lt;p&gt;
+    There is no page at this address.
+    &lt;RouterLink :to=&quot;{ name: 'bookings' }&quot;&gt;See the bookings&lt;/RouterLink&gt;.
+  &lt;/p&gt;
+&lt;/template&gt;"><code><span class="ln"><span class="k">&lt;script</span> <span class="v">setup</span> <span class="v">lang</span>=<span class="s">&quot;ts&quot;</span><span class="k">&gt;</span></span><span class="ln del"><span class="k">import</span> { <span class="t">RouterLink</span> } <span class="k">from</span> <span class="s">'vue-router'</span></span><span class="ln add"><span class="k">import</span> { useHead } <span class="k">from</span> <span class="s">'@unhead/vue'</span></span><span class="ln add"><span class="k">import</span> { <span class="t">RouterLink</span>, useRoute } <span class="k">from</span> <span class="s">'vue-router'</span></span><span class="ln add"> </span><span class="ln add"><span class="k">const</span> route = <span class="f">useRoute</span>()</span><span class="ln add"> </span><span class="ln add"><span class="f">useHead</span>({ title: () =&gt; <span class="s">`No page at ${route.path}`</span> })</span><span class="ln"><span class="k">&lt;/script</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;template</span><span class="k">&gt;</span></span><details class="fold"><summary>6 unchanged lines</summary><span class="ln">  <span class="k">&lt;h2</span><span class="k">&gt;</span>Page not found<span class="k">&lt;/h2</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;p</span><span class="k">&gt;</span></span><span class="ln">    There is no page at this address.</span><span class="ln">    <span class="k">&lt;RouterLink</span> <span class="f">:to</span>=<span class="s">&quot;{ name: 'bookings' }&quot;</span><span class="k">&gt;</span>See the bookings<span class="k">&lt;/RouterLink</span><span class="k">&gt;</span>.</span><span class="ln">  <span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln"><span class="k">&lt;/template</span><span class="k">&gt;</span></span></details></code></pre>
+</div><p>The page’s own <code>useHead</code> wins over the title of its route, and the function keeps it right when the address changes.</p></details></div></div></div></details></section>
+<section class="remember" id="remember"><h2>Remember</h2><ul><li>Make the head per request too, and let pages declare their own title and meta tags with <code>useHead</code> and <code>useSeoMeta</code>.</li><li>Keep the staff pages out of search engines with a robots <code>noindex</code>, from the server’s first answer.</li></ul>
+<button type="button" class="donebtn" data-scene="33" hidden>Mark this day as done</button></section>
+<section class="nextup"><p>Tomorrow is a build day: a page for every room, rendered on the server with its own title, and hydrated without a single mismatch.</p><nav class="pager" aria-label="Lessons">
+<a rel="prev" href="../32-state-per-request/"><small>← Week 5 · Day 4</small>Router and store on the server</a>
+<a rel="next" href="../34-build-public-room-pages/"><small>Week 5 · Day 6 →</small>Build the public room pages</a>
+</nav></section></article>
+</main>
+<footer class="credit">By <a href="https://sha-hin.dev" data-umami-event="Visit portfolio">Mohamed Shahin</a> · PHP / Laravel developer · <a href="https://github.com/sha-hin/vue-playbook" data-umami-event="View source">Source on GitHub</a></footer>
+</div>
+<script id="course-data" type="application/json">{"lessons":[{"n":0,"title":"Day 0: Set up your machine","tags":["Node.js","npm","Vue (Official)","Vue DevTools"],"slug":"00-setup","ready":true,"label":"Day 0"},{"n":1,"title":"Create the app","tags":["create-vue","Vite","single-file components","\u003cscript setup>","{{ }} interpolation","vue-tsc","scoped styles"],"slug":"01-create-the-app","ready":true,"label":"Week 1 · Day 1"},{"n":2,"title":"A live rooms counter","tags":["ref",".value","reactivity","Ref\u003cT>","union types"],"slug":"02-rooms-counter","ready":true,"label":"Week 1 · Day 2"},{"n":3,"title":"Booking details","tags":["interface","import type","reactive","destructuring","computed"],"slug":"03-booking-details","ready":true,"label":"Week 1 · Day 3"},{"n":4,"title":"The bookings list","tags":["literal types","v-for",":key","v-bind",":class","v-if","v-show"],"slug":"04-bookings-list","ready":true,"label":"Week 1 · Day 4"},{"n":5,"title":"Search and filters","tags":["@click","event modifiers","v-model","watch","localStorage"],"slug":"05-search-and-filters","ready":true,"label":"Week 1 · Day 5"},{"n":6,"title":"Build the arrivals board","tags":["v-model","computed","v-for",":disabled"],"slug":"06-build-arrivals-board","ready":true,"label":"Week 1 · Day 6"},{"n":7,"title":"Week 1 checkpoint","tags":["reactivity","computed","watch"],"slug":"07-checkpoint-1","ready":true,"label":"Week 1 · Day 7"},{"n":8,"title":"A BookingCard component","tags":["components","defineProps","props","one-way data flow"],"slug":"08-booking-card","ready":true,"label":"Week 2 · Day 1"},{"n":9,"title":"Card actions and a date picker","tags":["defineEmits","emits","defineModel","v-model on components"],"slug":"09-card-actions-date-picker","ready":true,"label":"Week 2 · Day 2"},{"n":10,"title":"A modal and a table for any content","tags":["slots","named slots","scoped slots"],"slug":"10-modal-and-table","ready":true,"label":"Week 2 · Day 3"},{"n":11,"title":"Focus, click-outside and a theme","tags":["onMounted","onUnmounted","useTemplateRef","provide","inject","InjectionKey"],"slug":"11-focus-and-theme","ready":true,"label":"Week 2 · Day 4"},{"n":12,"title":"useFetch and useDebounce","tags":["composables","generics","MaybeRefOrGetter","toValue"],"slug":"12-composables","ready":true,"label":"Week 2 · Day 5"},{"n":13,"title":"Build the booking drawer","tags":["components","slots","emits"],"slug":"13-build-booking-drawer","ready":true,"label":"Week 2 · Day 6"},{"n":14,"title":"Week 2 checkpoint","tags":["props","emits","lifecycle"],"slug":"14-checkpoint-2","ready":true,"label":"Week 2 · Day 7"},{"n":15,"title":"Bookings from an API","tags":["fetch","mock API","AbortController","loading states"],"slug":"15-bookings-from-an-api","ready":true,"label":"Week 3 · Day 1"},{"n":16,"title":"The list and details pages","tags":["Vue Router","routes","route params","query strings","RouterLink"],"slug":"16-list-and-details-pages","ready":true,"label":"Week 3 · Day 2"},{"n":17,"title":"A dashboard layout and a protected area","tags":["nested routes","lazy routes","navigation guards","beforeEach"],"slug":"17-layout-and-protected-area","ready":true,"label":"Week 3 · Day 3"},{"n":18,"title":"The signed-in user and shared state","tags":["Pinia","defineStore","getters","actions","storeToRefs","401"],"slug":"18-shared-state","ready":true,"label":"Week 3 · Day 4"},{"n":19,"title":"The booking form","tags":["forms","validation errors","422","Partial","Pick"],"slug":"19-booking-form","ready":true,"label":"Week 3 · Day 5"},{"n":20,"title":"Build the guests pages","tags":["Vue Router","Pinia","fetch"],"slug":"20-build-guests-pages","ready":true,"label":"Week 3 · Day 6"},{"n":21,"title":"Week 3 checkpoint","tags":["failure handling","race conditions"],"slug":"21-checkpoint-3","ready":true,"label":"Week 3 · Day 7"},{"n":22,"title":"Nothing fails silently","tags":["onErrorCaptured","app.config.errorHandler","error handling"],"slug":"22-no-silent-failures","ready":true,"label":"Week 4 · Day 1"},{"n":23,"title":"Thousands of bookings, smoothly","tags":["shallowRef","v-memo","KeepAlive","defineAsyncComponent","bundle size"],"slug":"23-thousands-of-bookings","ready":true,"label":"Week 4 · Day 2"},{"n":24,"title":"Async pages and accessible forms","tags":["Suspense","async setup","accessibility","focus management"],"slug":"24-async-pages-accessible-forms","ready":true,"label":"Week 4 · Day 3"},{"n":25,"title":"A test suite","tags":["Vitest","Vue Test Utils","mount","testing composables","testing Pinia"],"slug":"25-test-suite","ready":true,"label":"Week 4 · Day 4"},{"n":26,"title":"Deploy the SPA","tags":["import.meta.env","vite build","static hosting","SPA fallback"],"slug":"26-deploy-the-spa","ready":true,"label":"Week 4 · Day 5"},{"n":27,"title":"Build the occupancy report","tags":["performance","Vitest","accessibility"],"slug":"27-build-occupancy-report","ready":true,"label":"Week 4 · Day 6"},{"n":28,"title":"Week 4 checkpoint","tags":["testing","error handling"],"slug":"28-checkpoint-4","ready":true,"label":"Week 4 · Day 7"},{"n":29,"title":"Public pages rendered on the server","tags":["SSR","createSSRApp","renderToString","CSR vs SSR"],"slug":"29-server-rendered-pages","ready":true,"label":"Week 5 · Day 1"},{"n":30,"title":"The Vite SSR build","tags":["Vite SSR","entry-server","entry-client","ssrLoadModule"],"slug":"30-vite-ssr-build","ready":true,"label":"Week 5 · Day 2"},{"n":31,"title":"Hydration and browser-only code","tags":["hydration","hydration mismatch","browser-only code"],"slug":"31-hydration","ready":true,"label":"Week 5 · Day 3"},{"n":32,"title":"Router and store on the server","tags":["app per request","state serialization","router on the server","Pinia SSR"],"slug":"32-state-per-request","ready":true,"label":"Week 5 · Day 4"},{"n":33,"title":"SEO for the public pages","tags":["head management","meta tags","SEO","Nuxt"],"slug":"33-seo","ready":true,"label":"Week 5 · Day 5"},{"n":34,"title":"Build the public room pages","tags":["SSR","hydration","SEO"],"slug":"34-build-public-room-pages","ready":true,"label":"Week 5 · Day 6"},{"n":35,"title":"Week 5 checkpoint","tags":["state per request","hydration"],"slug":"35-checkpoint-5","ready":true,"label":"Week 5 · Day 7"},{"n":36,"title":"The app on Laravel with Inertia","tags":["Inertia","createInertiaApp","Inertia::render","persistent layouts"],"slug":"36-laravel-and-inertia","ready":false,"label":"Week 6 · Day 1"},{"n":37,"title":"Navigation, shared data and typed routes","tags":["Link","router.visit","prefetching","HandleInertiaRequests","Wayfinder"],"slug":"37-navigation-and-shared-data","ready":false,"label":"Week 6 · Day 2"},{"n":38,"title":"Forms and data loading","tags":["useForm","Form component","partial reloads","deferred props","polling"],"slug":"38-forms-and-data-loading","ready":false,"label":"Week 6 · Day 3"},{"n":39,"title":"Optimistic updates and permissions","tags":["optimistic updates","useHttp","policies","authorization"],"slug":"39-optimistic-updates-and-permissions","ready":false,"label":"Week 6 · Day 4"},{"n":40,"title":"SSR, tests and the final deploy","tags":["Inertia SSR","assertInertia","deployment","asset versioning"],"slug":"40-ssr-tests-and-deploy","ready":false,"label":"Week 6 · Day 5"},{"n":41,"title":"Build the guests area on Inertia","tags":["Inertia","policies","useForm"],"slug":"41-build-guests-on-inertia","ready":false,"label":"Week 6 · Day 6"},{"n":42,"title":"Week 6 checkpoint","tags":["assertInertia","architecture"],"slug":"42-checkpoint-6","ready":false,"label":"Week 6 · Day 7"}],"concepts":[{"name":"create-vue","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"Vite","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"single-file components","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"\u003cscript setup>","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"{{ }} interpolation","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"vue-tsc","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"scoped styles","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"ref","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":".value","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"reactivity","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"Ref\u003cT>","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"union types","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"interface","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"import type","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"reactive","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"destructuring","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"computed","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"literal types","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-for","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":":key","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-bind","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":":class","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-if","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-show","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"@click","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"event modifiers","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"v-model","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"watch","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"localStorage","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":":disabled","lesson":6,"title":"Build the arrivals board","slug":"06-build-arrivals-board","ready":true},{"name":"components","lesson":8,"title":"A BookingCard component","slug":"08-booking-card","ready":true},{"name":"defineProps","lesson":8,"title":"A BookingCard component","slug":"08-booking-card","ready":true},{"name":"props","lesson":8,"title":"A BookingCard component","slug":"08-booking-card","ready":true},{"name":"one-way data flow","lesson":8,"title":"A BookingCard component","slug":"08-booking-card","ready":true},{"name":"defineEmits","lesson":9,"title":"Card actions and a date picker","slug":"09-card-actions-date-picker","ready":true},{"name":"emits","lesson":9,"title":"Card actions and a date picker","slug":"09-card-actions-date-picker","ready":true},{"name":"defineModel","lesson":9,"title":"Card actions and a date picker","slug":"09-card-actions-date-picker","ready":true},{"name":"v-model on components","lesson":9,"title":"Card actions and a date picker","slug":"09-card-actions-date-picker","ready":true},{"name":"slots","lesson":10,"title":"A modal and a table for any content","slug":"10-modal-and-table","ready":true},{"name":"named slots","lesson":10,"title":"A modal and a table for any content","slug":"10-modal-and-table","ready":true},{"name":"scoped slots","lesson":10,"title":"A modal and a table for any content","slug":"10-modal-and-table","ready":true},{"name":"onMounted","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"onUnmounted","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"useTemplateRef","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"provide","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"inject","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"InjectionKey","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"composables","lesson":12,"title":"useFetch and useDebounce","slug":"12-composables","ready":true},{"name":"generics","lesson":12,"title":"useFetch and useDebounce","slug":"12-composables","ready":true},{"name":"MaybeRefOrGetter","lesson":12,"title":"useFetch and useDebounce","slug":"12-composables","ready":true},{"name":"toValue","lesson":12,"title":"useFetch and useDebounce","slug":"12-composables","ready":true},{"name":"lifecycle","lesson":14,"title":"Week 2 checkpoint","slug":"14-checkpoint-2","ready":true},{"name":"fetch","lesson":15,"title":"Bookings from an API","slug":"15-bookings-from-an-api","ready":true},{"name":"mock API","lesson":15,"title":"Bookings from an API","slug":"15-bookings-from-an-api","ready":true},{"name":"AbortController","lesson":15,"title":"Bookings from an API","slug":"15-bookings-from-an-api","ready":true},{"name":"loading states","lesson":15,"title":"Bookings from an API","slug":"15-bookings-from-an-api","ready":true},{"name":"Vue Router","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"routes","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"route params","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"query strings","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"RouterLink","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"nested routes","lesson":17,"title":"A dashboard layout and a protected area","slug":"17-layout-and-protected-area","ready":true},{"name":"lazy routes","lesson":17,"title":"A dashboard layout and a protected area","slug":"17-layout-and-protected-area","ready":true},{"name":"navigation guards","lesson":17,"title":"A dashboard layout and a protected area","slug":"17-layout-and-protected-area","ready":true},{"name":"beforeEach","lesson":17,"title":"A dashboard layout and a protected area","slug":"17-layout-and-protected-area","ready":true},{"name":"Pinia","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"defineStore","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"getters","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"actions","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"storeToRefs","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"401","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"forms","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"validation errors","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"422","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"Partial","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"Pick","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"failure handling","lesson":21,"title":"Week 3 checkpoint","slug":"21-checkpoint-3","ready":true},{"name":"race conditions","lesson":21,"title":"Week 3 checkpoint","slug":"21-checkpoint-3","ready":true},{"name":"onErrorCaptured","lesson":22,"title":"Nothing fails silently","slug":"22-no-silent-failures","ready":true},{"name":"app.config.errorHandler","lesson":22,"title":"Nothing fails silently","slug":"22-no-silent-failures","ready":true},{"name":"error handling","lesson":22,"title":"Nothing fails silently","slug":"22-no-silent-failures","ready":true},{"name":"shallowRef","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"v-memo","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"KeepAlive","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"defineAsyncComponent","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"bundle size","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"Suspense","lesson":24,"title":"Async pages and accessible forms","slug":"24-async-pages-accessible-forms","ready":true},{"name":"async setup","lesson":24,"title":"Async pages and accessible forms","slug":"24-async-pages-accessible-forms","ready":true},{"name":"accessibility","lesson":24,"title":"Async pages and accessible forms","slug":"24-async-pages-accessible-forms","ready":true},{"name":"focus management","lesson":24,"title":"Async pages and accessible forms","slug":"24-async-pages-accessible-forms","ready":true},{"name":"Vitest","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"Vue Test Utils","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"mount","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"testing composables","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"testing Pinia","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"import.meta.env","lesson":26,"title":"Deploy the SPA","slug":"26-deploy-the-spa","ready":true},{"name":"vite build","lesson":26,"title":"Deploy the SPA","slug":"26-deploy-the-spa","ready":true},{"name":"static hosting","lesson":26,"title":"Deploy the SPA","slug":"26-deploy-the-spa","ready":true},{"name":"SPA fallback","lesson":26,"title":"Deploy the SPA","slug":"26-deploy-the-spa","ready":true},{"name":"performance","lesson":27,"title":"Build the occupancy report","slug":"27-build-occupancy-report","ready":true},{"name":"testing","lesson":28,"title":"Week 4 checkpoint","slug":"28-checkpoint-4","ready":true},{"name":"SSR","lesson":29,"title":"Public pages rendered on the server","slug":"29-server-rendered-pages","ready":true},{"name":"createSSRApp","lesson":29,"title":"Public pages rendered on the server","slug":"29-server-rendered-pages","ready":true},{"name":"renderToString","lesson":29,"title":"Public pages rendered on the server","slug":"29-server-rendered-pages","ready":true},{"name":"CSR vs SSR","lesson":29,"title":"Public pages rendered on the server","slug":"29-server-rendered-pages","ready":true},{"name":"Vite SSR","lesson":30,"title":"The Vite SSR build","slug":"30-vite-ssr-build","ready":true},{"name":"entry-server","lesson":30,"title":"The Vite SSR build","slug":"30-vite-ssr-build","ready":true},{"name":"entry-client","lesson":30,"title":"The Vite SSR build","slug":"30-vite-ssr-build","ready":true},{"name":"ssrLoadModule","lesson":30,"title":"The Vite SSR build","slug":"30-vite-ssr-build","ready":true},{"name":"hydration","lesson":31,"title":"Hydration and browser-only code","slug":"31-hydration","ready":true},{"name":"hydration mismatch","lesson":31,"title":"Hydration and browser-only code","slug":"31-hydration","ready":true},{"name":"browser-only code","lesson":31,"title":"Hydration and browser-only code","slug":"31-hydration","ready":true},{"name":"app per request","lesson":32,"title":"Router and store on the server","slug":"32-state-per-request","ready":true},{"name":"state serialization","lesson":32,"title":"Router and store on the server","slug":"32-state-per-request","ready":true},{"name":"router on the server","lesson":32,"title":"Router and store on the server","slug":"32-state-per-request","ready":true},{"name":"Pinia SSR","lesson":32,"title":"Router and store on the server","slug":"32-state-per-request","ready":true},{"name":"head management","lesson":33,"title":"SEO for the public pages","slug":"33-seo","ready":true},{"name":"meta tags","lesson":33,"title":"SEO for the public pages","slug":"33-seo","ready":true},{"name":"SEO","lesson":33,"title":"SEO for the public pages","slug":"33-seo","ready":true},{"name":"Nuxt","lesson":33,"title":"SEO for the public pages","slug":"33-seo","ready":true},{"name":"state per request","lesson":35,"title":"Week 5 checkpoint","slug":"35-checkpoint-5","ready":true},{"name":"Inertia","lesson":36,"title":"The app on Laravel with Inertia","slug":"36-laravel-and-inertia","ready":false},{"name":"createInertiaApp","lesson":36,"title":"The app on Laravel with Inertia","slug":"36-laravel-and-inertia","ready":false},{"name":"Inertia::render","lesson":36,"title":"The app on Laravel with Inertia","slug":"36-laravel-and-inertia","ready":false},{"name":"persistent layouts","lesson":36,"title":"The app on Laravel with Inertia","slug":"36-laravel-and-inertia","ready":false},{"name":"Link","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"router.visit","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"prefetching","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"HandleInertiaRequests","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"Wayfinder","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"useForm","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"Form component","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"partial reloads","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"deferred props","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"polling","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"optimistic updates","lesson":39,"title":"Optimistic updates and permissions","slug":"39-optimistic-updates-and-permissions","ready":false},{"name":"useHttp","lesson":39,"title":"Optimistic updates and permissions","slug":"39-optimistic-updates-and-permissions","ready":false},{"name":"policies","lesson":39,"title":"Optimistic updates and permissions","slug":"39-optimistic-updates-and-permissions","ready":false},{"name":"authorization","lesson":39,"title":"Optimistic updates and permissions","slug":"39-optimistic-updates-and-permissions","ready":false},{"name":"Inertia SSR","lesson":40,"title":"SSR, tests and the final deploy","slug":"40-ssr-tests-and-deploy","ready":false},{"name":"assertInertia","lesson":40,"title":"SSR, tests and the final deploy","slug":"40-ssr-tests-and-deploy","ready":false},{"name":"deployment","lesson":40,"title":"SSR, tests and the final deploy","slug":"40-ssr-tests-and-deploy","ready":false},{"name":"asset versioning","lesson":40,"title":"SSR, tests and the final deploy","slug":"40-ssr-tests-and-deploy","ready":false},{"name":"architecture","lesson":42,"title":"Week 6 checkpoint","slug":"42-checkpoint-6","ready":false}]}</script>
+<script src="../assets/site.js?v=9ff7050848" defer></script>
+</body>
+</html>

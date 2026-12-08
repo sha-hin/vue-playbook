@@ -37,6 +37,11 @@
   `wrong: true` marks a demo that shows a bug on purpose; the caption says what to try.
 - Once the app has tests, `vitest run` must pass for every block; `test: true` records its report, and
   `broken: 'test'` (with `expect`, a test's name) must type-check and lint but fail a test.
+- From Week 5 the app has a server (`server.ts`, `src/entry-server.ts`). `serve: [paths or { path, status,
+  show: 'html' | 'head' | 'status' }]` builds it in demo mode, starts it, and records what it sends; anything
+  the server logs fails the check, except with `broken: 'server'`, whose log must contain `expect`. Its
+  demos are the pages the server renders, saved as files: `demo.paths`, and `demo.open` for the first page.
+- `run: 'node <file>'` runs a script in the app and records what it prints.
 - `build: true` also records what `npm run build-only` prints (the chunks Vite writes), shown under the block.
 - `defer: true` writes a file into the app without checking it on its own, for a module whose callers only
   change in the next block; that block checks everything.

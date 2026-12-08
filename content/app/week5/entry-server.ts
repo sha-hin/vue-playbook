@@ -9,7 +9,8 @@ export interface RenderedPage {
 
 /** Renders the page at `url`, a path such as /rooms, with an app of its own. */
 export async function render(url: string): Promise<RenderedPage> {
-  const { app, router } = createApp(createMemoryHistory(), true)
+  // The same base as the browser's history, so links point where they do in the browser.
+  const { app, router } = createApp(createMemoryHistory(import.meta.env.BASE_URL), true)
   // Only the public pages are rendered here. The others are left to the browser before anything of them
   // runs: the staff area's guard reads a session that only the browser has.
   if (router.resolve(url).meta.serverRendered !== true) {

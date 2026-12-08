@@ -13,7 +13,8 @@
 //     fail a test, with `expect` (a test's name) in the report;
 //   - in an app with a server (server.ts, src/entry-server.ts), a block with `serve: [paths]` builds it,
 //     starts the server in production (in the demo mode, with the mock API, once there is one) and records what it sends for each path; its demo is the pages
-//     the server renders, saved as files (`demo.paths`, '/' always included);
+//     the server renders, saved as files (`demo.paths`, '/' always included); `broken: 'server'` must
+//     type-check and lint, and its server must log `expect` while it answers;
 //   - a block with `run: 'node <file>'` runs it in the app with Node.js and records what it prints;
 //   - a block with `build: true` also records what `npm run build-only` (vite build) prints, to show the
 //     chunks it makes.
@@ -86,7 +87,7 @@ keepProgress = () => writeFileSync(OUT, `${JSON.stringify({ ...previous, ...resu
 const bin = name => join(DEPS, 'node_modules', '.bin', name);
 const clean = s => s
   .replace(/\x1b\[[0-9;]*m/g, '')                       // colours
-  .replaceAll(`${WORK}/`, '').replaceAll(WORK, '.')        // absolute paths, as the reader's terminal shows them relative
+  .replaceAll(`file://${WORK}/`, '').replaceAll(`${WORK}/`, '').replaceAll(WORK, '.')        // absolute paths, as the reader's terminal shows them relative
   .replaceAll('../deps/node_modules/', 'node_modules/').replaceAll(`${DEPS}/node_modules/`, 'node_modules/')   // the shared install, as the app's own node_modules
   .replace(/[ \t]+$/gm, '')
   .replace(/\n{3,}/g, '\n\n')
@@ -123,7 +124,9 @@ function ssrBuild(where, base, mode) {
 
 // Starts the app's server in production, asks it for each path, and hands each answer to `use`. Any
 // answer that is not a 200, and anything the server logs besides its start line, fails the check.
-async function servePages(where, base, paths, use) {
+// `items`: paths, or { path, status, show } with the status expected (200 unless said) and what to show.
+// With `serverLog`, what the server logs is returned instead of failing the check.
+async function servePages(where, base, items, use, serverLog = false) {
   const port = 5300 + Math.floor(Math.random() * 600);
   const server = spawn(process.execPath, ['server.ts'], { cwd: WORK, env: { ...process.env, NODE_ENV: 'production', PORT: String(port), BASE: base } });
   activeServer = server;
@@ -134,19 +137,36 @@ async function servePages(where, base, paths, use) {
     for (let i = 0; !log.includes('Server started') && i < 100; i++) await new Promise(r => setTimeout(r, 100));
     if (!log.includes('Server started')) fail(where, 'the server does not start', log);
     const out = [];
-    for (const path of paths) {
-      const response = await fetch(`http://localhost:${port}${base.replace(/\/$/, '')}${path}`);
-      if (response.status !== 200) fail(where, `the server answers ${response.status} for ${path}`, `${await response.text()}\n\n${log}`);
-      const used = await use(path, response);
+    for (const raw of items) {
+      const item = typeof raw === 'string' ? { path: raw } : raw;
+      const status = item.status ?? 200;
+      const response = await fetch(`http://localhost:${port}${base.replace(/\/$/, '')}${item.path}`);
+      if (response.status !== status) fail(where, `the server answers ${response.status} for ${item.path}, not ${status}`, `${await response.text()}\n\n${log}`);
+      const used = await use(item, response);
       if (used !== null) out.push(used);
     }
+    // Give the server a moment to finish what it logs about the last request.
+    await new Promise(r => setTimeout(r, 200));
     const extra = log.split('\n').filter(line => line.trim() !== '' && !line.startsWith('Server started'));
+    if (serverLog) return { out: out.join('\n\n'), log: clean(extra.join('\n')) };
     if (extra.length) fail(where, 'the server logs while it renders', extra.join('\n'));
     return out.join('\n\n');
   } finally {
     server.kill();
     activeServer = null;
   }
+}
+
+// What a lesson shows of one answer, as the curl command that shows the same.
+async function curlOutput(item, response) {
+  const url = `http://localhost:5173${item.path}`;
+  const body = await response.text();
+  if (item.show === 'status') return `$ curl -s -o /dev/null -w '%{http_code}\\n' ${url}\n${response.status}`;
+  if (item.show === 'head') {
+    const lines = body.split('\n').filter(line => /<title>|name="description"|property="og:/.test(line)).map(line => line.trim());
+    return `$ curl -s ${url} | grep -E '<title>|description|og:'\n${lines.join('\n')}`;
+  }
+  return `$ curl -s ${url}\n${body}`;
 }
 
 const htmlFiles = dir => existsSync(dir) ? readdirSync(dir, { recursive: true }).filter(f => f.endsWith('index.html')).map(f => join(dir, f)) : [];
@@ -193,8 +213,12 @@ for (const [name, body] of pages) {
     } else if (b.broken === 'test') {
       if (types.exit !== 0) fail(where, 'marked broken by a test, but it does not type-check', types.out);
       if (!lintOk) fail(where, 'marked broken by a test, but oxlint or ESLint complains', [oxlint.out, eslint.out].filter(Boolean).join('\n\n'));
+    } else if (b.broken === 'server') {
+      if (types.exit !== 0) fail(where, 'marked broken on the server, but it does not type-check', types.out);
+      if (!lintOk) fail(where, 'marked broken on the server, but oxlint or ESLint complains', [oxlint.out, eslint.out].filter(Boolean).join('\n\n'));
+      if (!b.serve) fail(where, "broken: 'server' needs serve");
     } else if (b.broken) {
-      fail(where, `broken must be 'types', 'lint' or 'test', not ${JSON.stringify(b.broken)}`);
+      fail(where, `broken must be 'types', 'lint', 'test' or 'server', not ${JSON.stringify(b.broken)}`);
     } else {
       if (types.exit !== 0) fail(where, 'vue-tsc fails', types.out);
       if (!lintOk) fail(where, 'oxlint or ESLint complains', [oxlint.out, eslint.out].filter(Boolean).join('\n\n'));
@@ -240,7 +264,14 @@ for (const [name, body] of pages) {
     if (b.serve) {
       if (!ssr) fail(where, 'serve needs an app with server.ts and src/entry-server.ts');
       ssrBuild(where, '/', mode);
-      result.serve = await servePages(where, '/', b.serve, async (path, response) => `$ curl -s http://localhost:5173${path}\n${await response.text()}`);
+      if (b.broken === 'server') {
+        // A version that fails on the server: what it sends, and what the server logs, which must say `expect`.
+        const { out, log } = await servePages(where, '/', b.serve, curlOutput, true);
+        if (!log.includes(b.expect)) fail(where, `the server log does not say “${b.expect}”`, log);
+        result.serve = `${out}\n\n# What the server logs:\n${log}`;
+      } else {
+        result.serve = await servePages(where, '/', b.serve, curlOutput);
+      }
     }
 
     if (b.demo) {
@@ -253,7 +284,7 @@ for (const [name, body] of pages) {
         rmSync(outDir, { recursive: true, force: true });
         cpSync(join(WORK, 'dist', 'client'), outDir, { recursive: true });
         const paths = ['/', ...((b.demo.paths || []).filter(p => p !== '/'))];
-        await servePages(where, base, paths, async (path, response) => {
+        await servePages(where, base, paths, async ({ path }, response) => {
           const file = join(outDir, ...path.split('/').filter(Boolean), 'index.html');
           mkdirSync(dirname(file), { recursive: true });
           writeFileSync(file, await response.text());

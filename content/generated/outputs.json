@@ -927,95 +927,166 @@
  "a80df574ecc6e977": {
   "deferred": true
  },
- "d476ed31e05167ac": {
+ "da1a71ad16cd54a5": {
   "deferred": true
  },
- "d729db9d61248656": {
+ "3b8dc2640c799760": {
   "deferred": true
  },
- "005081ba7f13eaba": {
+ "2c8c37b2700ffd0d": {
   "deferred": true
  },
- "c2d1f13573dd2b6d": {
+ "01fb137d3a70cf38": {
   "deferred": true
  },
- "06fd4882242a3d06": {
+ "e2f0cb8b5e37807d": {
   "deferred": true
  },
- "307d59b76efec8ca": {
+ "15b238260df7830c": {
   "deferred": true
  },
- "5bf8d26a47156a0b": {
+ "99fc227adbcadaf7": {
   "ok": true,
   "serve": "$ curl -s http://localhost:5173/rooms\n<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <link rel=\"icon\" href=\"/favicon.ico\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Bookings</title>\n    \n    <script type=\"module\" crossorigin src=\"/assets/index-Dkt31Psl.js\"></script>\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/injectionSymbols-B38fr3Ur-DB_Nkb1d.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/runtime-core.esm-bundler-hOfTE5tk.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/RouterLink-CPUnr16d-IoeMSldq.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/RouterView-CuTPa8eW-DCVXp4PE.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/bookings-BoETcrAL.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/dates-x6AVZDsr.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/bookings-DeWvilae.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/runtime-dom.esm-bundler-BIcpUie7.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/_plugin-vue_export-helper-BDNMzG2s.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/useApi--qCRhwkd-3laqwsWB.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/session-DYMqpjS3.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/preload-helper-DdBB-4Xk.js\">\n    <link rel=\"stylesheet\" crossorigin href=\"/assets/index-DPU_rY3y.css\">\n  </head>\n  <body>\n    <div id=\"app\"><!--[--><!----><!--[--><header class=\"public-header\" data-v-dcdc3e23><p class=\"name\" data-v-dcdc3e23>Rooms to stay</p></header><main data-v-dcdc3e23><!--[--><h1 data-v-4eb4384f>Our rooms</h1><ul class=\"rooms\" data-v-4eb4384f><!--[--><li data-v-4eb4384f><h2 data-v-4eb4384f>Garden 1</h2><p data-v-4eb4384f>A quiet double on the ground floor, with a door to the garden.</p><p class=\"facts\" data-v-4eb4384f> Sleeps 2 · €95.00 a night </p></li><li data-v-4eb4384f><h2 data-v-4eb4384f>Garden 2</h2><p data-v-4eb4384f>The twin of Garden 1, with two single beds.</p><p class=\"facts\" data-v-4eb4384f> Sleeps 2 · €95.00 a night </p></li><li data-v-4eb4384f><h2 data-v-4eb4384f>Sea View 1</h2><p data-v-4eb4384f>A double and a sofa bed, with a balcony over the bay.</p><p class=\"facts\" data-v-4eb4384f> Sleeps 3 · €145.00 a night </p></li><li data-v-4eb4384f><h2 data-v-4eb4384f>Sea View 2</h2><p data-v-4eb4384f>The corner room, with windows on two sides of the bay.</p><p class=\"facts\" data-v-4eb4384f> Sleeps 3 · €145.00 a night </p></li><li data-v-4eb4384f><h2 data-v-4eb4384f>Loft</h2><p data-v-4eb4384f>The top floor: two bedrooms under the roof and a kitchen.</p><p class=\"facts\" data-v-4eb4384f> Sleeps 4 · €180.00 a night </p></li><!--]--></ul><!--]--></main><!--]--><!--]--></div>\n  </body>\n</html>\n\n\n$ curl -s http://localhost:5173/\n<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <link rel=\"icon\" href=\"/favicon.ico\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Bookings</title>\n    \n    <script type=\"module\" crossorigin src=\"/assets/index-Dkt31Psl.js\"></script>\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/injectionSymbols-B38fr3Ur-DB_Nkb1d.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/runtime-core.esm-bundler-hOfTE5tk.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/RouterLink-CPUnr16d-IoeMSldq.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/RouterView-CuTPa8eW-DCVXp4PE.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/bookings-BoETcrAL.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/dates-x6AVZDsr.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/bookings-DeWvilae.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/runtime-dom.esm-bundler-BIcpUie7.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/_plugin-vue_export-helper-BDNMzG2s.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/useApi--qCRhwkd-3laqwsWB.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/session-DYMqpjS3.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/preload-helper-DdBB-4Xk.js\">\n    <link rel=\"stylesheet\" crossorigin href=\"/assets/index-DPU_rY3y.css\">\n  </head>\n  <body>\n    <div id=\"app\"></div>\n  </body>\n</html>\n",
   "demo": true
  },
- "77f6c885dbe9f631": {
+ "1023817ed3c8b4df": {
   "ok": true
  },
- "e04442ad7d647025": {
+ "f90d77f27631d399": {
   "deferred": true
  },
- "4ef038b55a8d3566": {
+ "59936113d73b50e1": {
   "ok": true
  },
- "d664ea0a101696cc": {
+ "416adb24d06b9b25": {
   "ok": true,
   "demo": true
  },
- "d41b2738a0573ad7": {
+ "24e2caf1be131447": {
   "deferred": true
  },
- "0c8ee4881c52e77c": {
+ "9b48b6ac7c291894": {
   "ok": true,
   "demo": true
  },
- "c19dc0f88000eefb": {
+ "fc599f3ba3386895": {
   "ok": true
  },
- "fe1f6f7699cb3e2d": {
+ "d4eca189593aad53": {
   "deferred": true
  },
- "3af3a08d307be654": {
+ "2267d41d480dc86e": {
   "deferred": true
  },
- "44cd12e7365c0113": {
+ "4ca75b6f0398f59d": {
   "deferred": true
  },
- "039b0c0367fe7258": {
+ "df59bc1eb04e51ed": {
   "deferred": true
  },
- "9ad497b5ae6744c6": {
+ "72255e286607824e": {
   "deferred": true
  },
- "af185e89c1e1288c": {
+ "4a612be9c95b0eaf": {
   "deferred": true
  },
- "de4cb4747a3fec99": {
+ "f057122d0571ec52": {
   "deferred": true
  },
- "b89ed219da237bf2": {
+ "cbfeade1964696a7": {
   "deferred": true
  },
- "4dac8edd45d414bb": {
+ "402e1998447a4e78": {
   "deferred": true
  },
- "df70052ffcbc47c4": {
+ "42bf727c6f1f7cd7": {
   "deferred": true
  },
- "fd64150ec6ba0bd1": {
+ "c813db34b099d7e7": {
   "deferred": true
  },
- "5d0d97dd88288693": {
+ "2d6a45b4bc9b7bba": {
   "deferred": true
  },
- "3d3284387d3d65aa": {
+ "96951fc7bab62087": {
   "ok": true,
   "serve": "$ curl -s http://localhost:5173/rooms\n<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <link rel=\"icon\" href=\"/favicon.ico\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Bookings</title>\n    <script id=\"app-state\" type=\"application/json\">[{\"problems\":1,\"rooms\":3},{\"message\":2},null,{\"rooms\":4,\"loaded\":31,\"error\":2},[5,11,15,21,25],{\"slug\":6,\"name\":7,\"sleeps\":8,\"nightlyRateCents\":9,\"description\":10},\"garden-1\",\"Garden 1\",2,9500,\"A quiet double on the ground floor, with a door to the garden.\",{\"slug\":12,\"name\":13,\"sleeps\":8,\"nightlyRateCents\":9,\"description\":14},\"garden-2\",\"Garden 2\",\"The twin of Garden 1, with two single beds.\",{\"slug\":16,\"name\":17,\"sleeps\":18,\"nightlyRateCents\":19,\"description\":20},\"sea-view-1\",\"Sea View 1\",3,14500,\"A double and a sofa bed, with a balcony over the bay.\",{\"slug\":22,\"name\":23,\"sleeps\":18,\"nightlyRateCents\":19,\"description\":24},\"sea-view-2\",\"Sea View 2\",\"The corner room, with windows on two sides of the bay.\",{\"slug\":26,\"name\":27,\"sleeps\":28,\"nightlyRateCents\":29,\"description\":30},\"loft\",\"Loft\",4,18000,\"The top floor: two bedrooms under the roof and a kitchen.\",true]</script>\n    <script type=\"module\" crossorigin src=\"/assets/index-BtoPMFnN.js\"></script>\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/injectionSymbols-B38fr3Ur-DB_Nkb1d.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/runtime-core.esm-bundler-tG4GQzc9.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/RouterLink-CPUnr16d-DlLwoOaD.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/RouterView-CuTPa8eW-BgxJbqBl.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/pinia-D3CnF9q4.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/runtime-dom.esm-bundler-DPwasP4R.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/_plugin-vue_export-helper-BDNMzG2s.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/useApi--qCRhwkd-DR93j5oD.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/bookings-BoETcrAL.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/dates-x6AVZDsr.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/bookings-Bbu2fpCh.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/session-BTYVWTgr.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/preload-helper-DdBB-4Xk.js\">\n    <link rel=\"stylesheet\" crossorigin href=\"/assets/index-DPU_rY3y.css\">\n  </head>\n  <body>\n    <div id=\"app\"><!--[--><!----><!--[--><header class=\"public-header\" data-v-dcdc3e23><p class=\"name\" data-v-dcdc3e23>Rooms to stay</p></header><main data-v-dcdc3e23><!--[--><h1 data-v-7b122dce>Our rooms</h1><label class=\"stay\" data-v-7b122dce> Prices for <select data-v-7b122dce><!--[--><option value=\"1\" data-v-7b122dce selected>1 night</option><option value=\"2\" data-v-7b122dce>2 nights</option><option value=\"3\" data-v-7b122dce>3 nights</option><option value=\"4\" data-v-7b122dce>4 nights</option><option value=\"5\" data-v-7b122dce>5 nights</option><option value=\"6\" data-v-7b122dce>6 nights</option><option value=\"7\" data-v-7b122dce>7 nights</option><option value=\"14\" data-v-7b122dce>14 nights</option><!--]--></select></label><ul class=\"rooms\" data-v-7b122dce><!--[--><li data-v-7b122dce><h2 data-v-7b122dce>Garden 1</h2><p data-v-7b122dce>A quiet double on the ground floor, with a door to the garden.</p><p class=\"facts\" data-v-7b122dce> Sleeps 2 · €95.00 for 1 night</p></li><li data-v-7b122dce><h2 data-v-7b122dce>Garden 2</h2><p data-v-7b122dce>The twin of Garden 1, with two single beds.</p><p class=\"facts\" data-v-7b122dce> Sleeps 2 · €95.00 for 1 night</p></li><li data-v-7b122dce><h2 data-v-7b122dce>Sea View 1</h2><p data-v-7b122dce>A double and a sofa bed, with a balcony over the bay.</p><p class=\"facts\" data-v-7b122dce> Sleeps 3 · €145.00 for 1 night</p></li><li data-v-7b122dce><h2 data-v-7b122dce>Sea View 2</h2><p data-v-7b122dce>The corner room, with windows on two sides of the bay.</p><p class=\"facts\" data-v-7b122dce> Sleeps 3 · €145.00 for 1 night</p></li><li data-v-7b122dce><h2 data-v-7b122dce>Loft</h2><p data-v-7b122dce>The top floor: two bedrooms under the roof and a kitchen.</p><p class=\"facts\" data-v-7b122dce> Sleeps 4 · €180.00 for 1 night</p></li><!--]--></ul><!--]--></main><!--]--><!--]--></div>\n  </body>\n</html>\n",
   "demo": true
  },
- "e22e69155ef1a2eb": {
+ "eab47c5f6e4ad2f8": {
   "ok": true,
-  "test": "RUN  v4.1.12 .\n\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > shows the stay and what it costs 20ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > asks to cancel with the booking’s id 15ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > links to the booking’s page 4ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > offers no cancel button for a cancelled booking 3ms\n ✓ src/__tests__/occupancy.spec.ts > monthBounds > ends on the first day of the next month, across a year 2ms\n ✓ src/__tests__/occupancy.spec.ts > monthBounds > refuses a month that does not exist 1ms\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > counts a stay across the end of a month in each month for its own nights 1ms\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > knows how many nights the month has 0ms\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > lists a room with only cancelled bookings, with no nights 1ms\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > sorts rooms by their number, not their text 7ms\n ✓ src/__tests__/bookings.spec.ts > the bookings store > puts the booking the API saved in place of the old one 5ms\n ✓ src/__tests__/bookings.spec.ts > the bookings store > keeps the list when loading it again fails 2ms\n ✓ src/__tests__/bookings.spec.ts > the bookings store > drops a list that arrives after a sign-out 1ms\n ✓ src/__tests__/useDebounce.spec.ts > useDebounce > follows the source once it has stopped changing for the delay 8ms\n ✓ src/__tests__/useDebounce.spec.ts > useDebounce > drops a waiting value when its scope stops 1ms\n ✓ src/__tests__/rooms.spec.ts > the rooms store > loads again in the browser when the server could not 4ms\n ✓ src/__tests__/rooms.spec.ts > the rooms store > does not load what the server already sent 1ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > counts the nights between two days 2ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > counts a night across the change to summer time as one night 0ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > refuses a day that is not YYYY-MM-DD 1ms\n ✓ src/__tests__/dates.spec.ts > addNights > moves into the next month and year 1ms\n ✓ src/__tests__/dates.spec.ts > nightsLabel > says night for one and nights for more 0ms\n\n Test Files  6 passed (6)\n      Tests  22 passed (22)\n   Start at  00:27:57\n   Duration  5.03s (transform 384ms, setup 0ms, import 715ms, tests 91ms, environment 3.38s)"
+  "test": "RUN  v4.1.12 .\n\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > shows the stay and what it costs 19ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > asks to cancel with the booking’s id 14ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > links to the booking’s page 4ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > offers no cancel button for a cancelled booking 3ms\n ✓ src/__tests__/occupancy.spec.ts > monthBounds > ends on the first day of the next month, across a year 2ms\n ✓ src/__tests__/occupancy.spec.ts > monthBounds > refuses a month that does not exist 1ms\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > counts a stay across the end of a month in each month for its own nights 1ms\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > knows how many nights the month has 0ms\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > lists a room with only cancelled bookings, with no nights 0ms\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > sorts rooms by their number, not their text 7ms\n ✓ src/__tests__/bookings.spec.ts > the bookings store > puts the booking the API saved in place of the old one 4ms\n ✓ src/__tests__/bookings.spec.ts > the bookings store > keeps the list when loading it again fails 2ms\n ✓ src/__tests__/bookings.spec.ts > the bookings store > drops a list that arrives after a sign-out 1ms\n ✓ src/__tests__/rooms.spec.ts > the rooms store > loads again in the browser when the server could not 6ms\n ✓ src/__tests__/rooms.spec.ts > the rooms store > does not load what the server already sent 1ms\n ✓ src/__tests__/useDebounce.spec.ts > useDebounce > follows the source once it has stopped changing for the delay 8ms\n ✓ src/__tests__/useDebounce.spec.ts > useDebounce > drops a waiting value when its scope stops 1ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > counts the nights between two days 1ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > counts a night across the change to summer time as one night 0ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > refuses a day that is not YYYY-MM-DD 1ms\n ✓ src/__tests__/dates.spec.ts > addNights > moves into the next month and year 0ms\n ✓ src/__tests__/dates.spec.ts > nightsLabel > says night for one and nights for more 0ms\n\n Test Files  6 passed (6)\n      Tests  22 passed (22)\n   Start at  00:44:38\n   Duration  4.60s (transform 361ms, setup 0ms, import 652ms, tests 87ms, environment 3.10s)"
+ },
+ "9774b2acd9bbd9bc": {
+  "deferred": true
+ },
+ "84cf5b79a2282341": {
+  "deferred": true
+ },
+ "5bc9478f7ec95f81": {
+  "deferred": true
+ },
+ "b3385d0d5b5c3e44": {
+  "deferred": true
+ },
+ "63a5e31e29988de0": {
+  "deferred": true
+ },
+ "1102c76ae799a382": {
+  "deferred": true
+ },
+ "e8ef1e747fa222ba": {
+  "deferred": true
+ },
+ "cc739d9d399a7b52": {
+  "ok": true,
+  "serve": "$ curl -s http://localhost:5173/rooms\n<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <link rel=\"icon\" href=\"/favicon.ico\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Our rooms · Rooms to stay</title>\n<meta name=\"description\" content=\"Five rooms by the bay, from a garden double to a loft for four, with their prices.\">\n<meta property=\"og:title\" content=\"Our rooms\">\n<meta property=\"og:description\" content=\"Five rooms by the bay, from a garden double to a loft for four, with their prices.\">\n<meta property=\"og:type\" content=\"website\">\n<script id=\"app-state\" type=\"application/json\">[{\"problems\":1,\"rooms\":3},{\"message\":2},null,{\"rooms\":4,\"loaded\":31,\"error\":2},[5,11,15,21,25],{\"slug\":6,\"name\":7,\"sleeps\":8,\"nightlyRateCents\":9,\"description\":10},\"garden-1\",\"Garden 1\",2,9500,\"A quiet double on the ground floor, with a door to the garden.\",{\"slug\":12,\"name\":13,\"sleeps\":8,\"nightlyRateCents\":9,\"description\":14},\"garden-2\",\"Garden 2\",\"The twin of Garden 1, with two single beds.\",{\"slug\":16,\"name\":17,\"sleeps\":18,\"nightlyRateCents\":19,\"description\":20},\"sea-view-1\",\"Sea View 1\",3,14500,\"A double and a sofa bed, with a balcony over the bay.\",{\"slug\":22,\"name\":23,\"sleeps\":18,\"nightlyRateCents\":19,\"description\":24},\"sea-view-2\",\"Sea View 2\",\"The corner room, with windows on two sides of the bay.\",{\"slug\":26,\"name\":27,\"sleeps\":28,\"nightlyRateCents\":29,\"description\":30},\"loft\",\"Loft\",4,18000,\"The top floor: two bedrooms under the roof and a kitchen.\",true]</script>\n    <script type=\"module\" crossorigin src=\"/assets/index-CX3bG0ic.js\"></script>\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/runtime-core.esm-bundler-CvxObYyh.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/vue.CRUyf2JW-DAyI-VZ5.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/injectionSymbols-B38fr3Ur-DB_Nkb1d.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/RouterLink-CPUnr16d-CCajRN1i.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/RouterView-CuTPa8eW-CkL0RIs-.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/pinia-DXG0rOS2.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/runtime-dom.esm-bundler-DBD_9RF0.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/useApi--qCRhwkd-D6h-B-wi.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/_plugin-vue_export-helper-BDNMzG2s.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/bookings-BoETcrAL.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/dates-x6AVZDsr.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/bookings-EgF6WIq5.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/session-CNm-uce3.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/preload-helper-DdBB-4Xk.js\">\n    <link rel=\"stylesheet\" crossorigin href=\"/assets/index-DPU_rY3y.css\">\n  </head>\n  <body>\n    <div id=\"app\"><!--[--><!----><!--[--><header class=\"public-header\" data-v-e7e0fdbf><p class=\"name\" data-v-e7e0fdbf>Rooms to stay</p></header><main data-v-e7e0fdbf><!--[--><h1 data-v-cdacdec2>Our rooms</h1><label class=\"stay\" data-v-cdacdec2> Prices for <select data-v-cdacdec2><!--[--><option value=\"1\" data-v-cdacdec2 selected>1 night</option><option value=\"2\" data-v-cdacdec2>2 nights</option><option value=\"3\" data-v-cdacdec2>3 nights</option><option value=\"4\" data-v-cdacdec2>4 nights</option><option value=\"5\" data-v-cdacdec2>5 nights</option><option value=\"6\" data-v-cdacdec2>6 nights</option><option value=\"7\" data-v-cdacdec2>7 nights</option><option value=\"14\" data-v-cdacdec2>14 nights</option><!--]--></select></label><ul class=\"rooms\" data-v-cdacdec2><!--[--><li data-v-cdacdec2><h2 data-v-cdacdec2>Garden 1</h2><p data-v-cdacdec2>A quiet double on the ground floor, with a door to the garden.</p><p class=\"facts\" data-v-cdacdec2> Sleeps 2 · €95.00 for 1 night</p></li><li data-v-cdacdec2><h2 data-v-cdacdec2>Garden 2</h2><p data-v-cdacdec2>The twin of Garden 1, with two single beds.</p><p class=\"facts\" data-v-cdacdec2> Sleeps 2 · €95.00 for 1 night</p></li><li data-v-cdacdec2><h2 data-v-cdacdec2>Sea View 1</h2><p data-v-cdacdec2>A double and a sofa bed, with a balcony over the bay.</p><p class=\"facts\" data-v-cdacdec2> Sleeps 3 · €145.00 for 1 night</p></li><li data-v-cdacdec2><h2 data-v-cdacdec2>Sea View 2</h2><p data-v-cdacdec2>The corner room, with windows on two sides of the bay.</p><p class=\"facts\" data-v-cdacdec2> Sleeps 3 · €145.00 for 1 night</p></li><li data-v-cdacdec2><h2 data-v-cdacdec2>Loft</h2><p data-v-cdacdec2>The top floor: two bedrooms under the roof and a kitchen.</p><p class=\"facts\" data-v-cdacdec2> Sleeps 4 · €180.00 for 1 night</p></li><!--]--></ul><!--]--></main><!--]--><!--]--></div>\n  </body>\n</html>\n\n\n$ curl -s http://localhost:5173/\n<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <link rel=\"icon\" href=\"/favicon.ico\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Bookings</title>\n<meta name=\"robots\" content=\"noindex\">\n    <script type=\"module\" crossorigin src=\"/assets/index-CX3bG0ic.js\"></script>\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/runtime-core.esm-bundler-CvxObYyh.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/vue.CRUyf2JW-DAyI-VZ5.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/injectionSymbols-B38fr3Ur-DB_Nkb1d.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/RouterLink-CPUnr16d-CCajRN1i.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/RouterView-CuTPa8eW-CkL0RIs-.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/pinia-DXG0rOS2.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/runtime-dom.esm-bundler-DBD_9RF0.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/useApi--qCRhwkd-D6h-B-wi.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/_plugin-vue_export-helper-BDNMzG2s.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/bookings-BoETcrAL.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/dates-x6AVZDsr.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/bookings-EgF6WIq5.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/session-CNm-uce3.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/preload-helper-DdBB-4Xk.js\">\n    <link rel=\"stylesheet\" crossorigin href=\"/assets/index-DPU_rY3y.css\">\n  </head>\n  <body>\n    <div id=\"app\"></div>\n  </body>\n</html>\n",
+  "demo": true
+ },
+ "eda41189550e7bf2": {
+  "ok": true
+ },
+ "5d5c6381cedd0fb9": {
+  "deferred": true
+ },
+ "247c1dad36081547": {
+  "deferred": true
+ },
+ "061e5f9f97f9a722": {
+  "ok": true,
+  "serve": "$ curl -s http://localhost:5173/rooms/loft\n<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <link rel=\"icon\" href=\"/favicon.ico\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Loft · Rooms to stay</title>\n<meta name=\"description\" content=\"The top floor: two bedrooms under the roof and a kitchen.\">\n<meta property=\"og:title\" content=\"Loft\">\n<meta property=\"og:description\" content=\"The top floor: two bedrooms under the roof and a kitchen.\">\n<meta property=\"og:type\" content=\"website\">\n<script id=\"app-state\" type=\"application/json\">[{\"problems\":1,\"rooms\":3},{\"message\":2},null,{\"rooms\":4,\"loaded\":31,\"error\":2},[5,11,15,21,25],{\"slug\":6,\"name\":7,\"sleeps\":8,\"nightlyRateCents\":9,\"description\":10},\"garden-1\",\"Garden 1\",2,9500,\"A quiet double on the ground floor, with a door to the garden.\",{\"slug\":12,\"name\":13,\"sleeps\":8,\"nightlyRateCents\":9,\"description\":14},\"garden-2\",\"Garden 2\",\"The twin of Garden 1, with two single beds.\",{\"slug\":16,\"name\":17,\"sleeps\":18,\"nightlyRateCents\":19,\"description\":20},\"sea-view-1\",\"Sea View 1\",3,14500,\"A double and a sofa bed, with a balcony over the bay.\",{\"slug\":22,\"name\":23,\"sleeps\":18,\"nightlyRateCents\":19,\"description\":24},\"sea-view-2\",\"Sea View 2\",\"The corner room, with windows on two sides of the bay.\",{\"slug\":26,\"name\":27,\"sleeps\":28,\"nightlyRateCents\":29,\"description\":30},\"loft\",\"Loft\",4,18000,\"The top floor: two bedrooms under the roof and a kitchen.\",true]</script>\n    <script type=\"module\" crossorigin src=\"/assets/index-Dxf3sj6L.js\"></script>\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/runtime-core.esm-bundler-CvxObYyh.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/vue.CRUyf2JW-DAyI-VZ5.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/injectionSymbols-B38fr3Ur-DB_Nkb1d.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/RouterLink-CPUnr16d-CCajRN1i.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/RouterView-CuTPa8eW-CkL0RIs-.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/pinia-DXG0rOS2.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/runtime-dom.esm-bundler-DBD_9RF0.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/useApi--qCRhwkd-D6h-B-wi.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/_plugin-vue_export-helper-BDNMzG2s.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/bookings-BoETcrAL.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/dates-x6AVZDsr.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/bookings-EgF6WIq5.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/session-CNm-uce3.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/preload-helper-DdBB-4Xk.js\">\n    <link rel=\"stylesheet\" crossorigin href=\"/assets/index-DPU_rY3y.css\">\n  </head>\n  <body>\n    <div id=\"app\"><!--[--><!----><!--[--><header class=\"public-header\" data-v-e7e0fdbf><p class=\"name\" data-v-e7e0fdbf>Rooms to stay</p></header><main data-v-e7e0fdbf><!--[--><p class=\"back\" data-v-4a2e3d2c><a href=\"/rooms\" class=\"router-link-active\" data-v-4a2e3d2c>← All rooms</a></p><!--[--><h1 data-v-4a2e3d2c>Loft</h1><p data-v-4a2e3d2c>The top floor: two bedrooms under the roof and a kitchen.</p><dl data-v-4a2e3d2c><dt data-v-4a2e3d2c>Sleeps</dt><dd data-v-4a2e3d2c>4</dd><dt data-v-4a2e3d2c>A night</dt><dd data-v-4a2e3d2c>€180.00</dd></dl><label class=\"stay\" data-v-4a2e3d2c> Your stay <select data-v-4a2e3d2c><!--[--><option value=\"1\" data-v-4a2e3d2c selected>1 night</option><option value=\"2\" data-v-4a2e3d2c>2 nights</option><option value=\"3\" data-v-4a2e3d2c>3 nights</option><option value=\"4\" data-v-4a2e3d2c>4 nights</option><option value=\"5\" data-v-4a2e3d2c>5 nights</option><option value=\"6\" data-v-4a2e3d2c>6 nights</option><option value=\"7\" data-v-4a2e3d2c>7 nights</option><option value=\"14\" data-v-4a2e3d2c>14 nights</option><!--]--></select></label><p class=\"total\" data-v-4a2e3d2c>€180.00 for 1 night</p><!--]--><!--]--></main><!--]--><!--]--></div>\n  </body>\n</html>\n",
+  "demo": true
+ },
+ "35d1eaa3972fe3ee": {
+  "ok": true,
+  "serve": "$ curl -s http://localhost:5173/rooms/garden-1 | grep -E '<title>|description|og:'\n<title>Garden 1 · Rooms to stay</title>\n<meta name=\"description\" content=\"A quiet double on the ground floor, with a door to the garden.\">\n<meta property=\"og:title\" content=\"Garden 1\">\n<meta property=\"og:description\" content=\"A quiet double on the ground floor, with a door to the garden.\">\n<meta property=\"og:type\" content=\"website\">\n\n$ curl -s http://localhost:5173/rooms/nope | grep -E '<title>|description|og:'\n<title>Room not found · Rooms to stay</title>\n<meta name=\"description\" content=\"A quiet double on the ground floor, with a door to the garden.\">\n<meta property=\"og:title\" content=\"Garden 1\">\n<meta property=\"og:description\" content=\"A quiet double on the ground floor, with a door to the garden.\">\n<meta property=\"og:type\" content=\"website\">"
+ },
+ "47ce51dd559e6700": {
+  "ok": true
+ },
+ "1a576ed4bedb5a9e": {
+  "ok": true,
+  "demo": true
+ },
+ "d21b6dbd404af16d": {
+  "ok": true
+ },
+ "5a268c5e129648a9": {
+  "ok": true,
+  "demo": true
+ },
+ "4d1ccac90616dceb": {
+  "ok": true
+ },
+ "9478994e3f8fd9f7": {
+  "serve": "$ curl -s http://localhost:5173/rooms\nThe page could not be shown.\n\n# What the server logs:\nCould not render /rooms: ReferenceError: window is not defined\n    at setup (dist/server/assets/RoomsPage-C0f6dwq1.js:43:19)\n    at RoomsPage_vue_vue_type_script_setup_true_lang_default.setup (dist/server/assets/RoomsPage-C0f6dwq1.js:82:22)\n    at callWithErrorHandling (node_modules/@vue/runtime-core/dist/runtime-core.cjs.prod.js:86:19)\n    at setupStatefulComponent (node_modules/@vue/runtime-core/dist/runtime-core.cjs.prod.js:6918:25)\n    at setupComponent (node_modules/@vue/runtime-core/dist/runtime-core.cjs.prod.js:6905:36)\n    at renderComponentVNode (node_modules/@vue/server-renderer/dist/server-renderer.cjs.prod.js:412:15)\n    at renderVNode (node_modules/@vue/server-renderer/dist/server-renderer.cjs.prod.js:554:14)\n    at renderComponentSubTree (node_modules/@vue/server-renderer/dist/server-renderer.cjs.prod.js:506:7)\n    at renderComponentVNode (node_modules/@vue/server-renderer/dist/server-renderer.cjs.prod.js:434:14)\n    at ssrRenderComponent (node_modules/@vue/server-renderer/dist/server-renderer.cjs.prod.js:104:10)"
+ },
+ "5a11bbe4fc69fe00": {
+  "ok": true
+ },
+ "ee6cb0e5d634aa30": {
+  "ok": true,
+  "serve": "$ curl -s http://localhost:5173/rooms/loft | grep -E '<title>|description|og:'\n<title>Room not found · Rooms to stay</title>\n<meta property=\"og:type\" content=\"website\">\n\n$ curl -s -o /dev/null -w '%{http_code}\\n' http://localhost:5173/rooms/nope\n200"
  }
 }
