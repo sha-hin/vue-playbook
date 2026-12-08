@@ -7,7 +7,9 @@
 //   - a block marked `broken: 'lint'` must type-check but fail ESLint, with `expect` (a rule name) in it;
 //   - a block with `defer: true` is written into the app, and checked with the next block;
 //   - a block with `demo` is built with `vite build`, and the built app is kept in demos/<key>/, where the
-//     lesson page runs it in a frame.
+//     lesson page runs it in a frame;
+//   - a block with `build: true` also records what `npm run build-only` (vite build) prints, to show the
+//     chunks it makes.
 // The recorded output goes to content/generated/outputs.json, and the site shows exactly that text.
 // The build refuses to run if a block has no recorded result.
 //
@@ -142,6 +144,14 @@ for (const [name, body] of pages) {
       if (types.exit !== 0) fail(where, 'vue-tsc fails', types.out);
       if (!lintOk) fail(where, 'oxlint or ESLint complains', [oxlint.out, eslint.out].filter(Boolean).join('\n\n'));
       result.ok = true;
+    }
+
+    if (b.build) {
+      // Into the app's own dist/, as npm run build-only does; only the time it took varies between runs.
+      const built = sh('vite', ['build']);
+      rmSync(join(WORK, 'dist'), { recursive: true, force: true });
+      if (built.exit !== 0) fail(where, 'vite build fails', built.out);
+      result.build = built.out.trim();
     }
 
     if (b.demo) {

@@ -585,7 +585,7 @@ h1 a {
 </style>`, 'vue');
 
 
-export const DAY16 = { router: ROUTER, main: MAIN, app: APP, header: HEADER, card: CARD, bookingsPage: BOOKINGS_PAGE_2, bookingPage: BOOKING_PAGE, details: DETAILS, handlers: HANDLERS, parse: PARSE, notFound: NOT_FOUND, script: BOOKINGS_SCRIPT(true), template: BOOKINGS_TEMPLATE, style: BOOKINGS_STYLE };
+export const DAY16 = { pkg: PACKAGE_JSON, router: ROUTER, main: MAIN, app: APP, header: HEADER, card: CARD, bookingsPage: BOOKINGS_PAGE_2, bookingPage: BOOKING_PAGE, details: DETAILS, handlers: HANDLERS, parse: PARSE, notFound: NOT_FOUND, script: BOOKINGS_SCRIPT(true), template: BOOKINGS_TEMPLATE, style: BOOKINGS_STYLE };
 
 export default {
   description: 'Day 16 of Vue for Laravel developers: Vue Router. Routes and RouterView, a details page with its own url and a typed route param, RouterLink, a catch-all route, and the filters kept in the query string.',

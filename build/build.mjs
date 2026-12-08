@@ -196,6 +196,7 @@ function resultHtml(b) {
   let html = '';
   if (r.types) html += outputBox('$ npx vue-tsc --build', codeHtml(r.types, 'tsc'), 'compiler');
   if (r.lint) html += outputBox('$ npx eslint .', codeHtml(r.lint, 'eslint'), 'compiler');
+  if (r.build) html += outputBox('$ npm run build-only', codeHtml(r.build, 'vite'), '');
   if (r.demo) html += demoHtml(b);
   return html;
 }

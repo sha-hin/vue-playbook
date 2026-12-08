@@ -90,7 +90,7 @@ export function timeline(pages) {
       b.files = next;
       b.key = createHash('sha256').update(JSON.stringify({
         state: stateHash(next), file: filePathOf(b), broken: b.broken || null, expect: b.expect || null,
-        demo: b.demo ? true : null,
+        demo: b.demo ? true : null, ...(b.build ? { build: true } : {}),
       })).digest('hex').slice(0, 16);
       if ((!b.broken || b.keep) && !b.aside) files = next;
     }

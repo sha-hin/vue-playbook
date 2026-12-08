@@ -35,6 +35,7 @@
   app, unless `keep: true` (a change in one file that the next block fixes in another).
 - `demo: true` or `{ height, caption, wrong }` builds the app at that point and runs it in the page.
   `wrong: true` marks a demo that shows a bug on purpose; the caption says what to try.
+- `build: true` also records what `npm run build-only` prints (the chunks Vite writes), shown under the block.
 - `defer: true` writes a file into the app without checking it on its own, for a module whose callers only
   change in the next block; that block checks everything.
 - A practice solution is `aside: true`: checked like the rest, but the app goes on without it.
