@@ -125,6 +125,15 @@ const LANGS = {
     [String.raw`➜`, 'g'],
     [String.raw`https?:\/\/[^\s]+`, 'v'],
   ],
+  // vitest run, without colours: passed and failed files and tests, the summary.
+  vitest: [
+    [String.raw`^ ✓[^\n]*`, 'g'],
+    [String.raw`^ (?:❯|×|✗)[^\n]*|^ FAIL [^\n]*`, 'e'],
+    [String.raw`^\s+(?:Test Files|Tests)\s+[^\n]*`, 'c'],
+    [String.raw`\b\d+ failed\b`, 'e'],
+    [String.raw`\b\d+ passed\b`, 'g'],
+    [String.raw`(?:AssertionError|Error):[^\n]*`, 'e'],
+  ],
   // curl -i output: the status line, headers, then the body.
   http: [
     [String.raw`^HTTP\/[\d.]+ [23]\d\d[^\n]*`, 'g'],

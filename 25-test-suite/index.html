@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>A test suite: Vue for Laravel developers, week 4 day 4 | Vue Playbook</title>
+<meta name="description" content="Day 25 of Vue for Laravel developers: a test suite. Vitest as create-vue sets it up, tests for functions, a component with Vue Test Utils, a composable with fake timers, and a Pinia store with a mocked API.">
+<link rel="canonical" href="https://sha-hin.dev/vue-playbook/25-test-suite/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Mohamed Shahin">
+<meta name="theme-color" content="#f1f3f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1218" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="Vue Playbook">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A test suite: Vue for Laravel developers, week 4 day 4 | Vue Playbook">
+<meta property="og:description" content="Day 25 of Vue for Laravel developers: a test suite. Vitest as create-vue sets it up, tests for functions, a component with Vue Test Utils, a composable with fake timers, and a Pinia store with a mocked API.">
+<meta property="og:url" content="https://sha-hin.dev/vue-playbook/25-test-suite/">
+<meta property="og:image" content="https://sha-hin.dev/vue-playbook/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vue Playbook: Vue for Laravel developers in 6 weeks">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A test suite: Vue for Laravel developers, week 4 day 4 | Vue Playbook">
+<meta name="twitter:description" content="Day 25 of Vue for Laravel developers: a test suite. Vitest as create-vue sets it up, tests for functions, a component with Vue Test Utils, a composable with fake timers, and a Pinia store with a mocked API.">
+<meta name="twitter:image" content="https://sha-hin.dev/vue-playbook/assets/og.png">
+<link rel="icon" href="../assets/favicon.svg?v=b66b7d823e" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=ffedfe6e66">
+<script defer src="https://static.sha-hin.dev/a.js" data-host-url="https://static.sha-hin.dev" data-website-id="37b7903a-c779-475f-b20f-18fe98cd4d70" data-domains="sha-hin.dev,sha-hin.github.io"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Week 4, Day 4: A test suite","description":"Day 25 of Vue for Laravel developers: a test suite. Vitest as create-vue sets it up, tests for functions, a component with Vue Test Utils, a composable with fake timers, and a Pinia store with a mocked API.","url":"https://sha-hin.dev/vue-playbook/25-test-suite/","mainEntityOfPage":"https://sha-hin.dev/vue-playbook/25-test-suite/","image":"https://sha-hin.dev/vue-playbook/assets/og.png","inLanguage":"en","datePublished":"2026-12-08","dateModified":"2026-12-08","author":{"@type":"Person","name":"Mohamed Shahin","url":"https://sha-hin.dev"},"publisher":{"@type":"Person","name":"Mohamed Shahin","url":"https://sha-hin.dev"},"isPartOf":{"@id":"https://sha-hin.dev/vue-playbook/#website"},"about":["Vitest","Vue Test Utils","mount","testing composables","testing Pinia","Vue.js","TypeScript"],"proficiencyLevel":"Beginner"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vue Playbook","item":"https://sha-hin.dev/vue-playbook/"},{"@type":"ListItem","position":2,"name":"Week 4, Day 4: A test suite","item":"https://sha-hin.dev/vue-playbook/25-test-suite/"}]}]}</script>
+</head>
+<body data-page="25-test-suite" data-prefix="../">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#8a94a3"/></marker>
+<marker id="arx" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#d1453b"/></marker>
+</defs></svg>
+<div class="wrap">
+<div class="topbar">
+<a class="brand" href="../">Vue Playbook</a>
+<div class="tools">
+<button type="button" class="searchbtn" aria-label="Search lessons and concepts (Ctrl K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search</span><span class="keys" aria-hidden="true"><kbd class="k-mod">Ctrl</kbd><kbd>K</kbd></span></button>
+<button type="button" class="iconbtn theme-toggle" aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div>
+</div>
+<main>
+<article class="chapter"><header class="chead">
+<p class="crumbs"><a href="../">Course</a> › Week 4 · Making it production-ready › Day 4 · lesson 25 of 42 · 30 min reading + 60–75 min practice</p>
+<h1>A test suite</h1>
+<p class="subtitle">Test components, composables and stores with Vitest and Vue Test Utils.</p>
+<p class="tags"><span class="ptag">Vitest</span><span class="ptag">Vue Test Utils</span><span class="ptag">mount</span><span class="ptag">testing composables</span><span class="ptag">testing Pinia</span></p>
+</header>
+<details class="toc scene-toc"><summary>On this page</summary><ol><li><a href="#today">Today in the app</a></li><li><a href="#vitest">Vitest</a></li><li><a href="#tests">Tests</a></li><li><a href="#php">Coming from PHP</a></li><li><a href="#practice">Practice</a></li><li><a href="#remember">Remember</a></li></ol></details>
+<section class="incident task" id="today" aria-label="What we add today">
+<p class="inc-head"><span class="inc-dot" aria-hidden="true"></span>Today in the app</p>
+<p class="inc-msg">The app gets a test suite that runs in seconds: the date functions, the booking card, the debounce and the bookings store, with the cases that were hard to get right.</p>
+</section>
+<section class="lead"><p>Every check so far has been the type checker, the linter, or you with the app open. They do not see a total that is wrong by one night, or a list that comes back after a sign-out. Today the app gets tests: code that runs the app’s code and checks what it does, in a few seconds, as often as you like.</p></section>
+<section id="vitest"><h2>Vitest</h2><div class="blocks"><div class="block"><div class="codebox">
+<div class="filehead"><span class="path">terminal</span></div>
+<pre class="code"><code><span class="f">npm</span> install <span class="v">-D</span> vitest @vitest/eslint-plugin jsdom @types/jsdom @vue/test-utils</code></pre>
+</div></div><div class="block"><h3>1. What create-vue would have added</h3><p>Creating the app with <code>--vitest</code> would have set all of this up; it is added by hand here, the same files and settings. <b>Vitest</b> runs the tests, with Vite’s own config, so <code>.vue</code> files and imports work as in the app. <b>jsdom</b> is a browser’s page written in JavaScript, for components to render into without a browser. <b>Vue Test Utils</b> mounts components and reads what they render.</p><div class="codebox changed">
+<div class="filehead"><span class="path">package.json</span><span class="badge">changed since Week 3 · Day 4: <span class="plus">+6</span></span></div>
+<pre class="code diff" data-copy="{
+  &quot;name&quot;: &quot;bookings&quot;,
+  &quot;version&quot;: &quot;0.0.0&quot;,
+  &quot;private&quot;: true,
+  &quot;type&quot;: &quot;module&quot;,
+  &quot;scripts&quot;: {
+    &quot;dev&quot;: &quot;vite&quot;,
+    &quot;build&quot;: &quot;run-p type-check \&quot;build-only {@}\&quot; --&quot;,
+    &quot;preview&quot;: &quot;vite preview&quot;,
+    &quot;test:unit&quot;: &quot;vitest&quot;,
+    &quot;build-only&quot;: &quot;vite build&quot;,
+    &quot;type-check&quot;: &quot;vue-tsc --build&quot;,
+    &quot;lint&quot;: &quot;run-s \&quot;lint:*\&quot;&quot;,
+    &quot;lint:oxlint&quot;: &quot;oxlint . --fix&quot;,
+    &quot;lint:eslint&quot;: &quot;eslint . --fix --cache&quot;,
+    &quot;format&quot;: &quot;prettier --write --experimental-cli src/&quot;
+  },
+  &quot;dependencies&quot;: {
+    &quot;pinia&quot;: &quot;^4.1.0&quot;,
+    &quot;vue&quot;: &quot;^3.5.42&quot;,
+    &quot;vue-router&quot;: &quot;^5.6.1&quot;
+  },
+  &quot;devDependencies&quot;: {
+    &quot;@tsconfig/node24&quot;: &quot;^24.0.5&quot;,
+    &quot;@types/jsdom&quot;: &quot;^30.0.0&quot;,
+    &quot;@types/node&quot;: &quot;^24.13.4&quot;,
+    &quot;@vitejs/plugin-vue&quot;: &quot;^6.0.8&quot;,
+    &quot;@vitest/eslint-plugin&quot;: &quot;^1.6.27&quot;,
+    &quot;@vue/eslint-config-typescript&quot;: &quot;^14.9.0&quot;,
+    &quot;@vue/test-utils&quot;: &quot;^2.5.0&quot;,
+    &quot;@vue/tsconfig&quot;: &quot;^0.9.1&quot;,
+    &quot;eslint&quot;: &quot;^10.10.0&quot;,
+    &quot;eslint-config-prettier&quot;: &quot;^10.1.8&quot;,
+    &quot;eslint-plugin-oxlint&quot;: &quot;~1.82.0&quot;,
+    &quot;eslint-plugin-vue&quot;: &quot;~10.11.0&quot;,
+    &quot;jiti&quot;: &quot;^2.7.0&quot;,
+    &quot;jsdom&quot;: &quot;^30.0.1&quot;,
+    &quot;msw&quot;: &quot;^3.0.10&quot;,
+    &quot;npm-run-all2&quot;: &quot;^9.0.3&quot;,
+    &quot;oxlint&quot;: &quot;~1.82.0&quot;,
+    &quot;prettier&quot;: &quot;3.9.6&quot;,
+    &quot;typescript&quot;: &quot;~6.0.0&quot;,
+    &quot;vite&quot;: &quot;^8.2.2&quot;,
+    &quot;vite-plugin-vue-devtools&quot;: &quot;^8.2.1&quot;,
+    &quot;vitest&quot;: &quot;^4.1.11&quot;,
+    &quot;vue-eslint-parser&quot;: &quot;^10.4.1&quot;,
+    &quot;vue-tsc&quot;: &quot;^3.3.11&quot;
+  },
+  &quot;engines&quot;: {
+    &quot;node&quot;: &quot;^22.18.0 || &gt;=24.12.0&quot;
+  },
+  &quot;msw&quot;: {
+    &quot;workerDirectory&quot;: [
+      &quot;public&quot;
+    ]
+  }
+}"><code><details class="fold"><summary>6 unchanged lines</summary><span class="ln">{</span><span class="ln">  <span class="t">&quot;name&quot;</span>: <span class="s">&quot;bookings&quot;</span>,</span><span class="ln">  <span class="t">&quot;version&quot;</span>: <span class="s">&quot;0.0.0&quot;</span>,</span><span class="ln">  <span class="t">&quot;private&quot;</span>: <span class="k">true</span>,</span><span class="ln">  <span class="t">&quot;type&quot;</span>: <span class="s">&quot;module&quot;</span>,</span><span class="ln">  <span class="t">&quot;scripts&quot;</span>: {</span></details><span class="ln">    <span class="t">&quot;dev&quot;</span>: <span class="s">&quot;vite&quot;</span>,</span><span class="ln">    <span class="t">&quot;build&quot;</span>: <span class="s">&quot;run-p type-check \&quot;build-only {@}\&quot; --&quot;</span>,</span><span class="ln">    <span class="t">&quot;preview&quot;</span>: <span class="s">&quot;vite preview&quot;</span>,</span><span class="ln add">    <span class="t">&quot;test:unit&quot;</span>: <span class="s">&quot;vitest&quot;</span>,</span><span class="ln">    <span class="t">&quot;build-only&quot;</span>: <span class="s">&quot;vite build&quot;</span>,</span><span class="ln">    <span class="t">&quot;type-check&quot;</span>: <span class="s">&quot;vue-tsc --build&quot;</span>,</span><span class="ln">    <span class="t">&quot;lint&quot;</span>: <span class="s">&quot;run-s \&quot;lint:*\&quot;&quot;</span>,</span><details class="fold"><summary>8 unchanged lines</summary><span class="ln">    <span class="t">&quot;lint:oxlint&quot;</span>: <span class="s">&quot;oxlint . --fix&quot;</span>,</span><span class="ln">    <span class="t">&quot;lint:eslint&quot;</span>: <span class="s">&quot;eslint . --fix --cache&quot;</span>,</span><span class="ln">    <span class="t">&quot;format&quot;</span>: <span class="s">&quot;prettier --write --experimental-cli src/&quot;</span></span><span class="ln">  },</span><span class="ln">  <span class="t">&quot;dependencies&quot;</span>: {</span><span class="ln">    <span class="t">&quot;pinia&quot;</span>: <span class="s">&quot;^4.1.0&quot;</span>,</span><span class="ln">    <span class="t">&quot;vue&quot;</span>: <span class="s">&quot;^3.5.42&quot;</span>,</span><span class="ln">    <span class="t">&quot;vue-router&quot;</span>: <span class="s">&quot;^5.6.1&quot;</span></span></details><span class="ln">  },</span><span class="ln">  <span class="t">&quot;devDependencies&quot;</span>: {</span><span class="ln">    <span class="t">&quot;@tsconfig/node24&quot;</span>: <span class="s">&quot;^24.0.5&quot;</span>,</span><span class="ln add">    <span class="t">&quot;@types/jsdom&quot;</span>: <span class="s">&quot;^30.0.0&quot;</span>,</span><span class="ln">    <span class="t">&quot;@types/node&quot;</span>: <span class="s">&quot;^24.13.4&quot;</span>,</span><span class="ln">    <span class="t">&quot;@vitejs/plugin-vue&quot;</span>: <span class="s">&quot;^6.0.8&quot;</span>,</span><span class="ln add">    <span class="t">&quot;@vitest/eslint-plugin&quot;</span>: <span class="s">&quot;^1.6.27&quot;</span>,</span><span class="ln">    <span class="t">&quot;@vue/eslint-config-typescript&quot;</span>: <span class="s">&quot;^14.9.0&quot;</span>,</span><span class="ln add">    <span class="t">&quot;@vue/test-utils&quot;</span>: <span class="s">&quot;^2.5.0&quot;</span>,</span><span class="ln">    <span class="t">&quot;@vue/tsconfig&quot;</span>: <span class="s">&quot;^0.9.1&quot;</span>,</span><span class="ln">    <span class="t">&quot;eslint&quot;</span>: <span class="s">&quot;^10.10.0&quot;</span>,</span><span class="ln">    <span class="t">&quot;eslint-config-prettier&quot;</span>: <span class="s">&quot;^10.1.8&quot;</span>,</span><span class="ln">    <span class="t">&quot;eslint-plugin-oxlint&quot;</span>: <span class="s">&quot;~1.82.0&quot;</span>,</span><span class="ln">    <span class="t">&quot;eslint-plugin-vue&quot;</span>: <span class="s">&quot;~10.11.0&quot;</span>,</span><span class="ln">    <span class="t">&quot;jiti&quot;</span>: <span class="s">&quot;^2.7.0&quot;</span>,</span><span class="ln add">    <span class="t">&quot;jsdom&quot;</span>: <span class="s">&quot;^30.0.1&quot;</span>,</span><span class="ln">    <span class="t">&quot;msw&quot;</span>: <span class="s">&quot;^3.0.10&quot;</span>,</span><span class="ln">    <span class="t">&quot;npm-run-all2&quot;</span>: <span class="s">&quot;^9.0.3&quot;</span>,</span><span class="ln">    <span class="t">&quot;oxlint&quot;</span>: <span class="s">&quot;~1.82.0&quot;</span>,</span><span class="ln">    <span class="t">&quot;prettier&quot;</span>: <span class="s">&quot;3.9.6&quot;</span>,</span><span class="ln">    <span class="t">&quot;typescript&quot;</span>: <span class="s">&quot;~6.0.0&quot;</span>,</span><span class="ln">    <span class="t">&quot;vite&quot;</span>: <span class="s">&quot;^8.2.2&quot;</span>,</span><span class="ln">    <span class="t">&quot;vite-plugin-vue-devtools&quot;</span>: <span class="s">&quot;^8.2.1&quot;</span>,</span><span class="ln add">    <span class="t">&quot;vitest&quot;</span>: <span class="s">&quot;^4.1.11&quot;</span>,</span><span class="ln">    <span class="t">&quot;vue-eslint-parser&quot;</span>: <span class="s">&quot;^10.4.1&quot;</span>,</span><span class="ln">    <span class="t">&quot;vue-tsc&quot;</span>: <span class="s">&quot;^3.3.11&quot;</span></span><span class="ln">  },</span><details class="fold"><summary>9 unchanged lines</summary><span class="ln">  <span class="t">&quot;engines&quot;</span>: {</span><span class="ln">    <span class="t">&quot;node&quot;</span>: <span class="s">&quot;^22.18.0 || &gt;=24.12.0&quot;</span></span><span class="ln">  },</span><span class="ln">  <span class="t">&quot;msw&quot;</span>: {</span><span class="ln">    <span class="t">&quot;workerDirectory&quot;</span>: [</span><span class="ln">      <span class="s">&quot;public&quot;</span></span><span class="ln">    ]</span><span class="ln">  }</span><span class="ln">}</span></details></code></pre>
+</div><p><code>npm run test:unit</code> runs the tests and keeps watching, again on every save. <code>npm run test:unit -- --run</code> runs them once, and <code>--reporter=verbose</code> lists every test, as in the reports below.</p></div><div class="block"><div class="codebox">
+<div class="filehead"><span class="path">vitest.config.ts</span><span class="badge new">new file</span></div>
+<pre class="code"><code><span class="k">import</span> { fileURLToPath } <span class="k">from</span> <span class="s">'node:url'</span>
+<span class="k">import</span> { mergeConfig, defineConfig, configDefaults } <span class="k">from</span> <span class="s">'vitest/config'</span>
+<span class="k">import</span> viteConfig <span class="k">from</span> <span class="s">'./vite.config.ts'</span>
+
+<span class="k">export</span> <span class="k">default</span> <span class="f">mergeConfig</span>(
+  viteConfig,
+  <span class="f">defineConfig</span>({
+    test: {
+      environment: <span class="s">'jsdom'</span>,
+      exclude: [...configDefaults.exclude, <span class="s">'e2e/**'</span>],
+      root: <span class="f">fileURLToPath</span>(<span class="k">new</span> <span class="t">URL</span>(<span class="s">'./'</span>, <span class="k">import</span>.meta.url)),
+    },
+  }),
+)</code></pre>
+</div></div><div class="block"><p>Test files live in <code>src/__tests__/</code>. They get a TypeScript config of their own, with the types of Node.js and jsdom, and the app’s config leaves them out. One line differs from what create-vue writes: its <code>&quot;lib&quot;: []</code> leaves out the newer parts of JavaScript, and <code>new Error(message, { cause })</code> in <code>api.ts</code> would not type-check in a test that imports it.</p><div class="codebox">
+<div class="filehead"><span class="path">tsconfig.vitest.json</span><span class="badge new">new file</span></div>
+<pre class="code"><code>{
+  <span class="t">&quot;extends&quot;</span>: <span class="s">&quot;./tsconfig.app.json&quot;</span>,
+
+  // Override to include only test files and clear exclusions.
+  // Application code imported in tests is automatically included via module resolution.
+  <span class="t">&quot;include&quot;</span>: [<span class="s">&quot;src/**/__tests__/*&quot;</span>, <span class="s">&quot;env.d.ts&quot;</span>],
+  <span class="t">&quot;exclude&quot;</span>: [],
+
+  <span class="t">&quot;compilerOptions&quot;</span>: {
+    // Vitest runs in a different environment than the application code.
+    // Adjust lib and types accordingly.
+    // The tests run in Node.js, without the DOM; the language itself is the app's, ES2022.
+    <span class="t">&quot;lib&quot;</span>: [<span class="s">&quot;ES2022&quot;</span>],
+    <span class="t">&quot;types&quot;</span>: [<span class="s">&quot;node&quot;</span>, <span class="s">&quot;jsdom&quot;</span>],
+
+    // `vue-tsc --build` produces a .tsbuildinfo file for incremental type-checking.
+    // Specified here to keep it out of the root directory.
+    <span class="t">&quot;tsBuildInfoFile&quot;</span>: <span class="s">&quot;./node_modules/.tmp/tsconfig.vitest.tsbuildinfo&quot;</span>
+  }
+}</code></pre>
+</div></div><div class="block"><div class="codebox changed">
+<div class="filehead"><span class="path">tsconfig.json</span><span class="badge">changed since the scaffold: <span class="plus">+3</span></span></div>
+<pre class="code diff" data-copy="{
+  &quot;files&quot;: [],
+  &quot;references&quot;: [
+    {
+      &quot;path&quot;: &quot;./tsconfig.node.json&quot;
+    },
+    {
+      &quot;path&quot;: &quot;./tsconfig.app.json&quot;
+    },
+    {
+      &quot;path&quot;: &quot;./tsconfig.vitest.json&quot;
+    }
+  ]
+}"><code><span class="ln">{</span><span class="ln">  <span class="t">&quot;files&quot;</span>: [],</span><span class="ln">  <span class="t">&quot;references&quot;</span>: [</span><span class="ln">    {</span><span class="ln">      <span class="t">&quot;path&quot;</span>: <span class="s">&quot;./tsconfig.node.json&quot;</span></span><span class="ln">    },</span><span class="ln">    {</span><span class="ln">      <span class="t">&quot;path&quot;</span>: <span class="s">&quot;./tsconfig.app.json&quot;</span></span><span class="ln add">    },</span><span class="ln add">    {</span><span class="ln add">      <span class="t">&quot;path&quot;</span>: <span class="s">&quot;./tsconfig.vitest.json&quot;</span></span><span class="ln">    }</span><span class="ln">  ]</span><span class="ln">}</span></code></pre>
+</div></div><div class="block"><p>And both linters learn the rules for tests:</p><div class="codebox changed">
+<div class="filehead"><span class="path">eslint.config.ts</span><span class="badge">changed since Week 3 · Day 1: <span class="plus">+6</span></span></div>
+<pre class="code diff" data-copy="import { globalIgnores } from 'eslint/config'
+import { defineConfigWithVueTs, vueTsConfigs } from '@vue/eslint-config-typescript'
+import pluginVue from 'eslint-plugin-vue'
+import pluginVitest from '@vitest/eslint-plugin'
+import pluginOxlint from 'eslint-plugin-oxlint'
+import skipFormatting from 'eslint-config-prettier/flat'
+
+// To allow more languages other than `ts` in `.vue` files, uncomment the following lines:
+// import { configureVueProject } from '@vue/eslint-config-typescript'
+// configureVueProject({ scriptLangs: ['ts', 'tsx'] })
+// More info at https://github.com/vuejs/eslint-config-typescript/#advanced-setup
+
+export default defineConfigWithVueTs(
+  {
+    name: 'app/files-to-lint',
+    files: ['**/*.{vue,ts,mts,tsx}'],
+  },
+
+  globalIgnores(['**/dist/**', '**/dist-ssr/**', '**/coverage/**', 'public/mockServiceWorker.js']),
+
+  ...pluginVue.configs['flat/essential'],
+  vueTsConfigs.recommended,
+
+  {
+    ...pluginVitest.configs.recommended,
+    files: ['src/**/__tests__/*'],
+  },
+
+  ...pluginOxlint.buildFromOxlintConfigFile('.oxlintrc.json'),
+
+  skipFormatting,
+)"><code><span class="ln"><span class="k">import</span> { globalIgnores } <span class="k">from</span> <span class="s">'eslint/config'</span></span><span class="ln"><span class="k">import</span> { defineConfigWithVueTs, vueTsConfigs } <span class="k">from</span> <span class="s">'@vue/eslint-config-typescript'</span></span><span class="ln"><span class="k">import</span> pluginVue <span class="k">from</span> <span class="s">'eslint-plugin-vue'</span></span><span class="ln add"><span class="k">import</span> pluginVitest <span class="k">from</span> <span class="s">'@vitest/eslint-plugin'</span></span><span class="ln"><span class="k">import</span> pluginOxlint <span class="k">from</span> <span class="s">'eslint-plugin-oxlint'</span></span><span class="ln"><span class="k">import</span> skipFormatting <span class="k">from</span> <span class="s">'eslint-config-prettier/flat'</span></span><span class="ln"> </span><details class="fold"><summary>13 unchanged lines</summary><span class="ln"><span class="c">// To allow more languages other than `ts` in `.vue` files, uncomment the following lines:</span></span><span class="ln"><span class="c">// import { configureVueProject } from '@vue/eslint-config-typescript'</span></span><span class="ln"><span class="c">// configureVueProject({ scriptLangs: ['ts', 'tsx'] })</span></span><span class="ln"><span class="c">// More info at https://github.com/vuejs/eslint-config-typescript/#advanced-setup</span></span><span class="ln"> </span><span class="ln"><span class="k">export</span> <span class="k">default</span> <span class="f">defineConfigWithVueTs</span>(</span><span class="ln">  {</span><span class="ln">    name: <span class="s">'app/files-to-lint'</span>,</span><span class="ln">    files: [<span class="s">'**/*.{vue,ts,mts,tsx}'</span>],</span><span class="ln">  },</span><span class="ln"> </span><span class="ln">  <span class="f">globalIgnores</span>([<span class="s">'**/dist/**'</span>, <span class="s">'**/dist-ssr/**'</span>, <span class="s">'**/coverage/**'</span>, <span class="s">'public/mockServiceWorker.js'</span>]),</span><span class="ln"> </span></details><span class="ln">  ...pluginVue.configs[<span class="s">'flat/essential'</span>],</span><span class="ln">  vueTsConfigs.recommended,</span><span class="ln"> </span><span class="ln add">  {</span><span class="ln add">    ...pluginVitest.configs.recommended,</span><span class="ln add">    files: [<span class="s">'src/**/__tests__/*'</span>],</span><span class="ln add">  },</span><span class="ln add"> </span><span class="ln">  ...pluginOxlint.<span class="f">buildFromOxlintConfigFile</span>(<span class="s">'.oxlintrc.json'</span>),</span><span class="ln"> </span><span class="ln">  skipFormatting,</span><span class="ln">)</span></code></pre>
+</div></div><div class="block"><div class="codebox changed">
+<div class="filehead"><span class="path">.oxlintrc.json</span><span class="badge">changed since the scaffold: <span class="plus">+1</span> <span class="minus">−1</span></span></div>
+<pre class="code diff" data-copy="{
+  &quot;$schema&quot;: &quot;./node_modules/oxlint/configuration_schema.json&quot;,
+  &quot;plugins&quot;: [&quot;eslint&quot;, &quot;typescript&quot;, &quot;unicorn&quot;, &quot;oxc&quot;, &quot;vue&quot;, &quot;vitest&quot;],
+  &quot;env&quot;: {
+    &quot;browser&quot;: true
+  },
+  &quot;categories&quot;: {
+    &quot;correctness&quot;: &quot;error&quot;
+  }
+}"><code><span class="ln">{</span><span class="ln">  <span class="t">&quot;$schema&quot;</span>: <span class="s">&quot;./node_modules/oxlint/configuration_schema.json&quot;</span>,</span><span class="ln del">  <span class="t">&quot;plugins&quot;</span>: [<span class="s">&quot;eslint&quot;</span>, <span class="s">&quot;typescript&quot;</span>, <span class="s">&quot;unicorn&quot;</span>, <span class="s">&quot;oxc&quot;</span>, <span class="s">&quot;vue&quot;</span>],</span><span class="ln add">  <span class="t">&quot;plugins&quot;</span>: [<span class="s">&quot;eslint&quot;</span>, <span class="s">&quot;typescript&quot;</span>, <span class="s">&quot;unicorn&quot;</span>, <span class="s">&quot;oxc&quot;</span>, <span class="s">&quot;vue&quot;</span>, <span class="s">&quot;vitest&quot;</span>],</span><span class="ln">  <span class="t">&quot;env&quot;</span>: {</span><span class="ln">    <span class="t">&quot;browser&quot;</span>: <span class="k">true</span></span><span class="ln">  },</span><span class="ln">  <span class="t">&quot;categories&quot;</span>: {</span><span class="ln">    <span class="t">&quot;correctness&quot;</span>: <span class="s">&quot;error&quot;</span></span><span class="ln">  }</span><span class="ln">}</span></code></pre>
+</div></div></div></section>
+<section id="tests"><h2>Tests</h2><div class="blocks"><div class="block"><h3>2. Plain functions</h3><p>A test file is <code>describe</code> blocks of <code>it</code> cases. Each case runs code and states what must be true with <code>expect(value)</code>: <code>.toBe</code> for the same value, <code>.toThrow</code> for code that must throw. The date functions are the first, and the easiest: values in, values out.</p><div class="codebox">
+<div class="filehead"><span class="path">src/__tests__/dates.spec.ts</span><span class="badge new">new file</span></div>
+<pre class="code"><code><span class="k">import</span> { describe, expect, it } <span class="k">from</span> <span class="s">'vitest'</span>
+<span class="k">import</span> { addNights, nightsBetween, nightsLabel } <span class="k">from</span> <span class="s">'../dates'</span>
+
+<span class="f">describe</span>(<span class="s">'nightsBetween'</span>, () =&gt; {
+  <span class="f">it</span>(<span class="s">'counts the nights between two days'</span>, () =&gt; {
+    <span class="f">expect</span>(<span class="f">nightsBetween</span>(<span class="s">'2027-01-14'</span>, <span class="s">'2027-01-17'</span>)).<span class="f">toBe</span>(<span class="n">3</span>)
+  })
+
+  <span class="f">it</span>(<span class="s">'counts a night across the change to summer time as one night'</span>, () =&gt; {
+    <span class="c">// In most of Europe, the night of 2027-03-27 is an hour shorter.</span>
+    <span class="f">expect</span>(<span class="f">nightsBetween</span>(<span class="s">'2027-03-27'</span>, <span class="s">'2027-03-29'</span>)).<span class="f">toBe</span>(<span class="n">2</span>)
+  })
+
+  <span class="f">it</span>(<span class="s">'refuses a day that is not YYYY-MM-DD'</span>, () =&gt; {
+    <span class="f">expect</span>(() =&gt; <span class="f">nightsBetween</span>(<span class="s">'17/01/2027'</span>, <span class="s">'2027-01-18'</span>)).<span class="f">toThrow</span>(
+      <span class="s">'Not a YYYY-MM-DD date: 17/01/2027'</span>,
+    )
+  })
+})
+
+<span class="f">describe</span>(<span class="s">'addNights'</span>, () =&gt; {
+  <span class="f">it</span>(<span class="s">'moves into the next month and year'</span>, () =&gt; {
+    <span class="f">expect</span>(<span class="f">addNights</span>(<span class="s">'2027-12-30'</span>, <span class="n">3</span>)).<span class="f">toBe</span>(<span class="s">'2028-01-02'</span>)
+  })
+})
+
+<span class="f">describe</span>(<span class="s">'nightsLabel'</span>, () =&gt; {
+  <span class="f">it</span>(<span class="s">'says night for one and nights for more'</span>, () =&gt; {
+    <span class="f">expect</span>(<span class="f">nightsLabel</span>(<span class="n">1</span>)).<span class="f">toBe</span>(<span class="s">'1 night'</span>)
+    <span class="f">expect</span>(<span class="f">nightsLabel</span>(<span class="n">7</span>)).<span class="f">toBe</span>(<span class="s">'7 nights'</span>)
+  })
+})</code></pre>
+</div><div class="output"><span>$ npm run test:unit -- --run --reporter=verbose</span><pre><code>RUN  v4.1.12 .
+
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; counts the nights between two days 2ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; counts a night across the change to summer time as one night 0ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; refuses a day that is not YYYY-MM-DD 1ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; addNights &gt; moves into the next month and year 0ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsLabel &gt; says night for one and nights for more 0ms</span>
+<span class="c"></span>
+<span class="c"> Test Files  1 passed (1)</span>
+<span class="c">      Tests  5 passed (5)</span>
+   Start at  23:11:08
+   Duration  1.62s (transform 55ms, setup 0ms, import 74ms, tests 5ms, environment 1.36s)</code></pre></div><p>The names read as sentences, <code>nightsBetween refuses a day that is not YYYY-MM-DD</code>, because that is what a failing test prints. The summer-time case is the one the dates module was written for: it is worth a test that says so.</p></div><div class="block"><h3>3. A component</h3><p><code>mount(Component, { props })</code> renders a component into jsdom and returns a <b>wrapper</b>: <code>text()</code> is what it shows, <code>get(selector)</code> finds an element or fails, <code>trigger('click')</code> clicks, and <code>emitted()</code> lists the events it sent.</p><div class="codebox">
+<div class="filehead"><span class="path">src/__tests__/BookingCard.spec.ts</span><span class="badge new">new file</span></div>
+<pre class="code"><code><span class="k">import</span> { mount, <span class="t">RouterLinkStub</span> } <span class="k">from</span> <span class="s">'@vue/test-utils'</span>
+<span class="k">import</span> { describe, expect, it } <span class="k">from</span> <span class="s">'vitest'</span>
+<span class="k">import</span> <span class="t">BookingCard</span> <span class="k">from</span> <span class="s">'../components/BookingCard.vue'</span>
+<span class="k">import</span> <span class="k">type</span> { <span class="t">Booking</span> } <span class="k">from</span> <span class="s">'../types'</span>
+
+<span class="k">const</span> pending: <span class="t">Booking</span> = {
+  id: <span class="n">1043</span>,
+  guest: <span class="s">'Tom Becker'</span>,
+  room: <span class="s">'Sea View 1'</span>,
+  checkIn: <span class="s">'2027-01-15'</span>,
+  checkOut: <span class="s">'2027-01-22'</span>,
+  nightlyRateCents: <span class="n">14500</span>,
+  status: <span class="s">'pending'</span>,
+}
+
+<span class="c">// The card links with RouterLink, which needs a router. The stub stands in for it, and keeps the</span>
+<span class="c">// link's props for the test to read.</span>
+<span class="k">const</span> global = { stubs: { <span class="t">RouterLink</span>: <span class="t">RouterLinkStub</span> } }
+
+<span class="f">describe</span>(<span class="s">'BookingCard'</span>, () =&gt; {
+  <span class="f">it</span>(<span class="s">'shows the stay and what it costs'</span>, () =&gt; {
+    <span class="k">const</span> wrapper = <span class="f">mount</span>(<span class="t">BookingCard</span>, { props: { booking: pending }, global })
+
+    <span class="f">expect</span>(wrapper.<span class="f">text</span>()).<span class="f">toContain</span>(<span class="s">'Tom Becker'</span>)
+    <span class="f">expect</span>(wrapper.<span class="f">text</span>()).<span class="f">toContain</span>(<span class="s">'7 nights · €1,015.00'</span>)
+    <span class="f">expect</span>(wrapper.<span class="f">text</span>()).<span class="f">toContain</span>(<span class="s">'Waiting for the deposit'</span>)
+  })
+
+  <span class="f">it</span>(<span class="s">'asks to cancel with the booking’s id'</span>, <span class="k">async</span> () =&gt; {
+    <span class="k">const</span> wrapper = <span class="f">mount</span>(<span class="t">BookingCard</span>, { props: { booking: pending }, global })
+
+    <span class="k">await</span> wrapper.<span class="f">get</span>(<span class="s">'button'</span>).<span class="f">trigger</span>(<span class="s">'click'</span>)
+
+    <span class="f">expect</span>(wrapper.<span class="f">emitted</span>(<span class="s">'cancel'</span>)).<span class="f">toEqual</span>([[<span class="n">1043</span>]])
+  })
+
+  <span class="f">it</span>(<span class="s">'links to the booking’s page'</span>, () =&gt; {
+    <span class="k">const</span> wrapper = <span class="f">mount</span>(<span class="t">BookingCard</span>, { props: { booking: pending }, global })
+
+    <span class="f">expect</span>(wrapper.<span class="f">getComponent</span>(<span class="t">RouterLinkStub</span>).<span class="f">props</span>(<span class="s">'to'</span>)).<span class="f">toEqual</span>({
+      name: <span class="s">'booking'</span>,
+      params: { id: <span class="n">1043</span> },
+    })
+  })
+
+  <span class="f">it</span>(<span class="s">'offers no cancel button for a cancelled booking'</span>, () =&gt; {
+    <span class="k">const</span> wrapper = <span class="f">mount</span>(<span class="t">BookingCard</span>, {
+      props: { booking: { ...pending, status: <span class="s">'cancelled'</span> } },
+      global,
+    })
+
+    <span class="f">expect</span>(wrapper.<span class="f">find</span>(<span class="s">'button'</span>).<span class="f">exists</span>()).<span class="f">toBe</span>(<span class="k">false</span>)
+    <span class="f">expect</span>(wrapper.<span class="f">text</span>()).<span class="f">toContain</span>(<span class="s">'Cancelled: nothing to pay'</span>)
+  })
+})</code></pre>
+</div><div class="output"><span>$ npm run test:unit -- --run --reporter=verbose</span><pre><code>RUN  v4.1.12 .
+
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; shows the stay and what it costs 29ms</span>
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; asks to cancel with the booking’s id 20ms</span>
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; links to the booking’s page 6ms</span>
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; offers no cancel button for a cancelled booking 5ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; counts the nights between two days 2ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; counts a night across the change to summer time as one night 0ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; refuses a day that is not YYYY-MM-DD 1ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; addNights &gt; moves into the next month and year 0ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsLabel &gt; says night for one and nights for more 0ms</span>
+<span class="c"></span>
+<span class="c"> Test Files  2 passed (2)</span>
+<span class="c">      Tests  9 passed (9)</span>
+   Start at  23:11:17
+   Duration  2.05s (transform 308ms, setup 0ms, import 459ms, tests 68ms, environment 1.21s)</code></pre></div><p><code>trigger</code> returns a promise that resolves after Vue has updated the page, so <code>await</code> it before reading what changed. The tests read the card as staff do, by its text and its button, not by its CSS classes or its inner state: a test that only breaks when the card breaks.</p></div><div class="block"><h3>4. A composable</h3><p>A composable runs outside a component in a test. <code>effectScope()</code> gives its watchers somewhere to belong, and <code>scope.stop()</code> ends them, as unmounting a component would. <b>Fake timers</b> replace <code>setTimeout</code>: <code>vi.advanceTimersByTime(250)</code> moves the clock without waiting.</p><div class="codebox">
+<div class="filehead"><span class="path">src/__tests__/useDebounce.spec.ts</span><span class="badge new">new file</span></div>
+<pre class="code"><code><span class="k">import</span> { afterEach, beforeEach, describe, expect, it, vi } <span class="k">from</span> <span class="s">'vitest'</span>
+<span class="k">import</span> { effectScope, nextTick, ref } <span class="k">from</span> <span class="s">'vue'</span>
+<span class="k">import</span> <span class="k">type</span> { <span class="t">EffectScope</span>, <span class="t">Ref</span> } <span class="k">from</span> <span class="s">'vue'</span>
+<span class="k">import</span> { useDebounce } <span class="k">from</span> <span class="s">'../composables/useDebounce'</span>
+
+<span class="c">// A composable's watchers and cleanups belong to the scope it runs in; outside a component, the test</span>
+<span class="c">// makes one, and stops it as a component would be unmounted.</span>
+<span class="k">function</span> <span class="f">debounceIn</span>(scope: <span class="t">EffectScope</span>, source: <span class="t">Ref</span>&lt;<span class="k">string</span>&gt;): <span class="t">Readonly</span>&lt;<span class="t">Ref</span>&lt;<span class="k">string</span>&gt;&gt; {
+  <span class="k">const</span> debounced = scope.<span class="f">run</span>(() =&gt; <span class="f">useDebounce</span>(source, <span class="n">250</span>))
+  <span class="k">if</span> (debounced === <span class="k">undefined</span>) {
+    <span class="k">throw</span> <span class="k">new</span> <span class="t">Error</span>(<span class="s">'The scope was already stopped.'</span>)
+  }
+  <span class="k">return</span> debounced
+}
+
+<span class="f">describe</span>(<span class="s">'useDebounce'</span>, () =&gt; {
+  <span class="c">// Fake timers: the test moves the clock itself, instead of waiting for it.</span>
+  <span class="f">beforeEach</span>(() =&gt; {
+    vi.<span class="f">useFakeTimers</span>()
+  })
+
+  <span class="f">afterEach</span>(() =&gt; {
+    vi.<span class="f">useRealTimers</span>()
+  })
+
+  <span class="f">it</span>(<span class="s">'follows the source once it has stopped changing for the delay'</span>, <span class="k">async</span> () =&gt; {
+    <span class="k">const</span> scope = <span class="f">effectScope</span>()
+    <span class="k">const</span> source = <span class="f">ref</span>(<span class="s">'s'</span>)
+    <span class="k">const</span> debounced = <span class="f">debounceIn</span>(scope, source)
+
+    source.value = <span class="s">'se'</span>
+    <span class="k">await</span> <span class="f">nextTick</span>()
+    vi.<span class="f">advanceTimersByTime</span>(<span class="n">100</span>)
+    source.value = <span class="s">'sea'</span>
+    <span class="k">await</span> <span class="f">nextTick</span>()
+    vi.<span class="f">advanceTimersByTime</span>(<span class="n">249</span>)
+    <span class="f">expect</span>(debounced.value).<span class="f">toBe</span>(<span class="s">'s'</span>)
+
+    vi.<span class="f">advanceTimersByTime</span>(<span class="n">1</span>)
+    <span class="f">expect</span>(debounced.value).<span class="f">toBe</span>(<span class="s">'sea'</span>)
+    scope.<span class="f">stop</span>()
+  })
+
+  <span class="f">it</span>(<span class="s">'drops a waiting value when its scope stops'</span>, <span class="k">async</span> () =&gt; {
+    <span class="k">const</span> scope = <span class="f">effectScope</span>()
+    <span class="k">const</span> source = <span class="f">ref</span>(<span class="s">'s'</span>)
+    <span class="k">const</span> debounced = <span class="f">debounceIn</span>(scope, source)
+
+    source.value = <span class="s">'sea'</span>
+    <span class="k">await</span> <span class="f">nextTick</span>()
+    scope.<span class="f">stop</span>()
+    vi.<span class="f">advanceTimersByTime</span>(<span class="n">250</span>)
+
+    <span class="f">expect</span>(debounced.value).<span class="f">toBe</span>(<span class="s">'s'</span>)
+  })
+})</code></pre>
+</div><div class="output"><span>$ npm run test:unit -- --run --reporter=verbose</span><pre><code>RUN  v4.1.12 .
+
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; shows the stay and what it costs 30ms</span>
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; asks to cancel with the booking’s id 19ms</span>
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; links to the booking’s page 6ms</span>
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; offers no cancel button for a cancelled booking 4ms</span>
+<span class="g"> ✓ src/__tests__/useDebounce.spec.ts &gt; useDebounce &gt; follows the source once it has stopped changing for the delay 7ms</span>
+<span class="g"> ✓ src/__tests__/useDebounce.spec.ts &gt; useDebounce &gt; drops a waiting value when its scope stops 1ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; counts the nights between two days 2ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; counts a night across the change to summer time as one night 0ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; refuses a day that is not YYYY-MM-DD 1ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; addNights &gt; moves into the next month and year 0ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsLabel &gt; says night for one and nights for more 0ms</span>
+<span class="c"></span>
+<span class="c"> Test Files  3 passed (3)</span>
+<span class="c">      Tests  11 passed (11)</span>
+   Start at  23:11:29
+   Duration  2.61s (transform 321ms, setup 0ms, import 514ms, tests 78ms, environment 1.61s)</code></pre></div><p><code>await nextTick()</code> after each change lets the watcher see it. The second case checks the cleanup: a timer still waiting when the page goes away must not fire.</p></div><div class="block"><h3>5. A store, with the API mocked</h3><p>A store test needs a Pinia, and must not reach the API. <code>setActivePinia(createPinia())</code> gives each test a fresh one. <code>vi.mock('../api', { spy: true })</code> turns every export of <code>api.ts</code> into a spy: the store’s <code>request</code> calls go to it, and <code>vi.mocked(request).mockResolvedValueOnce(…)</code> decides the next answer.</p><div class="codebox">
+<div class="filehead"><span class="path">src/__tests__/bookings.spec.ts</span><span class="badge new">new file</span></div>
+<pre class="code"><code><span class="k">import</span> { createPinia, setActivePinia } <span class="k">from</span> <span class="s">'pinia'</span>
+<span class="k">import</span> { beforeEach, describe, expect, it, vi } <span class="k">from</span> <span class="s">'vitest'</span>
+<span class="k">import</span> { <span class="t">ApiError</span>, request } <span class="k">from</span> <span class="s">'../api'</span>
+<span class="k">import</span> { useBookingsStore } <span class="k">from</span> <span class="s">'../stores/bookings'</span>
+<span class="k">import</span> <span class="k">type</span> { <span class="t">Booking</span> } <span class="k">from</span> <span class="s">'../types'</span>
+
+<span class="c">// Every export of api.ts becomes a spy that still runs the real code, until a test tells \`request\`</span>
+<span class="c">// what to answer. No request reaches a network.</span>
+vi.<span class="f">mock</span>(<span class="s">'../api'</span>, { spy: <span class="k">true</span> })
+
+<span class="k">const</span> sara: <span class="t">Booking</span> = {
+  id: <span class="n">1042</span>,
+  guest: <span class="s">'Sara Haddad'</span>,
+  room: <span class="s">'Garden 2'</span>,
+  checkIn: <span class="s">'2027-01-14'</span>,
+  checkOut: <span class="s">'2027-01-17'</span>,
+  nightlyRateCents: <span class="n">9500</span>,
+  status: <span class="s">'confirmed'</span>,
+}
+<span class="k">const</span> tom: <span class="t">Booking</span> = { ...sara, id: <span class="n">1043</span>, guest: <span class="s">'Tom Becker'</span>, status: <span class="s">'pending'</span> }
+
+<span class="f">describe</span>(<span class="s">'the bookings store'</span>, () =&gt; {
+  <span class="c">// A new Pinia for every test: no store remembers what the last test did to it.</span>
+  <span class="f">beforeEach</span>(() =&gt; {
+    <span class="f">setActivePinia</span>(<span class="f">createPinia</span>())
+    vi.<span class="f">mocked</span>(request).<span class="f">mockReset</span>()
+  })
+
+  <span class="f">it</span>(<span class="s">'puts the booking the API saved in place of the old one'</span>, <span class="k">async</span> () =&gt; {
+    <span class="k">const</span> store = <span class="f">useBookingsStore</span>()
+    vi.<span class="f">mocked</span>(request).<span class="f">mockResolvedValueOnce</span>([sara, tom])
+    <span class="k">await</span> store.<span class="f">load</span>()
+
+    vi.<span class="f">mocked</span>(request).<span class="f">mockResolvedValueOnce</span>({ ...tom, status: <span class="s">'confirmed'</span> })
+    <span class="k">await</span> store.<span class="f">setStatus</span>(<span class="n">1043</span>, <span class="s">'confirmed'</span>)
+
+    <span class="f">expect</span>(store.items.<span class="f">map</span>((booking) =&gt; booking.status)).<span class="f">toEqual</span>([<span class="s">'confirmed'</span>, <span class="s">'confirmed'</span>])
+    <span class="c">// The other booking is the same object, so the cards that show it are not drawn again.</span>
+    <span class="f">expect</span>(store.items[<span class="n">0</span>]).<span class="f">toBe</span>(sara)
+  })
+
+  <span class="f">it</span>(<span class="s">'keeps the list when loading it again fails'</span>, <span class="k">async</span> () =&gt; {
+    <span class="k">const</span> logged = vi.<span class="f">spyOn</span>(console, <span class="s">'error'</span>).<span class="f">mockImplementation</span>(() =&gt; <span class="k">undefined</span>)
+    <span class="k">const</span> store = <span class="f">useBookingsStore</span>()
+    vi.<span class="f">mocked</span>(request).<span class="f">mockResolvedValueOnce</span>([sara, tom])
+    <span class="k">await</span> store.<span class="f">load</span>()
+
+    vi.<span class="f">mocked</span>(request).<span class="f">mockRejectedValueOnce</span>(<span class="k">new</span> <span class="t">ApiError</span>(<span class="n">503</span>, <span class="s">'The server is down.'</span>))
+    <span class="k">await</span> store.<span class="f">load</span>()
+
+    <span class="f">expect</span>(store.items).<span class="f">toHaveLength</span>(<span class="n">2</span>)
+    <span class="f">expect</span>(store.error).<span class="f">toBe</span>(<span class="s">'The server is down.'</span>)
+    <span class="f">expect</span>(logged).<span class="f">toHaveBeenCalled</span>()
+    logged.<span class="f">mockRestore</span>()
+  })
+
+  <span class="f">it</span>(<span class="s">'drops a list that arrives after a sign-out'</span>, <span class="k">async</span> () =&gt; {
+    <span class="k">const</span> store = <span class="f">useBookingsStore</span>()
+    <span class="k">let</span> answer: (bookings: <span class="t">Booking</span>[]) =&gt; <span class="k">void</span> = () =&gt; <span class="k">undefined</span>
+    vi.<span class="f">mocked</span>(request).<span class="f">mockReturnValueOnce</span>(
+      <span class="k">new</span> <span class="t">Promise</span>&lt;<span class="t">Booking</span>[]&gt;((resolve) =&gt; {
+        answer = resolve
+      }),
+    )
+
+    <span class="k">const</span> loading = store.<span class="f">load</span>()
+    store.<span class="f">clear</span>()
+    <span class="f">answer</span>([sara, tom])
+    <span class="k">await</span> loading
+
+    <span class="f">expect</span>(store.items).<span class="f">toEqual</span>([])
+    <span class="f">expect</span>(store.loaded).<span class="f">toBe</span>(<span class="k">false</span>)
+  })
+})</code></pre>
+</div><div class="output"><span>$ npm run test:unit -- --run --reporter=verbose</span><pre><code>RUN  v4.1.12 .
+
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; shows the stay and what it costs 27ms</span>
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; asks to cancel with the booking’s id 20ms</span>
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; links to the booking’s page 6ms</span>
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; offers no cancel button for a cancelled booking 5ms</span>
+<span class="g"> ✓ src/__tests__/useDebounce.spec.ts &gt; useDebounce &gt; follows the source once it has stopped changing for the delay 6ms</span>
+<span class="g"> ✓ src/__tests__/useDebounce.spec.ts &gt; useDebounce &gt; drops a waiting value when its scope stops 1ms</span>
+<span class="g"> ✓ src/__tests__/bookings.spec.ts &gt; the bookings store &gt; puts the booking the API saved in place of the old one 4ms</span>
+<span class="g"> ✓ src/__tests__/bookings.spec.ts &gt; the bookings store &gt; keeps the list when loading it again fails 2ms</span>
+<span class="g"> ✓ src/__tests__/bookings.spec.ts &gt; the bookings store &gt; drops a list that arrives after a sign-out 1ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; counts the nights between two days 2ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; counts a night across the change to summer time as one night 0ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; refuses a day that is not YYYY-MM-DD 1ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; addNights &gt; moves into the next month and year 1ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsLabel &gt; says night for one and nights for more 0ms</span>
+<span class="c"></span>
+<span class="c"> Test Files  4 passed (4)</span>
+<span class="c">      Tests  14 passed (14)</span>
+   Start at  23:11:39
+   Duration  3.17s (transform 335ms, setup 0ms, import 544ms, tests 83ms, environment 2.00s)</code></pre></div><p>The last case is the race from <a href="../21-checkpoint-3/">the Week 3 checkpoint</a>, made by hand: an answer the test holds back with a promise it resolves itself, after the sign-out. Without the <code>session</code> check in the store, this test fails; with it, the bug cannot come back unnoticed.</p><p><code>console.error</code> is spied on in the second case. The store logs a failure on purpose, and the test checks it did, instead of filling the report with it.</p></div></div></section>
+<section id="php" class="laravel"><h2>Coming from PHP</h2><p>In plain PHP, the same test of <code>nights_between</code> would use PHPUnit:</p><div class="blocks"><div class="block"><div class="codebox">
+<div class="filehead"><span class="path">tests/DatesTest.php</span></div>
+<pre class="code"><code><span class="k">use</span> <span class="t">PHPUnit</span>\<span class="t">Framework</span>\<span class="t">TestCase</span>;
+
+<span class="k">final</span> <span class="k">class</span> <span class="t">DatesTest</span> <span class="k">extends</span> <span class="t">TestCase</span>
+{
+    <span class="k">public</span> <span class="k">function</span> <span class="f">test_it_counts_the_nights_between_two_days</span>(): <span class="k">void</span>
+    {
+        <span class="k">$this</span>-&gt;<span class="f">assertSame</span>(<span class="n">3</span>, <span class="f">nights_between</span>(<span class="s">'2027-01-14'</span>, <span class="s">'2027-01-17'</span>));
+    }
+}</code></pre>
+</div><p>The same shape: a case, a call, an assertion. The difference is what is tested. A PHP test calls code that ends with a response; here a test mounts a component that lives on, so it clicks, waits for the update and reads again, and it controls time and the network itself, which a PHP test rarely needs to.</p></div></div></section>
+<section class="tests" id="practice"><details><summary><span>Practice</span><small>Two guide pages and one exercise</small></summary>
+<div class="testbody"><p>Read <a href="https://vuejs.org/guide/scaling-up/testing">Testing</a> in the Vue guide, and <a href="https://test-utils.vuejs.org/guide/essentials/a-crash-course">A Crash Course</a> in the Vue Test Utils guide.</p><p><b>Exercise.</b> Test <code>formatCents</code>: whole euros, cents, and thousands with their separator.</p><div class="blocks"><div class="block"><details class="solution"><summary>Show the solution</summary><div class="codebox">
+<div class="filehead"><span class="path">src/__tests__/money.spec.ts</span><span class="badge new">new file</span></div>
+<pre class="code"><code><span class="k">import</span> { describe, expect, it } <span class="k">from</span> <span class="s">'vitest'</span>
+<span class="k">import</span> { formatCents } <span class="k">from</span> <span class="s">'../money'</span>
+
+<span class="f">describe</span>(<span class="s">'formatCents'</span>, () =&gt; {
+  <span class="f">it</span>(<span class="s">'shows whole euros with two decimals'</span>, () =&gt; {
+    <span class="f">expect</span>(<span class="f">formatCents</span>(<span class="n">9500</span>)).<span class="f">toBe</span>(<span class="s">'€95.00'</span>)
+  })
+
+  <span class="f">it</span>(<span class="s">'keeps the cents'</span>, () =&gt; {
+    <span class="f">expect</span>(<span class="f">formatCents</span>(<span class="n">14599</span>)).<span class="f">toBe</span>(<span class="s">'€145.99'</span>)
+  })
+
+  <span class="f">it</span>(<span class="s">'separates the thousands'</span>, () =&gt; {
+    <span class="f">expect</span>(<span class="f">formatCents</span>(<span class="n">101500</span>)).<span class="f">toBe</span>(<span class="s">'€1,015.00'</span>)
+  })
+})</code></pre>
+</div><p>This test would have caught the currency typo from <a href="../22-no-silent-failures/">the error boundary</a> before anyone opened the app.</p></details></div></div></div></details></section>
+<section class="remember" id="remember"><h2>Remember</h2><ul><li>Test what the code does as its users see it: a function’s result, a component’s text and events, a store’s state after an action.</li><li>Control time with fake timers and the network with a mocked module; a test waits for nothing real.</li><li>Give every bug fixed a test that fails without the fix.</li></ul>
+<button type="button" class="donebtn" data-scene="25" hidden>Mark this day as done</button></section>
+<section class="nextup"><p>Tomorrow: the production build, environment variables, and the app on a real host.</p><nav class="pager" aria-label="Lessons">
+<a rel="prev" href="../24-async-pages-accessible-forms/"><small>← Week 4 · Day 3</small>Async pages and accessible forms</a>
+<a rel="next" href="../26-deploy-the-spa/"><small>Week 4 · Day 5 →</small>Deploy the SPA</a>
+</nav></section></article>
+</main>
+<footer class="credit">By <a href="https://sha-hin.dev" data-umami-event="Visit portfolio">Mohamed Shahin</a> · PHP / Laravel developer · <a href="https://github.com/sha-hin/vue-playbook" data-umami-event="View source">Source on GitHub</a></footer>
+</div>
+<script id="course-data" type="application/json">{"lessons":[{"n":0,"title":"Day 0: Set up your machine","tags":["Node.js","npm","Vue (Official)","Vue DevTools"],"slug":"00-setup","ready":true,"label":"Day 0"},{"n":1,"title":"Create the app","tags":["create-vue","Vite","single-file components","\u003cscript setup>","{{ }} interpolation","vue-tsc","scoped styles"],"slug":"01-create-the-app","ready":true,"label":"Week 1 · Day 1"},{"n":2,"title":"A live rooms counter","tags":["ref",".value","reactivity","Ref\u003cT>","union types"],"slug":"02-rooms-counter","ready":true,"label":"Week 1 · Day 2"},{"n":3,"title":"Booking details","tags":["interface","import type","reactive","destructuring","computed"],"slug":"03-booking-details","ready":true,"label":"Week 1 · Day 3"},{"n":4,"title":"The bookings list","tags":["literal types","v-for",":key","v-bind",":class","v-if","v-show"],"slug":"04-bookings-list","ready":true,"label":"Week 1 · Day 4"},{"n":5,"title":"Search and filters","tags":["@click","event modifiers","v-model","watch","localStorage"],"slug":"05-search-and-filters","ready":true,"label":"Week 1 · Day 5"},{"n":6,"title":"Build the arrivals board","tags":["v-model","computed","v-for",":disabled"],"slug":"06-build-arrivals-board","ready":true,"label":"Week 1 · Day 6"},{"n":7,"title":"Week 1 checkpoint","tags":["reactivity","computed","watch"],"slug":"07-checkpoint-1","ready":true,"label":"Week 1 · Day 7"},{"n":8,"title":"A BookingCard component","tags":["components","defineProps","props","one-way data flow"],"slug":"08-booking-card","ready":true,"label":"Week 2 · Day 1"},{"n":9,"title":"Card actions and a date picker","tags":["defineEmits","emits","defineModel","v-model on components"],"slug":"09-card-actions-date-picker","ready":true,"label":"Week 2 · Day 2"},{"n":10,"title":"A modal and a table for any content","tags":["slots","named slots","scoped slots"],"slug":"10-modal-and-table","ready":true,"label":"Week 2 · Day 3"},{"n":11,"title":"Focus, click-outside and a theme","tags":["onMounted","onUnmounted","useTemplateRef","provide","inject","InjectionKey"],"slug":"11-focus-and-theme","ready":true,"label":"Week 2 · Day 4"},{"n":12,"title":"useFetch and useDebounce","tags":["composables","generics","MaybeRefOrGetter","toValue"],"slug":"12-composables","ready":true,"label":"Week 2 · Day 5"},{"n":13,"title":"Build the booking drawer","tags":["components","slots","emits"],"slug":"13-build-booking-drawer","ready":true,"label":"Week 2 · Day 6"},{"n":14,"title":"Week 2 checkpoint","tags":["props","emits","lifecycle"],"slug":"14-checkpoint-2","ready":true,"label":"Week 2 · Day 7"},{"n":15,"title":"Bookings from an API","tags":["fetch","mock API","AbortController","loading states"],"slug":"15-bookings-from-an-api","ready":true,"label":"Week 3 · Day 1"},{"n":16,"title":"The list and details pages","tags":["Vue Router","routes","route params","query strings","RouterLink"],"slug":"16-list-and-details-pages","ready":true,"label":"Week 3 · Day 2"},{"n":17,"title":"A dashboard layout and a protected area","tags":["nested routes","lazy routes","navigation guards","beforeEach"],"slug":"17-layout-and-protected-area","ready":true,"label":"Week 3 · Day 3"},{"n":18,"title":"The signed-in user and shared state","tags":["Pinia","defineStore","getters","actions","storeToRefs","401"],"slug":"18-shared-state","ready":true,"label":"Week 3 · Day 4"},{"n":19,"title":"The booking form","tags":["forms","validation errors","422","Partial","Pick"],"slug":"19-booking-form","ready":true,"label":"Week 3 · Day 5"},{"n":20,"title":"Build the guests pages","tags":["Vue Router","Pinia","fetch"],"slug":"20-build-guests-pages","ready":true,"label":"Week 3 · Day 6"},{"n":21,"title":"Week 3 checkpoint","tags":["failure handling","race conditions"],"slug":"21-checkpoint-3","ready":true,"label":"Week 3 · Day 7"},{"n":22,"title":"Nothing fails silently","tags":["onErrorCaptured","app.config.errorHandler","error handling"],"slug":"22-no-silent-failures","ready":true,"label":"Week 4 · Day 1"},{"n":23,"title":"Thousands of bookings, smoothly","tags":["shallowRef","v-memo","KeepAlive","defineAsyncComponent","bundle size"],"slug":"23-thousands-of-bookings","ready":true,"label":"Week 4 · Day 2"},{"n":24,"title":"Async pages and accessible forms","tags":["Suspense","async setup","accessibility","focus management"],"slug":"24-async-pages-accessible-forms","ready":true,"label":"Week 4 · Day 3"},{"n":25,"title":"A test suite","tags":["Vitest","Vue Test Utils","mount","testing composables","testing Pinia"],"slug":"25-test-suite","ready":true,"label":"Week 4 · Day 4"},{"n":26,"title":"Deploy the SPA","tags":["import.meta.env","vite build","static hosting","SPA fallback"],"slug":"26-deploy-the-spa","ready":true,"label":"Week 4 · Day 5"},{"n":27,"title":"Build the occupancy report","tags":["performance","Vitest","accessibility"],"slug":"27-build-occupancy-report","ready":true,"label":"Week 4 · Day 6"},{"n":28,"title":"Week 4 checkpoint","tags":["testing","error handling"],"slug":"28-checkpoint-4","ready":true,"label":"Week 4 · Day 7"},{"n":29,"title":"Public pages rendered on the server","tags":["SSR","createSSRApp","renderToString","CSR vs SSR"],"slug":"29-server-rendered-pages","ready":false,"label":"Week 5 · Day 1"},{"n":30,"title":"The Vite SSR build","tags":["Vite SSR","entry-server","entry-client","ssrLoadModule"],"slug":"30-vite-ssr-build","ready":false,"label":"Week 5 · Day 2"},{"n":31,"title":"Hydration and browser-only code","tags":["hydration","hydration mismatch","browser-only code"],"slug":"31-hydration","ready":false,"label":"Week 5 · Day 3"},{"n":32,"title":"Router and store on the server","tags":["app per request","state serialization","router on the server","Pinia SSR"],"slug":"32-state-per-request","ready":false,"label":"Week 5 · Day 4"},{"n":33,"title":"SEO for the public pages","tags":["head management","meta tags","SEO","Nuxt"],"slug":"33-seo","ready":false,"label":"Week 5 · Day 5"},{"n":34,"title":"Build the public room pages","tags":["SSR","hydration","SEO"],"slug":"34-build-public-room-pages","ready":false,"label":"Week 5 · Day 6"},{"n":35,"title":"Week 5 checkpoint","tags":["state per request","hydration"],"slug":"35-checkpoint-5","ready":false,"label":"Week 5 · Day 7"},{"n":36,"title":"The app on Laravel with Inertia","tags":["Inertia","createInertiaApp","Inertia::render","persistent layouts"],"slug":"36-laravel-and-inertia","ready":false,"label":"Week 6 · Day 1"},{"n":37,"title":"Navigation, shared data and typed routes","tags":["Link","router.visit","prefetching","HandleInertiaRequests","Wayfinder"],"slug":"37-navigation-and-shared-data","ready":false,"label":"Week 6 · Day 2"},{"n":38,"title":"Forms and data loading","tags":["useForm","Form component","partial reloads","deferred props","polling"],"slug":"38-forms-and-data-loading","ready":false,"label":"Week 6 · Day 3"},{"n":39,"title":"Optimistic updates and permissions","tags":["optimistic updates","useHttp","policies","authorization"],"slug":"39-optimistic-updates-and-permissions","ready":false,"label":"Week 6 · Day 4"},{"n":40,"title":"SSR, tests and the final deploy","tags":["Inertia SSR","assertInertia","deployment","asset versioning"],"slug":"40-ssr-tests-and-deploy","ready":false,"label":"Week 6 · Day 5"},{"n":41,"title":"Build the guests area on Inertia","tags":["Inertia","policies","useForm"],"slug":"41-build-guests-on-inertia","ready":false,"label":"Week 6 · Day 6"},{"n":42,"title":"Week 6 checkpoint","tags":["assertInertia","architecture"],"slug":"42-checkpoint-6","ready":false,"label":"Week 6 · Day 7"}],"concepts":[{"name":"create-vue","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"Vite","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"single-file components","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"\u003cscript setup>","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"{{ }} interpolation","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"vue-tsc","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"scoped styles","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"ref","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":".value","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"reactivity","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"Ref\u003cT>","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"union types","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"interface","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"import type","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"reactive","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"destructuring","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"computed","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"literal types","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-for","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":":key","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-bind","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":":class","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-if","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-show","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"@click","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"event modifiers","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"v-model","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"watch","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"localStorage","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":":disabled","lesson":6,"title":"Build the arrivals board","slug":"06-build-arrivals-board","ready":true},{"name":"components","lesson":8,"title":"A BookingCard component","slug":"08-booking-card","ready":true},{"name":"defineProps","lesson":8,"title":"A BookingCard component","slug":"08-booking-card","ready":true},{"name":"props","lesson":8,"title":"A BookingCard component","slug":"08-booking-card","ready":true},{"name":"one-way data flow","lesson":8,"title":"A BookingCard component","slug":"08-booking-card","ready":true},{"name":"defineEmits","lesson":9,"title":"Card actions and a date picker","slug":"09-card-actions-date-picker","ready":true},{"name":"emits","lesson":9,"title":"Card actions and a date picker","slug":"09-card-actions-date-picker","ready":true},{"name":"defineModel","lesson":9,"title":"Card actions and a date picker","slug":"09-card-actions-date-picker","ready":true},{"name":"v-model on components","lesson":9,"title":"Card actions and a date picker","slug":"09-card-actions-date-picker","ready":true},{"name":"slots","lesson":10,"title":"A modal and a table for any content","slug":"10-modal-and-table","ready":true},{"name":"named slots","lesson":10,"title":"A modal and a table for any content","slug":"10-modal-and-table","ready":true},{"name":"scoped slots","lesson":10,"title":"A modal and a table for any content","slug":"10-modal-and-table","ready":true},{"name":"onMounted","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"onUnmounted","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"useTemplateRef","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"provide","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"inject","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"InjectionKey","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"composables","lesson":12,"title":"useFetch and useDebounce","slug":"12-composables","ready":true},{"name":"generics","lesson":12,"title":"useFetch and useDebounce","slug":"12-composables","ready":true},{"name":"MaybeRefOrGetter","lesson":12,"title":"useFetch and useDebounce","slug":"12-composables","ready":true},{"name":"toValue","lesson":12,"title":"useFetch and useDebounce","slug":"12-composables","ready":true},{"name":"lifecycle","lesson":14,"title":"Week 2 checkpoint","slug":"14-checkpoint-2","ready":true},{"name":"fetch","lesson":15,"title":"Bookings from an API","slug":"15-bookings-from-an-api","ready":true},{"name":"mock API","lesson":15,"title":"Bookings from an API","slug":"15-bookings-from-an-api","ready":true},{"name":"AbortController","lesson":15,"title":"Bookings from an API","slug":"15-bookings-from-an-api","ready":true},{"name":"loading states","lesson":15,"title":"Bookings from an API","slug":"15-bookings-from-an-api","ready":true},{"name":"Vue Router","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"routes","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"route params","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"query strings","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"RouterLink","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"nested routes","lesson":17,"title":"A dashboard layout and a protected area","slug":"17-layout-and-protected-area","ready":true},{"name":"lazy routes","lesson":17,"title":"A dashboard layout and a protected area","slug":"17-layout-and-protected-area","ready":true},{"name":"navigation guards","lesson":17,"title":"A dashboard layout and a protected area","slug":"17-layout-and-protected-area","ready":true},{"name":"beforeEach","lesson":17,"title":"A dashboard layout and a protected area","slug":"17-layout-and-protected-area","ready":true},{"name":"Pinia","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"defineStore","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"getters","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"actions","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"storeToRefs","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"401","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"forms","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"validation errors","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"422","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"Partial","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"Pick","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"failure handling","lesson":21,"title":"Week 3 checkpoint","slug":"21-checkpoint-3","ready":true},{"name":"race conditions","lesson":21,"title":"Week 3 checkpoint","slug":"21-checkpoint-3","ready":true},{"name":"onErrorCaptured","lesson":22,"title":"Nothing fails silently","slug":"22-no-silent-failures","ready":true},{"name":"app.config.errorHandler","lesson":22,"title":"Nothing fails silently","slug":"22-no-silent-failures","ready":true},{"name":"error handling","lesson":22,"title":"Nothing fails silently","slug":"22-no-silent-failures","ready":true},{"name":"shallowRef","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"v-memo","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"KeepAlive","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"defineAsyncComponent","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"bundle size","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"Suspense","lesson":24,"title":"Async pages and accessible forms","slug":"24-async-pages-accessible-forms","ready":true},{"name":"async setup","lesson":24,"title":"Async pages and accessible forms","slug":"24-async-pages-accessible-forms","ready":true},{"name":"accessibility","lesson":24,"title":"Async pages and accessible forms","slug":"24-async-pages-accessible-forms","ready":true},{"name":"focus management","lesson":24,"title":"Async pages and accessible forms","slug":"24-async-pages-accessible-forms","ready":true},{"name":"Vitest","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"Vue Test Utils","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"mount","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"testing composables","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"testing Pinia","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"import.meta.env","lesson":26,"title":"Deploy the SPA","slug":"26-deploy-the-spa","ready":true},{"name":"vite build","lesson":26,"title":"Deploy the SPA","slug":"26-deploy-the-spa","ready":true},{"name":"static hosting","lesson":26,"title":"Deploy the SPA","slug":"26-deploy-the-spa","ready":true},{"name":"SPA fallback","lesson":26,"title":"Deploy the SPA","slug":"26-deploy-the-spa","ready":true},{"name":"performance","lesson":27,"title":"Build the occupancy report","slug":"27-build-occupancy-report","ready":true},{"name":"testing","lesson":28,"title":"Week 4 checkpoint","slug":"28-checkpoint-4","ready":true},{"name":"SSR","lesson":29,"title":"Public pages rendered on the server","slug":"29-server-rendered-pages","ready":false},{"name":"createSSRApp","lesson":29,"title":"Public pages rendered on the server","slug":"29-server-rendered-pages","ready":false},{"name":"renderToString","lesson":29,"title":"Public pages rendered on the server","slug":"29-server-rendered-pages","ready":false},{"name":"CSR vs SSR","lesson":29,"title":"Public pages rendered on the server","slug":"29-server-rendered-pages","ready":false},{"name":"Vite SSR","lesson":30,"title":"The Vite SSR build","slug":"30-vite-ssr-build","ready":false},{"name":"entry-server","lesson":30,"title":"The Vite SSR build","slug":"30-vite-ssr-build","ready":false},{"name":"entry-client","lesson":30,"title":"The Vite SSR build","slug":"30-vite-ssr-build","ready":false},{"name":"ssrLoadModule","lesson":30,"title":"The Vite SSR build","slug":"30-vite-ssr-build","ready":false},{"name":"hydration","lesson":31,"title":"Hydration and browser-only code","slug":"31-hydration","ready":false},{"name":"hydration mismatch","lesson":31,"title":"Hydration and browser-only code","slug":"31-hydration","ready":false},{"name":"browser-only code","lesson":31,"title":"Hydration and browser-only code","slug":"31-hydration","ready":false},{"name":"app per request","lesson":32,"title":"Router and store on the server","slug":"32-state-per-request","ready":false},{"name":"state serialization","lesson":32,"title":"Router and store on the server","slug":"32-state-per-request","ready":false},{"name":"router on the server","lesson":32,"title":"Router and store on the server","slug":"32-state-per-request","ready":false},{"name":"Pinia SSR","lesson":32,"title":"Router and store on the server","slug":"32-state-per-request","ready":false},{"name":"head management","lesson":33,"title":"SEO for the public pages","slug":"33-seo","ready":false},{"name":"meta tags","lesson":33,"title":"SEO for the public pages","slug":"33-seo","ready":false},{"name":"SEO","lesson":33,"title":"SEO for the public pages","slug":"33-seo","ready":false},{"name":"Nuxt","lesson":33,"title":"SEO for the public pages","slug":"33-seo","ready":false},{"name":"state per request","lesson":35,"title":"Week 5 checkpoint","slug":"35-checkpoint-5","ready":false},{"name":"Inertia","lesson":36,"title":"The app on Laravel with Inertia","slug":"36-laravel-and-inertia","ready":false},{"name":"createInertiaApp","lesson":36,"title":"The app on Laravel with Inertia","slug":"36-laravel-and-inertia","ready":false},{"name":"Inertia::render","lesson":36,"title":"The app on Laravel with Inertia","slug":"36-laravel-and-inertia","ready":false},{"name":"persistent layouts","lesson":36,"title":"The app on Laravel with Inertia","slug":"36-laravel-and-inertia","ready":false},{"name":"Link","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"router.visit","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"prefetching","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"HandleInertiaRequests","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"Wayfinder","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"useForm","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"Form component","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"partial reloads","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"deferred props","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"polling","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"optimistic updates","lesson":39,"title":"Optimistic updates and permissions","slug":"39-optimistic-updates-and-permissions","ready":false},{"name":"useHttp","lesson":39,"title":"Optimistic updates and permissions","slug":"39-optimistic-updates-and-permissions","ready":false},{"name":"policies","lesson":39,"title":"Optimistic updates and permissions","slug":"39-optimistic-updates-and-permissions","ready":false},{"name":"authorization","lesson":39,"title":"Optimistic updates and permissions","slug":"39-optimistic-updates-and-permissions","ready":false},{"name":"Inertia SSR","lesson":40,"title":"SSR, tests and the final deploy","slug":"40-ssr-tests-and-deploy","ready":false},{"name":"assertInertia","lesson":40,"title":"SSR, tests and the final deploy","slug":"40-ssr-tests-and-deploy","ready":false},{"name":"deployment","lesson":40,"title":"SSR, tests and the final deploy","slug":"40-ssr-tests-and-deploy","ready":false},{"name":"asset versioning","lesson":40,"title":"SSR, tests and the final deploy","slug":"40-ssr-tests-and-deploy","ready":false},{"name":"architecture","lesson":42,"title":"Week 6 checkpoint","slug":"42-checkpoint-6","ready":false}]}</script>
+<script src="../assets/site.js?v=9ff7050848" defer></script>
+</body>
+</html>

@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>Week 4 checkpoint: Vue for Laravel developers, week 4 day 7 | Vue Playbook</title>
+<meta name="description" content="Day 28 of Vue for Laravel developers, the Week 4 checkpoint: broken versions of the bookings app and the tests that catch them, and a bug the suite misses until it gets the test it lacks.">
+<link rel="canonical" href="https://sha-hin.dev/vue-playbook/28-checkpoint-4/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Mohamed Shahin">
+<meta name="theme-color" content="#f1f3f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1218" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="Vue Playbook">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Week 4 checkpoint: Vue for Laravel developers, week 4 day 7 | Vue Playbook">
+<meta property="og:description" content="Day 28 of Vue for Laravel developers, the Week 4 checkpoint: broken versions of the bookings app and the tests that catch them, and a bug the suite misses until it gets the test it lacks.">
+<meta property="og:url" content="https://sha-hin.dev/vue-playbook/28-checkpoint-4/">
+<meta property="og:image" content="https://sha-hin.dev/vue-playbook/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vue Playbook: Vue for Laravel developers in 6 weeks">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Week 4 checkpoint: Vue for Laravel developers, week 4 day 7 | Vue Playbook">
+<meta name="twitter:description" content="Day 28 of Vue for Laravel developers, the Week 4 checkpoint: broken versions of the bookings app and the tests that catch them, and a bug the suite misses until it gets the test it lacks.">
+<meta name="twitter:image" content="https://sha-hin.dev/vue-playbook/assets/og.png">
+<link rel="icon" href="../assets/favicon.svg?v=b66b7d823e" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=ffedfe6e66">
+<script defer src="https://static.sha-hin.dev/a.js" data-host-url="https://static.sha-hin.dev" data-website-id="37b7903a-c779-475f-b20f-18fe98cd4d70" data-domains="sha-hin.dev,sha-hin.github.io"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Week 4, Day 7: Week 4 checkpoint","description":"Day 28 of Vue for Laravel developers, the Week 4 checkpoint: broken versions of the bookings app and the tests that catch them, and a bug the suite misses until it gets the test it lacks.","url":"https://sha-hin.dev/vue-playbook/28-checkpoint-4/","mainEntityOfPage":"https://sha-hin.dev/vue-playbook/28-checkpoint-4/","image":"https://sha-hin.dev/vue-playbook/assets/og.png","inLanguage":"en","datePublished":"2026-12-08","dateModified":"2026-12-08","author":{"@type":"Person","name":"Mohamed Shahin","url":"https://sha-hin.dev"},"publisher":{"@type":"Person","name":"Mohamed Shahin","url":"https://sha-hin.dev"},"isPartOf":{"@id":"https://sha-hin.dev/vue-playbook/#website"},"about":["testing","error handling","Vue.js","TypeScript"],"proficiencyLevel":"Beginner"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vue Playbook","item":"https://sha-hin.dev/vue-playbook/"},{"@type":"ListItem","position":2,"name":"Week 4, Day 7: Week 4 checkpoint","item":"https://sha-hin.dev/vue-playbook/28-checkpoint-4/"}]}]}</script>
+</head>
+<body data-page="28-checkpoint-4" data-prefix="../">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#8a94a3"/></marker>
+<marker id="arx" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#d1453b"/></marker>
+</defs></svg>
+<div class="wrap">
+<div class="topbar">
+<a class="brand" href="../">Vue Playbook</a>
+<div class="tools">
+<button type="button" class="searchbtn" aria-label="Search lessons and concepts (Ctrl K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search</span><span class="keys" aria-hidden="true"><kbd class="k-mod">Ctrl</kbd><kbd>K</kbd></span></button>
+<button type="button" class="iconbtn theme-toggle" aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div>
+</div>
+<main>
+<article class="chapter"><header class="chead">
+<p class="crumbs"><a href="../">Course</a> › Week 4 · Making it production-ready › Day 7 · lesson 28 of 42 · 20 min reading + 45–60 min practice</p>
+<h1>Week 4 checkpoint</h1>
+<p class="subtitle">A test you have never seen fail proves nothing: break the app on purpose and watch the suite catch it.</p>
+<p class="tags"><span class="ptag">testing</span><span class="ptag">error handling</span></p>
+</header>
+<details class="toc scene-toc"><summary>On this page</summary><ol><li><a href="#today">Today in the app</a></li><li><a href="#1-months-counted-from-zero">1. Months counted from zero</a></li><li><a href="#2-a-room-that-disappears">2. A room that disappears</a></li><li><a href="#3-a-debounce-that-fires-after-the-page-is-gone">3. A debounce that fires after the page is gone</a></li><li><a href="#4-the-list-of-the-person-before-again">4. The list of the person before, again</a></li><li><a href="#5-every-test-passes-and-the-list-does-not-change">5. Every test passes, and the list does not change</a></li><li><a href="#remember">Remember</a></li></ol></details>
+<section class="incident task" id="today" aria-label="What we add today">
+<p class="inc-head"><span class="inc-dot" aria-hidden="true"></span>Today in the app</p>
+<p class="inc-msg">No new feature today: break the app on purpose, five times, and see whether the suite notices. Fix each version, and say why it broke and which test caught it.</p>
+</section>
+<section class="lead"><p>A test you have never seen fail proves nothing: it may pass whatever the code does. Each version below has one mistake in one file, and its report is the real output of <code>npm run test:unit -- --run --reporter=verbose</code>. Four are caught by a test from this week. One passes every test, and the app is broken anyway: that one needs a new test first.</p><p>For each one: read the report, find the mistake, fix it in your copy of the app, and put the reason in one sentence. Then open the fix.</p></section>
+<section id="1-months-counted-from-zero"><h2>1. Months counted from zero</h2><p>Someone read that JavaScript counts months from 0, and “fixed” the end of the month:</p><div class="blocks"><div class="block"><details class="solution"><summary>Show the whole src/occupancy.ts, 63 lines</summary><div class="codebox broken">
+<div class="filehead"><span class="path">src/occupancy.ts</span><span class="badge">undefined</span></div>
+<pre class="code rejected"><code><span class="k">import</span> { nightsBetween } <span class="k">from</span> <span class="s">'./dates'</span>
+<span class="k">import</span> <span class="k">type</span> { <span class="t">Booking</span> } <span class="k">from</span> <span class="s">'./types'</span>
+
+<span class="k">export</span> <span class="k">interface</span> <span class="t">RoomOccupancy</span> {
+  room: <span class="k">string</span>
+  <span class="c">/** Nights of the month the room is booked, cancelled bookings left out. */</span>
+  nightsBooked: <span class="k">number</span>
+  <span class="c">/** What those nights bring in, in cents. */</span>
+  revenueCents: <span class="k">number</span>
+}
+
+<span class="k">export</span> <span class="k">interface</span> <span class="t">MonthOccupancy</span> {
+  <span class="c">/** The month, as YYYY-MM. */</span>
+  month: <span class="k">string</span>
+  <span class="c">/** How many nights the month has. */</span>
+  nights: <span class="k">number</span>
+  rooms: <span class="t">RoomOccupancy</span>[]
+}
+
+<span class="c">/** The first day of a YYYY-MM month, and the first day of the next one. */</span>
+<span class="k">export</span> <span class="k">function</span> <span class="f">monthBounds</span>(month: <span class="k">string</span>): { start: <span class="k">string</span>; end: <span class="k">string</span> } {
+  <span class="k">const</span> match = /^(\d{<span class="n">4</span>})-(\d{<span class="n">2</span>})$/.<span class="f">exec</span>(month)
+  <span class="k">const</span> year = <span class="t">Number</span>(match?.[<span class="n">1</span>])
+  <span class="k">const</span> <span class="k">number</span> = <span class="t">Number</span>(match?.[<span class="n">2</span>])
+  <span class="k">if</span> (match === <span class="k">null</span> || <span class="k">number</span> &lt; <span class="n">1</span> || <span class="k">number</span> &gt; <span class="n">12</span>) {
+    <span class="k">throw</span> <span class="k">new</span> <span class="t">Error</span>(<span class="s">`Not a YYYY-MM month: ${month}`</span>)
+  }
+  <span class="k">return</span> {
+    start: <span class="s">`${month}-01`</span>,
+    end: <span class="k">new</span> <span class="t">Date</span>(<span class="t">Date</span>.<span class="t">UTC</span>(year, <span class="k">number</span> - <span class="n">1</span>, <span class="n">1</span>)).<span class="f">toISOString</span>().<span class="f">slice</span>(<span class="n">0</span>, <span class="n">10</span>),
+  }
+}
+
+<span class="c">/**</span>
+<span class="c"> * Every room that has bookings, with the nights it is booked in \`month\`. A stay across the end of a</span>
+<span class="c"> * month counts in each month for its own nights.</span>
+<span class="c"> */</span>
+<span class="k">export</span> <span class="k">function</span> <span class="f">occupancyFor</span>(bookings: <span class="k">readonly</span> <span class="t">Booking</span>[], month: <span class="k">string</span>): <span class="t">MonthOccupancy</span> {
+  <span class="k">const</span> { start, end } = <span class="f">monthBounds</span>(month)
+  <span class="k">const</span> byRoom = <span class="k">new</span> <span class="t">Map</span>&lt;<span class="k">string</span>, <span class="t">RoomOccupancy</span>&gt;()
+  <span class="k">for</span> (<span class="k">const</span> booking <span class="k">of</span> bookings) {
+    <span class="k">const</span> room = byRoom.<span class="f">get</span>(booking.room) ?? {
+      room: booking.room,
+      nightsBooked: <span class="n">0</span>,
+      revenueCents: <span class="n">0</span>,
+    }
+    byRoom.<span class="f">set</span>(booking.room, room)
+    <span class="k">if</span> (booking.status === <span class="s">'cancelled'</span>) {
+      <span class="k">continue</span>
+    }
+    <span class="k">const</span> <span class="k">from</span> = booking.checkIn &gt; start ? booking.checkIn : start
+    <span class="k">const</span> to = booking.checkOut &lt; end ? booking.checkOut : end
+    <span class="k">if</span> (<span class="k">from</span> &lt; to) {
+      <span class="k">const</span> nights = <span class="f">nightsBetween</span>(<span class="k">from</span>, to)
+      room.nightsBooked += nights
+      room.revenueCents += nights * booking.nightlyRateCents
+    }
+  }
+  <span class="k">const</span> rooms = [...byRoom.<span class="f">values</span>()].<span class="f">sort</span>((a, b) =&gt;
+    a.room.<span class="f">localeCompare</span>(b.room, <span class="s">'en'</span>, { numeric: <span class="k">true</span> }),
+  )
+  <span class="k">return</span> { month, nights: <span class="f">nightsBetween</span>(start, end), rooms }
+}</code></pre>
+</div></details><div class="output compiler"><span>$ npm run test:unit -- --run --reporter=verbose</span><pre><code>RUN  v4.1.12 .
+
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; shows the stay and what it costs 27ms</span>
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; asks to cancel with the booking’s id 21ms</span>
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; links to the booking’s page 7ms</span>
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; offers no cancel button for a cancelled booking 5ms</span>
+<span class="e"> × src/__tests__/occupancy.spec.ts &gt; monthBounds &gt; ends on the first day of the next month, across a year 9ms</span>
+   → expected { start: '2027-12-01', …(1) } to deeply equal { start: '2027-12-01', …(1) }
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; monthBounds &gt; refuses a month that does not exist 1ms</span>
+<span class="e"> × src/__tests__/occupancy.spec.ts &gt; occupancyFor &gt; counts a stay across the end of a month in each month for its own nights 2ms</span>
+   → expected [ { room: 'Room 101', …(2) } ] to deeply equal [ { room: 'Room 101', …(2) } ]
+<span class="e"> × src/__tests__/occupancy.spec.ts &gt; occupancyFor &gt; knows how many nights the month has 1ms</span>
+   → expected +0 to be 28 // Object.is equality
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; occupancyFor &gt; lists a room with only cancelled bookings, with no nights 0ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; occupancyFor &gt; sorts rooms by their number, not their text 7ms</span>
+<span class="g"> ✓ src/__tests__/bookings.spec.ts &gt; the bookings store &gt; puts the booking the API saved in place of the old one 4ms</span>
+<span class="g"> ✓ src/__tests__/bookings.spec.ts &gt; the bookings store &gt; keeps the list when loading it again fails 2ms</span>
+<span class="g"> ✓ src/__tests__/bookings.spec.ts &gt; the bookings store &gt; drops a list that arrives after a sign-out 1ms</span>
+<span class="g"> ✓ src/__tests__/useDebounce.spec.ts &gt; useDebounce &gt; follows the source once it has stopped changing for the delay 8ms</span>
+<span class="g"> ✓ src/__tests__/useDebounce.spec.ts &gt; useDebounce &gt; drops a waiting value when its scope stops 1ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; counts the nights between two days 2ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; counts a night across the change to summer time as one night 0ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; refuses a day that is not YYYY-MM-DD 1ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; addNights &gt; moves into the next month and year 0ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsLabel &gt; says night for one and nights for more 0ms</span>
+<span class="c"></span>
+<span class="c"> Test Files  1 failed | 4 passed (5)</span>
+<span class="c">      Tests  3 failed | 17 passed (20)</span>
+   Start at  23:12:57
+   Duration  4.61s (transform 438ms, setup 0ms, import 740ms, tests 107ms, environment 3.02s)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+<span class="e"> FAIL  src/__tests__/occupancy.spec.ts &gt; monthBounds &gt; ends on the first day of the next month, across a year</span>
+<span class="e">AssertionError: expected { start: '2027-12-01', …(1) } to deeply equal { start: '2027-12-01', …(1) }</span>
+
+- Expected
++ Received
+
+  {
+-   &quot;end&quot;: &quot;2028-01-01&quot;,
++   &quot;end&quot;: &quot;2027-12-01&quot;,
+    &quot;start&quot;: &quot;2027-12-01&quot;,
+  }
+
+<span class="e"> ❯ src/__tests__/occupancy.spec.ts:17:36</span>
+     15| describe('monthBounds', () =&gt; {
+     16|   it('ends on the first day of the next month, across a year', () =&gt; {
+     17|     expect(monthBounds('2027-12')).toEqual({ start: '2027-12-01', end:…
+       |                                    ^
+     18|   })
+     19|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+<span class="e"> FAIL  src/__tests__/occupancy.spec.ts &gt; occupancyFor &gt; counts a stay across the end of a month in each month for its own nights</span>
+<span class="e">AssertionError: expected [ { room: 'Room 101', …(2) } ] to deeply equal [ { room: 'Room 101', …(2) } ]</span>
+
+- Expected
++ Received
+
+  [
+    {
+-     &quot;nightsBooked&quot;: 3,
+-     &quot;revenueCents&quot;: 30000,
++     &quot;nightsBooked&quot;: 0,
++     &quot;revenueCents&quot;: 0,
+      &quot;room&quot;: &quot;Room 101&quot;,
+    },
+  ]
+
+<span class="e"> ❯ src/__tests__/occupancy.spec.ts:27:51</span>
+     25| describe('occupancyFor', () =&gt; {
+     26|   it('counts a stay across the end of a month in each month for its ow…
+     27|     expect(occupancyFor([stay], '2027-01').rooms).toEqual([
+       |                                                   ^
+     28|       { room: 'Room 101', nightsBooked: 3, revenueCents: 30000 },
+     29|     ])
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+<span class="e"> FAIL  src/__tests__/occupancy.spec.ts &gt; occupancyFor &gt; knows how many nights the month has</span>
+<span class="e">AssertionError: expected +0 to be 28 // Object.is equality</span>
+
+- Expected
++ Received
+
+- 28
++ 0
+
+<span class="e"> ❯ src/__tests__/occupancy.spec.ts:36:48</span>
+     34|
+     35|   it('knows how many nights the month has', () =&gt; {
+     36|     expect(occupancyFor([], '2027-02').nights).toBe(28)
+       |                                                ^
+     37|     expect(occupancyFor([], '2028-02').nights).toBe(29)
+     38|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯</code></pre></div></div><div class="block"><details class="solution"><summary>Show the fix</summary><div class="codebox changed">
+<div class="filehead"><span class="path">src/occupancy.ts</span><span class="badge">changed since the broken version: <span class="plus">+2</span> <span class="minus">−1</span></span></div>
+<pre class="code diff" data-copy="import { nightsBetween } from './dates'
+import type { Booking } from './types'
+
+export interface RoomOccupancy {
+  room: string
+  /** Nights of the month the room is booked, cancelled bookings left out. */
+  nightsBooked: number
+  /** What those nights bring in, in cents. */
+  revenueCents: number
+}
+
+export interface MonthOccupancy {
+  /** The month, as YYYY-MM. */
+  month: string
+  /** How many nights the month has. */
+  nights: number
+  rooms: RoomOccupancy[]
+}
+
+/** The first day of a YYYY-MM month, and the first day of the next one. */
+export function monthBounds(month: string): { start: string; end: string } {
+  const match = /^(\d{4})-(\d{2})$/.exec(month)
+  const year = Number(match?.[1])
+  const number = Number(match?.[2])
+  if (match === null || number &lt; 1 || number &gt; 12) {
+    throw new Error(`Not a YYYY-MM month: ${month}`)
+  }
+  // Date.UTC counts months from 0, so the month's own number is the next month.
+  return {
+    start: `${month}-01`,
+    end: new Date(Date.UTC(year, number, 1)).toISOString().slice(0, 10),
+  }
+}
+
+/**
+ * Every room that has bookings, with the nights it is booked in \`month\`. A stay across the end of a
+ * month counts in each month for its own nights.
+ */
+export function occupancyFor(bookings: readonly Booking[], month: string): MonthOccupancy {
+  const { start, end } = monthBounds(month)
+  const byRoom = new Map&lt;string, RoomOccupancy&gt;()
+  for (const booking of bookings) {
+    const room = byRoom.get(booking.room) ?? {
+      room: booking.room,
+      nightsBooked: 0,
+      revenueCents: 0,
+    }
+    byRoom.set(booking.room, room)
+    if (booking.status === 'cancelled') {
+      continue
+    }
+    const from = booking.checkIn &gt; start ? booking.checkIn : start
+    const to = booking.checkOut &lt; end ? booking.checkOut : end
+    if (from &lt; to) {
+      const nights = nightsBetween(from, to)
+      room.nightsBooked += nights
+      room.revenueCents += nights * booking.nightlyRateCents
+    }
+  }
+  const rooms = [...byRoom.values()].sort((a, b) =&gt;
+    a.room.localeCompare(b.room, 'en', { numeric: true }),
+  )
+  return { month, nights: nightsBetween(start, end), rooms }
+}"><code><details class="fold"><summary>24 unchanged lines</summary><span class="ln"><span class="k">import</span> { nightsBetween } <span class="k">from</span> <span class="s">'./dates'</span></span><span class="ln"><span class="k">import</span> <span class="k">type</span> { <span class="t">Booking</span> } <span class="k">from</span> <span class="s">'./types'</span></span><span class="ln"> </span><span class="ln"><span class="k">export</span> <span class="k">interface</span> <span class="t">RoomOccupancy</span> {</span><span class="ln">  room: <span class="k">string</span></span><span class="ln">  <span class="c">/** Nights of the month the room is booked, cancelled bookings left out. */</span></span><span class="ln">  nightsBooked: <span class="k">number</span></span><span class="ln">  <span class="c">/** What those nights bring in, in cents. */</span></span><span class="ln">  revenueCents: <span class="k">number</span></span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="k">export</span> <span class="k">interface</span> <span class="t">MonthOccupancy</span> {</span><span class="ln">  <span class="c">/** The month, as YYYY-MM. */</span></span><span class="ln">  month: <span class="k">string</span></span><span class="ln">  <span class="c">/** How many nights the month has. */</span></span><span class="ln">  nights: <span class="k">number</span></span><span class="ln">  rooms: <span class="t">RoomOccupancy</span>[]</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="c">/** The first day of a YYYY-MM month, and the first day of the next one. */</span></span><span class="ln"><span class="k">export</span> <span class="k">function</span> <span class="f">monthBounds</span>(month: <span class="k">string</span>): { start: <span class="k">string</span>; end: <span class="k">string</span> } {</span><span class="ln">  <span class="k">const</span> match = /^(\d{<span class="n">4</span>})-(\d{<span class="n">2</span>})$/.<span class="f">exec</span>(month)</span><span class="ln">  <span class="k">const</span> year = <span class="t">Number</span>(match?.[<span class="n">1</span>])</span><span class="ln">  <span class="k">const</span> <span class="k">number</span> = <span class="t">Number</span>(match?.[<span class="n">2</span>])</span></details><span class="ln">  <span class="k">if</span> (match === <span class="k">null</span> || <span class="k">number</span> &lt; <span class="n">1</span> || <span class="k">number</span> &gt; <span class="n">12</span>) {</span><span class="ln">    <span class="k">throw</span> <span class="k">new</span> <span class="t">Error</span>(<span class="s">`Not a YYYY-MM month: ${month}`</span>)</span><span class="ln">  }</span><span class="ln add">  <span class="c">// Date.UTC counts months from 0, so the month's own number is the next month.</span></span><span class="ln">  <span class="k">return</span> {</span><span class="ln">    start: <span class="s">`${month}-01`</span>,</span><span class="ln del">    end: <span class="k">new</span> <span class="t">Date</span>(<span class="t">Date</span>.<span class="t">UTC</span>(year, <span class="k">number</span> - <span class="n">1</span>, <span class="n">1</span>)).<span class="f">toISOString</span>().<span class="f">slice</span>(<span class="n">0</span>, <span class="n">10</span>),</span><span class="ln add">    end: <span class="k">new</span> <span class="t">Date</span>(<span class="t">Date</span>.<span class="t">UTC</span>(year, <span class="k">number</span>, <span class="n">1</span>)).<span class="f">toISOString</span>().<span class="f">slice</span>(<span class="n">0</span>, <span class="n">10</span>),</span><span class="ln">  }</span><span class="ln">}</span><span class="ln"> </span><details class="fold"><summary>30 unchanged lines</summary><span class="ln"><span class="c">/**</span></span><span class="ln"><span class="c"> * Every room that has bookings, with the nights it is booked in \`month\`. A stay across the end of a</span></span><span class="ln"><span class="c"> * month counts in each month for its own nights.</span></span><span class="ln"><span class="c"> */</span></span><span class="ln"><span class="k">export</span> <span class="k">function</span> <span class="f">occupancyFor</span>(bookings: <span class="k">readonly</span> <span class="t">Booking</span>[], month: <span class="k">string</span>): <span class="t">MonthOccupancy</span> {</span><span class="ln">  <span class="k">const</span> { start, end } = <span class="f">monthBounds</span>(month)</span><span class="ln">  <span class="k">const</span> byRoom = <span class="k">new</span> <span class="t">Map</span>&lt;<span class="k">string</span>, <span class="t">RoomOccupancy</span>&gt;()</span><span class="ln">  <span class="k">for</span> (<span class="k">const</span> booking <span class="k">of</span> bookings) {</span><span class="ln">    <span class="k">const</span> room = byRoom.<span class="f">get</span>(booking.room) ?? {</span><span class="ln">      room: booking.room,</span><span class="ln">      nightsBooked: <span class="n">0</span>,</span><span class="ln">      revenueCents: <span class="n">0</span>,</span><span class="ln">    }</span><span class="ln">    byRoom.<span class="f">set</span>(booking.room, room)</span><span class="ln">    <span class="k">if</span> (booking.status === <span class="s">'cancelled'</span>) {</span><span class="ln">      <span class="k">continue</span></span><span class="ln">    }</span><span class="ln">    <span class="k">const</span> <span class="k">from</span> = booking.checkIn &gt; start ? booking.checkIn : start</span><span class="ln">    <span class="k">const</span> to = booking.checkOut &lt; end ? booking.checkOut : end</span><span class="ln">    <span class="k">if</span> (<span class="k">from</span> &lt; to) {</span><span class="ln">      <span class="k">const</span> nights = <span class="f">nightsBetween</span>(<span class="k">from</span>, to)</span><span class="ln">      room.nightsBooked += nights</span><span class="ln">      room.revenueCents += nights * booking.nightlyRateCents</span><span class="ln">    }</span><span class="ln">  }</span><span class="ln">  <span class="k">const</span> rooms = [...byRoom.<span class="f">values</span>()].<span class="f">sort</span>((a, b) =&gt;</span><span class="ln">    a.room.<span class="f">localeCompare</span>(b.room, <span class="s">'en'</span>, { numeric: <span class="k">true</span> }),</span><span class="ln">  )</span><span class="ln">  <span class="k">return</span> { month, nights: <span class="f">nightsBetween</span>(start, end), rooms }</span><span class="ln">}</span></details></code></pre>
+</div><p><code>Date.UTC</code> does count months from 0, which is why the month’s own number, 12 for December, is already the next month: January of the next year. With <code>number - 1</code>, the end is the start, and every month has no nights.</p><p>The comment that said so was deleted with the “fix”. When code looks wrong on purpose, the comment is what keeps the next person from correcting it.</p></details></div></div></section>
+<section id="2-a-room-that-disappears"><h2>2. A room that disappears</h2><p>A tidy-up moved one line, so that cancelled bookings are skipped first:</p><div class="blocks"><div class="block"><details class="solution"><summary>Show the whole src/occupancy.ts, 64 lines</summary><div class="codebox broken">
+<div class="filehead"><span class="path">src/occupancy.ts</span><span class="badge">undefined</span></div>
+<pre class="code rejected"><code><span class="k">import</span> { nightsBetween } <span class="k">from</span> <span class="s">'./dates'</span>
+<span class="k">import</span> <span class="k">type</span> { <span class="t">Booking</span> } <span class="k">from</span> <span class="s">'./types'</span>
+
+<span class="k">export</span> <span class="k">interface</span> <span class="t">RoomOccupancy</span> {
+  room: <span class="k">string</span>
+  <span class="c">/** Nights of the month the room is booked, cancelled bookings left out. */</span>
+  nightsBooked: <span class="k">number</span>
+  <span class="c">/** What those nights bring in, in cents. */</span>
+  revenueCents: <span class="k">number</span>
+}
+
+<span class="k">export</span> <span class="k">interface</span> <span class="t">MonthOccupancy</span> {
+  <span class="c">/** The month, as YYYY-MM. */</span>
+  month: <span class="k">string</span>
+  <span class="c">/** How many nights the month has. */</span>
+  nights: <span class="k">number</span>
+  rooms: <span class="t">RoomOccupancy</span>[]
+}
+
+<span class="c">/** The first day of a YYYY-MM month, and the first day of the next one. */</span>
+<span class="k">export</span> <span class="k">function</span> <span class="f">monthBounds</span>(month: <span class="k">string</span>): { start: <span class="k">string</span>; end: <span class="k">string</span> } {
+  <span class="k">const</span> match = /^(\d{<span class="n">4</span>})-(\d{<span class="n">2</span>})$/.<span class="f">exec</span>(month)
+  <span class="k">const</span> year = <span class="t">Number</span>(match?.[<span class="n">1</span>])
+  <span class="k">const</span> <span class="k">number</span> = <span class="t">Number</span>(match?.[<span class="n">2</span>])
+  <span class="k">if</span> (match === <span class="k">null</span> || <span class="k">number</span> &lt; <span class="n">1</span> || <span class="k">number</span> &gt; <span class="n">12</span>) {
+    <span class="k">throw</span> <span class="k">new</span> <span class="t">Error</span>(<span class="s">`Not a YYYY-MM month: ${month}`</span>)
+  }
+  <span class="c">// Date.UTC counts months from 0, so the month's own number is the next month.</span>
+  <span class="k">return</span> {
+    start: <span class="s">`${month}-01`</span>,
+    end: <span class="k">new</span> <span class="t">Date</span>(<span class="t">Date</span>.<span class="t">UTC</span>(year, <span class="k">number</span>, <span class="n">1</span>)).<span class="f">toISOString</span>().<span class="f">slice</span>(<span class="n">0</span>, <span class="n">10</span>),
+  }
+}
+
+<span class="c">/**</span>
+<span class="c"> * Every room that has bookings, with the nights it is booked in \`month\`. A stay across the end of a</span>
+<span class="c"> * month counts in each month for its own nights.</span>
+<span class="c"> */</span>
+<span class="k">export</span> <span class="k">function</span> <span class="f">occupancyFor</span>(bookings: <span class="k">readonly</span> <span class="t">Booking</span>[], month: <span class="k">string</span>): <span class="t">MonthOccupancy</span> {
+  <span class="k">const</span> { start, end } = <span class="f">monthBounds</span>(month)
+  <span class="k">const</span> byRoom = <span class="k">new</span> <span class="t">Map</span>&lt;<span class="k">string</span>, <span class="t">RoomOccupancy</span>&gt;()
+  <span class="k">for</span> (<span class="k">const</span> booking <span class="k">of</span> bookings) {
+    <span class="k">const</span> room = byRoom.<span class="f">get</span>(booking.room) ?? {
+      room: booking.room,
+      nightsBooked: <span class="n">0</span>,
+      revenueCents: <span class="n">0</span>,
+    }
+    <span class="k">if</span> (booking.status === <span class="s">'cancelled'</span>) {
+      <span class="k">continue</span>
+    }
+    byRoom.<span class="f">set</span>(booking.room, room)
+    <span class="k">const</span> <span class="k">from</span> = booking.checkIn &gt; start ? booking.checkIn : start
+    <span class="k">const</span> to = booking.checkOut &lt; end ? booking.checkOut : end
+    <span class="k">if</span> (<span class="k">from</span> &lt; to) {
+      <span class="k">const</span> nights = <span class="f">nightsBetween</span>(<span class="k">from</span>, to)
+      room.nightsBooked += nights
+      room.revenueCents += nights * booking.nightlyRateCents
+    }
+  }
+  <span class="k">const</span> rooms = [...byRoom.<span class="f">values</span>()].<span class="f">sort</span>((a, b) =&gt;
+    a.room.<span class="f">localeCompare</span>(b.room, <span class="s">'en'</span>, { numeric: <span class="k">true</span> }),
+  )
+  <span class="k">return</span> { month, nights: <span class="f">nightsBetween</span>(start, end), rooms }
+}</code></pre>
+</div></details><div class="output compiler"><span>$ npm run test:unit -- --run --reporter=verbose</span><pre><code>RUN  v4.1.12 .
+
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; shows the stay and what it costs 31ms</span>
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; asks to cancel with the booking’s id 22ms</span>
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; links to the booking’s page 7ms</span>
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; offers no cancel button for a cancelled booking 5ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; monthBounds &gt; ends on the first day of the next month, across a year 2ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; monthBounds &gt; refuses a month that does not exist 1ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; occupancyFor &gt; counts a stay across the end of a month in each month for its own nights 1ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; occupancyFor &gt; knows how many nights the month has 1ms</span>
+<span class="e"> × src/__tests__/occupancy.spec.ts &gt; occupancyFor &gt; lists a room with only cancelled bookings, with no nights 7ms</span>
+   → expected [] to deeply equal [ { room: 'Room 102', …(2) } ]
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; occupancyFor &gt; sorts rooms by their number, not their text 7ms</span>
+<span class="g"> ✓ src/__tests__/bookings.spec.ts &gt; the bookings store &gt; puts the booking the API saved in place of the old one 6ms</span>
+<span class="g"> ✓ src/__tests__/bookings.spec.ts &gt; the bookings store &gt; keeps the list when loading it again fails 2ms</span>
+<span class="g"> ✓ src/__tests__/bookings.spec.ts &gt; the bookings store &gt; drops a list that arrives after a sign-out 1ms</span>
+<span class="g"> ✓ src/__tests__/useDebounce.spec.ts &gt; useDebounce &gt; follows the source once it has stopped changing for the delay 5ms</span>
+<span class="g"> ✓ src/__tests__/useDebounce.spec.ts &gt; useDebounce &gt; drops a waiting value when its scope stops 1ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; counts the nights between two days 2ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; counts a night across the change to summer time as one night 0ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; refuses a day that is not YYYY-MM-DD 1ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; addNights &gt; moves into the next month and year 1ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsLabel &gt; says night for one and nights for more 0ms</span>
+<span class="c"></span>
+<span class="c"> Test Files  1 failed | 4 passed (5)</span>
+<span class="c">      Tests  1 failed | 19 passed (20)</span>
+   Start at  23:13:24
+   Duration  4.61s (transform 452ms, setup 0ms, import 707ms, tests 110ms, environment 3.07s)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+<span class="e"> FAIL  src/__tests__/occupancy.spec.ts &gt; occupancyFor &gt; lists a room with only cancelled bookings, with no nights</span>
+<span class="e">AssertionError: expected [] to deeply equal [ { room: 'Room 102', …(2) } ]</span>
+
+- Expected
++ Received
+
+- [
+-   {
+-     &quot;nightsBooked&quot;: 0,
+-     &quot;revenueCents&quot;: 0,
+-     &quot;room&quot;: &quot;Room 102&quot;,
+-   },
+- ]
++ []
+
+<span class="e"> ❯ src/__tests__/occupancy.spec.ts:43:56</span>
+     41|     const cancelled: Booking = { ...stay, room: 'Room 102', status: 'c…
+     42|
+     43|     expect(occupancyFor([cancelled], '2027-01').rooms).toEqual([
+       |                                                        ^
+     44|       { room: 'Room 102', nightsBooked: 0, revenueCents: 0 },
+     45|     ])
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯</code></pre></div></div><div class="block"><details class="solution"><summary>Show the fix</summary><div class="codebox changed">
+<div class="filehead"><span class="path">src/occupancy.ts</span><span class="badge">changed since the broken version: <span class="plus">+1</span> <span class="minus">−1</span></span></div>
+<pre class="code diff" data-copy="import { nightsBetween } from './dates'
+import type { Booking } from './types'
+
+export interface RoomOccupancy {
+  room: string
+  /** Nights of the month the room is booked, cancelled bookings left out. */
+  nightsBooked: number
+  /** What those nights bring in, in cents. */
+  revenueCents: number
+}
+
+export interface MonthOccupancy {
+  /** The month, as YYYY-MM. */
+  month: string
+  /** How many nights the month has. */
+  nights: number
+  rooms: RoomOccupancy[]
+}
+
+/** The first day of a YYYY-MM month, and the first day of the next one. */
+export function monthBounds(month: string): { start: string; end: string } {
+  const match = /^(\d{4})-(\d{2})$/.exec(month)
+  const year = Number(match?.[1])
+  const number = Number(match?.[2])
+  if (match === null || number &lt; 1 || number &gt; 12) {
+    throw new Error(`Not a YYYY-MM month: ${month}`)
+  }
+  // Date.UTC counts months from 0, so the month's own number is the next month.
+  return {
+    start: `${month}-01`,
+    end: new Date(Date.UTC(year, number, 1)).toISOString().slice(0, 10),
+  }
+}
+
+/**
+ * Every room that has bookings, with the nights it is booked in \`month\`. A stay across the end of a
+ * month counts in each month for its own nights.
+ */
+export function occupancyFor(bookings: readonly Booking[], month: string): MonthOccupancy {
+  const { start, end } = monthBounds(month)
+  const byRoom = new Map&lt;string, RoomOccupancy&gt;()
+  for (const booking of bookings) {
+    const room = byRoom.get(booking.room) ?? {
+      room: booking.room,
+      nightsBooked: 0,
+      revenueCents: 0,
+    }
+    byRoom.set(booking.room, room)
+    if (booking.status === 'cancelled') {
+      continue
+    }
+    const from = booking.checkIn &gt; start ? booking.checkIn : start
+    const to = booking.checkOut &lt; end ? booking.checkOut : end
+    if (from &lt; to) {
+      const nights = nightsBetween(from, to)
+      room.nightsBooked += nights
+      room.revenueCents += nights * booking.nightlyRateCents
+    }
+  }
+  const rooms = [...byRoom.values()].sort((a, b) =&gt;
+    a.room.localeCompare(b.room, 'en', { numeric: true }),
+  )
+  return { month, nights: nightsBetween(start, end), rooms }
+}"><code><details class="fold"><summary>44 unchanged lines</summary><span class="ln"><span class="k">import</span> { nightsBetween } <span class="k">from</span> <span class="s">'./dates'</span></span><span class="ln"><span class="k">import</span> <span class="k">type</span> { <span class="t">Booking</span> } <span class="k">from</span> <span class="s">'./types'</span></span><span class="ln"> </span><span class="ln"><span class="k">export</span> <span class="k">interface</span> <span class="t">RoomOccupancy</span> {</span><span class="ln">  room: <span class="k">string</span></span><span class="ln">  <span class="c">/** Nights of the month the room is booked, cancelled bookings left out. */</span></span><span class="ln">  nightsBooked: <span class="k">number</span></span><span class="ln">  <span class="c">/** What those nights bring in, in cents. */</span></span><span class="ln">  revenueCents: <span class="k">number</span></span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="k">export</span> <span class="k">interface</span> <span class="t">MonthOccupancy</span> {</span><span class="ln">  <span class="c">/** The month, as YYYY-MM. */</span></span><span class="ln">  month: <span class="k">string</span></span><span class="ln">  <span class="c">/** How many nights the month has. */</span></span><span class="ln">  nights: <span class="k">number</span></span><span class="ln">  rooms: <span class="t">RoomOccupancy</span>[]</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="c">/** The first day of a YYYY-MM month, and the first day of the next one. */</span></span><span class="ln"><span class="k">export</span> <span class="k">function</span> <span class="f">monthBounds</span>(month: <span class="k">string</span>): { start: <span class="k">string</span>; end: <span class="k">string</span> } {</span><span class="ln">  <span class="k">const</span> match = /^(\d{<span class="n">4</span>})-(\d{<span class="n">2</span>})$/.<span class="f">exec</span>(month)</span><span class="ln">  <span class="k">const</span> year = <span class="t">Number</span>(match?.[<span class="n">1</span>])</span><span class="ln">  <span class="k">const</span> <span class="k">number</span> = <span class="t">Number</span>(match?.[<span class="n">2</span>])</span><span class="ln">  <span class="k">if</span> (match === <span class="k">null</span> || <span class="k">number</span> &lt; <span class="n">1</span> || <span class="k">number</span> &gt; <span class="n">12</span>) {</span><span class="ln">    <span class="k">throw</span> <span class="k">new</span> <span class="t">Error</span>(<span class="s">`Not a YYYY-MM month: ${month}`</span>)</span><span class="ln">  }</span><span class="ln">  <span class="c">// Date.UTC counts months from 0, so the month's own number is the next month.</span></span><span class="ln">  <span class="k">return</span> {</span><span class="ln">    start: <span class="s">`${month}-01`</span>,</span><span class="ln">    end: <span class="k">new</span> <span class="t">Date</span>(<span class="t">Date</span>.<span class="t">UTC</span>(year, <span class="k">number</span>, <span class="n">1</span>)).<span class="f">toISOString</span>().<span class="f">slice</span>(<span class="n">0</span>, <span class="n">10</span>),</span><span class="ln">  }</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="c">/**</span></span><span class="ln"><span class="c"> * Every room that has bookings, with the nights it is booked in \`month\`. A stay across the end of a</span></span><span class="ln"><span class="c"> * month counts in each month for its own nights.</span></span><span class="ln"><span class="c"> */</span></span><span class="ln"><span class="k">export</span> <span class="k">function</span> <span class="f">occupancyFor</span>(bookings: <span class="k">readonly</span> <span class="t">Booking</span>[], month: <span class="k">string</span>): <span class="t">MonthOccupancy</span> {</span><span class="ln">  <span class="k">const</span> { start, end } = <span class="f">monthBounds</span>(month)</span><span class="ln">  <span class="k">const</span> byRoom = <span class="k">new</span> <span class="t">Map</span>&lt;<span class="k">string</span>, <span class="t">RoomOccupancy</span>&gt;()</span><span class="ln">  <span class="k">for</span> (<span class="k">const</span> booking <span class="k">of</span> bookings) {</span><span class="ln">    <span class="k">const</span> room = byRoom.<span class="f">get</span>(booking.room) ?? {</span><span class="ln">      room: booking.room,</span></details><span class="ln">      nightsBooked: <span class="n">0</span>,</span><span class="ln">      revenueCents: <span class="n">0</span>,</span><span class="ln">    }</span><span class="ln add">    byRoom.<span class="f">set</span>(booking.room, room)</span><span class="ln">    <span class="k">if</span> (booking.status === <span class="s">'cancelled'</span>) {</span><span class="ln">      <span class="k">continue</span></span><span class="ln">    }</span><span class="ln del">    byRoom.<span class="f">set</span>(booking.room, room)</span><span class="ln">    <span class="k">const</span> <span class="k">from</span> = booking.checkIn &gt; start ? booking.checkIn : start</span><span class="ln">    <span class="k">const</span> to = booking.checkOut &lt; end ? booking.checkOut : end</span><span class="ln">    <span class="k">if</span> (<span class="k">from</span> &lt; to) {</span><details class="fold"><summary>10 unchanged lines</summary><span class="ln">      <span class="k">const</span> nights = <span class="f">nightsBetween</span>(<span class="k">from</span>, to)</span><span class="ln">      room.nightsBooked += nights</span><span class="ln">      room.revenueCents += nights * booking.nightlyRateCents</span><span class="ln">    }</span><span class="ln">  }</span><span class="ln">  <span class="k">const</span> rooms = [...byRoom.<span class="f">values</span>()].<span class="f">sort</span>((a, b) =&gt;</span><span class="ln">    a.room.<span class="f">localeCompare</span>(b.room, <span class="s">'en'</span>, { numeric: <span class="k">true</span> }),</span><span class="ln">  )</span><span class="ln">  <span class="k">return</span> { month, nights: <span class="f">nightsBetween</span>(start, end), rooms }</span><span class="ln">}</span></details></code></pre>
+</div><p>The room only goes into the map after the <code>continue</code>, so a room whose bookings that month are all cancelled is never added. The report then says nothing of it, instead of showing it empty.</p><p>A room with no nights is the one the hotel most needs to see in an occupancy report. The test exists for exactly that case.</p></details></div></div></section>
+<section id="3-a-debounce-that-fires-after-the-page-is-gone"><h2>3. A debounce that fires after the page is gone</h2><p>The cleanup looked unused, and was deleted:</p><div class="blocks"><div class="block"><details class="solution"><summary>Show the whole src/composables/useDebounce.ts, 23 lines</summary><div class="codebox broken">
+<div class="filehead"><span class="path">src/composables/useDebounce.ts</span><span class="badge">undefined</span></div>
+<pre class="code rejected"><code><span class="k">import</span> { shallowRef, toValue, watch } <span class="k">from</span> <span class="s">'vue'</span>
+<span class="k">import</span> <span class="k">type</span> { <span class="t">MaybeRefOrGetter</span>, <span class="t">Ref</span> } <span class="k">from</span> <span class="s">'vue'</span>
+
+<span class="c">/**</span>
+<span class="c"> * A ref that follows `source`, but only once it has stopped changing for `delay` milliseconds: a search</span>
+<span class="c"> * that runs when the typing pauses, not on every key.</span>
+<span class="c"> */</span>
+<span class="k">export</span> <span class="k">function</span> <span class="f">useDebounce</span>&lt;<span class="t">T</span>&gt;(source: <span class="t">MaybeRefOrGetter</span>&lt;<span class="t">T</span>&gt;, delay: <span class="k">number</span>): <span class="t">Readonly</span>&lt;<span class="t">Ref</span>&lt;<span class="t">T</span>&gt;&gt; {
+  <span class="k">const</span> debounced = <span class="f">shallowRef</span>(<span class="f">toValue</span>(source))
+  <span class="k">let</span> timer: <span class="t">ReturnType</span>&lt;<span class="k">typeof</span> setTimeout&gt; | <span class="k">undefined</span>
+
+  <span class="f">watch</span>(
+    () =&gt; <span class="f">toValue</span>(source),
+    (value) =&gt; {
+      <span class="f">clearTimeout</span>(timer)
+      timer = <span class="f">setTimeout</span>(() =&gt; {
+        debounced.value = value
+      }, delay)
+    },
+  )
+
+  <span class="k">return</span> debounced
+}</code></pre>
+</div></details><div class="output compiler"><span>$ npm run test:unit -- --run --reporter=verbose</span><pre><code>RUN  v4.1.12 .
+
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; shows the stay and what it costs 31ms</span>
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; asks to cancel with the booking’s id 21ms</span>
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; links to the booking’s page 7ms</span>
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; offers no cancel button for a cancelled booking 4ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; monthBounds &gt; ends on the first day of the next month, across a year 2ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; monthBounds &gt; refuses a month that does not exist 1ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; occupancyFor &gt; counts a stay across the end of a month in each month for its own nights 0ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; occupancyFor &gt; knows how many nights the month has 1ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; occupancyFor &gt; lists a room with only cancelled bookings, with no nights 0ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; occupancyFor &gt; sorts rooms by their number, not their text 7ms</span>
+<span class="g"> ✓ src/__tests__/bookings.spec.ts &gt; the bookings store &gt; puts the booking the API saved in place of the old one 7ms</span>
+<span class="g"> ✓ src/__tests__/bookings.spec.ts &gt; the bookings store &gt; keeps the list when loading it again fails 3ms</span>
+<span class="g"> ✓ src/__tests__/bookings.spec.ts &gt; the bookings store &gt; drops a list that arrives after a sign-out 1ms</span>
+<span class="g"> ✓ src/__tests__/useDebounce.spec.ts &gt; useDebounce &gt; follows the source once it has stopped changing for the delay 5ms</span>
+<span class="e"> × src/__tests__/useDebounce.spec.ts &gt; useDebounce &gt; drops a waiting value when its scope stops 5ms</span>
+   → expected 'sea' to be 's' // Object.is equality
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; counts the nights between two days 2ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; counts a night across the change to summer time as one night 0ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; refuses a day that is not YYYY-MM-DD 1ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; addNights &gt; moves into the next month and year 0ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsLabel &gt; says night for one and nights for more 0ms</span>
+<span class="c"></span>
+<span class="c"> Test Files  1 failed | 4 passed (5)</span>
+<span class="c">      Tests  1 failed | 19 passed (20)</span>
+   Start at  23:13:52
+   Duration  4.86s (transform 436ms, setup 0ms, import 723ms, tests 109ms, environment 3.31s)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+<span class="e"> FAIL  src/__tests__/useDebounce.spec.ts &gt; useDebounce &gt; drops a waiting value when its scope stops</span>
+<span class="e">AssertionError: expected 'sea' to be 's' // Object.is equality</span>
+
+Expected: &quot;s&quot;
+Received: &quot;sea&quot;
+
+<span class="e"> ❯ src/__tests__/useDebounce.spec.ts:54:29</span>
+     52|     vi.advanceTimersByTime(250)
+     53|
+     54|     expect(debounced.value).toBe('s')
+       |                             ^
+     55|   })
+     56| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯</code></pre></div></div><div class="block"><details class="solution"><summary>Show the fix</summary><div class="codebox changed">
+<div class="filehead"><span class="path">src/composables/useDebounce.ts</span><span class="badge">changed since the broken version: <span class="plus">+4</span> <span class="minus">−1</span></span></div>
+<pre class="code diff" data-copy="import { onScopeDispose, shallowRef, toValue, watch } from 'vue'
+import type { MaybeRefOrGetter, Ref } from 'vue'
+
+/**
+ * A ref that follows `source`, but only once it has stopped changing for `delay` milliseconds: a search
+ * that runs when the typing pauses, not on every key.
+ */
+export function useDebounce&lt;T&gt;(source: MaybeRefOrGetter&lt;T&gt;, delay: number): Readonly&lt;Ref&lt;T&gt;&gt; {
+  const debounced = shallowRef(toValue(source))
+  let timer: ReturnType&lt;typeof setTimeout&gt; | undefined
+
+  watch(
+    () =&gt; toValue(source),
+    (value) =&gt; {
+      clearTimeout(timer)
+      timer = setTimeout(() =&gt; {
+        debounced.value = value
+      }, delay)
+    },
+  )
+
+  // A timer still waiting when the component goes away must not fire into it.
+  onScopeDispose(() =&gt; clearTimeout(timer))
+
+  return debounced
+}"><code><span class="ln del"><span class="k">import</span> { shallowRef, toValue, watch } <span class="k">from</span> <span class="s">'vue'</span></span><span class="ln add"><span class="k">import</span> { onScopeDispose, shallowRef, toValue, watch } <span class="k">from</span> <span class="s">'vue'</span></span><span class="ln"><span class="k">import</span> <span class="k">type</span> { <span class="t">MaybeRefOrGetter</span>, <span class="t">Ref</span> } <span class="k">from</span> <span class="s">'vue'</span></span><span class="ln"> </span><span class="ln"><span class="c">/**</span></span><details class="fold"><summary>14 unchanged lines</summary><span class="ln"><span class="c"> * A ref that follows `source`, but only once it has stopped changing for `delay` milliseconds: a search</span></span><span class="ln"><span class="c"> * that runs when the typing pauses, not on every key.</span></span><span class="ln"><span class="c"> */</span></span><span class="ln"><span class="k">export</span> <span class="k">function</span> <span class="f">useDebounce</span>&lt;<span class="t">T</span>&gt;(source: <span class="t">MaybeRefOrGetter</span>&lt;<span class="t">T</span>&gt;, delay: <span class="k">number</span>): <span class="t">Readonly</span>&lt;<span class="t">Ref</span>&lt;<span class="t">T</span>&gt;&gt; {</span><span class="ln">  <span class="k">const</span> debounced = <span class="f">shallowRef</span>(<span class="f">toValue</span>(source))</span><span class="ln">  <span class="k">let</span> timer: <span class="t">ReturnType</span>&lt;<span class="k">typeof</span> setTimeout&gt; | <span class="k">undefined</span></span><span class="ln"> </span><span class="ln">  <span class="f">watch</span>(</span><span class="ln">    () =&gt; <span class="f">toValue</span>(source),</span><span class="ln">    (value) =&gt; {</span><span class="ln">      <span class="f">clearTimeout</span>(timer)</span><span class="ln">      timer = <span class="f">setTimeout</span>(() =&gt; {</span><span class="ln">        debounced.value = value</span><span class="ln">      }, delay)</span></details><span class="ln">    },</span><span class="ln">  )</span><span class="ln"> </span><span class="ln add">  <span class="c">// A timer still waiting when the component goes away must not fire into it.</span></span><span class="ln add">  <span class="f">onScopeDispose</span>(() =&gt; <span class="f">clearTimeout</span>(timer))</span><span class="ln add"> </span><span class="ln">  <span class="k">return</span> debounced</span><span class="ln">}</span></code></pre>
+</div><p>Without <code>onScopeDispose</code>, a timer started just before the page goes away still fires, and sets a ref nobody shows. Here it is harmless; with a debounce that loads data, it is a request for a page that is no longer there.</p><p>Nothing in the app would show this bug. The test is the only thing that knows the cleanup is there for a reason.</p></details></div></div></section>
+<section id="4-the-list-of-the-person-before-again"><h2>4. The list of the person before, again</h2><p>The session check in the store looked like noise, and was simplified away:</p><div class="blocks"><div class="block"><details class="solution"><summary>Show the whole src/stores/bookings.ts, 98 lines</summary><div class="codebox broken">
+<div class="filehead"><span class="path">src/stores/bookings.ts</span><span class="badge">undefined</span></div>
+<pre class="code rejected"><code><span class="k">import</span> { defineStore } <span class="k">from</span> <span class="s">'pinia'</span>
+<span class="k">import</span> { computed, ref, shallowRef } <span class="k">from</span> <span class="s">'vue'</span>
+<span class="k">import</span> { errorMessage, request } <span class="k">from</span> <span class="s">'../api'</span>
+<span class="k">import</span> { parseBooking, parseBookings } <span class="k">from</span> <span class="s">'../data/bookings'</span>
+<span class="k">import</span> { nightsBetween } <span class="k">from</span> <span class="s">'../dates'</span>
+<span class="k">import</span> <span class="k">type</span> { <span class="t">Booking</span>, <span class="t">BookingInput</span>, <span class="t">BookingStatus</span>, <span class="t">GuestSummary</span> } <span class="k">from</span> <span class="s">'../types'</span>
+
+<span class="k">export</span> <span class="k">const</span> useBookingsStore = <span class="f">defineStore</span>(<span class="s">'bookings'</span>, () =&gt; {
+  <span class="c">// A shallow ref: only a new list is a change. The store never changes a booking in place; it puts a</span>
+  <span class="c">// new booking, or a new list, in its place.</span>
+  <span class="k">const</span> items = <span class="f">shallowRef</span>&lt;<span class="t">Booking</span>[]&gt;([])
+  <span class="c">// Whether \`items\` holds an answer of the API yet; until then an empty list means nothing.</span>
+  <span class="k">const</span> loaded = <span class="f">ref</span>(<span class="k">false</span>)
+  <span class="k">const</span> loading = <span class="f">ref</span>(<span class="k">false</span>)
+  <span class="k">const</span> error = <span class="f">ref</span>&lt;<span class="k">string</span> | <span class="k">null</span>&gt;(<span class="k">null</span>)
+
+  <span class="c">// Every guest once, by name, from A to Z. A guest is known only by the name on their bookings.</span>
+  <span class="k">const</span> guests = <span class="f">computed</span>&lt;<span class="t">GuestSummary</span>[]&gt;(() =&gt; {
+    <span class="k">const</span> byName = <span class="k">new</span> <span class="t">Map</span>&lt;<span class="k">string</span>, <span class="t">GuestSummary</span>&gt;()
+    <span class="k">for</span> (<span class="k">const</span> booking <span class="k">of</span> items.value) {
+      <span class="k">const</span> guest = byName.<span class="f">get</span>(booking.guest) ?? { name: booking.guest, stays: <span class="n">0</span>, nights: <span class="n">0</span> }
+      <span class="k">if</span> (booking.status !== <span class="s">'cancelled'</span>) {
+        guest.stays += <span class="n">1</span>
+        guest.nights += <span class="f">nightsBetween</span>(booking.checkIn, booking.checkOut)
+      }
+      byName.<span class="f">set</span>(booking.guest, guest)
+    }
+    <span class="k">return</span> [...byName.<span class="f">values</span>()].<span class="f">sort</span>((a, b) =&gt; a.name.<span class="f">localeCompare</span>(b.name))
+  })
+
+  <span class="c">// clear() starts a new session of the store. An answer that comes after it was asked for in the</span>
+  <span class="c">// session before, maybe by someone else, and is dropped.</span>
+  <span class="k">let</span> session = <span class="n">0</span>
+
+  <span class="c">/** Loads the list again. What the store already holds stays on screen until the answer comes. */</span>
+  <span class="k">async</span> <span class="k">function</span> <span class="f">load</span>(): <span class="t">Promise</span>&lt;<span class="k">void</span>&gt; {
+    <span class="k">if</span> (loading.value) {
+      <span class="k">return</span>
+    }
+    <span class="k">const</span> asked = session
+    loading.value = <span class="k">true</span>
+    error.value = <span class="k">null</span>
+    <span class="k">try</span> {
+      items.value = <span class="k">await</span> <span class="f">request</span>(<span class="s">'/bookings'</span>, parseBookings)
+      loaded.value = <span class="k">true</span>
+    } <span class="k">catch</span> (caught) {
+      <span class="k">if</span> (asked === session) {
+        error.value = <span class="f">errorMessage</span>(caught)
+      }
+      console.<span class="f">error</span>(<span class="s">'Could not load the bookings:'</span>, caught)
+    } <span class="k">finally</span> {
+      <span class="k">if</span> (asked === session) {
+        loading.value = <span class="k">false</span>
+      }
+    }
+  }
+
+  <span class="c">/** Changes a booking's status with the API; throws its refusal. Returns the booking as saved. */</span>
+  <span class="k">async</span> <span class="k">function</span> <span class="f">setStatus</span>(id: <span class="k">number</span>, next: <span class="t">BookingStatus</span>): <span class="t">Promise</span>&lt;<span class="t">Booking</span>&gt; {
+    <span class="k">const</span> saved = <span class="k">await</span> <span class="f">request</span>(<span class="s">`/bookings/${id}`</span>, parseBooking, {
+      method: <span class="s">'PATCH'</span>,
+      body: { status: next },
+    })
+    <span class="f">replace</span>(saved)
+    <span class="k">return</span> saved
+  }
+
+  <span class="k">function</span> <span class="f">replace</span>(saved: <span class="t">Booking</span>): <span class="k">void</span> {
+    items.value = items.value.<span class="f">map</span>((booking) =&gt; (booking.id === saved.id ? saved : booking))
+  }
+
+  <span class="c">/** Creates a booking with the API; throws its refusal. Returns the booking as saved. */</span>
+  <span class="k">async</span> <span class="k">function</span> <span class="f">create</span>(input: <span class="t">BookingInput</span>): <span class="t">Promise</span>&lt;<span class="t">Booking</span>&gt; {
+    <span class="k">const</span> saved = <span class="k">await</span> <span class="f">request</span>(<span class="s">'/bookings'</span>, parseBooking, { method: <span class="s">'POST'</span>, body: input })
+    <span class="k">if</span> (loaded.value) {
+      items.value = [...items.value, saved]
+    }
+    <span class="k">return</span> saved
+  }
+
+  <span class="c">/** Changes the fields sent, and only those; throws the API's refusal. Returns the booking as saved. */</span>
+  <span class="k">async</span> <span class="k">function</span> <span class="f">update</span>(id: <span class="k">number</span>, changes: <span class="t">Partial</span>&lt;<span class="t">BookingInput</span>&gt;): <span class="t">Promise</span>&lt;<span class="t">Booking</span>&gt; {
+    <span class="k">const</span> saved = <span class="k">await</span> <span class="f">request</span>(<span class="s">`/bookings/${id}`</span>, parseBooking, { method: <span class="s">'PATCH'</span>, body: changes })
+    <span class="f">replace</span>(saved)
+    <span class="k">return</span> saved
+  }
+
+  <span class="c">/** Empties the store, when the staff member who loaded it signs out. */</span>
+  <span class="k">function</span> <span class="f">clear</span>(): <span class="k">void</span> {
+    session += <span class="n">1</span>
+    items.value = []
+    loaded.value = <span class="k">false</span>
+    loading.value = <span class="k">false</span>
+    error.value = <span class="k">null</span>
+  }
+
+  <span class="k">return</span> { items, loaded, loading, error, guests, load, setStatus, create, update, clear }
+})</code></pre>
+</div></details><div class="output compiler"><span>$ npm run test:unit -- --run --reporter=verbose</span><pre><code>RUN  v4.1.12 .
+
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; shows the stay and what it costs 28ms</span>
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; asks to cancel with the booking’s id 21ms</span>
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; links to the booking’s page 6ms</span>
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; offers no cancel button for a cancelled booking 5ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; monthBounds &gt; ends on the first day of the next month, across a year 3ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; monthBounds &gt; refuses a month that does not exist 1ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; occupancyFor &gt; counts a stay across the end of a month in each month for its own nights 1ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; occupancyFor &gt; knows how many nights the month has 0ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; occupancyFor &gt; lists a room with only cancelled bookings, with no nights 0ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; occupancyFor &gt; sorts rooms by their number, not their text 12ms</span>
+<span class="g"> ✓ src/__tests__/bookings.spec.ts &gt; the bookings store &gt; puts the booking the API saved in place of the old one 6ms</span>
+<span class="g"> ✓ src/__tests__/bookings.spec.ts &gt; the bookings store &gt; keeps the list when loading it again fails 2ms</span>
+<span class="e"> × src/__tests__/bookings.spec.ts &gt; the bookings store &gt; drops a list that arrives after a sign-out 10ms</span>
+   → expected [ { id: 1042, …(6) }, …(1) ] to deeply equal []
+<span class="g"> ✓ src/__tests__/useDebounce.spec.ts &gt; useDebounce &gt; follows the source once it has stopped changing for the delay 10ms</span>
+<span class="g"> ✓ src/__tests__/useDebounce.spec.ts &gt; useDebounce &gt; drops a waiting value when its scope stops 1ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; counts the nights between two days 3ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; counts a night across the change to summer time as one night 0ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; refuses a day that is not YYYY-MM-DD 1ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; addNights &gt; moves into the next month and year 1ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsLabel &gt; says night for one and nights for more 0ms</span>
+<span class="c"></span>
+<span class="c"> Test Files  1 failed | 4 passed (5)</span>
+<span class="c">      Tests  1 failed | 19 passed (20)</span>
+   Start at  23:14:20
+   Duration  5.10s (transform 465ms, setup 0ms, import 782ms, tests 123ms, environment 3.38s)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+<span class="e"> FAIL  src/__tests__/bookings.spec.ts &gt; the bookings store &gt; drops a list that arrives after a sign-out</span>
+<span class="e">AssertionError: expected [ { id: 1042, …(6) }, …(1) ] to deeply equal []</span>
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     &quot;checkIn&quot;: &quot;2027-01-14&quot;,
++     &quot;checkOut&quot;: &quot;2027-01-17&quot;,
++     &quot;guest&quot;: &quot;Sara Haddad&quot;,
++     &quot;id&quot;: 1042,
++     &quot;nightlyRateCents&quot;: 9500,
++     &quot;room&quot;: &quot;Garden 2&quot;,
++     &quot;status&quot;: &quot;confirmed&quot;,
++   },
++   {
++     &quot;checkIn&quot;: &quot;2027-01-14&quot;,
++     &quot;checkOut&quot;: &quot;2027-01-17&quot;,
++     &quot;guest&quot;: &quot;Tom Becker&quot;,
++     &quot;id&quot;: 1043,
++     &quot;nightlyRateCents&quot;: 9500,
++     &quot;room&quot;: &quot;Garden 2&quot;,
++     &quot;status&quot;: &quot;pending&quot;,
++   },
++ ]
+
+<span class="e"> ❯ src/__tests__/bookings.spec.ts:71:25</span>
+     69|     await loading
+     70|
+     71|     expect(store.items).toEqual([])
+       |                         ^
+     72|     expect(store.loaded).toBe(false)
+     73|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯</code></pre></div></div><div class="block"><details class="solution"><summary>Show the fix</summary><div class="codebox changed">
+<div class="filehead"><span class="path">src/stores/bookings.ts</span><span class="badge">changed since the broken version: <span class="plus">+5</span> <span class="minus">−2</span></span></div>
+<pre class="code diff" data-copy="import { defineStore } from 'pinia'
+import { computed, ref, shallowRef } from 'vue'
+import { errorMessage, request } from '../api'
+import { parseBooking, parseBookings } from '../data/bookings'
+import { nightsBetween } from '../dates'
+import type { Booking, BookingInput, BookingStatus, GuestSummary } from '../types'
+
+export const useBookingsStore = defineStore('bookings', () =&gt; {
+  // A shallow ref: only a new list is a change. The store never changes a booking in place; it puts a
+  // new booking, or a new list, in its place.
+  const items = shallowRef&lt;Booking[]&gt;([])
+  // Whether \`items\` holds an answer of the API yet; until then an empty list means nothing.
+  const loaded = ref(false)
+  const loading = ref(false)
+  const error = ref&lt;string | null&gt;(null)
+
+  // Every guest once, by name, from A to Z. A guest is known only by the name on their bookings.
+  const guests = computed&lt;GuestSummary[]&gt;(() =&gt; {
+    const byName = new Map&lt;string, GuestSummary&gt;()
+    for (const booking of items.value) {
+      const guest = byName.get(booking.guest) ?? { name: booking.guest, stays: 0, nights: 0 }
+      if (booking.status !== 'cancelled') {
+        guest.stays += 1
+        guest.nights += nightsBetween(booking.checkIn, booking.checkOut)
+      }
+      byName.set(booking.guest, guest)
+    }
+    return [...byName.values()].sort((a, b) =&gt; a.name.localeCompare(b.name))
+  })
+
+  // clear() starts a new session of the store. An answer that comes after it was asked for in the
+  // session before, maybe by someone else, and is dropped.
+  let session = 0
+
+  /** Loads the list again. What the store already holds stays on screen until the answer comes. */
+  async function load(): Promise&lt;void&gt; {
+    if (loading.value) {
+      return
+    }
+    const asked = session
+    loading.value = true
+    error.value = null
+    try {
+      const answer = await request('/bookings', parseBookings)
+      if (asked === session) {
+        items.value = answer
+        loaded.value = true
+      }
+    } catch (caught) {
+      if (asked === session) {
+        error.value = errorMessage(caught)
+      }
+      console.error('Could not load the bookings:', caught)
+    } finally {
+      if (asked === session) {
+        loading.value = false
+      }
+    }
+  }
+
+  /** Changes a booking's status with the API; throws its refusal. Returns the booking as saved. */
+  async function setStatus(id: number, next: BookingStatus): Promise&lt;Booking&gt; {
+    const saved = await request(`/bookings/${id}`, parseBooking, {
+      method: 'PATCH',
+      body: { status: next },
+    })
+    replace(saved)
+    return saved
+  }
+
+  function replace(saved: Booking): void {
+    items.value = items.value.map((booking) =&gt; (booking.id === saved.id ? saved : booking))
+  }
+
+  /** Creates a booking with the API; throws its refusal. Returns the booking as saved. */
+  async function create(input: BookingInput): Promise&lt;Booking&gt; {
+    const saved = await request('/bookings', parseBooking, { method: 'POST', body: input })
+    if (loaded.value) {
+      items.value = [...items.value, saved]
+    }
+    return saved
+  }
+
+  /** Changes the fields sent, and only those; throws the API's refusal. Returns the booking as saved. */
+  async function update(id: number, changes: Partial&lt;BookingInput&gt;): Promise&lt;Booking&gt; {
+    const saved = await request(`/bookings/${id}`, parseBooking, { method: 'PATCH', body: changes })
+    replace(saved)
+    return saved
+  }
+
+  /** Empties the store, when the staff member who loaded it signs out. */
+  function clear(): void {
+    session += 1
+    items.value = []
+    loaded.value = false
+    loading.value = false
+    error.value = null
+  }
+
+  return { items, loaded, loading, error, guests, load, setStatus, create, update, clear }
+})"><code><details class="fold"><summary>40 unchanged lines</summary><span class="ln"><span class="k">import</span> { defineStore } <span class="k">from</span> <span class="s">'pinia'</span></span><span class="ln"><span class="k">import</span> { computed, ref, shallowRef } <span class="k">from</span> <span class="s">'vue'</span></span><span class="ln"><span class="k">import</span> { errorMessage, request } <span class="k">from</span> <span class="s">'../api'</span></span><span class="ln"><span class="k">import</span> { parseBooking, parseBookings } <span class="k">from</span> <span class="s">'../data/bookings'</span></span><span class="ln"><span class="k">import</span> { nightsBetween } <span class="k">from</span> <span class="s">'../dates'</span></span><span class="ln"><span class="k">import</span> <span class="k">type</span> { <span class="t">Booking</span>, <span class="t">BookingInput</span>, <span class="t">BookingStatus</span>, <span class="t">GuestSummary</span> } <span class="k">from</span> <span class="s">'../types'</span></span><span class="ln"> </span><span class="ln"><span class="k">export</span> <span class="k">const</span> useBookingsStore = <span class="f">defineStore</span>(<span class="s">'bookings'</span>, () =&gt; {</span><span class="ln">  <span class="c">// A shallow ref: only a new list is a change. The store never changes a booking in place; it puts a</span></span><span class="ln">  <span class="c">// new booking, or a new list, in its place.</span></span><span class="ln">  <span class="k">const</span> items = <span class="f">shallowRef</span>&lt;<span class="t">Booking</span>[]&gt;([])</span><span class="ln">  <span class="c">// Whether \`items\` holds an answer of the API yet; until then an empty list means nothing.</span></span><span class="ln">  <span class="k">const</span> loaded = <span class="f">ref</span>(<span class="k">false</span>)</span><span class="ln">  <span class="k">const</span> loading = <span class="f">ref</span>(<span class="k">false</span>)</span><span class="ln">  <span class="k">const</span> error = <span class="f">ref</span>&lt;<span class="k">string</span> | <span class="k">null</span>&gt;(<span class="k">null</span>)</span><span class="ln"> </span><span class="ln">  <span class="c">// Every guest once, by name, from A to Z. A guest is known only by the name on their bookings.</span></span><span class="ln">  <span class="k">const</span> guests = <span class="f">computed</span>&lt;<span class="t">GuestSummary</span>[]&gt;(() =&gt; {</span><span class="ln">    <span class="k">const</span> byName = <span class="k">new</span> <span class="t">Map</span>&lt;<span class="k">string</span>, <span class="t">GuestSummary</span>&gt;()</span><span class="ln">    <span class="k">for</span> (<span class="k">const</span> booking <span class="k">of</span> items.value) {</span><span class="ln">      <span class="k">const</span> guest = byName.<span class="f">get</span>(booking.guest) ?? { name: booking.guest, stays: <span class="n">0</span>, nights: <span class="n">0</span> }</span><span class="ln">      <span class="k">if</span> (booking.status !== <span class="s">'cancelled'</span>) {</span><span class="ln">        guest.stays += <span class="n">1</span></span><span class="ln">        guest.nights += <span class="f">nightsBetween</span>(booking.checkIn, booking.checkOut)</span><span class="ln">      }</span><span class="ln">      byName.<span class="f">set</span>(booking.guest, guest)</span><span class="ln">    }</span><span class="ln">    <span class="k">return</span> [...byName.<span class="f">values</span>()].<span class="f">sort</span>((a, b) =&gt; a.name.<span class="f">localeCompare</span>(b.name))</span><span class="ln">  })</span><span class="ln"> </span><span class="ln">  <span class="c">// clear() starts a new session of the store. An answer that comes after it was asked for in the</span></span><span class="ln">  <span class="c">// session before, maybe by someone else, and is dropped.</span></span><span class="ln">  <span class="k">let</span> session = <span class="n">0</span></span><span class="ln"> </span><span class="ln">  <span class="c">/** Loads the list again. What the store already holds stays on screen until the answer comes. */</span></span><span class="ln">  <span class="k">async</span> <span class="k">function</span> <span class="f">load</span>(): <span class="t">Promise</span>&lt;<span class="k">void</span>&gt; {</span><span class="ln">    <span class="k">if</span> (loading.value) {</span><span class="ln">      <span class="k">return</span></span><span class="ln">    }</span><span class="ln">    <span class="k">const</span> asked = session</span></details><span class="ln">    loading.value = <span class="k">true</span></span><span class="ln">    error.value = <span class="k">null</span></span><span class="ln">    <span class="k">try</span> {</span><span class="ln del">      items.value = <span class="k">await</span> <span class="f">request</span>(<span class="s">'/bookings'</span>, parseBookings)</span><span class="ln del">      loaded.value = <span class="k">true</span></span><span class="ln add">      <span class="k">const</span> answer = <span class="k">await</span> <span class="f">request</span>(<span class="s">'/bookings'</span>, parseBookings)</span><span class="ln add">      <span class="k">if</span> (asked === session) {</span><span class="ln add">        items.value = answer</span><span class="ln add">        loaded.value = <span class="k">true</span></span><span class="ln add">      }</span><span class="ln">    } <span class="k">catch</span> (caught) {</span><span class="ln">      <span class="k">if</span> (asked === session) {</span><span class="ln">        error.value = <span class="f">errorMessage</span>(caught)</span><details class="fold"><summary>50 unchanged lines</summary><span class="ln">      }</span><span class="ln">      console.<span class="f">error</span>(<span class="s">'Could not load the bookings:'</span>, caught)</span><span class="ln">    } <span class="k">finally</span> {</span><span class="ln">      <span class="k">if</span> (asked === session) {</span><span class="ln">        loading.value = <span class="k">false</span></span><span class="ln">      }</span><span class="ln">    }</span><span class="ln">  }</span><span class="ln"> </span><span class="ln">  <span class="c">/** Changes a booking's status with the API; throws its refusal. Returns the booking as saved. */</span></span><span class="ln">  <span class="k">async</span> <span class="k">function</span> <span class="f">setStatus</span>(id: <span class="k">number</span>, next: <span class="t">BookingStatus</span>): <span class="t">Promise</span>&lt;<span class="t">Booking</span>&gt; {</span><span class="ln">    <span class="k">const</span> saved = <span class="k">await</span> <span class="f">request</span>(<span class="s">`/bookings/${id}`</span>, parseBooking, {</span><span class="ln">      method: <span class="s">'PATCH'</span>,</span><span class="ln">      body: { status: next },</span><span class="ln">    })</span><span class="ln">    <span class="f">replace</span>(saved)</span><span class="ln">    <span class="k">return</span> saved</span><span class="ln">  }</span><span class="ln"> </span><span class="ln">  <span class="k">function</span> <span class="f">replace</span>(saved: <span class="t">Booking</span>): <span class="k">void</span> {</span><span class="ln">    items.value = items.value.<span class="f">map</span>((booking) =&gt; (booking.id === saved.id ? saved : booking))</span><span class="ln">  }</span><span class="ln"> </span><span class="ln">  <span class="c">/** Creates a booking with the API; throws its refusal. Returns the booking as saved. */</span></span><span class="ln">  <span class="k">async</span> <span class="k">function</span> <span class="f">create</span>(input: <span class="t">BookingInput</span>): <span class="t">Promise</span>&lt;<span class="t">Booking</span>&gt; {</span><span class="ln">    <span class="k">const</span> saved = <span class="k">await</span> <span class="f">request</span>(<span class="s">'/bookings'</span>, parseBooking, { method: <span class="s">'POST'</span>, body: input })</span><span class="ln">    <span class="k">if</span> (loaded.value) {</span><span class="ln">      items.value = [...items.value, saved]</span><span class="ln">    }</span><span class="ln">    <span class="k">return</span> saved</span><span class="ln">  }</span><span class="ln"> </span><span class="ln">  <span class="c">/** Changes the fields sent, and only those; throws the API's refusal. Returns the booking as saved. */</span></span><span class="ln">  <span class="k">async</span> <span class="k">function</span> <span class="f">update</span>(id: <span class="k">number</span>, changes: <span class="t">Partial</span>&lt;<span class="t">BookingInput</span>&gt;): <span class="t">Promise</span>&lt;<span class="t">Booking</span>&gt; {</span><span class="ln">    <span class="k">const</span> saved = <span class="k">await</span> <span class="f">request</span>(<span class="s">`/bookings/${id}`</span>, parseBooking, { method: <span class="s">'PATCH'</span>, body: changes })</span><span class="ln">    <span class="f">replace</span>(saved)</span><span class="ln">    <span class="k">return</span> saved</span><span class="ln">  }</span><span class="ln"> </span><span class="ln">  <span class="c">/** Empties the store, when the staff member who loaded it signs out. */</span></span><span class="ln">  <span class="k">function</span> <span class="f">clear</span>(): <span class="k">void</span> {</span><span class="ln">    session += <span class="n">1</span></span><span class="ln">    items.value = []</span><span class="ln">    loaded.value = <span class="k">false</span></span><span class="ln">    loading.value = <span class="k">false</span></span><span class="ln">    error.value = <span class="k">null</span></span><span class="ln">  }</span><span class="ln"> </span><span class="ln">  <span class="k">return</span> { items, loaded, loading, error, guests, load, setStatus, create, update, clear }</span><span class="ln">})</span></details></code></pre>
+</div><p>The race from <a href="../21-checkpoint-3/">the Week 3 checkpoint</a>. Then, it took a report from a front desk to find. Now a test holds the answer back until after the sign-out, and fails at once.</p></details></div></div></section>
+<section id="5-every-test-passes-and-the-list-does-not-change"><h2>5. Every test passes, and the list does not change</h2><p>Someone made <code>replace</code> “cheaper”: change one item instead of building a new array. Every test passes. Cancel a booking from its card in the list: the API cancels it, and the card goes on saying pending.</p><div class="blocks"><div class="block"><details class="solution"><summary>Show the whole src/stores/bookings.ts, 104 lines</summary><div class="codebox">
+<div class="filehead"><span class="path">src/stores/bookings.ts</span></div>
+<pre class="code"><code><span class="k">import</span> { defineStore } <span class="k">from</span> <span class="s">'pinia'</span>
+<span class="k">import</span> { computed, ref, shallowRef } <span class="k">from</span> <span class="s">'vue'</span>
+<span class="k">import</span> { errorMessage, request } <span class="k">from</span> <span class="s">'../api'</span>
+<span class="k">import</span> { parseBooking, parseBookings } <span class="k">from</span> <span class="s">'../data/bookings'</span>
+<span class="k">import</span> { nightsBetween } <span class="k">from</span> <span class="s">'../dates'</span>
+<span class="k">import</span> <span class="k">type</span> { <span class="t">Booking</span>, <span class="t">BookingInput</span>, <span class="t">BookingStatus</span>, <span class="t">GuestSummary</span> } <span class="k">from</span> <span class="s">'../types'</span>
+
+<span class="k">export</span> <span class="k">const</span> useBookingsStore = <span class="f">defineStore</span>(<span class="s">'bookings'</span>, () =&gt; {
+  <span class="c">// A shallow ref: only a new list is a change. The store never changes a booking in place; it puts a</span>
+  <span class="c">// new booking, or a new list, in its place.</span>
+  <span class="k">const</span> items = <span class="f">shallowRef</span>&lt;<span class="t">Booking</span>[]&gt;([])
+  <span class="c">// Whether \`items\` holds an answer of the API yet; until then an empty list means nothing.</span>
+  <span class="k">const</span> loaded = <span class="f">ref</span>(<span class="k">false</span>)
+  <span class="k">const</span> loading = <span class="f">ref</span>(<span class="k">false</span>)
+  <span class="k">const</span> error = <span class="f">ref</span>&lt;<span class="k">string</span> | <span class="k">null</span>&gt;(<span class="k">null</span>)
+
+  <span class="c">// Every guest once, by name, from A to Z. A guest is known only by the name on their bookings.</span>
+  <span class="k">const</span> guests = <span class="f">computed</span>&lt;<span class="t">GuestSummary</span>[]&gt;(() =&gt; {
+    <span class="k">const</span> byName = <span class="k">new</span> <span class="t">Map</span>&lt;<span class="k">string</span>, <span class="t">GuestSummary</span>&gt;()
+    <span class="k">for</span> (<span class="k">const</span> booking <span class="k">of</span> items.value) {
+      <span class="k">const</span> guest = byName.<span class="f">get</span>(booking.guest) ?? { name: booking.guest, stays: <span class="n">0</span>, nights: <span class="n">0</span> }
+      <span class="k">if</span> (booking.status !== <span class="s">'cancelled'</span>) {
+        guest.stays += <span class="n">1</span>
+        guest.nights += <span class="f">nightsBetween</span>(booking.checkIn, booking.checkOut)
+      }
+      byName.<span class="f">set</span>(booking.guest, guest)
+    }
+    <span class="k">return</span> [...byName.<span class="f">values</span>()].<span class="f">sort</span>((a, b) =&gt; a.name.<span class="f">localeCompare</span>(b.name))
+  })
+
+  <span class="c">// clear() starts a new session of the store. An answer that comes after it was asked for in the</span>
+  <span class="c">// session before, maybe by someone else, and is dropped.</span>
+  <span class="k">let</span> session = <span class="n">0</span>
+
+  <span class="c">/** Loads the list again. What the store already holds stays on screen until the answer comes. */</span>
+  <span class="k">async</span> <span class="k">function</span> <span class="f">load</span>(): <span class="t">Promise</span>&lt;<span class="k">void</span>&gt; {
+    <span class="k">if</span> (loading.value) {
+      <span class="k">return</span>
+    }
+    <span class="k">const</span> asked = session
+    loading.value = <span class="k">true</span>
+    error.value = <span class="k">null</span>
+    <span class="k">try</span> {
+      <span class="k">const</span> answer = <span class="k">await</span> <span class="f">request</span>(<span class="s">'/bookings'</span>, parseBookings)
+      <span class="k">if</span> (asked === session) {
+        items.value = answer
+        loaded.value = <span class="k">true</span>
+      }
+    } <span class="k">catch</span> (caught) {
+      <span class="k">if</span> (asked === session) {
+        error.value = <span class="f">errorMessage</span>(caught)
+      }
+      console.<span class="f">error</span>(<span class="s">'Could not load the bookings:'</span>, caught)
+    } <span class="k">finally</span> {
+      <span class="k">if</span> (asked === session) {
+        loading.value = <span class="k">false</span>
+      }
+    }
+  }
+
+  <span class="c">/** Changes a booking's status with the API; throws its refusal. Returns the booking as saved. */</span>
+  <span class="k">async</span> <span class="k">function</span> <span class="f">setStatus</span>(id: <span class="k">number</span>, next: <span class="t">BookingStatus</span>): <span class="t">Promise</span>&lt;<span class="t">Booking</span>&gt; {
+    <span class="k">const</span> saved = <span class="k">await</span> <span class="f">request</span>(<span class="s">`/bookings/${id}`</span>, parseBooking, {
+      method: <span class="s">'PATCH'</span>,
+      body: { status: next },
+    })
+    <span class="f">replace</span>(saved)
+    <span class="k">return</span> saved
+  }
+
+  <span class="k">function</span> <span class="f">replace</span>(saved: <span class="t">Booking</span>): <span class="k">void</span> {
+    <span class="k">const</span> index = items.value.<span class="f">findIndex</span>((booking) =&gt; booking.id === saved.id)
+    <span class="k">if</span> (index !== -<span class="n">1</span>) {
+      items.value[index] = saved
+    }
+  }
+
+  <span class="c">/** Creates a booking with the API; throws its refusal. Returns the booking as saved. */</span>
+  <span class="k">async</span> <span class="k">function</span> <span class="f">create</span>(input: <span class="t">BookingInput</span>): <span class="t">Promise</span>&lt;<span class="t">Booking</span>&gt; {
+    <span class="k">const</span> saved = <span class="k">await</span> <span class="f">request</span>(<span class="s">'/bookings'</span>, parseBooking, { method: <span class="s">'POST'</span>, body: input })
+    <span class="k">if</span> (loaded.value) {
+      items.value = [...items.value, saved]
+    }
+    <span class="k">return</span> saved
+  }
+
+  <span class="c">/** Changes the fields sent, and only those; throws the API's refusal. Returns the booking as saved. */</span>
+  <span class="k">async</span> <span class="k">function</span> <span class="f">update</span>(id: <span class="k">number</span>, changes: <span class="t">Partial</span>&lt;<span class="t">BookingInput</span>&gt;): <span class="t">Promise</span>&lt;<span class="t">Booking</span>&gt; {
+    <span class="k">const</span> saved = <span class="k">await</span> <span class="f">request</span>(<span class="s">`/bookings/${id}`</span>, parseBooking, { method: <span class="s">'PATCH'</span>, body: changes })
+    <span class="f">replace</span>(saved)
+    <span class="k">return</span> saved
+  }
+
+  <span class="c">/** Empties the store, when the staff member who loaded it signs out. */</span>
+  <span class="k">function</span> <span class="f">clear</span>(): <span class="k">void</span> {
+    session += <span class="n">1</span>
+    items.value = []
+    loaded.value = <span class="k">false</span>
+    loading.value = <span class="k">false</span>
+    error.value = <span class="k">null</span>
+  }
+
+  <span class="k">return</span> { items, loaded, loading, error, guests, load, setStatus, create, update, clear }
+})</code></pre>
+</div></details><div class="demo wrong"><span>The app now, with the bug: try it<a href="../demos/7c0b901da1c9f987/" target="_blank" rel="noopener">open in a new tab ↗</a></span>
+<div class="frame"><iframe src="../demos/7c0b901da1c9f987/" title="The bookings app at this point of the lesson" loading="lazy" scrolling="no" style="height:1500px"></iframe></div><p class="demo-note">Sign in with staff@example.com and demo-password. Click “Cancel booking” on Tom Becker’s card and confirm: the card does not change. Open another page and come back: the list loads again, and now it does.</p></div></div><div class="block"><p>The store’s list holds the new booking: the test that reads <code>store.items</code> sees it, and passes. What it does not check is what the pages see. <code>items</code> is a <code>shallowRef</code>, and only a new array tells them. A test that watches the list, as a page does, fails:</p><div class="codebox changed broken">
+<div class="filehead"><span class="path">src/__tests__/bookings.spec.ts</span><span class="badge">undefined</span></div>
+<pre class="code diff rejected" data-copy="import { createPinia, setActivePinia } from 'pinia'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { nextTick, watch } from 'vue'
+import { ApiError, request } from '../api'
+import { useBookingsStore } from '../stores/bookings'
+import type { Booking } from '../types'
+
+// Every export of api.ts becomes a spy that still runs the real code, until a test tells \`request\`
+// what to answer. No request reaches a network.
+vi.mock('../api', { spy: true })
+
+const sara: Booking = {
+  id: 1042,
+  guest: 'Sara Haddad',
+  room: 'Garden 2',
+  checkIn: '2027-01-14',
+  checkOut: '2027-01-17',
+  nightlyRateCents: 9500,
+  status: 'confirmed',
+}
+const tom: Booking = { ...sara, id: 1043, guest: 'Tom Becker', status: 'pending' }
+
+describe('the bookings store', () =&gt; {
+  // A new Pinia for every test: no store remembers what the last test did to it.
+  beforeEach(() =&gt; {
+    setActivePinia(createPinia())
+    vi.mocked(request).mockReset()
+  })
+
+  it('puts the booking the API saved in place of the old one', async () =&gt; {
+    const store = useBookingsStore()
+    vi.mocked(request).mockResolvedValueOnce([sara, tom])
+    await store.load()
+
+    vi.mocked(request).mockResolvedValueOnce({ ...tom, status: 'confirmed' })
+    await store.setStatus(1043, 'confirmed')
+
+    expect(store.items.map((booking) =&gt; booking.status)).toEqual(['confirmed', 'confirmed'])
+    // The other booking is the same object, so the cards that show it are not drawn again.
+    expect(store.items[0]).toBe(sara)
+  })
+
+  it('tells the pages showing the list that a booking changed', async () =&gt; {
+    const store = useBookingsStore()
+    vi.mocked(request).mockResolvedValueOnce([sara, tom])
+    await store.load()
+    const changed = vi.fn&lt;() =&gt; void&gt;()
+    watch(() =&gt; store.items, changed)
+
+    vi.mocked(request).mockResolvedValueOnce({ ...tom, status: 'confirmed' })
+    await store.setStatus(1043, 'confirmed')
+    await nextTick()
+
+    expect(changed).toHaveBeenCalledOnce()
+  })
+
+  it('keeps the list when loading it again fails', async () =&gt; {
+    const logged = vi.spyOn(console, 'error').mockImplementation(() =&gt; undefined)
+    const store = useBookingsStore()
+    vi.mocked(request).mockResolvedValueOnce([sara, tom])
+    await store.load()
+
+    vi.mocked(request).mockRejectedValueOnce(new ApiError(503, 'The server is down.'))
+    await store.load()
+
+    expect(store.items).toHaveLength(2)
+    expect(store.error).toBe('The server is down.')
+    expect(logged).toHaveBeenCalled()
+    logged.mockRestore()
+  })
+
+  it('drops a list that arrives after a sign-out', async () =&gt; {
+    const store = useBookingsStore()
+    let answer: (bookings: Booking[]) =&gt; void = () =&gt; undefined
+    vi.mocked(request).mockReturnValueOnce(
+      new Promise&lt;Booking[]&gt;((resolve) =&gt; {
+        answer = resolve
+      }),
+    )
+
+    const loading = store.load()
+    store.clear()
+    answer([sara, tom])
+    await loading
+
+    expect(store.items).toEqual([])
+    expect(store.loaded).toBe(false)
+  })
+})"><code><span class="ln"><span class="k">import</span> { createPinia, setActivePinia } <span class="k">from</span> <span class="s">'pinia'</span></span><span class="ln"><span class="k">import</span> { beforeEach, describe, expect, it, vi } <span class="k">from</span> <span class="s">'vitest'</span></span><span class="ln add"><span class="k">import</span> { nextTick, watch } <span class="k">from</span> <span class="s">'vue'</span></span><span class="ln"><span class="k">import</span> { <span class="t">ApiError</span>, request } <span class="k">from</span> <span class="s">'../api'</span></span><span class="ln"><span class="k">import</span> { useBookingsStore } <span class="k">from</span> <span class="s">'../stores/bookings'</span></span><span class="ln"><span class="k">import</span> <span class="k">type</span> { <span class="t">Booking</span> } <span class="k">from</span> <span class="s">'../types'</span></span><details class="fold"><summary>33 unchanged lines</summary><span class="ln"> </span><span class="ln"><span class="c">// Every export of api.ts becomes a spy that still runs the real code, until a test tells \`request\`</span></span><span class="ln"><span class="c">// what to answer. No request reaches a network.</span></span><span class="ln">vi.<span class="f">mock</span>(<span class="s">'../api'</span>, { spy: <span class="k">true</span> })</span><span class="ln"> </span><span class="ln"><span class="k">const</span> sara: <span class="t">Booking</span> = {</span><span class="ln">  id: <span class="n">1042</span>,</span><span class="ln">  guest: <span class="s">'Sara Haddad'</span>,</span><span class="ln">  room: <span class="s">'Garden 2'</span>,</span><span class="ln">  checkIn: <span class="s">'2027-01-14'</span>,</span><span class="ln">  checkOut: <span class="s">'2027-01-17'</span>,</span><span class="ln">  nightlyRateCents: <span class="n">9500</span>,</span><span class="ln">  status: <span class="s">'confirmed'</span>,</span><span class="ln">}</span><span class="ln"><span class="k">const</span> tom: <span class="t">Booking</span> = { ...sara, id: <span class="n">1043</span>, guest: <span class="s">'Tom Becker'</span>, status: <span class="s">'pending'</span> }</span><span class="ln"> </span><span class="ln"><span class="f">describe</span>(<span class="s">'the bookings store'</span>, () =&gt; {</span><span class="ln">  <span class="c">// A new Pinia for every test: no store remembers what the last test did to it.</span></span><span class="ln">  <span class="f">beforeEach</span>(() =&gt; {</span><span class="ln">    <span class="f">setActivePinia</span>(<span class="f">createPinia</span>())</span><span class="ln">    vi.<span class="f">mocked</span>(request).<span class="f">mockReset</span>()</span><span class="ln">  })</span><span class="ln"> </span><span class="ln">  <span class="f">it</span>(<span class="s">'puts the booking the API saved in place of the old one'</span>, <span class="k">async</span> () =&gt; {</span><span class="ln">    <span class="k">const</span> store = <span class="f">useBookingsStore</span>()</span><span class="ln">    vi.<span class="f">mocked</span>(request).<span class="f">mockResolvedValueOnce</span>([sara, tom])</span><span class="ln">    <span class="k">await</span> store.<span class="f">load</span>()</span><span class="ln"> </span><span class="ln">    vi.<span class="f">mocked</span>(request).<span class="f">mockResolvedValueOnce</span>({ ...tom, status: <span class="s">'confirmed'</span> })</span><span class="ln">    <span class="k">await</span> store.<span class="f">setStatus</span>(<span class="n">1043</span>, <span class="s">'confirmed'</span>)</span><span class="ln"> </span><span class="ln">    <span class="f">expect</span>(store.items.<span class="f">map</span>((booking) =&gt; booking.status)).<span class="f">toEqual</span>([<span class="s">'confirmed'</span>, <span class="s">'confirmed'</span>])</span><span class="ln">    <span class="c">// The other booking is the same object, so the cards that show it are not drawn again.</span></span></details><span class="ln">    <span class="f">expect</span>(store.items[<span class="n">0</span>]).<span class="f">toBe</span>(sara)</span><span class="ln">  })</span><span class="ln"> </span><span class="ln add">  <span class="f">it</span>(<span class="s">'tells the pages showing the list that a booking changed'</span>, <span class="k">async</span> () =&gt; {</span><span class="ln add">    <span class="k">const</span> store = <span class="f">useBookingsStore</span>()</span><span class="ln add">    vi.<span class="f">mocked</span>(request).<span class="f">mockResolvedValueOnce</span>([sara, tom])</span><span class="ln add">    <span class="k">await</span> store.<span class="f">load</span>()</span><span class="ln add">    <span class="k">const</span> changed = vi.fn&lt;() =&gt; <span class="k">void</span>&gt;()</span><span class="ln add">    <span class="f">watch</span>(() =&gt; store.items, changed)</span><span class="ln add"> </span><span class="ln add">    vi.<span class="f">mocked</span>(request).<span class="f">mockResolvedValueOnce</span>({ ...tom, status: <span class="s">'confirmed'</span> })</span><span class="ln add">    <span class="k">await</span> store.<span class="f">setStatus</span>(<span class="n">1043</span>, <span class="s">'confirmed'</span>)</span><span class="ln add">    <span class="k">await</span> <span class="f">nextTick</span>()</span><span class="ln add"> </span><span class="ln add">    <span class="f">expect</span>(changed).<span class="f">toHaveBeenCalledOnce</span>()</span><span class="ln add">  })</span><span class="ln add"> </span><span class="ln">  <span class="f">it</span>(<span class="s">'keeps the list when loading it again fails'</span>, <span class="k">async</span> () =&gt; {</span><span class="ln">    <span class="k">const</span> logged = vi.<span class="f">spyOn</span>(console, <span class="s">'error'</span>).<span class="f">mockImplementation</span>(() =&gt; <span class="k">undefined</span>)</span><span class="ln">    <span class="k">const</span> store = <span class="f">useBookingsStore</span>()</span><details class="fold"><summary>30 unchanged lines</summary><span class="ln">    vi.<span class="f">mocked</span>(request).<span class="f">mockResolvedValueOnce</span>([sara, tom])</span><span class="ln">    <span class="k">await</span> store.<span class="f">load</span>()</span><span class="ln"> </span><span class="ln">    vi.<span class="f">mocked</span>(request).<span class="f">mockRejectedValueOnce</span>(<span class="k">new</span> <span class="t">ApiError</span>(<span class="n">503</span>, <span class="s">'The server is down.'</span>))</span><span class="ln">    <span class="k">await</span> store.<span class="f">load</span>()</span><span class="ln"> </span><span class="ln">    <span class="f">expect</span>(store.items).<span class="f">toHaveLength</span>(<span class="n">2</span>)</span><span class="ln">    <span class="f">expect</span>(store.error).<span class="f">toBe</span>(<span class="s">'The server is down.'</span>)</span><span class="ln">    <span class="f">expect</span>(logged).<span class="f">toHaveBeenCalled</span>()</span><span class="ln">    logged.<span class="f">mockRestore</span>()</span><span class="ln">  })</span><span class="ln"> </span><span class="ln">  <span class="f">it</span>(<span class="s">'drops a list that arrives after a sign-out'</span>, <span class="k">async</span> () =&gt; {</span><span class="ln">    <span class="k">const</span> store = <span class="f">useBookingsStore</span>()</span><span class="ln">    <span class="k">let</span> answer: (bookings: <span class="t">Booking</span>[]) =&gt; <span class="k">void</span> = () =&gt; <span class="k">undefined</span></span><span class="ln">    vi.<span class="f">mocked</span>(request).<span class="f">mockReturnValueOnce</span>(</span><span class="ln">      <span class="k">new</span> <span class="t">Promise</span>&lt;<span class="t">Booking</span>[]&gt;((resolve) =&gt; {</span><span class="ln">        answer = resolve</span><span class="ln">      }),</span><span class="ln">    )</span><span class="ln"> </span><span class="ln">    <span class="k">const</span> loading = store.<span class="f">load</span>()</span><span class="ln">    store.<span class="f">clear</span>()</span><span class="ln">    <span class="f">answer</span>([sara, tom])</span><span class="ln">    <span class="k">await</span> loading</span><span class="ln"> </span><span class="ln">    <span class="f">expect</span>(store.items).<span class="f">toEqual</span>([])</span><span class="ln">    <span class="f">expect</span>(store.loaded).<span class="f">toBe</span>(<span class="k">false</span>)</span><span class="ln">  })</span><span class="ln">})</span></details></code></pre>
+</div><div class="output compiler"><span>$ npm run test:unit -- --run --reporter=verbose</span><pre><code>RUN  v4.1.12 .
+
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; shows the stay and what it costs 27ms</span>
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; asks to cancel with the booking’s id 19ms</span>
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; links to the booking’s page 5ms</span>
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; offers no cancel button for a cancelled booking 4ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; monthBounds &gt; ends on the first day of the next month, across a year 3ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; monthBounds &gt; refuses a month that does not exist 1ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; occupancyFor &gt; counts a stay across the end of a month in each month for its own nights 1ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; occupancyFor &gt; knows how many nights the month has 0ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; occupancyFor &gt; lists a room with only cancelled bookings, with no nights 0ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; occupancyFor &gt; sorts rooms by their number, not their text 8ms</span>
+<span class="g"> ✓ src/__tests__/bookings.spec.ts &gt; the bookings store &gt; puts the booking the API saved in place of the old one 5ms</span>
+<span class="e"> × src/__tests__/bookings.spec.ts &gt; the bookings store &gt; tells the pages showing the list that a booking changed 5ms</span>
+   → expected &quot;vi.fn()&quot; to be called once, but got 0 times
+<span class="g"> ✓ src/__tests__/bookings.spec.ts &gt; the bookings store &gt; keeps the list when loading it again fails 2ms</span>
+<span class="g"> ✓ src/__tests__/bookings.spec.ts &gt; the bookings store &gt; drops a list that arrives after a sign-out 1ms</span>
+<span class="g"> ✓ src/__tests__/useDebounce.spec.ts &gt; useDebounce &gt; follows the source once it has stopped changing for the delay 8ms</span>
+<span class="g"> ✓ src/__tests__/useDebounce.spec.ts &gt; useDebounce &gt; drops a waiting value when its scope stops 1ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; counts the nights between two days 2ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; counts a night across the change to summer time as one night 0ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; refuses a day that is not YYYY-MM-DD 1ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; addNights &gt; moves into the next month and year 1ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsLabel &gt; says night for one and nights for more 0ms</span>
+<span class="c"></span>
+<span class="c"> Test Files  1 failed | 4 passed (5)</span>
+<span class="c">      Tests  1 failed | 20 passed (21)</span>
+   Start at  23:15:19
+   Duration  4.57s (transform 431ms, setup 0ms, import 715ms, tests 104ms, environment 3.03s)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+<span class="e"> FAIL  src/__tests__/bookings.spec.ts &gt; the bookings store &gt; tells the pages showing the list that a booking changed</span>
+<span class="e">AssertionError: expected &quot;vi.fn()&quot; to be called once, but got 0 times</span>
+<span class="e"> ❯ src/__tests__/bookings.spec.ts:54:21</span>
+     52|     await nextTick()
+     53|
+     54|     expect(changed).toHaveBeenCalledOnce()
+       |                     ^
+     55|   })
+     56|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯</code></pre></div></div><div class="block"><details class="solution"><summary>Show the fix</summary><div class="codebox changed">
+<div class="filehead"><span class="path">src/stores/bookings.ts</span><span class="badge">changed since the broken version: <span class="plus">+1</span> <span class="minus">−4</span></span></div>
+<pre class="code diff" data-copy="import { defineStore } from 'pinia'
+import { computed, ref, shallowRef } from 'vue'
+import { errorMessage, request } from '../api'
+import { parseBooking, parseBookings } from '../data/bookings'
+import { nightsBetween } from '../dates'
+import type { Booking, BookingInput, BookingStatus, GuestSummary } from '../types'
+
+export const useBookingsStore = defineStore('bookings', () =&gt; {
+  // A shallow ref: only a new list is a change. The store never changes a booking in place; it puts a
+  // new booking, or a new list, in its place.
+  const items = shallowRef&lt;Booking[]&gt;([])
+  // Whether \`items\` holds an answer of the API yet; until then an empty list means nothing.
+  const loaded = ref(false)
+  const loading = ref(false)
+  const error = ref&lt;string | null&gt;(null)
+
+  // Every guest once, by name, from A to Z. A guest is known only by the name on their bookings.
+  const guests = computed&lt;GuestSummary[]&gt;(() =&gt; {
+    const byName = new Map&lt;string, GuestSummary&gt;()
+    for (const booking of items.value) {
+      const guest = byName.get(booking.guest) ?? { name: booking.guest, stays: 0, nights: 0 }
+      if (booking.status !== 'cancelled') {
+        guest.stays += 1
+        guest.nights += nightsBetween(booking.checkIn, booking.checkOut)
+      }
+      byName.set(booking.guest, guest)
+    }
+    return [...byName.values()].sort((a, b) =&gt; a.name.localeCompare(b.name))
+  })
+
+  // clear() starts a new session of the store. An answer that comes after it was asked for in the
+  // session before, maybe by someone else, and is dropped.
+  let session = 0
+
+  /** Loads the list again. What the store already holds stays on screen until the answer comes. */
+  async function load(): Promise&lt;void&gt; {
+    if (loading.value) {
+      return
+    }
+    const asked = session
+    loading.value = true
+    error.value = null
+    try {
+      const answer = await request('/bookings', parseBookings)
+      if (asked === session) {
+        items.value = answer
+        loaded.value = true
+      }
+    } catch (caught) {
+      if (asked === session) {
+        error.value = errorMessage(caught)
+      }
+      console.error('Could not load the bookings:', caught)
+    } finally {
+      if (asked === session) {
+        loading.value = false
+      }
+    }
+  }
+
+  /** Changes a booking's status with the API; throws its refusal. Returns the booking as saved. */
+  async function setStatus(id: number, next: BookingStatus): Promise&lt;Booking&gt; {
+    const saved = await request(`/bookings/${id}`, parseBooking, {
+      method: 'PATCH',
+      body: { status: next },
+    })
+    replace(saved)
+    return saved
+  }
+
+  function replace(saved: Booking): void {
+    items.value = items.value.map((booking) =&gt; (booking.id === saved.id ? saved : booking))
+  }
+
+  /** Creates a booking with the API; throws its refusal. Returns the booking as saved. */
+  async function create(input: BookingInput): Promise&lt;Booking&gt; {
+    const saved = await request('/bookings', parseBooking, { method: 'POST', body: input })
+    if (loaded.value) {
+      items.value = [...items.value, saved]
+    }
+    return saved
+  }
+
+  /** Changes the fields sent, and only those; throws the API's refusal. Returns the booking as saved. */
+  async function update(id: number, changes: Partial&lt;BookingInput&gt;): Promise&lt;Booking&gt; {
+    const saved = await request(`/bookings/${id}`, parseBooking, { method: 'PATCH', body: changes })
+    replace(saved)
+    return saved
+  }
+
+  /** Empties the store, when the staff member who loaded it signs out. */
+  function clear(): void {
+    session += 1
+    items.value = []
+    loaded.value = false
+    loading.value = false
+    error.value = null
+  }
+
+  return { items, loaded, loading, error, guests, load, setStatus, create, update, clear }
+})"><code><details class="fold"><summary>68 unchanged lines</summary><span class="ln"><span class="k">import</span> { defineStore } <span class="k">from</span> <span class="s">'pinia'</span></span><span class="ln"><span class="k">import</span> { computed, ref, shallowRef } <span class="k">from</span> <span class="s">'vue'</span></span><span class="ln"><span class="k">import</span> { errorMessage, request } <span class="k">from</span> <span class="s">'../api'</span></span><span class="ln"><span class="k">import</span> { parseBooking, parseBookings } <span class="k">from</span> <span class="s">'../data/bookings'</span></span><span class="ln"><span class="k">import</span> { nightsBetween } <span class="k">from</span> <span class="s">'../dates'</span></span><span class="ln"><span class="k">import</span> <span class="k">type</span> { <span class="t">Booking</span>, <span class="t">BookingInput</span>, <span class="t">BookingStatus</span>, <span class="t">GuestSummary</span> } <span class="k">from</span> <span class="s">'../types'</span></span><span class="ln"> </span><span class="ln"><span class="k">export</span> <span class="k">const</span> useBookingsStore = <span class="f">defineStore</span>(<span class="s">'bookings'</span>, () =&gt; {</span><span class="ln">  <span class="c">// A shallow ref: only a new list is a change. The store never changes a booking in place; it puts a</span></span><span class="ln">  <span class="c">// new booking, or a new list, in its place.</span></span><span class="ln">  <span class="k">const</span> items = <span class="f">shallowRef</span>&lt;<span class="t">Booking</span>[]&gt;([])</span><span class="ln">  <span class="c">// Whether \`items\` holds an answer of the API yet; until then an empty list means nothing.</span></span><span class="ln">  <span class="k">const</span> loaded = <span class="f">ref</span>(<span class="k">false</span>)</span><span class="ln">  <span class="k">const</span> loading = <span class="f">ref</span>(<span class="k">false</span>)</span><span class="ln">  <span class="k">const</span> error = <span class="f">ref</span>&lt;<span class="k">string</span> | <span class="k">null</span>&gt;(<span class="k">null</span>)</span><span class="ln"> </span><span class="ln">  <span class="c">// Every guest once, by name, from A to Z. A guest is known only by the name on their bookings.</span></span><span class="ln">  <span class="k">const</span> guests = <span class="f">computed</span>&lt;<span class="t">GuestSummary</span>[]&gt;(() =&gt; {</span><span class="ln">    <span class="k">const</span> byName = <span class="k">new</span> <span class="t">Map</span>&lt;<span class="k">string</span>, <span class="t">GuestSummary</span>&gt;()</span><span class="ln">    <span class="k">for</span> (<span class="k">const</span> booking <span class="k">of</span> items.value) {</span><span class="ln">      <span class="k">const</span> guest = byName.<span class="f">get</span>(booking.guest) ?? { name: booking.guest, stays: <span class="n">0</span>, nights: <span class="n">0</span> }</span><span class="ln">      <span class="k">if</span> (booking.status !== <span class="s">'cancelled'</span>) {</span><span class="ln">        guest.stays += <span class="n">1</span></span><span class="ln">        guest.nights += <span class="f">nightsBetween</span>(booking.checkIn, booking.checkOut)</span><span class="ln">      }</span><span class="ln">      byName.<span class="f">set</span>(booking.guest, guest)</span><span class="ln">    }</span><span class="ln">    <span class="k">return</span> [...byName.<span class="f">values</span>()].<span class="f">sort</span>((a, b) =&gt; a.name.<span class="f">localeCompare</span>(b.name))</span><span class="ln">  })</span><span class="ln"> </span><span class="ln">  <span class="c">// clear() starts a new session of the store. An answer that comes after it was asked for in the</span></span><span class="ln">  <span class="c">// session before, maybe by someone else, and is dropped.</span></span><span class="ln">  <span class="k">let</span> session = <span class="n">0</span></span><span class="ln"> </span><span class="ln">  <span class="c">/** Loads the list again. What the store already holds stays on screen until the answer comes. */</span></span><span class="ln">  <span class="k">async</span> <span class="k">function</span> <span class="f">load</span>(): <span class="t">Promise</span>&lt;<span class="k">void</span>&gt; {</span><span class="ln">    <span class="k">if</span> (loading.value) {</span><span class="ln">      <span class="k">return</span></span><span class="ln">    }</span><span class="ln">    <span class="k">const</span> asked = session</span><span class="ln">    loading.value = <span class="k">true</span></span><span class="ln">    error.value = <span class="k">null</span></span><span class="ln">    <span class="k">try</span> {</span><span class="ln">      <span class="k">const</span> answer = <span class="k">await</span> <span class="f">request</span>(<span class="s">'/bookings'</span>, parseBookings)</span><span class="ln">      <span class="k">if</span> (asked === session) {</span><span class="ln">        items.value = answer</span><span class="ln">        loaded.value = <span class="k">true</span></span><span class="ln">      }</span><span class="ln">    } <span class="k">catch</span> (caught) {</span><span class="ln">      <span class="k">if</span> (asked === session) {</span><span class="ln">        error.value = <span class="f">errorMessage</span>(caught)</span><span class="ln">      }</span><span class="ln">      console.<span class="f">error</span>(<span class="s">'Could not load the bookings:'</span>, caught)</span><span class="ln">    } <span class="k">finally</span> {</span><span class="ln">      <span class="k">if</span> (asked === session) {</span><span class="ln">        loading.value = <span class="k">false</span></span><span class="ln">      }</span><span class="ln">    }</span><span class="ln">  }</span><span class="ln"> </span><span class="ln">  <span class="c">/** Changes a booking's status with the API; throws its refusal. Returns the booking as saved. */</span></span><span class="ln">  <span class="k">async</span> <span class="k">function</span> <span class="f">setStatus</span>(id: <span class="k">number</span>, next: <span class="t">BookingStatus</span>): <span class="t">Promise</span>&lt;<span class="t">Booking</span>&gt; {</span><span class="ln">    <span class="k">const</span> saved = <span class="k">await</span> <span class="f">request</span>(<span class="s">`/bookings/${id}`</span>, parseBooking, {</span><span class="ln">      method: <span class="s">'PATCH'</span>,</span><span class="ln">      body: { status: next },</span><span class="ln">    })</span><span class="ln">    <span class="f">replace</span>(saved)</span><span class="ln">    <span class="k">return</span> saved</span></details><span class="ln">  }</span><span class="ln"> </span><span class="ln">  <span class="k">function</span> <span class="f">replace</span>(saved: <span class="t">Booking</span>): <span class="k">void</span> {</span><span class="ln del">    <span class="k">const</span> index = items.value.<span class="f">findIndex</span>((booking) =&gt; booking.id === saved.id)</span><span class="ln del">    <span class="k">if</span> (index !== -<span class="n">1</span>) {</span><span class="ln del">      items.value[index] = saved</span><span class="ln del">    }</span><span class="ln add">    items.value = items.value.<span class="f">map</span>((booking) =&gt; (booking.id === saved.id ? saved : booking))</span><span class="ln">  }</span><span class="ln"> </span><span class="ln">  <span class="c">/** Creates a booking with the API; throws its refusal. Returns the booking as saved. */</span></span><details class="fold"><summary>26 unchanged lines</summary><span class="ln">  <span class="k">async</span> <span class="k">function</span> <span class="f">create</span>(input: <span class="t">BookingInput</span>): <span class="t">Promise</span>&lt;<span class="t">Booking</span>&gt; {</span><span class="ln">    <span class="k">const</span> saved = <span class="k">await</span> <span class="f">request</span>(<span class="s">'/bookings'</span>, parseBooking, { method: <span class="s">'POST'</span>, body: input })</span><span class="ln">    <span class="k">if</span> (loaded.value) {</span><span class="ln">      items.value = [...items.value, saved]</span><span class="ln">    }</span><span class="ln">    <span class="k">return</span> saved</span><span class="ln">  }</span><span class="ln"> </span><span class="ln">  <span class="c">/** Changes the fields sent, and only those; throws the API's refusal. Returns the booking as saved. */</span></span><span class="ln">  <span class="k">async</span> <span class="k">function</span> <span class="f">update</span>(id: <span class="k">number</span>, changes: <span class="t">Partial</span>&lt;<span class="t">BookingInput</span>&gt;): <span class="t">Promise</span>&lt;<span class="t">Booking</span>&gt; {</span><span class="ln">    <span class="k">const</span> saved = <span class="k">await</span> <span class="f">request</span>(<span class="s">`/bookings/${id}`</span>, parseBooking, { method: <span class="s">'PATCH'</span>, body: changes })</span><span class="ln">    <span class="f">replace</span>(saved)</span><span class="ln">    <span class="k">return</span> saved</span><span class="ln">  }</span><span class="ln"> </span><span class="ln">  <span class="c">/** Empties the store, when the staff member who loaded it signs out. */</span></span><span class="ln">  <span class="k">function</span> <span class="f">clear</span>(): <span class="k">void</span> {</span><span class="ln">    session += <span class="n">1</span></span><span class="ln">    items.value = []</span><span class="ln">    loaded.value = <span class="k">false</span></span><span class="ln">    loading.value = <span class="k">false</span></span><span class="ln">    error.value = <span class="k">null</span></span><span class="ln">  }</span><span class="ln"> </span><span class="ln">  <span class="k">return</span> { items, loaded, loading, error, guests, load, setStatus, create, update, clear }</span><span class="ln">})</span></details></code></pre>
+</div><p>Assigning to <code>items.value[index]</code> changes the array without changing <code>items.value</code>, so no watcher and no page is told. The <a href="../23-thousands-of-bookings/">shallowRef</a> asks for a new value, every time.</p><p>Keep the new test: it is the one that knew what the app needed. A test that only checks the state it can read lets through every bug in how that state reaches the screen.</p></details></div></div></section>
+<section class="remember" id="remember"><h2>Remember</h2><ul><li>A test you have never seen fail proves nothing: break the code on purpose, and watch it fail.</li><li>Test what the screen depends on, such as a watcher seeing a change, not only the state a test can read.</li></ul>
+<button type="button" class="donebtn" data-scene="28" hidden>Mark this day as done</button></section>
+<section class="nextup"><p>Next week: the app rendered on the server, then made interactive in the browser.</p><nav class="pager" aria-label="Lessons">
+<a rel="prev" href="../27-build-occupancy-report/"><small>← Week 4 · Day 6</small>Build the occupancy report</a>
+<span class="soon"><small>Week 5 · Day 1, coming soon</small>Public pages rendered on the server</span>
+</nav></section></article>
+</main>
+<footer class="credit">By <a href="https://sha-hin.dev" data-umami-event="Visit portfolio">Mohamed Shahin</a> · PHP / Laravel developer · <a href="https://github.com/sha-hin/vue-playbook" data-umami-event="View source">Source on GitHub</a></footer>
+</div>
+<script id="course-data" type="application/json">{"lessons":[{"n":0,"title":"Day 0: Set up your machine","tags":["Node.js","npm","Vue (Official)","Vue DevTools"],"slug":"00-setup","ready":true,"label":"Day 0"},{"n":1,"title":"Create the app","tags":["create-vue","Vite","single-file components","\u003cscript setup>","{{ }} interpolation","vue-tsc","scoped styles"],"slug":"01-create-the-app","ready":true,"label":"Week 1 · Day 1"},{"n":2,"title":"A live rooms counter","tags":["ref",".value","reactivity","Ref\u003cT>","union types"],"slug":"02-rooms-counter","ready":true,"label":"Week 1 · Day 2"},{"n":3,"title":"Booking details","tags":["interface","import type","reactive","destructuring","computed"],"slug":"03-booking-details","ready":true,"label":"Week 1 · Day 3"},{"n":4,"title":"The bookings list","tags":["literal types","v-for",":key","v-bind",":class","v-if","v-show"],"slug":"04-bookings-list","ready":true,"label":"Week 1 · Day 4"},{"n":5,"title":"Search and filters","tags":["@click","event modifiers","v-model","watch","localStorage"],"slug":"05-search-and-filters","ready":true,"label":"Week 1 · Day 5"},{"n":6,"title":"Build the arrivals board","tags":["v-model","computed","v-for",":disabled"],"slug":"06-build-arrivals-board","ready":true,"label":"Week 1 · Day 6"},{"n":7,"title":"Week 1 checkpoint","tags":["reactivity","computed","watch"],"slug":"07-checkpoint-1","ready":true,"label":"Week 1 · Day 7"},{"n":8,"title":"A BookingCard component","tags":["components","defineProps","props","one-way data flow"],"slug":"08-booking-card","ready":true,"label":"Week 2 · Day 1"},{"n":9,"title":"Card actions and a date picker","tags":["defineEmits","emits","defineModel","v-model on components"],"slug":"09-card-actions-date-picker","ready":true,"label":"Week 2 · Day 2"},{"n":10,"title":"A modal and a table for any content","tags":["slots","named slots","scoped slots"],"slug":"10-modal-and-table","ready":true,"label":"Week 2 · Day 3"},{"n":11,"title":"Focus, click-outside and a theme","tags":["onMounted","onUnmounted","useTemplateRef","provide","inject","InjectionKey"],"slug":"11-focus-and-theme","ready":true,"label":"Week 2 · Day 4"},{"n":12,"title":"useFetch and useDebounce","tags":["composables","generics","MaybeRefOrGetter","toValue"],"slug":"12-composables","ready":true,"label":"Week 2 · Day 5"},{"n":13,"title":"Build the booking drawer","tags":["components","slots","emits"],"slug":"13-build-booking-drawer","ready":true,"label":"Week 2 · Day 6"},{"n":14,"title":"Week 2 checkpoint","tags":["props","emits","lifecycle"],"slug":"14-checkpoint-2","ready":true,"label":"Week 2 · Day 7"},{"n":15,"title":"Bookings from an API","tags":["fetch","mock API","AbortController","loading states"],"slug":"15-bookings-from-an-api","ready":true,"label":"Week 3 · Day 1"},{"n":16,"title":"The list and details pages","tags":["Vue Router","routes","route params","query strings","RouterLink"],"slug":"16-list-and-details-pages","ready":true,"label":"Week 3 · Day 2"},{"n":17,"title":"A dashboard layout and a protected area","tags":["nested routes","lazy routes","navigation guards","beforeEach"],"slug":"17-layout-and-protected-area","ready":true,"label":"Week 3 · Day 3"},{"n":18,"title":"The signed-in user and shared state","tags":["Pinia","defineStore","getters","actions","storeToRefs","401"],"slug":"18-shared-state","ready":true,"label":"Week 3 · Day 4"},{"n":19,"title":"The booking form","tags":["forms","validation errors","422","Partial","Pick"],"slug":"19-booking-form","ready":true,"label":"Week 3 · Day 5"},{"n":20,"title":"Build the guests pages","tags":["Vue Router","Pinia","fetch"],"slug":"20-build-guests-pages","ready":true,"label":"Week 3 · Day 6"},{"n":21,"title":"Week 3 checkpoint","tags":["failure handling","race conditions"],"slug":"21-checkpoint-3","ready":true,"label":"Week 3 · Day 7"},{"n":22,"title":"Nothing fails silently","tags":["onErrorCaptured","app.config.errorHandler","error handling"],"slug":"22-no-silent-failures","ready":true,"label":"Week 4 · Day 1"},{"n":23,"title":"Thousands of bookings, smoothly","tags":["shallowRef","v-memo","KeepAlive","defineAsyncComponent","bundle size"],"slug":"23-thousands-of-bookings","ready":true,"label":"Week 4 · Day 2"},{"n":24,"title":"Async pages and accessible forms","tags":["Suspense","async setup","accessibility","focus management"],"slug":"24-async-pages-accessible-forms","ready":true,"label":"Week 4 · Day 3"},{"n":25,"title":"A test suite","tags":["Vitest","Vue Test Utils","mount","testing composables","testing Pinia"],"slug":"25-test-suite","ready":true,"label":"Week 4 · Day 4"},{"n":26,"title":"Deploy the SPA","tags":["import.meta.env","vite build","static hosting","SPA fallback"],"slug":"26-deploy-the-spa","ready":true,"label":"Week 4 · Day 5"},{"n":27,"title":"Build the occupancy report","tags":["performance","Vitest","accessibility"],"slug":"27-build-occupancy-report","ready":true,"label":"Week 4 · Day 6"},{"n":28,"title":"Week 4 checkpoint","tags":["testing","error handling"],"slug":"28-checkpoint-4","ready":true,"label":"Week 4 · Day 7"},{"n":29,"title":"Public pages rendered on the server","tags":["SSR","createSSRApp","renderToString","CSR vs SSR"],"slug":"29-server-rendered-pages","ready":false,"label":"Week 5 · Day 1"},{"n":30,"title":"The Vite SSR build","tags":["Vite SSR","entry-server","entry-client","ssrLoadModule"],"slug":"30-vite-ssr-build","ready":false,"label":"Week 5 · Day 2"},{"n":31,"title":"Hydration and browser-only code","tags":["hydration","hydration mismatch","browser-only code"],"slug":"31-hydration","ready":false,"label":"Week 5 · Day 3"},{"n":32,"title":"Router and store on the server","tags":["app per request","state serialization","router on the server","Pinia SSR"],"slug":"32-state-per-request","ready":false,"label":"Week 5 · Day 4"},{"n":33,"title":"SEO for the public pages","tags":["head management","meta tags","SEO","Nuxt"],"slug":"33-seo","ready":false,"label":"Week 5 · Day 5"},{"n":34,"title":"Build the public room pages","tags":["SSR","hydration","SEO"],"slug":"34-build-public-room-pages","ready":false,"label":"Week 5 · Day 6"},{"n":35,"title":"Week 5 checkpoint","tags":["state per request","hydration"],"slug":"35-checkpoint-5","ready":false,"label":"Week 5 · Day 7"},{"n":36,"title":"The app on Laravel with Inertia","tags":["Inertia","createInertiaApp","Inertia::render","persistent layouts"],"slug":"36-laravel-and-inertia","ready":false,"label":"Week 6 · Day 1"},{"n":37,"title":"Navigation, shared data and typed routes","tags":["Link","router.visit","prefetching","HandleInertiaRequests","Wayfinder"],"slug":"37-navigation-and-shared-data","ready":false,"label":"Week 6 · Day 2"},{"n":38,"title":"Forms and data loading","tags":["useForm","Form component","partial reloads","deferred props","polling"],"slug":"38-forms-and-data-loading","ready":false,"label":"Week 6 · Day 3"},{"n":39,"title":"Optimistic updates and permissions","tags":["optimistic updates","useHttp","policies","authorization"],"slug":"39-optimistic-updates-and-permissions","ready":false,"label":"Week 6 · Day 4"},{"n":40,"title":"SSR, tests and the final deploy","tags":["Inertia SSR","assertInertia","deployment","asset versioning"],"slug":"40-ssr-tests-and-deploy","ready":false,"label":"Week 6 · Day 5"},{"n":41,"title":"Build the guests area on Inertia","tags":["Inertia","policies","useForm"],"slug":"41-build-guests-on-inertia","ready":false,"label":"Week 6 · Day 6"},{"n":42,"title":"Week 6 checkpoint","tags":["assertInertia","architecture"],"slug":"42-checkpoint-6","ready":false,"label":"Week 6 · Day 7"}],"concepts":[{"name":"create-vue","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"Vite","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"single-file components","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"\u003cscript setup>","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"{{ }} interpolation","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"vue-tsc","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"scoped styles","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"ref","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":".value","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"reactivity","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"Ref\u003cT>","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"union types","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"interface","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"import type","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"reactive","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"destructuring","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"computed","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"literal types","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-for","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":":key","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-bind","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":":class","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-if","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-show","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"@click","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"event modifiers","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"v-model","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"watch","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"localStorage","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":":disabled","lesson":6,"title":"Build the arrivals board","slug":"06-build-arrivals-board","ready":true},{"name":"components","lesson":8,"title":"A BookingCard component","slug":"08-booking-card","ready":true},{"name":"defineProps","lesson":8,"title":"A BookingCard component","slug":"08-booking-card","ready":true},{"name":"props","lesson":8,"title":"A BookingCard component","slug":"08-booking-card","ready":true},{"name":"one-way data flow","lesson":8,"title":"A BookingCard component","slug":"08-booking-card","ready":true},{"name":"defineEmits","lesson":9,"title":"Card actions and a date picker","slug":"09-card-actions-date-picker","ready":true},{"name":"emits","lesson":9,"title":"Card actions and a date picker","slug":"09-card-actions-date-picker","ready":true},{"name":"defineModel","lesson":9,"title":"Card actions and a date picker","slug":"09-card-actions-date-picker","ready":true},{"name":"v-model on components","lesson":9,"title":"Card actions and a date picker","slug":"09-card-actions-date-picker","ready":true},{"name":"slots","lesson":10,"title":"A modal and a table for any content","slug":"10-modal-and-table","ready":true},{"name":"named slots","lesson":10,"title":"A modal and a table for any content","slug":"10-modal-and-table","ready":true},{"name":"scoped slots","lesson":10,"title":"A modal and a table for any content","slug":"10-modal-and-table","ready":true},{"name":"onMounted","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"onUnmounted","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"useTemplateRef","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"provide","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"inject","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"InjectionKey","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"composables","lesson":12,"title":"useFetch and useDebounce","slug":"12-composables","ready":true},{"name":"generics","lesson":12,"title":"useFetch and useDebounce","slug":"12-composables","ready":true},{"name":"MaybeRefOrGetter","lesson":12,"title":"useFetch and useDebounce","slug":"12-composables","ready":true},{"name":"toValue","lesson":12,"title":"useFetch and useDebounce","slug":"12-composables","ready":true},{"name":"lifecycle","lesson":14,"title":"Week 2 checkpoint","slug":"14-checkpoint-2","ready":true},{"name":"fetch","lesson":15,"title":"Bookings from an API","slug":"15-bookings-from-an-api","ready":true},{"name":"mock API","lesson":15,"title":"Bookings from an API","slug":"15-bookings-from-an-api","ready":true},{"name":"AbortController","lesson":15,"title":"Bookings from an API","slug":"15-bookings-from-an-api","ready":true},{"name":"loading states","lesson":15,"title":"Bookings from an API","slug":"15-bookings-from-an-api","ready":true},{"name":"Vue Router","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"routes","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"route params","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"query strings","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"RouterLink","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"nested routes","lesson":17,"title":"A dashboard layout and a protected area","slug":"17-layout-and-protected-area","ready":true},{"name":"lazy routes","lesson":17,"title":"A dashboard layout and a protected area","slug":"17-layout-and-protected-area","ready":true},{"name":"navigation guards","lesson":17,"title":"A dashboard layout and a protected area","slug":"17-layout-and-protected-area","ready":true},{"name":"beforeEach","lesson":17,"title":"A dashboard layout and a protected area","slug":"17-layout-and-protected-area","ready":true},{"name":"Pinia","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"defineStore","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"getters","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"actions","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"storeToRefs","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"401","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"forms","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"validation errors","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"422","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"Partial","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"Pick","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"failure handling","lesson":21,"title":"Week 3 checkpoint","slug":"21-checkpoint-3","ready":true},{"name":"race conditions","lesson":21,"title":"Week 3 checkpoint","slug":"21-checkpoint-3","ready":true},{"name":"onErrorCaptured","lesson":22,"title":"Nothing fails silently","slug":"22-no-silent-failures","ready":true},{"name":"app.config.errorHandler","lesson":22,"title":"Nothing fails silently","slug":"22-no-silent-failures","ready":true},{"name":"error handling","lesson":22,"title":"Nothing fails silently","slug":"22-no-silent-failures","ready":true},{"name":"shallowRef","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"v-memo","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"KeepAlive","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"defineAsyncComponent","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"bundle size","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"Suspense","lesson":24,"title":"Async pages and accessible forms","slug":"24-async-pages-accessible-forms","ready":true},{"name":"async setup","lesson":24,"title":"Async pages and accessible forms","slug":"24-async-pages-accessible-forms","ready":true},{"name":"accessibility","lesson":24,"title":"Async pages and accessible forms","slug":"24-async-pages-accessible-forms","ready":true},{"name":"focus management","lesson":24,"title":"Async pages and accessible forms","slug":"24-async-pages-accessible-forms","ready":true},{"name":"Vitest","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"Vue Test Utils","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"mount","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"testing composables","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"testing Pinia","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"import.meta.env","lesson":26,"title":"Deploy the SPA","slug":"26-deploy-the-spa","ready":true},{"name":"vite build","lesson":26,"title":"Deploy the SPA","slug":"26-deploy-the-spa","ready":true},{"name":"static hosting","lesson":26,"title":"Deploy the SPA","slug":"26-deploy-the-spa","ready":true},{"name":"SPA fallback","lesson":26,"title":"Deploy the SPA","slug":"26-deploy-the-spa","ready":true},{"name":"performance","lesson":27,"title":"Build the occupancy report","slug":"27-build-occupancy-report","ready":true},{"name":"testing","lesson":28,"title":"Week 4 checkpoint","slug":"28-checkpoint-4","ready":true},{"name":"SSR","lesson":29,"title":"Public pages rendered on the server","slug":"29-server-rendered-pages","ready":false},{"name":"createSSRApp","lesson":29,"title":"Public pages rendered on the server","slug":"29-server-rendered-pages","ready":false},{"name":"renderToString","lesson":29,"title":"Public pages rendered on the server","slug":"29-server-rendered-pages","ready":false},{"name":"CSR vs SSR","lesson":29,"title":"Public pages rendered on the server","slug":"29-server-rendered-pages","ready":false},{"name":"Vite SSR","lesson":30,"title":"The Vite SSR build","slug":"30-vite-ssr-build","ready":false},{"name":"entry-server","lesson":30,"title":"The Vite SSR build","slug":"30-vite-ssr-build","ready":false},{"name":"entry-client","lesson":30,"title":"The Vite SSR build","slug":"30-vite-ssr-build","ready":false},{"name":"ssrLoadModule","lesson":30,"title":"The Vite SSR build","slug":"30-vite-ssr-build","ready":false},{"name":"hydration","lesson":31,"title":"Hydration and browser-only code","slug":"31-hydration","ready":false},{"name":"hydration mismatch","lesson":31,"title":"Hydration and browser-only code","slug":"31-hydration","ready":false},{"name":"browser-only code","lesson":31,"title":"Hydration and browser-only code","slug":"31-hydration","ready":false},{"name":"app per request","lesson":32,"title":"Router and store on the server","slug":"32-state-per-request","ready":false},{"name":"state serialization","lesson":32,"title":"Router and store on the server","slug":"32-state-per-request","ready":false},{"name":"router on the server","lesson":32,"title":"Router and store on the server","slug":"32-state-per-request","ready":false},{"name":"Pinia SSR","lesson":32,"title":"Router and store on the server","slug":"32-state-per-request","ready":false},{"name":"head management","lesson":33,"title":"SEO for the public pages","slug":"33-seo","ready":false},{"name":"meta tags","lesson":33,"title":"SEO for the public pages","slug":"33-seo","ready":false},{"name":"SEO","lesson":33,"title":"SEO for the public pages","slug":"33-seo","ready":false},{"name":"Nuxt","lesson":33,"title":"SEO for the public pages","slug":"33-seo","ready":false},{"name":"state per request","lesson":35,"title":"Week 5 checkpoint","slug":"35-checkpoint-5","ready":false},{"name":"Inertia","lesson":36,"title":"The app on Laravel with Inertia","slug":"36-laravel-and-inertia","ready":false},{"name":"createInertiaApp","lesson":36,"title":"The app on Laravel with Inertia","slug":"36-laravel-and-inertia","ready":false},{"name":"Inertia::render","lesson":36,"title":"The app on Laravel with Inertia","slug":"36-laravel-and-inertia","ready":false},{"name":"persistent layouts","lesson":36,"title":"The app on Laravel with Inertia","slug":"36-laravel-and-inertia","ready":false},{"name":"Link","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"router.visit","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"prefetching","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"HandleInertiaRequests","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"Wayfinder","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"useForm","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"Form component","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"partial reloads","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"deferred props","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"polling","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"optimistic updates","lesson":39,"title":"Optimistic updates and permissions","slug":"39-optimistic-updates-and-permissions","ready":false},{"name":"useHttp","lesson":39,"title":"Optimistic updates and permissions","slug":"39-optimistic-updates-and-permissions","ready":false},{"name":"policies","lesson":39,"title":"Optimistic updates and permissions","slug":"39-optimistic-updates-and-permissions","ready":false},{"name":"authorization","lesson":39,"title":"Optimistic updates and permissions","slug":"39-optimistic-updates-and-permissions","ready":false},{"name":"Inertia SSR","lesson":40,"title":"SSR, tests and the final deploy","slug":"40-ssr-tests-and-deploy","ready":false},{"name":"assertInertia","lesson":40,"title":"SSR, tests and the final deploy","slug":"40-ssr-tests-and-deploy","ready":false},{"name":"deployment","lesson":40,"title":"SSR, tests and the final deploy","slug":"40-ssr-tests-and-deploy","ready":false},{"name":"asset versioning","lesson":40,"title":"SSR, tests and the final deploy","slug":"40-ssr-tests-and-deploy","ready":false},{"name":"architecture","lesson":42,"title":"Week 6 checkpoint","slug":"42-checkpoint-6","ready":false}]}</script>
+<script src="../assets/site.js?v=9ff7050848" defer></script>
+</body>
+</html>

@@ -1,776 +1,897 @@
 {
- "c1da9faeeff1a031": {
+ "94a1401f8a8f9831": {
   "ok": true,
   "demo": true
  },
- "1c95f219724d78fc": {
+ "ba219785a98f246a": {
   "ok": true
  },
- "4b4ea9f508b56044": {
+ "0e58dd9ff2815751": {
   "ok": true
  },
- "9de87e0d78dd41ac": {
+ "5e47bd92877de6f7": {
   "ok": true,
   "demo": true
  },
- "70b455831efa59f8": {
+ "702d06974c143346": {
   "ok": true,
   "demo": true
  },
- "1724966970118026": {
+ "dc7a4af98f7ba943": {
   "types": "src/App.vue:10:11 - error TS2339: Property 'arivalsToday' does not exist on type 'ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any>'.\n\n10     <p>{{ arivalsToday }} arrivals and {{ departuresToday }} departures today</p>\n             ~~~~~~~~~~~~\n\nFound 1 error.",
   "lint": "src/App.vue\n  3:7  error  'arrivalsToday' is assigned a value but never used  @typescript-eslint/no-unused-vars\n\n✖ 1 problem (1 error, 0 warnings)"
  },
- "b954447fbcdc6e47": {
+ "f7c07f2df065c9af": {
   "types": "src/App.vue:3:7 - error TS2322: Type 'string' is not assignable to type 'number'.\n\n3 const arrivalsToday: number = 'three'\n        ~~~~~~~~~~~~~\n\nFound 1 error."
  },
- "9f047ccb75680386": {
+ "8f3fdae43fbce704": {
   "ok": true
  },
- "f1213cc33a1590f0": {
+ "37761ee64597353a": {
   "ok": true
  },
- "c87d6c23bcd5ff52": {
+ "af3de9dba0ec3317": {
   "ok": true,
   "demo": true
  },
- "5ab3b16e7d3258c5": {
+ "8461ac4d315eda93": {
   "ok": true
  },
- "688160020f28edf0": {
+ "16bf8e9855ae26a9": {
   "ok": true
  },
- "a6cccdb6b3c42924": {
+ "98f770def60628f9": {
   "ok": true,
   "demo": true
  },
- "6acbfd0e5ef9d421": {
+ "b9f648a743636957": {
   "ok": true,
   "demo": true
  },
- "200a27592e8ddf1c": {
+ "ed270203d0e06770": {
   "types": "src/App.vue:10:3 - error TS2588: Cannot assign to 'roomsFree' because it is a constant.\n\n10   roomsFree--\n     ~~~~~~~~~\n\nFound 1 error.",
   "lint": "src/App.vue\n  10:3  error  Must use `.value` to read or write the value wrapped by `ref()`  vue/no-ref-as-operand\n\n✖ 1 problem (1 error, 0 warnings)\n  1 error and 0 warnings potentially fixable with the `--fix` option."
  },
- "5d2edac33c631b30": {
+ "e0d778578fc5ac4e": {
   "types": "src/App.vue:21:21 - error TS2551: Property 'value' does not exist on type 'number'. Did you mean 'valueOf'?\n\n21     <p>{{ roomsFree.value }} rooms free tonight</p>\n                       ~~~~~\n\n  node_modules/typescript/lib/lib.es5.d.ts:583:5\n    583     valueOf(): number;\n            ~~~~~~~~~~~~~~~~~~\n    'valueOf' is declared here.\n\nFound 1 error."
  },
- "954d7bf300993e36": {
+ "a6667e7017d573de": {
   "types": "src/App.vue:12:3 - error TS2322: Type 'string' is not assignable to type 'null'.\n\n12   lastCheckIn.value = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })\n     ~~~~~~~~~~~~~~~~~\n\nFound 1 error."
  },
- "b21483497287eca3": {
+ "99b3c0768de12836": {
   "ok": true,
   "demo": true
  },
- "6c061e3506a90536": {
+ "503229991aaffb2c": {
   "ok": true,
   "demo": true
  },
- "aa47cb7f18581d44": {
+ "c708dc02440545a6": {
   "ok": true
  },
- "c608f62749d98835": {
+ "5cd4b8fd3d0ab7dc": {
   "ok": true
  },
- "ff483a9c4dbd4241": {
+ "65e6341797d0a576": {
   "ok": true
  },
- "a18d02983915d7a4": {
+ "2698730fdec4ac9d": {
   "ok": true,
   "demo": true
  },
- "1f7ac7da30576a4f": {
+ "7ff9f108b3daca07": {
   "types": "src/App.vue:4:10 - error TS1484: 'Booking' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.\n\n4 import { Booking } from './types'\n           ~~~~~~~\n\nFound 1 error."
  },
- "80e2cacc1ade7412": {
+ "f13853c02df98789": {
   "types": "src/App.vue:28:7 - error TS2741: Property 'room' is missing in type '{ id: number; guest: string; checkIn: string; checkOut: string; nightlyRateCents: number; }' but required in type 'Booking'.\n\n28 const booking: Booking = reactive({\n         ~~~~~~~\n\n  src/types.ts:4:3\n    4   room: string\n        ~~~~\n    'room' is declared here.\n\nFound 1 error."
  },
- "6ad8d6b9d01deb72": {
+ "2c22e2b6e2c51459": {
   "ok": true,
   "demo": true
  },
- "7aa84d74e92e1282": {
+ "21d943ceb78f1714": {
   "ok": true
  },
- "3daeba62000bb3ab": {
+ "570c1802d9294e2f": {
   "ok": true
  },
- "841cc96b411e3867": {
+ "9b287d46b75d8a30": {
   "ok": true,
   "demo": true
  },
- "955e279a3fcd935f": {
+ "9626838932710283": {
   "types": "src/App.vue:49:10 - error TS2540: Cannot assign to 'value' because it is a read-only property.\n\n49   nights.value = nights.value - 1\n            ~~~~~\n\nFound 1 error."
  },
- "fa089040d8c1571b": {
+ "ae65019160a89f88": {
   "ok": true
  },
- "4e0b5e6e8947a6dc": {
+ "7638d97914aeeba7": {
   "types": "src/App.vue:29:7 - error TS2741: Property 'status' is missing in type '{ id: number; guest: string; room: string; checkIn: string; checkOut: string; nightlyRateCents: number; }' but required in type 'Booking'.\n\n29 const booking: Booking = reactive({\n         ~~~~~~~\n\n  src/types.ts:13:3\n    13   status: BookingStatus\n         ~~~~~~\n    'status' is declared here.\n\nFound 1 error."
  },
- "2d859b929824158b": {
+ "4b34fd8e01ab0d1e": {
   "types": "src/App.vue:29:7 - error TS2322: Type '{ id: number; guest: string; room: string; checkIn: string; checkOut: string; nightlyRateCents: number; status: \"canceled\"; }' is not assignable to type 'Booking'.\n  Types of property 'status' are incompatible.\n    Type '\"canceled\"' is not assignable to type 'BookingStatus'. Did you mean '\"cancelled\"'?\n\n29 const booking: Booking = reactive({\n         ~~~~~~~\n\nFound 1 error."
  },
- "4e315a1ba7a020b8": {
+ "1768c5ad756060ea": {
   "ok": true
  },
- "153172a6d2693c51": {
+ "2a1054af66279f6e": {
   "ok": true
  },
- "2c47864acd4ba825": {
+ "f8137a198baeaa3e": {
   "lint": "src/App.vue\n  22:5  error  Elements in iteration expect to have 'v-bind:key' directives  vue/require-v-for-key\n\n✖ 1 problem (1 error, 0 warnings)"
  },
- "e12b5874b53621a5": {
+ "57539343000744b3": {
   "ok": true,
   "demo": true
  },
- "46b86534d69db851": {
+ "76202cc0bd8abb35": {
   "ok": true
  },
- "dada73efa429dd0b": {
+ "78e4905b14eeaced": {
   "ok": true,
   "demo": true
  },
- "cdf8710acaf4ecf5": {
+ "783092655e8e27d4": {
   "ok": true,
   "demo": true
  },
- "299615aa6c9346c1": {
+ "570936aab5fc878c": {
   "types": "src/App.vue:24:13 - error TS2339: Property 'booking' does not exist on type 'ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any>'.\n\n24       v-if=\"booking.status !== 'cancelled'\"\n               ~~~~~~~\n\nFound 1 error.",
   "lint": "src/App.vue\n  24:7  error  The 'bookings' variable inside 'v-for' directive should be replaced with a computed property that returns filtered array instead. You should not mix 'v-for' with 'v-if'  vue/no-use-v-if-with-v-for\n\n✖ 1 problem (1 error, 0 warnings)"
  },
- "8f2c4bd84e4531c6": {
+ "482ee557f07284ed": {
   "ok": true,
   "demo": true
  },
- "2d7efc66ec8739c6": {
+ "c74fc192fe29160b": {
   "ok": true
  },
- "dcdd4f8caf3ee4b9": {
+ "e544e1fecf994d78": {
   "ok": true
  },
- "58b25b9d43345037": {
+ "0c98155c3cee98ec": {
   "ok": true,
   "demo": true
  },
- "5ab4de449d81fcf1": {
+ "d62b7d115a0e367f": {
   "ok": true,
   "demo": true
  },
- "6b820e47ab53da68": {
+ "4a25df364030e72d": {
   "ok": true,
   "demo": true
  },
- "762baa243c1ea5e1": {
+ "c7a995a8b415b416": {
   "ok": true,
   "demo": true
  },
- "4aa0aef2baf294e8": {
+ "f5a50789b5fbccc3": {
   "ok": true,
   "demo": true
  },
- "75ca18cdb73519a8": {
+ "f020be95a61c0681": {
   "ok": true,
   "demo": true
  },
- "bd8802a7fe8eaf2e": {
+ "acf8bf2c1158773f": {
   "ok": true,
   "demo": true
  },
- "b9047706a3a8361e": {
+ "ef7b669315ded500": {
   "ok": true
  },
- "6be6fd5814f0da0d": {
+ "86e980bc5fb1772f": {
   "ok": true,
   "demo": true
  },
- "e51c173967b4d994": {
+ "1e01c0503fd43758": {
   "ok": true
  },
- "ab704d568c13c2d9": {
+ "f7233867847fd159": {
   "ok": true,
   "demo": true
  },
- "6e4656567b0b14ec": {
+ "7ad87c3f767f34b5": {
   "ok": true,
   "demo": true
  },
- "ce11042033ddbd19": {
+ "de085bd6b11aecdd": {
   "ok": true
  },
- "85f9a6862dbc397f": {
+ "2e1cd418b059d78e": {
   "types": "src/App.vue:74:7 - error TS2367: This comparison appears to be unintentional because the types 'Ref<string, string>' and 'string' have no overlap.\n\n74   if (day === '') {\n         ~~~~~~~~~~\n\nFound 1 error.",
   "lint": "src/App.vue\n  74:7  error  Must use `.value` to read or write the value wrapped by `ref()`  vue/no-ref-as-operand\n\n✖ 1 problem (1 error, 0 warnings)\n  1 error and 0 warnings potentially fixable with the `--fix` option."
  },
- "0877789b6afc4b4f": {
+ "b5cde70ce4430fee": {
   "ok": true
  },
- "be1e432904e45c0f": {
+ "dd022e2b1b6844e6": {
   "lint": "src/App.vue\n  68:36  error  Must use `.value` to read or write the value wrapped by `ref()`  vue/no-ref-as-operand\n\n✖ 1 problem (1 error, 0 warnings)\n  1 error and 0 warnings potentially fixable with the `--fix` option."
  },
- "dd3512977afbf770": {
+ "e55d9266a0109c0a": {
   "ok": true
  },
- "1991f3ea95473e24": {
+ "667a18cb3ca1b302": {
   "types": "src/App.vue:36:7 - error TS2769: No overload matches this call.\n  The last overload gave the following error.\n    Argument of type 'string' is not assignable to parameter of type 'object'.\n\n36 watch(search.value, saveSearch)\n         ~~~~~~~~~~~~\n\n  node_modules/@vue/runtime-core/dist/runtime-core.d.ts:1534:25\n    1534 export declare function watch<T extends object, Immediate extends Readonly<boolean> = false>(source: T, cb: WatchCallback<T, MaybeUndefined<T, Immediate>>, options?: WatchOptions<Immediate>): WatchHandle;\n                                 ~~~~~\n    The last overload is declared here.\n\nFound 1 error."
  },
- "280db6c5564d194b": {
+ "2f7afe02076c38ed": {
   "ok": true,
   "demo": true
  },
- "3c4d46990633942e": {
+ "c34eb9e6f2b55262": {
   "ok": true
  },
- "523181735de79655": {
+ "44e132d7f63e5991": {
   "ok": true,
   "demo": true
  },
- "d6579d0ac2d3106a": {
+ "bf6a654bacd0b42a": {
   "types": "src/App.vue:139:10 - error TS2345: Argument of type '{}' is not assignable to parameter of type '{ readonly status: BookingStatus; } & VNodeProps & AllowedComponentProps & ComponentCustomProps & Record<...>'.\n  Property 'status' is missing in type '{}' but required in type '{ readonly status: BookingStatus; }'.\n\n139         <StatusBadge />\n             ~~~~~~~~~~~\n\n  src/components/StatusBadge.vue:5:3\n    5   status: BookingStatus\n        ~~~~~~\n    'status' is declared here.\n\nFound 1 error."
  },
- "c40f6d4bfab9f925": {
+ "475744e2dc65400e": {
   "ok": true
  },
- "f67ebea3333a534c": {
+ "a3ca9b757d3aa169": {
   "ok": true,
   "demo": true
  },
- "28686db2c1cacf5e": {
+ "2553f57b7ae274b9": {
   "lint": "src/components/BookingCard.vue\n  16:3  error  Unexpected mutation of \"booking\" prop  vue/no-mutating-props\n\n✖ 1 problem (1 error, 0 warnings)"
  },
- "e1b6302a443149cd": {
+ "e1e13949e1185da9": {
   "ok": true
  },
- "db3dc0669c78b66b": {
+ "41945141b1edeee2": {
   "ok": true,
   "demo": true
  },
- "0a25262d5192620c": {
+ "028e0f9cf93ca067": {
   "ok": true
  },
- "b279adf2a1477498": {
+ "dd69d518fdb14631": {
   "ok": true
  },
- "5d7fa13c6a3067bb": {
+ "15e2a8cca97ead04": {
   "ok": true
  },
- "d4d2dbca54ac9610": {
+ "db55680ca7b10f3e": {
   "ok": true,
   "demo": true
  },
- "0d330974512ef2b0": {
+ "dfa048a9bf57db89": {
   "types": "src/components/BookingCard.vue:34:52 - error TS2345: Argument of type 'Booking' is not assignable to parameter of type 'number'.\n\n34       <button type=\"button\" @click=\"emit('cancel', booking)\">Cancel booking</button>\n                                                      ~~~~~~~\n\nFound 1 error."
  },
- "4b7b10427bbfd860": {
+ "33a007ee29b7d6a2": {
   "ok": true
  },
- "04c1bce35e65954d": {
+ "96702f80ca4293f9": {
   "ok": true,
   "demo": true
  },
- "9dd8a1f6904e9213": {
+ "1ce66e642091b257": {
   "ok": true
  },
- "d1c46edc7473ae2b": {
+ "74bfc8d290ace1de": {
   "ok": true
  },
- "5550b16f063ff119": {
+ "b680c9f667ac7574": {
   "types": "src/components/StatusSelect.vue:10:5 - error TS2820: Type '\"canceled\"' is not assignable to type 'StatusFilter'. Did you mean '\"cancelled\"'?\n\n10   { value: 'canceled', label: 'Cancelled' },\n       ~~~~~\n\n  src/components/StatusSelect.vue:6:18\n    6 const OPTIONS: { value: StatusFilter; label: string }[] = [\n                       ~~~~~\n    The expected type comes from property 'value' which is declared here on type '{ value: StatusFilter; label: string; }'\n\nFound 1 error."
  },
- "9262305503e8c445": {
+ "826b38b38fad8412": {
   "ok": true,
   "demo": true
  },
- "893b15cb30b695f8": {
+ "4a5bba64fbd016b4": {
   "ok": true
  },
- "68d90a97cb19b71d": {
+ "2a2f0461f1c976ec": {
   "ok": true
  },
- "dd4d520002cc1932": {
+ "9e6f01eb6d409103": {
   "ok": true
  },
- "3d54b56295c78181": {
+ "d6722d3a6e5b5df5": {
   "ok": true,
   "demo": true
  },
- "217bfd6b85172b32": {
+ "f96ffe4c036ad6a1": {
   "ok": true
  },
- "8d2291c9d3107d74": {
+ "7c760ea8f9954329": {
   "ok": true,
   "demo": true
  },
- "c9e44b54311426e0": {
+ "b7c762042fbba1bb": {
   "ok": true
  },
- "270c199b00213ff4": {
+ "205e862e27794295": {
   "ok": true,
   "demo": true
  },
- "8ff4fc490f13ecf5": {
+ "de4fe61b0f12f2b5": {
   "types": "src/App.vue:149:29 - error TS2551: Property 'statuz' does not exist on type 'Booking'. Did you mean 'status'?\n\n149       <button v-if=\"booking.statuz !== 'cancelled'\" type=\"button\" @click=\"askToCancel(booking.id)\">\n                                ~~~~~~\n\n  src/types.ts:16:3\n    16   status: BookingStatus\n         ~~~~~~\n    'status' is declared here.\n\nFound 1 error."
  },
- "99c2d4a4632d9f74": {
+ "283b9ed5c96ce801": {
   "ok": true
  },
- "48512404bdf761c3": {
+ "02147d33ea256cde": {
   "ok": true,
   "demo": true
  },
- "ce7b5bc69e9562ad": {
+ "9aa9ae13da7611ff": {
   "ok": true,
   "demo": true
  },
- "62d7acfd428df7eb": {
+ "0b5f1a307fd6480e": {
   "ok": true,
   "demo": true
  },
- "fe88f348f6017de7": {
+ "0b72d45cd5231f56": {
   "ok": true
  },
- "539fff9b926e0fa4": {
+ "f59c9cbfb80245a5": {
   "types": "src/components/ThemeToggle.vue:6:9 - error TS2339: Property 'theme' does not exist on type 'ThemeContext | undefined'.\n\n6 const { theme, toggle } = context\n          ~~~~~\n\nsrc/components/ThemeToggle.vue:6:16 - error TS2339: Property 'toggle' does not exist on type 'ThemeContext | undefined'.\n\n6 const { theme, toggle } = context\n                 ~~~~~~\n\nFound 2 errors."
  },
- "66b5c24bc8d1a6cd": {
+ "e1913788457d9ab8": {
   "ok": true
  },
- "7bf94b9b7d24f8f9": {
+ "9ecf1ed53ffc1930": {
   "ok": true
  },
- "2d51decf1ade766d": {
+ "27676422f9dcd7ee": {
   "ok": true
  },
- "740d0a73388604af": {
+ "6791cab29a0cee4a": {
   "ok": true,
   "demo": true
  },
- "0272b97992f2afd2": {
+ "aad404e620537f9f": {
   "ok": true
  },
- "645d069be441a27e": {
+ "9f2a20b3e22d2b6f": {
   "ok": true
  },
- "126327877c1060d6": {
+ "5da46aacb7e55aa9": {
   "ok": true,
   "demo": true
  },
- "cf2726fdfa527490": {
+ "0ffa0eb6bdf33f4d": {
   "ok": true
  },
- "ee335356c51dbae1": {
+ "65b21f5bcebf8f22": {
   "deferred": true
  },
- "bc9b3f9ae8d73178": {
+ "ca88c147dd794f95": {
   "deferred": true
  },
- "ffe881f399eaab28": {
+ "a612f0a51d8849f0": {
   "types": "src/App.vue:70:10 - error TS18047: 'bookings.value' is possibly 'null'.\n\n70   return bookings.value.filter(\n            ~~~~~~~~~~~~~~\n\nsrc/App.vue:81:3 - error TS18047: 'bookings.value' is possibly 'null'.\n\n81   bookings.value.filter((booking) => booking.status !== 'cancelled'),\n     ~~~~~~~~~~~~~~\n\nsrc/App.vue:91:19 - error TS18047: 'bookings.value' is possibly 'null'.\n\n91   const booking = bookings.value.find((candidate) => candidate.id === id)\n                     ~~~~~~~~~~~~~~\n\nsrc/App.vue:107:3 - error TS18047: 'bookings.value' is possibly 'null'.\n\n107   bookings.value.find((booking) => booking.id === confirmingId.value),\n      ~~~~~~~~~~~~~~\n\nsrc/App.vue:123:44 - error TS18047: 'bookings.value' is possibly 'null'.\n\n123   <AppHeader :shown=\"shown.length\" :total=\"bookings.length\" />\n                                               ~~~~~~~~\n\nFound 5 errors.",
   "lint": "src/App.vue\n  40:15  error  'error' is assigned a value but never used    @typescript-eslint/no-unused-vars\n  40:22  error  'loading' is assigned a value but never used  @typescript-eslint/no-unused-vars\n\n✖ 2 problems (2 errors, 0 warnings)"
  },
- "889d5969322bedb8": {
+ "e72f8cb528abaea6": {
   "ok": true,
   "demo": true
  },
- "ff3b368a14e50f98": {
+ "ea1f1018f91d99fb": {
   "ok": true,
   "demo": true
  },
- "364317943393f7e5": {
+ "668847711b6aa002": {
   "ok": true
  },
- "b378dd88b32991fb": {
+ "b5f02787f84b72cf": {
   "ok": true
  },
- "5a5690fea8d861fe": {
+ "80ce7c6c1249f779": {
   "ok": true
  },
- "42c13ec313b4dad9": {
+ "3577e8c48c070119": {
   "ok": true
  },
- "b4ddcd84d5b8002a": {
+ "cc6eefdf3fbcdaf0": {
   "ok": true
  },
- "18ca7c22d25c7af9": {
+ "45e9e901538fc154": {
   "ok": true
  },
- "8bbb8aa587bfd96c": {
+ "90d8e0db7471a79b": {
   "ok": true,
   "demo": true
  },
- "1031f1d6e99145b2": {
+ "27d235412d9b7a50": {
   "ok": true,
   "demo": true
  },
- "9248e08a3c158797": {
+ "b1fe1c74919ebb38": {
   "ok": true
  },
- "e35d639047d9c0f7": {
+ "0cf2c9413643994e": {
   "lint": "src/components/BookingDrawer.vue\n  25:3  error  Unexpected mutation of \"booking\" prop  vue/no-mutating-props\n\n✖ 1 problem (1 error, 0 warnings)"
  },
- "8c34a262a0e08d67": {
+ "713dd16438c419b1": {
   "ok": true
  },
- "d9e5255b3a30690b": {
+ "a9ddfbad7f3755bd": {
   "types": "src/components/BookingCard.vue:35:42 - error TS2769: No overload matches this call.\n  Overload 1 of 2, '(evt: \"details\", id: number): void', gave the following error.\n    Argument of type '\"open\"' is not assignable to parameter of type '\"details\"'.\n  Overload 2 of 2, '(evt: \"cancel\", id: number): void', gave the following error.\n    Argument of type '\"open\"' is not assignable to parameter of type '\"cancel\"'.\n\n35       <button type=\"button\" @click=\"emit('open', booking.id)\">Details</button>\n                                            ~~~~~~\n\nFound 1 error."
  },
- "7a5f9f23b5bdb563": {
+ "94b343c99b697bdc": {
   "ok": true
  },
- "45bf3e20e82bb3ee": {
+ "5ae4ff419d7f0cbf": {
   "lint": "src/App.vue\n  130:10  error  'confirmDeposit' is defined but never used  @typescript-eslint/no-unused-vars\n\n✖ 1 problem (1 error, 0 warnings)",
   "demo": true
  },
- "48efca92a63bbce3": {
+ "16fdf85c6f61b0f6": {
   "ok": true
  },
- "b5016c5921ae3e3c": {
+ "b4c65c714b13490e": {
   "types": "src/components/BookingDrawer.vue:20:30 - error TS2339: Property 'dialog' does not exist on type '{ panel: HTMLElement; }'.\n\n20 const panel = useTemplateRef('dialog')\n                                ~~~~~~~~\n\nFound 1 error."
  },
- "99b4b986a40eda6a": {
+ "cdc45ea68c16b86c": {
   "ok": true
  },
- "9e76a28a009cfee8": {
+ "f4622b690494f44b": {
   "deferred": true
  },
- "df536855136c6dde": {
+ "6b411597f80b0f26": {
   "ok": true
  },
- "2ad627fa5079c187": {
+ "0c8e73cde2de427f": {
   "ok": true
  },
- "50e1fa0022a07076": {
+ "807e867df710e751": {
   "ok": true
  },
- "216472e7f6635602": {
+ "7d07d468bf518a26": {
   "ok": true
  },
- "8350c61604f340ff": {
+ "466d568117d2dd70": {
   "ok": true
  },
- "279c8ff44fdb67ec": {
+ "eb3d4a5a1a0ff984": {
   "ok": true
  },
- "44c5a446de5cd13f": {
+ "b52482f1cbe0fd22": {
   "ok": true
  },
- "7adfcba53181ff60": {
+ "b4546d6d6cc87e7d": {
   "ok": true
  },
- "97c1b578986a5c9d": {
+ "b7bfbda13373a456": {
   "ok": true
  },
- "185aeed804090aa9": {
+ "0138fbc5bdd48db6": {
   "deferred": true
  },
- "e9bfcfbada970807": {
+ "a847c2dc98bd65fa": {
   "ok": true,
   "demo": true
  },
- "d20019d27517b16a": {
+ "7ed3e508b19c541c": {
   "ok": true,
   "demo": true
  },
- "0b23244292b7f22b": {
+ "dbb0ee936e304b83": {
   "ok": true
  },
- "84e0500eafa0a582": {
+ "b531fd93ed7db716": {
   "ok": true
  },
- "b99767420023a22d": {
+ "d1fa9d5b82a82816": {
   "deferred": true
  },
- "1b18cfe4ef58b8ee": {
+ "ba8dd0fcbb675a05": {
   "deferred": true
  },
- "2fa2599d4094d801": {
+ "32d88f985f9c273d": {
   "deferred": true
  },
- "a89122d706e48797": {
+ "452abc6f58dc0934": {
   "deferred": true
  },
- "0135300662564602": {
+ "a4ae013f66a6437f": {
   "deferred": true
  },
- "e28a9b3bfd259568": {
+ "6ad6998fe7b78504": {
   "deferred": true
  },
- "32917ac8bfd0babb": {
+ "e5755baf702cf336": {
   "deferred": true
  },
- "ec239859d2543ec7": {
+ "5c61d18a6e36005f": {
   "deferred": true
  },
- "0372edb0c562af40": {
+ "98621ad51312a4dd": {
   "deferred": true
  },
- "772f13c8dbcb8031": {
+ "bfbeb4fdc69b6c4e": {
   "ok": true,
   "demo": true
  },
- "538faaa1ff6bc6c7": {
+ "89324af029638479": {
   "ok": true
  },
- "239f2e1e6e1aaa33": {
+ "c81bcbb58d87665f": {
   "ok": true,
   "demo": true
  },
- "2ac27f1bd8da5a13": {
+ "b71dc46f2c28f8bb": {
   "ok": true
  },
- "6bba36eab1ce2769": {
+ "72cfbb8d35a69d36": {
   "deferred": true
  },
- "28ae6736b39bb04d": {
+ "2943950c90ee69c9": {
   "deferred": true
  },
- "234b0529e1787650": {
+ "72cb20e32e81dbe8": {
   "deferred": true
  },
- "8a4b6abd2b83f5c8": {
+ "6786ce934bb9e933": {
   "ok": true,
   "demo": true
  },
- "cf4a6e6def5d7259": {
+ "8b82a08f7eaa59e4": {
   "ok": true,
-  "build": "vite v8.4.2 building client environment for production...\ntransforming...\n✓ 135 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                      0.61 kB │ gzip:   0.35 kB\ndist/assets/useFetch-UVHIZSmV.css                    0.71 kB │ gzip:   0.37 kB\ndist/assets/BookingPage-BVyt8-lN.css                 0.77 kB │ gzip:   0.37 kB\ndist/assets/index-a-6dNsLi.css                       1.20 kB │ gzip:   0.60 kB\ndist/assets/BookingsPage-BuCipZWf.css                2.34 kB │ gzip:   0.78 kB\ndist/assets/NotFoundPage-kwY8LfN3.js                 0.43 kB │ gzip:   0.31 kB\ndist/assets/bookings-BoETcrAL.js                     0.72 kB │ gzip:   0.36 kB\ndist/assets/useFetch-BDcMTkN5.js                     2.96 kB │ gzip:   1.55 kB\ndist/assets/BookingPage-CMqDf8vn.js                  3.01 kB │ gzip:   1.35 kB\ndist/assets/BookingsPage-CwHou4bv.js                 8.26 kB │ gzip:   3.08 kB\ndist/assets/_plugin-vue_export-helper-qwUrBuWC.js    9.35 kB │ gzip:   4.13 kB\ndist/assets/index-C3jQpPKD.js                       23.78 kB │ gzip:   9.76 kB\ndist/assets/RouterLink-CPUnr16d-C15emJLA.js         65.80 kB │ gzip:  25.85 kB\ndist/assets/browser-DeT-udbN.js                    409.42 kB │ gzip: 158.49 kB\n\n✓ built in 419ms"
+  "build": "vite v8.4.2 building client environment for production...\ntransforming...\n✓ 135 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                      0.61 kB │ gzip:   0.35 kB\ndist/assets/useFetch-UVHIZSmV.css                    0.71 kB │ gzip:   0.37 kB\ndist/assets/BookingPage-BVyt8-lN.css                 0.77 kB │ gzip:   0.37 kB\ndist/assets/index-a-6dNsLi.css                       1.20 kB │ gzip:   0.60 kB\ndist/assets/BookingsPage-BuCipZWf.css                2.34 kB │ gzip:   0.78 kB\ndist/assets/NotFoundPage-kwY8LfN3.js                 0.43 kB │ gzip:   0.31 kB\ndist/assets/bookings-BoETcrAL.js                     0.72 kB │ gzip:   0.36 kB\ndist/assets/useFetch-BDcMTkN5.js                     2.96 kB │ gzip:   1.55 kB\ndist/assets/BookingPage-CMqDf8vn.js                  3.01 kB │ gzip:   1.35 kB\ndist/assets/BookingsPage-CwHou4bv.js                 8.26 kB │ gzip:   3.08 kB\ndist/assets/_plugin-vue_export-helper-qwUrBuWC.js    9.35 kB │ gzip:   4.13 kB\ndist/assets/index-C3jQpPKD.js                       23.78 kB │ gzip:   9.76 kB\ndist/assets/RouterLink-CPUnr16d-C15emJLA.js         65.80 kB │ gzip:  25.85 kB\ndist/assets/browser-DeT-udbN.js                    409.42 kB │ gzip: 158.49 kB\n\n✓ built in 399ms"
  },
- "2e7bb6373c9d3d20": {
+ "06f43c5bc827a251": {
   "deferred": true
  },
- "bcc5dcd88a4a7051": {
+ "beb20f6d7b42a813": {
   "deferred": true
  },
- "c252c3a0f6911ae7": {
+ "8bb16b5f700b20b3": {
   "deferred": true
  },
- "5269c38af30f6598": {
+ "8a7fbf675b65373c": {
   "deferred": true
  },
- "41c2104b251b2de7": {
+ "b069a7c64f892aba": {
   "deferred": true
  },
- "4f5b1f2699f35af9": {
-  "ok": true,
-  "demo": true
- },
- "d48f817e0c008179": {
-  "ok": true
- },
- "45a0bd54b9525024": {
-  "ok": true
- },
- "cda166286df747c2": {
-  "ok": true
- },
- "28868dc994698778": {
-  "deferred": true
- },
- "cfe06b9a38b3d730": {
-  "deferred": true
- },
- "c6ddddd2610d453b": {
-  "deferred": true
- },
- "0192dc72db16caf6": {
-  "ok": true
- },
- "2cfcfd70c5b748be": {
-  "deferred": true
- },
- "9712935381b19e65": {
-  "deferred": true
- },
- "dac13fa39528f617": {
+ "1e8e343341180a21": {
   "ok": true,
   "demo": true
  },
- "21295d8912cc080c": {
+ "494136960f7092b2": {
+  "ok": true
+ },
+ "82b279b7a671a163": {
+  "ok": true
+ },
+ "08790f6308fcd883": {
+  "ok": true
+ },
+ "70ca0ab7dbde1c34": {
   "deferred": true
  },
- "063d77aaee10b8f4": {
+ "8c717bf2cb3165f3": {
   "deferred": true
  },
- "0df822bbf819729e": {
+ "70a722003c7112e4": {
   "deferred": true
  },
- "a8c4d003c9cea50b": {
+ "bf54e2c8931aee88": {
+  "ok": true
+ },
+ "a61c3b4d1d3bb0a8": {
+  "deferred": true
+ },
+ "128f07e0fd467b66": {
+  "deferred": true
+ },
+ "f0f8ec5acd19c540": {
   "ok": true,
   "demo": true
  },
- "db6bc828d2a2d635": {
+ "e20552a35044a4b0": {
   "deferred": true
  },
- "d9e6a4dce36eccc6": {
-  "ok": true
- },
- "30673589c5eb8743": {
-  "ok": true
- },
- "da0d36477dc6ec87": {
-  "ok": true
- },
- "fb6156049ccde8b2": {
+ "4e11cffacfc608a9": {
   "deferred": true
  },
- "51f154f4b71bbd18": {
-  "ok": true
- },
- "dd00744af2b7a91f": {
-  "ok": true
- },
- "c82196212ebf825d": {
+ "c021ee18ec3d25ed": {
   "deferred": true
  },
- "89808071a150304a": {
-  "deferred": true
- },
- "4d09542ab6721269": {
-  "deferred": true
- },
- "86ec98a0fe04ab9f": {
-  "deferred": true
- },
- "e82acf046cf4088d": {
-  "deferred": true
- },
- "c7563cf2e3f012ed": {
+ "baf21d580f63ef6b": {
   "ok": true,
   "demo": true
  },
- "0e2348c493cf9ac6": {
-  "ok": true
- },
- "b2fb9cd8f42434b4": {
-  "ok": true
- },
- "eabc5d8e78fc8635": {
-  "ok": true
- },
- "5f05c6a46292b678": {
+ "062a257cdccbf443": {
   "deferred": true
  },
- "67466769d00d0637": {
+ "085a188efa11fdb2": {
+  "ok": true
+ },
+ "1865e16d5aa25041": {
+  "ok": true
+ },
+ "cb23a01164889861": {
+  "ok": true
+ },
+ "f573efeaf0b17225": {
   "deferred": true
  },
- "d3d7bdc09999283a": {
+ "b70af4f81f93ce41": {
+  "ok": true
+ },
+ "9686795c09b8201b": {
+  "ok": true
+ },
+ "da50af3bf4b9c3a3": {
   "deferred": true
  },
- "b45901a7b6c91776": {
+ "fdd95fe356595328": {
+  "deferred": true
+ },
+ "2847a74b6e8cb48e": {
+  "deferred": true
+ },
+ "60e51e14661dbef0": {
+  "deferred": true
+ },
+ "dfce61a00b47a663": {
+  "deferred": true
+ },
+ "c38d99d86c2d336b": {
   "ok": true,
   "demo": true
  },
- "15a439e55cfe0da4": {
+ "6bc6131689bd753e": {
+  "ok": true
+ },
+ "f3033529e6a752d8": {
+  "ok": true
+ },
+ "0987e12d081ffd0b": {
+  "ok": true
+ },
+ "dcdafd7e66af11e1": {
+  "deferred": true
+ },
+ "10882b7199384681": {
+  "deferred": true
+ },
+ "ccf3ed7e6cf0b95e": {
+  "deferred": true
+ },
+ "c5812f00bdcc9a5b": {
+  "ok": true,
+  "demo": true
+ },
+ "e531f08900b1fef0": {
   "types": "src/pages/BookingsPage.vue:46:19 - error TS2551: Property 'value' does not exist on type '{ id: number; guest: string; room: string; checkIn: string; checkOut: string; nightlyRateCents: number; status: BookingStatus; }[]'. Did you mean 'values'?\n\n46   return bookings.value.filter(\n                     ~~~~~\n\n  node_modules/typescript/lib/lib.es2015.iterable.d.ts:91:5\n    91     values(): ArrayIterator<T>;\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    'values' is declared here.\n\nsrc/pages/BookingsPage.vue:47:6 - error TS7006: Parameter 'booking' implicitly has an 'any' type.\n\n47     (booking) =>\n        ~~~~~~~\n\nsrc/pages/BookingsPage.vue:57:12 - error TS2551: Property 'value' does not exist on type '{ id: number; guest: string; room: string; checkIn: string; checkOut: string; nightlyRateCents: number; status: BookingStatus; }[]'. Did you mean 'values'?\n\n57   bookings.value.filter((booking) => booking.status !== 'cancelled'),\n              ~~~~~\n\n  node_modules/typescript/lib/lib.es2015.iterable.d.ts:91:5\n    91     values(): ArrayIterator<T>;\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    'values' is declared here.\n\nsrc/pages/BookingsPage.vue:57:26 - error TS7006: Parameter 'booking' implicitly has an 'any' type.\n\n57   bookings.value.filter((booking) => booking.status !== 'cancelled'),\n                            ~~~~~~~\n\nsrc/pages/BookingsPage.vue:60:32 - error TS7006: Parameter 'booking' implicitly has an 'any' type.\n\n60   activeBookings.value.filter((booking) => booking.checkIn === day.value),\n                                  ~~~~~~~\n\nsrc/pages/BookingsPage.vue:63:32 - error TS7006: Parameter 'booking' implicitly has an 'any' type.\n\n63   activeBookings.value.filter((booking) => booking.checkOut === day.value),\n                                  ~~~~~~~\n\nsrc/pages/BookingsPage.vue:87:12 - error TS2551: Property 'value' does not exist on type '{ id: number; guest: string; room: string; checkIn: string; checkOut: string; nightlyRateCents: number; status: BookingStatus; }[]'. Did you mean 'values'?\n\n87   bookings.value.find((booking) => booking.id === confirmingId.value),\n              ~~~~~\n\n  node_modules/typescript/lib/lib.es2015.iterable.d.ts:91:5\n    91     values(): ArrayIterator<T>;\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    'values' is declared here.\n\nsrc/pages/BookingsPage.vue:87:24 - error TS7006: Parameter 'booking' implicitly has an 'any' type.\n\n87   bookings.value.find((booking) => booking.id === confirmingId.value),\n                          ~~~~~~~\n\nFound 8 errors.",
   "lint": "src/pages/BookingsPage.vue\n  2:10  error  'storeToRefs' is defined but never used  @typescript-eslint/no-unused-vars\n\n✖ 1 problem (1 error, 0 warnings)"
  },
- "dbb1b43878338ccb": {
+ "915b73f197bb6456": {
   "ok": true
  },
- "bf68ee12a49fadb7": {
+ "c80bcb061e59a930": {
   "ok": true,
   "demo": true
  },
- "d06cff6185d4e914": {
+ "4f9ce58746fb801a": {
   "ok": true
  },
- "be443520e141707d": {
+ "7655477deb3e08a6": {
   "ok": true,
   "demo": true
  },
- "941800919fe5ab4d": {
+ "26b19cebd01c1a45": {
   "ok": true,
   "demo": true
  },
- "61073df7b0bfd957": {
+ "6963813068f6897c": {
   "ok": true
  },
- "76740bf3cbe260b0": {
+ "db60d61b257dfd28": {
   "ok": true
  },
- "ac3488ef0d867845": {
+ "93ae3c6125b4280d": {
   "deferred": true
  },
- "b72b96dbb2219700": {
+ "501611182b7f674c": {
   "deferred": true
  },
- "c86da24ae32b53c5": {
+ "ab162dc54e69fd4d": {
   "deferred": true
  },
- "b3783378e8a0496d": {
+ "28de7bcb412c6ebb": {
   "deferred": true
  },
- "2c01f31bdf732374": {
+ "b6f11d02444fe390": {
   "deferred": true
  },
- "69bbce6d6630ab54": {
+ "3af1ad12d82b92a1": {
   "ok": true
  },
- "17876b84ae594966": {
+ "9b6ad945c61088cb": {
   "ok": true
  },
- "0cde240c54683397": {
+ "467c4e9bc610d6af": {
   "deferred": true
  },
- "cfbfde396260ae5d": {
+ "6ae2363144051e97": {
   "ok": true
  },
- "006a170fea8a03f8": {
+ "1f31dcd48f318bb7": {
   "ok": true,
   "demo": true
  },
- "2e0f2b33939ede2f": {
+ "f599282a089f6e9f": {
   "ok": true
  },
- "55c60dea0d96303a": {
+ "25cc9a39c8c85cb1": {
   "ok": true
  },
- "b10867a52ad727f6": {
+ "694e2925c1634180": {
   "ok": true,
   "demo": true
  },
- "b7fa4e10dd635d1c": {
+ "b3b81685cc952e30": {
   "ok": true
  },
- "0ef4d81746e2cd45": {
+ "63c7db7b66621cd1": {
   "ok": true
  },
- "5f31cda7d80c183d": {
+ "6975e5a9dd6a6a3d": {
   "deferred": true
  },
- "ec638f6db3856967": {
+ "99d8d0bdced82d9f": {
   "deferred": true
  },
- "96efa561654354bd": {
+ "00c90fec115769d1": {
   "ok": true,
   "demo": true
  },
- "043005f5429850c4": {
+ "ad3a973602397fdd": {
   "ok": true,
-  "build": "vite v8.4.2 building client environment for production...\ntransforming...\n✓ 165 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                      1.38 kB │ gzip:   0.51 kB\ndist/assets/GuestPage-iZrovltT.css                   0.13 kB │ gzip:   0.11 kB\ndist/assets/EditBookingPage-hpqJhsio.css             0.22 kB │ gzip:   0.16 kB\ndist/assets/NewBookingPage-DQlrOtji.css              0.22 kB │ gzip:   0.16 kB\ndist/assets/useSave-CGITK1FK.css                     0.29 kB │ gzip:   0.19 kB\ndist/assets/StatusBadge-BACWilQX.css                 0.31 kB │ gzip:   0.19 kB\ndist/assets/BaseModal-Dcb91EEh.css                   0.40 kB │ gzip:   0.27 kB\ndist/assets/LoginPage-DZ6UwQNQ.css                   0.41 kB │ gzip:   0.23 kB\ndist/assets/GuestsPage-DrkblF0z.css                  0.45 kB │ gzip:   0.25 kB\ndist/assets/BookingsTable-1xrD5kjN.css               0.56 kB │ gzip:   0.30 kB\ndist/assets/BookingPage-BYCIRAyA.css                 0.79 kB │ gzip:   0.37 kB\ndist/assets/index-CxJ83baH.css                       1.63 kB │ gzip:   0.73 kB\ndist/assets/BookingsPage-CualG5Yt.css                1.91 kB │ gzip:   0.61 kB\ndist/assets/BookingsTable-Dcb6PVm7.js                0.05 kB │ gzip:   0.07 kB\ndist/assets/_plugin-vue_export-helper-BDNMzG2s.js    0.08 kB │ gzip:   0.09 kB\ndist/assets/money-SsBjYaKa.js                        0.11 kB │ gzip:   0.12 kB\ndist/assets/useApi--qCRhwkd-ptUU1V5t.js              0.19 kB │ gzip:   0.16 kB\ndist/assets/dates-x6AVZDsr.js                        0.34 kB │ gzip:   0.26 kB\ndist/assets/StatusBadge-BaEuEmpR.js                  0.36 kB │ gzip:   0.28 kB\ndist/assets/NotFoundPage-B1wq0YP8.js                 0.48 kB │ gzip:   0.34 kB\ndist/assets/useFetch-ViVNfNv2.js                     0.48 kB │ gzip:   0.33 kB\ndist/assets/bookings-BoETcrAL.js                     0.72 kB │ gzip:   0.36 kB\ndist/assets/injectionSymbols-B38fr3Ur-DB_Nkb1d.js    0.75 kB │ gzip:   0.41 kB\ndist/assets/NewBookingPage-CioMhn9K.js               1.09 kB │ gzip:   0.69 kB\ndist/assets/BookingsTable-Bj54hx9C.js                1.13 kB │ gzip:   0.59 kB\ndist/assets/BaseModal-dtmGtxN1.js                    1.14 kB │ gzip:   0.65 kB\ndist/assets/session-BJkOpi1y.js                      1.42 kB │ gzip:   0.72 kB\ndist/assets/LoginPage-CgJJQFrv.js                    1.48 kB │ gzip:   0.84 kB\ndist/assets/EditBookingPage-BlOk0qLt.js              1.57 kB │ gzip:   0.88 kB\ndist/assets/preload-helper-DdBB-4Xk.js               1.71 kB │ gzip:   0.88 kB\ndist/assets/GuestPage-CxM-QWkb.js                    1.74 kB │ gzip:   0.92 kB\ndist/assets/GuestsPage-CYxbDz3z.js                   1.91 kB │ gzip:   1.09 kB\ndist/assets/BookingPage-D2qW-lx8.js                  3.37 kB │ gzip:   1.47 kB\ndist/assets/useSave-C08LTmSr.js                      3.77 kB │ gzip:   1.34 kB\ndist/assets/RouterLink-CPUnr16d-O_GrgcbW.js          4.57 kB │ gzip:   2.12 kB\ndist/assets/bookings-DJhOeobB.js                     8.62 kB │ gzip:   3.93 kB\ndist/assets/BookingsPage-D5sX79k1.js                 8.62 kB │ gzip:   3.31 kB\ndist/assets/runtime-dom.esm-bundler-Bqw1ZYcG.js      9.28 kB │ gzip:   4.09 kB\ndist/assets/index-BjAviSkm.js                       26.84 kB │ gzip:  10.79 kB\ndist/assets/runtime-core.esm-bundler-BJHjVA67.js    66.50 kB │ gzip:  26.01 kB\ndist/assets/browser-DmbnXEgV.js                    413.64 kB │ gzip: 160.08 kB\n\n✓ built in 371ms"
+  "build": "vite v8.4.2 building client environment for production...\ntransforming...\n✓ 165 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                      1.38 kB │ gzip:   0.51 kB\ndist/assets/GuestPage-iZrovltT.css                   0.13 kB │ gzip:   0.11 kB\ndist/assets/EditBookingPage-hpqJhsio.css             0.22 kB │ gzip:   0.16 kB\ndist/assets/NewBookingPage-DQlrOtji.css              0.22 kB │ gzip:   0.16 kB\ndist/assets/useSave-CGITK1FK.css                     0.29 kB │ gzip:   0.19 kB\ndist/assets/StatusBadge-BACWilQX.css                 0.31 kB │ gzip:   0.19 kB\ndist/assets/BaseModal-Dcb91EEh.css                   0.40 kB │ gzip:   0.27 kB\ndist/assets/LoginPage-DZ6UwQNQ.css                   0.41 kB │ gzip:   0.23 kB\ndist/assets/GuestsPage-DrkblF0z.css                  0.45 kB │ gzip:   0.25 kB\ndist/assets/BookingsTable-1xrD5kjN.css               0.56 kB │ gzip:   0.30 kB\ndist/assets/BookingPage-BYCIRAyA.css                 0.79 kB │ gzip:   0.37 kB\ndist/assets/index-CxJ83baH.css                       1.63 kB │ gzip:   0.73 kB\ndist/assets/BookingsPage-CualG5Yt.css                1.91 kB │ gzip:   0.61 kB\ndist/assets/BookingsTable-Dcb6PVm7.js                0.05 kB │ gzip:   0.07 kB\ndist/assets/_plugin-vue_export-helper-BDNMzG2s.js    0.08 kB │ gzip:   0.09 kB\ndist/assets/money-SsBjYaKa.js                        0.11 kB │ gzip:   0.12 kB\ndist/assets/useApi--qCRhwkd-ptUU1V5t.js              0.19 kB │ gzip:   0.16 kB\ndist/assets/dates-x6AVZDsr.js                        0.34 kB │ gzip:   0.26 kB\ndist/assets/StatusBadge-BaEuEmpR.js                  0.36 kB │ gzip:   0.28 kB\ndist/assets/NotFoundPage-B1wq0YP8.js                 0.48 kB │ gzip:   0.34 kB\ndist/assets/useFetch-ViVNfNv2.js                     0.48 kB │ gzip:   0.33 kB\ndist/assets/bookings-BoETcrAL.js                     0.72 kB │ gzip:   0.36 kB\ndist/assets/injectionSymbols-B38fr3Ur-DB_Nkb1d.js    0.75 kB │ gzip:   0.41 kB\ndist/assets/NewBookingPage-CioMhn9K.js               1.09 kB │ gzip:   0.69 kB\ndist/assets/BookingsTable-Bj54hx9C.js                1.13 kB │ gzip:   0.59 kB\ndist/assets/BaseModal-dtmGtxN1.js                    1.14 kB │ gzip:   0.65 kB\ndist/assets/session-BJkOpi1y.js                      1.42 kB │ gzip:   0.72 kB\ndist/assets/LoginPage-CgJJQFrv.js                    1.48 kB │ gzip:   0.84 kB\ndist/assets/EditBookingPage-BlOk0qLt.js              1.57 kB │ gzip:   0.88 kB\ndist/assets/preload-helper-DdBB-4Xk.js               1.71 kB │ gzip:   0.88 kB\ndist/assets/GuestPage-CxM-QWkb.js                    1.74 kB │ gzip:   0.92 kB\ndist/assets/GuestsPage-CYxbDz3z.js                   1.91 kB │ gzip:   1.09 kB\ndist/assets/BookingPage-D2qW-lx8.js                  3.37 kB │ gzip:   1.47 kB\ndist/assets/useSave-C08LTmSr.js                      3.77 kB │ gzip:   1.34 kB\ndist/assets/RouterLink-CPUnr16d-O_GrgcbW.js          4.57 kB │ gzip:   2.12 kB\ndist/assets/bookings-DJhOeobB.js                     8.62 kB │ gzip:   3.93 kB\ndist/assets/BookingsPage-D5sX79k1.js                 8.62 kB │ gzip:   3.31 kB\ndist/assets/runtime-dom.esm-bundler-Bqw1ZYcG.js      9.28 kB │ gzip:   4.09 kB\ndist/assets/index-BjAviSkm.js                       26.84 kB │ gzip:  10.79 kB\ndist/assets/runtime-core.esm-bundler-BJHjVA67.js    66.50 kB │ gzip:  26.01 kB\ndist/assets/browser-DmbnXEgV.js                    413.64 kB │ gzip: 160.08 kB\n\n✓ built in 374ms"
  },
- "541676a1ad477a63": {
+ "91cfc7afb4075936": {
   "ok": true
  },
- "12a910d45bdbcd67": {
+ "7206403dec1a5521": {
   "deferred": true
  },
- "dcc66083ff14c374": {
+ "a7ecfa39bebbbd68": {
   "ok": true,
   "demo": true
  },
- "7b1df0c0645af56f": {
+ "789fc8cef5f9cbbf": {
   "deferred": true
  },
- "f342d46632f892a8": {
+ "ff807b40b83211fc": {
   "ok": true,
   "demo": true
  },
- "1f921daf1edc8f93": {
+ "f732c84434d1884f": {
   "ok": true,
   "demo": true
  },
- "0215146e24de325a": {
+ "29435d359bda536d": {
+  "ok": true
+ },
+ "3254706ee27cc05a": {
+  "ok": true
+ },
+ "fcadcd62a840c8cf": {
+  "deferred": true
+ },
+ "a8b3f156b7fa9d9b": {
+  "deferred": true
+ },
+ "368cd938c030cafd": {
+  "deferred": true
+ },
+ "b2c6b2e486e9f4be": {
+  "deferred": true
+ },
+ "37f618a871e758c2": {
+  "deferred": true
+ },
+ "391c84483fe8428f": {
+  "ok": true,
+  "test": "RUN  v4.1.12 .\n\n ✓ src/__tests__/dates.spec.ts > nightsBetween > counts the nights between two days 2ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > counts a night across the change to summer time as one night 0ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > refuses a day that is not YYYY-MM-DD 1ms\n ✓ src/__tests__/dates.spec.ts > addNights > moves into the next month and year 0ms\n ✓ src/__tests__/dates.spec.ts > nightsLabel > says night for one and nights for more 0ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  23:11:08\n   Duration  1.62s (transform 55ms, setup 0ms, import 74ms, tests 5ms, environment 1.36s)"
+ },
+ "d3075d30f0291c1b": {
+  "ok": true,
+  "test": "RUN  v4.1.12 .\n\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > shows the stay and what it costs 29ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > asks to cancel with the booking’s id 20ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > links to the booking’s page 6ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > offers no cancel button for a cancelled booking 5ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > counts the nights between two days 2ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > counts a night across the change to summer time as one night 0ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > refuses a day that is not YYYY-MM-DD 1ms\n ✓ src/__tests__/dates.spec.ts > addNights > moves into the next month and year 0ms\n ✓ src/__tests__/dates.spec.ts > nightsLabel > says night for one and nights for more 0ms\n\n Test Files  2 passed (2)\n      Tests  9 passed (9)\n   Start at  23:11:17\n   Duration  2.05s (transform 308ms, setup 0ms, import 459ms, tests 68ms, environment 1.21s)"
+ },
+ "773ac1e1b2ffb159": {
+  "ok": true,
+  "test": "RUN  v4.1.12 .\n\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > shows the stay and what it costs 30ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > asks to cancel with the booking’s id 19ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > links to the booking’s page 6ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > offers no cancel button for a cancelled booking 4ms\n ✓ src/__tests__/useDebounce.spec.ts > useDebounce > follows the source once it has stopped changing for the delay 7ms\n ✓ src/__tests__/useDebounce.spec.ts > useDebounce > drops a waiting value when its scope stops 1ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > counts the nights between two days 2ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > counts a night across the change to summer time as one night 0ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > refuses a day that is not YYYY-MM-DD 1ms\n ✓ src/__tests__/dates.spec.ts > addNights > moves into the next month and year 0ms\n ✓ src/__tests__/dates.spec.ts > nightsLabel > says night for one and nights for more 0ms\n\n Test Files  3 passed (3)\n      Tests  11 passed (11)\n   Start at  23:11:29\n   Duration  2.61s (transform 321ms, setup 0ms, import 514ms, tests 78ms, environment 1.61s)"
+ },
+ "28d3df88171b5bc1": {
+  "ok": true,
+  "test": "RUN  v4.1.12 .\n\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > shows the stay and what it costs 27ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > asks to cancel with the booking’s id 20ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > links to the booking’s page 6ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > offers no cancel button for a cancelled booking 5ms\n ✓ src/__tests__/useDebounce.spec.ts > useDebounce > follows the source once it has stopped changing for the delay 6ms\n ✓ src/__tests__/useDebounce.spec.ts > useDebounce > drops a waiting value when its scope stops 1ms\n ✓ src/__tests__/bookings.spec.ts > the bookings store > puts the booking the API saved in place of the old one 4ms\n ✓ src/__tests__/bookings.spec.ts > the bookings store > keeps the list when loading it again fails 2ms\n ✓ src/__tests__/bookings.spec.ts > the bookings store > drops a list that arrives after a sign-out 1ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > counts the nights between two days 2ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > counts a night across the change to summer time as one night 0ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > refuses a day that is not YYYY-MM-DD 1ms\n ✓ src/__tests__/dates.spec.ts > addNights > moves into the next month and year 1ms\n ✓ src/__tests__/dates.spec.ts > nightsLabel > says night for one and nights for more 0ms\n\n Test Files  4 passed (4)\n      Tests  14 passed (14)\n   Start at  23:11:39\n   Duration  3.17s (transform 335ms, setup 0ms, import 544ms, tests 83ms, environment 2.00s)"
+ },
+ "4729ba5360157493": {
+  "ok": true
+ },
+ "38dc939a5a31274e": {
+  "deferred": true
+ },
+ "f5e1d16d6f4502f6": {
+  "deferred": true
+ },
+ "2d99ec26812a0d85": {
+  "deferred": true
+ },
+ "8920aa3aef9f6795": {
+  "deferred": true
+ },
+ "fc757c2ab6382fd2": {
+  "deferred": true
+ },
+ "8724221a8883e91d": {
+  "deferred": true
+ },
+ "389fe0d6b7270b28": {
+  "ok": true,
+  "build": "vite v8.4.2 building client environment for production...\ntransforming...\n✓ 103 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                     1.20 kB │ gzip:  0.48 kB\ndist/assets/GuestPage-iZrovltT.css                  0.13 kB │ gzip:  0.11 kB\ndist/assets/EditBookingPage-hpqJhsio.css            0.22 kB │ gzip:  0.16 kB\ndist/assets/NewBookingPage-DQlrOtji.css             0.22 kB │ gzip:  0.16 kB\ndist/assets/useSave-XSv2OKUD.css                    0.29 kB │ gzip:  0.19 kB\ndist/assets/StatusBadge-BACWilQX.css                0.31 kB │ gzip:  0.19 kB\ndist/assets/BaseModal-Dcb91EEh.css                  0.40 kB │ gzip:  0.27 kB\ndist/assets/LoginPage-DZ6UwQNQ.css                  0.41 kB │ gzip:  0.23 kB\ndist/assets/GuestsPage-DrkblF0z.css                 0.45 kB │ gzip:  0.25 kB\ndist/assets/BookingsTable-1xrD5kjN.css              0.56 kB │ gzip:  0.30 kB\ndist/assets/BookingPage-DXT_WouU.css                0.79 kB │ gzip:  0.37 kB\ndist/assets/index-C6h9ZWbY.css                      1.73 kB │ gzip:  0.75 kB\ndist/assets/BookingsPage-CualG5Yt.css               1.91 kB │ gzip:  0.61 kB\ndist/assets/BookingsTable-CDLS30Ba.js               0.05 kB │ gzip:  0.07 kB\ndist/assets/money-SsBjYaKa.js                       0.11 kB │ gzip:  0.12 kB\ndist/assets/useApi--qCRhwkd-B_brSOyo.js             0.19 kB │ gzip:  0.16 kB\ndist/assets/StatusBadge-DtTRfhWb.js                 0.34 kB │ gzip:  0.27 kB\ndist/assets/dates-VeKNcwR9.js                       0.41 kB │ gzip:  0.30 kB\ndist/assets/NotFoundPage-BMsPej_r.js                0.47 kB │ gzip:  0.34 kB\ndist/assets/injectionSymbols-B38fr3Ur-DB_Nkb1d.js   0.75 kB │ gzip:  0.41 kB\ndist/assets/NewBookingPage-z6zh3sPz.js              1.07 kB │ gzip:  0.68 kB\ndist/assets/BookingsTable-BLd0mFjI.js               1.07 kB │ gzip:  0.56 kB\ndist/assets/BaseModal-BjH9JNFN.js                   1.12 kB │ gzip:  0.64 kB\ndist/assets/session-CyHbRwCe.js                     1.42 kB │ gzip:  0.72 kB\ndist/assets/LoginPage-DtJrgXRA.js                   1.46 kB │ gzip:  0.83 kB\ndist/assets/GuestPage-e4l0-jJM.js                   1.68 kB │ gzip:  0.89 kB\ndist/assets/preload-helper-DdBB-4Xk.js              1.71 kB │ gzip:  0.88 kB\ndist/assets/GuestsPage-CD0M_4Fz.js                  1.86 kB │ gzip:  1.06 kB\ndist/assets/EditBookingPage-Di3295qo.js             1.86 kB │ gzip:  1.04 kB\ndist/assets/BookingPage-D-LXUq3M.js                 3.33 kB │ gzip:  1.43 kB\ndist/assets/useSave-C6zZwsAE.js                     3.90 kB │ gzip:  1.41 kB\ndist/assets/RouterLink-CPUnr16d-C_3LhRdN.js         4.57 kB │ gzip:  2.12 kB\ndist/assets/BookingsPage-D6sXkoha.js                8.48 kB │ gzip:  3.27 kB\ndist/assets/runtime-dom.esm-bundler-C7QJYqDh.js     9.28 kB │ gzip:  4.08 kB\ndist/assets/bookings-DJsuxp2f.js                    9.48 kB │ gzip:  4.24 kB\ndist/assets/index-C0A3RbCJ.js                      26.99 kB │ gzip: 10.87 kB\ndist/assets/runtime-core.esm-bundler-Da1LucJ1.js   72.83 kB │ gzip: 28.07 kB\n\n✓ built in 418ms"
+ },
+ "6b194214ede5e5c0": {
+  "ok": true,
+  "demo": true
+ },
+ "55bb2c8005af1aea": {
+  "ok": true,
+  "demo": true
+ },
+ "1b59b9ba8f906cf1": {
+  "deferred": true
+ },
+ "0375ea124ef484bf": {
+  "ok": true,
+  "test": "RUN  v4.1.12 .\n\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > shows the stay and what it costs 27ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > asks to cancel with the booking’s id 20ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > links to the booking’s page 6ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > offers no cancel button for a cancelled booking 5ms\n ✓ src/__tests__/bookings.spec.ts > the bookings store > puts the booking the API saved in place of the old one 7ms\n ✓ src/__tests__/bookings.spec.ts > the bookings store > keeps the list when loading it again fails 4ms\n ✓ src/__tests__/bookings.spec.ts > the bookings store > drops a list that arrives after a sign-out 1ms\n ✓ src/__tests__/occupancy.spec.ts > monthBounds > ends on the first day of the next month, across a year 2ms\n ✓ src/__tests__/occupancy.spec.ts > monthBounds > refuses a month that does not exist 1ms\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > counts a stay across the end of a month in each month for its own nights 1ms\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > knows how many nights the month has 0ms\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > lists a room with only cancelled bookings, with no nights 0ms\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > sorts rooms by their number, not their text 8ms\n ✓ src/__tests__/useDebounce.spec.ts > useDebounce > follows the source once it has stopped changing for the delay 5ms\n ✓ src/__tests__/useDebounce.spec.ts > useDebounce > drops a waiting value when its scope stops 1ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > counts the nights between two days 2ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > counts a night across the change to summer time as one night 0ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > refuses a day that is not YYYY-MM-DD 1ms\n ✓ src/__tests__/dates.spec.ts > addNights > moves into the next month and year 1ms\n ✓ src/__tests__/dates.spec.ts > nightsLabel > says night for one and nights for more 0ms\n\n Test Files  5 passed (5)\n      Tests  20 passed (20)\n   Start at  23:12:29\n   Duration  4.46s (transform 466ms, setup 0ms, import 720ms, tests 101ms, environment 2.93s)"
+ },
+ "3eaca360e953544b": {
+  "deferred": true
+ },
+ "a4ad81c500a7b6bc": {
+  "deferred": true
+ },
+ "97718ddf7823b937": {
+  "ok": true,
+  "build": "vite v8.4.2 building client environment for production...\ntransforming...\n✓ 107 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                     1.20 kB │ gzip:  0.48 kB\ndist/assets/GuestPage-iZrovltT.css                  0.13 kB │ gzip:  0.11 kB\ndist/assets/EditBookingPage-hpqJhsio.css            0.22 kB │ gzip:  0.16 kB\ndist/assets/NewBookingPage-DQlrOtji.css             0.22 kB │ gzip:  0.16 kB\ndist/assets/useSave-XSv2OKUD.css                    0.29 kB │ gzip:  0.19 kB\ndist/assets/StatusBadge-BACWilQX.css                0.31 kB │ gzip:  0.19 kB\ndist/assets/BaseModal-Dcb91EEh.css                  0.40 kB │ gzip:  0.27 kB\ndist/assets/LoginPage-DZ6UwQNQ.css                  0.41 kB │ gzip:  0.23 kB\ndist/assets/GuestsPage-DrkblF0z.css                 0.45 kB │ gzip:  0.25 kB\ndist/assets/OccupancyPage-Caxv0VB5.css              0.51 kB │ gzip:  0.25 kB\ndist/assets/BookingsTable-1xrD5kjN.css              0.56 kB │ gzip:  0.30 kB\ndist/assets/BookingPage-DXT_WouU.css                0.79 kB │ gzip:  0.37 kB\ndist/assets/index-DPU_rY3y.css                      1.73 kB │ gzip:  0.75 kB\ndist/assets/BookingsPage-CualG5Yt.css               1.91 kB │ gzip:  0.61 kB\ndist/assets/BookingsTable-CDLS30Ba.js               0.05 kB │ gzip:  0.07 kB\ndist/assets/money-SsBjYaKa.js                       0.11 kB │ gzip:  0.12 kB\ndist/assets/useApi--qCRhwkd-B_brSOyo.js             0.19 kB │ gzip:  0.16 kB\ndist/assets/StatusBadge-DtTRfhWb.js                 0.34 kB │ gzip:  0.27 kB\ndist/assets/dates-VeKNcwR9.js                       0.41 kB │ gzip:  0.30 kB\ndist/assets/NotFoundPage-BMsPej_r.js                0.47 kB │ gzip:  0.34 kB\ndist/assets/injectionSymbols-B38fr3Ur-DB_Nkb1d.js   0.75 kB │ gzip:  0.41 kB\ndist/assets/NewBookingPage-z6zh3sPz.js              1.07 kB │ gzip:  0.68 kB\ndist/assets/BookingsTable-BLd0mFjI.js               1.07 kB │ gzip:  0.56 kB\ndist/assets/BaseModal-BjH9JNFN.js                   1.12 kB │ gzip:  0.64 kB\ndist/assets/session-CyHbRwCe.js                     1.42 kB │ gzip:  0.72 kB\ndist/assets/LoginPage-DtJrgXRA.js                   1.46 kB │ gzip:  0.83 kB\ndist/assets/GuestPage-e4l0-jJM.js                   1.68 kB │ gzip:  0.89 kB\ndist/assets/preload-helper-DdBB-4Xk.js              1.71 kB │ gzip:  0.88 kB\ndist/assets/GuestsPage-CD0M_4Fz.js                  1.86 kB │ gzip:  1.06 kB\ndist/assets/EditBookingPage-Di3295qo.js             1.86 kB │ gzip:  1.04 kB\ndist/assets/BookingPage-D-LXUq3M.js                 3.33 kB │ gzip:  1.43 kB\ndist/assets/OccupancyPage-E-wYv8TJ.js               3.39 kB │ gzip:  1.69 kB\ndist/assets/useSave-C6zZwsAE.js                     3.90 kB │ gzip:  1.41 kB\ndist/assets/RouterLink-CPUnr16d-C_3LhRdN.js         4.57 kB │ gzip:  2.12 kB\ndist/assets/BookingsPage-D6sXkoha.js                8.48 kB │ gzip:  3.27 kB\ndist/assets/runtime-dom.esm-bundler-C7QJYqDh.js     9.28 kB │ gzip:  4.08 kB\ndist/assets/bookings-DJsuxp2f.js                    9.48 kB │ gzip:  4.24 kB\ndist/assets/index-B1DTV6Tz.js                      27.67 kB │ gzip: 11.09 kB\ndist/assets/runtime-core.esm-bundler-Da1LucJ1.js   72.83 kB │ gzip: 28.07 kB\n\n✓ built in 392ms",
+  "demo": true
+ },
+ "d034e5b27bb73055": {
+  "test": "RUN  v4.1.12 .\n\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > shows the stay and what it costs 27ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > asks to cancel with the booking’s id 21ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > links to the booking’s page 7ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > offers no cancel button for a cancelled booking 5ms\n × src/__tests__/occupancy.spec.ts > monthBounds > ends on the first day of the next month, across a year 9ms\n   → expected { start: '2027-12-01', …(1) } to deeply equal { start: '2027-12-01', …(1) }\n ✓ src/__tests__/occupancy.spec.ts > monthBounds > refuses a month that does not exist 1ms\n × src/__tests__/occupancy.spec.ts > occupancyFor > counts a stay across the end of a month in each month for its own nights 2ms\n   → expected [ { room: 'Room 101', …(2) } ] to deeply equal [ { room: 'Room 101', …(2) } ]\n × src/__tests__/occupancy.spec.ts > occupancyFor > knows how many nights the month has 1ms\n   → expected +0 to be 28 // Object.is equality\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > lists a room with only cancelled bookings, with no nights 0ms\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > sorts rooms by their number, not their text 7ms\n ✓ src/__tests__/bookings.spec.ts > the bookings store > puts the booking the API saved in place of the old one 4ms\n ✓ src/__tests__/bookings.spec.ts > the bookings store > keeps the list when loading it again fails 2ms\n ✓ src/__tests__/bookings.spec.ts > the bookings store > drops a list that arrives after a sign-out 1ms\n ✓ src/__tests__/useDebounce.spec.ts > useDebounce > follows the source once it has stopped changing for the delay 8ms\n ✓ src/__tests__/useDebounce.spec.ts > useDebounce > drops a waiting value when its scope stops 1ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > counts the nights between two days 2ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > counts a night across the change to summer time as one night 0ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > refuses a day that is not YYYY-MM-DD 1ms\n ✓ src/__tests__/dates.spec.ts > addNights > moves into the next month and year 0ms\n ✓ src/__tests__/dates.spec.ts > nightsLabel > says night for one and nights for more 0ms\n\n Test Files  1 failed | 4 passed (5)\n      Tests  3 failed | 17 passed (20)\n   Start at  23:12:57\n   Duration  4.61s (transform 438ms, setup 0ms, import 740ms, tests 107ms, environment 3.02s)\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/__tests__/occupancy.spec.ts > monthBounds > ends on the first day of the next month, across a year\nAssertionError: expected { start: '2027-12-01', …(1) } to deeply equal { start: '2027-12-01', …(1) }\n\n- Expected\n+ Received\n\n  {\n-   \"end\": \"2028-01-01\",\n+   \"end\": \"2027-12-01\",\n    \"start\": \"2027-12-01\",\n  }\n\n ❯ src/__tests__/occupancy.spec.ts:17:36\n     15| describe('monthBounds', () => {\n     16|   it('ends on the first day of the next month, across a year', () => {\n     17|     expect(monthBounds('2027-12')).toEqual({ start: '2027-12-01', end:…\n       |                                    ^\n     18|   })\n     19|\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯\n\n FAIL  src/__tests__/occupancy.spec.ts > occupancyFor > counts a stay across the end of a month in each month for its own nights\nAssertionError: expected [ { room: 'Room 101', …(2) } ] to deeply equal [ { room: 'Room 101', …(2) } ]\n\n- Expected\n+ Received\n\n  [\n    {\n-     \"nightsBooked\": 3,\n-     \"revenueCents\": 30000,\n+     \"nightsBooked\": 0,\n+     \"revenueCents\": 0,\n      \"room\": \"Room 101\",\n    },\n  ]\n\n ❯ src/__tests__/occupancy.spec.ts:27:51\n     25| describe('occupancyFor', () => {\n     26|   it('counts a stay across the end of a month in each month for its ow…\n     27|     expect(occupancyFor([stay], '2027-01').rooms).toEqual([\n       |                                                   ^\n     28|       { room: 'Room 101', nightsBooked: 3, revenueCents: 30000 },\n     29|     ])\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯\n\n FAIL  src/__tests__/occupancy.spec.ts > occupancyFor > knows how many nights the month has\nAssertionError: expected +0 to be 28 // Object.is equality\n\n- Expected\n+ Received\n\n- 28\n+ 0\n\n ❯ src/__tests__/occupancy.spec.ts:36:48\n     34|\n     35|   it('knows how many nights the month has', () => {\n     36|     expect(occupancyFor([], '2027-02').nights).toBe(28)\n       |                                                ^\n     37|     expect(occupancyFor([], '2028-02').nights).toBe(29)\n     38|   })\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯",
+  "testFailed": true
+ },
+ "fb1cb3a2e9791635": {
+  "ok": true
+ },
+ "2427ca14a6b9edf5": {
+  "test": "RUN  v4.1.12 .\n\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > shows the stay and what it costs 31ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > asks to cancel with the booking’s id 22ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > links to the booking’s page 7ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > offers no cancel button for a cancelled booking 5ms\n ✓ src/__tests__/occupancy.spec.ts > monthBounds > ends on the first day of the next month, across a year 2ms\n ✓ src/__tests__/occupancy.spec.ts > monthBounds > refuses a month that does not exist 1ms\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > counts a stay across the end of a month in each month for its own nights 1ms\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > knows how many nights the month has 1ms\n × src/__tests__/occupancy.spec.ts > occupancyFor > lists a room with only cancelled bookings, with no nights 7ms\n   → expected [] to deeply equal [ { room: 'Room 102', …(2) } ]\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > sorts rooms by their number, not their text 7ms\n ✓ src/__tests__/bookings.spec.ts > the bookings store > puts the booking the API saved in place of the old one 6ms\n ✓ src/__tests__/bookings.spec.ts > the bookings store > keeps the list when loading it again fails 2ms\n ✓ src/__tests__/bookings.spec.ts > the bookings store > drops a list that arrives after a sign-out 1ms\n ✓ src/__tests__/useDebounce.spec.ts > useDebounce > follows the source once it has stopped changing for the delay 5ms\n ✓ src/__tests__/useDebounce.spec.ts > useDebounce > drops a waiting value when its scope stops 1ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > counts the nights between two days 2ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > counts a night across the change to summer time as one night 0ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > refuses a day that is not YYYY-MM-DD 1ms\n ✓ src/__tests__/dates.spec.ts > addNights > moves into the next month and year 1ms\n ✓ src/__tests__/dates.spec.ts > nightsLabel > says night for one and nights for more 0ms\n\n Test Files  1 failed | 4 passed (5)\n      Tests  1 failed | 19 passed (20)\n   Start at  23:13:24\n   Duration  4.61s (transform 452ms, setup 0ms, import 707ms, tests 110ms, environment 3.07s)\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/__tests__/occupancy.spec.ts > occupancyFor > lists a room with only cancelled bookings, with no nights\nAssertionError: expected [] to deeply equal [ { room: 'Room 102', …(2) } ]\n\n- Expected\n+ Received\n\n- [\n-   {\n-     \"nightsBooked\": 0,\n-     \"revenueCents\": 0,\n-     \"room\": \"Room 102\",\n-   },\n- ]\n+ []\n\n ❯ src/__tests__/occupancy.spec.ts:43:56\n     41|     const cancelled: Booking = { ...stay, room: 'Room 102', status: 'c…\n     42|\n     43|     expect(occupancyFor([cancelled], '2027-01').rooms).toEqual([\n       |                                                        ^\n     44|       { room: 'Room 102', nightsBooked: 0, revenueCents: 0 },\n     45|     ])\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
+  "testFailed": true
+ },
+ "44d556b0b1b707bc": {
+  "test": "RUN  v4.1.12 .\n\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > shows the stay and what it costs 31ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > asks to cancel with the booking’s id 21ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > links to the booking’s page 7ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > offers no cancel button for a cancelled booking 4ms\n ✓ src/__tests__/occupancy.spec.ts > monthBounds > ends on the first day of the next month, across a year 2ms\n ✓ src/__tests__/occupancy.spec.ts > monthBounds > refuses a month that does not exist 1ms\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > counts a stay across the end of a month in each month for its own nights 0ms\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > knows how many nights the month has 1ms\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > lists a room with only cancelled bookings, with no nights 0ms\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > sorts rooms by their number, not their text 7ms\n ✓ src/__tests__/bookings.spec.ts > the bookings store > puts the booking the API saved in place of the old one 7ms\n ✓ src/__tests__/bookings.spec.ts > the bookings store > keeps the list when loading it again fails 3ms\n ✓ src/__tests__/bookings.spec.ts > the bookings store > drops a list that arrives after a sign-out 1ms\n ✓ src/__tests__/useDebounce.spec.ts > useDebounce > follows the source once it has stopped changing for the delay 5ms\n × src/__tests__/useDebounce.spec.ts > useDebounce > drops a waiting value when its scope stops 5ms\n   → expected 'sea' to be 's' // Object.is equality\n ✓ src/__tests__/dates.spec.ts > nightsBetween > counts the nights between two days 2ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > counts a night across the change to summer time as one night 0ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > refuses a day that is not YYYY-MM-DD 1ms\n ✓ src/__tests__/dates.spec.ts > addNights > moves into the next month and year 0ms\n ✓ src/__tests__/dates.spec.ts > nightsLabel > says night for one and nights for more 0ms\n\n Test Files  1 failed | 4 passed (5)\n      Tests  1 failed | 19 passed (20)\n   Start at  23:13:52\n   Duration  4.86s (transform 436ms, setup 0ms, import 723ms, tests 109ms, environment 3.31s)\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/__tests__/useDebounce.spec.ts > useDebounce > drops a waiting value when its scope stops\nAssertionError: expected 'sea' to be 's' // Object.is equality\n\nExpected: \"s\"\nReceived: \"sea\"\n\n ❯ src/__tests__/useDebounce.spec.ts:54:29\n     52|     vi.advanceTimersByTime(250)\n     53|\n     54|     expect(debounced.value).toBe('s')\n       |                             ^\n     55|   })\n     56| })\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
+  "testFailed": true
+ },
+ "5d7e50f1678d9307": {
+  "ok": true
+ },
+ "251eda2d692b66d5": {
+  "test": "RUN  v4.1.12 .\n\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > shows the stay and what it costs 28ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > asks to cancel with the booking’s id 21ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > links to the booking’s page 6ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > offers no cancel button for a cancelled booking 5ms\n ✓ src/__tests__/occupancy.spec.ts > monthBounds > ends on the first day of the next month, across a year 3ms\n ✓ src/__tests__/occupancy.spec.ts > monthBounds > refuses a month that does not exist 1ms\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > counts a stay across the end of a month in each month for its own nights 1ms\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > knows how many nights the month has 0ms\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > lists a room with only cancelled bookings, with no nights 0ms\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > sorts rooms by their number, not their text 12ms\n ✓ src/__tests__/bookings.spec.ts > the bookings store > puts the booking the API saved in place of the old one 6ms\n ✓ src/__tests__/bookings.spec.ts > the bookings store > keeps the list when loading it again fails 2ms\n × src/__tests__/bookings.spec.ts > the bookings store > drops a list that arrives after a sign-out 10ms\n   → expected [ { id: 1042, …(6) }, …(1) ] to deeply equal []\n ✓ src/__tests__/useDebounce.spec.ts > useDebounce > follows the source once it has stopped changing for the delay 10ms\n ✓ src/__tests__/useDebounce.spec.ts > useDebounce > drops a waiting value when its scope stops 1ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > counts the nights between two days 3ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > counts a night across the change to summer time as one night 0ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > refuses a day that is not YYYY-MM-DD 1ms\n ✓ src/__tests__/dates.spec.ts > addNights > moves into the next month and year 1ms\n ✓ src/__tests__/dates.spec.ts > nightsLabel > says night for one and nights for more 0ms\n\n Test Files  1 failed | 4 passed (5)\n      Tests  1 failed | 19 passed (20)\n   Start at  23:14:20\n   Duration  5.10s (transform 465ms, setup 0ms, import 782ms, tests 123ms, environment 3.38s)\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/__tests__/bookings.spec.ts > the bookings store > drops a list that arrives after a sign-out\nAssertionError: expected [ { id: 1042, …(6) }, …(1) ] to deeply equal []\n\n- Expected\n+ Received\n\n- []\n+ [\n+   {\n+     \"checkIn\": \"2027-01-14\",\n+     \"checkOut\": \"2027-01-17\",\n+     \"guest\": \"Sara Haddad\",\n+     \"id\": 1042,\n+     \"nightlyRateCents\": 9500,\n+     \"room\": \"Garden 2\",\n+     \"status\": \"confirmed\",\n+   },\n+   {\n+     \"checkIn\": \"2027-01-14\",\n+     \"checkOut\": \"2027-01-17\",\n+     \"guest\": \"Tom Becker\",\n+     \"id\": 1043,\n+     \"nightlyRateCents\": 9500,\n+     \"room\": \"Garden 2\",\n+     \"status\": \"pending\",\n+   },\n+ ]\n\n ❯ src/__tests__/bookings.spec.ts:71:25\n     69|     await loading\n     70|\n     71|     expect(store.items).toEqual([])\n       |                         ^\n     72|     expect(store.loaded).toBe(false)\n     73|   })\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
+  "testFailed": true
+ },
+ "76829ecb5938a2b7": {
+  "ok": true
+ },
+ "7c0b901da1c9f987": {
+  "ok": true,
+  "demo": true
+ },
+ "023799db771bde7d": {
+  "test": "RUN  v4.1.12 .\n\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > shows the stay and what it costs 27ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > asks to cancel with the booking’s id 19ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > links to the booking’s page 5ms\n ✓ src/__tests__/BookingCard.spec.ts > BookingCard > offers no cancel button for a cancelled booking 4ms\n ✓ src/__tests__/occupancy.spec.ts > monthBounds > ends on the first day of the next month, across a year 3ms\n ✓ src/__tests__/occupancy.spec.ts > monthBounds > refuses a month that does not exist 1ms\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > counts a stay across the end of a month in each month for its own nights 1ms\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > knows how many nights the month has 0ms\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > lists a room with only cancelled bookings, with no nights 0ms\n ✓ src/__tests__/occupancy.spec.ts > occupancyFor > sorts rooms by their number, not their text 8ms\n ✓ src/__tests__/bookings.spec.ts > the bookings store > puts the booking the API saved in place of the old one 5ms\n × src/__tests__/bookings.spec.ts > the bookings store > tells the pages showing the list that a booking changed 5ms\n   → expected \"vi.fn()\" to be called once, but got 0 times\n ✓ src/__tests__/bookings.spec.ts > the bookings store > keeps the list when loading it again fails 2ms\n ✓ src/__tests__/bookings.spec.ts > the bookings store > drops a list that arrives after a sign-out 1ms\n ✓ src/__tests__/useDebounce.spec.ts > useDebounce > follows the source once it has stopped changing for the delay 8ms\n ✓ src/__tests__/useDebounce.spec.ts > useDebounce > drops a waiting value when its scope stops 1ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > counts the nights between two days 2ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > counts a night across the change to summer time as one night 0ms\n ✓ src/__tests__/dates.spec.ts > nightsBetween > refuses a day that is not YYYY-MM-DD 1ms\n ✓ src/__tests__/dates.spec.ts > addNights > moves into the next month and year 1ms\n ✓ src/__tests__/dates.spec.ts > nightsLabel > says night for one and nights for more 0ms\n\n Test Files  1 failed | 4 passed (5)\n      Tests  1 failed | 20 passed (21)\n   Start at  23:15:19\n   Duration  4.57s (transform 431ms, setup 0ms, import 715ms, tests 104ms, environment 3.03s)\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/__tests__/bookings.spec.ts > the bookings store > tells the pages showing the list that a booking changed\nAssertionError: expected \"vi.fn()\" to be called once, but got 0 times\n ❯ src/__tests__/bookings.spec.ts:54:21\n     52|     await nextTick()\n     53|\n     54|     expect(changed).toHaveBeenCalledOnce()\n       |                     ^\n     55|   })\n     56|\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
+  "testFailed": true
+ },
+ "cd5a11b462f0af25": {
   "ok": true
  }
 }

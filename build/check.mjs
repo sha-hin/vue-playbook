@@ -7,7 +7,10 @@
 //   - a block marked `broken: 'lint'` must type-check but fail ESLint, with `expect` (a rule name) in it;
 //   - a block with `defer: true` is written into the app, and checked with the next block;
 //   - a block with `demo` is built with `vite build`, and the built app is kept in demos/<key>/, where the
-//     lesson page runs it in a frame;
+//     lesson page runs it in a frame (in the app's demo mode, once it has a .env.demo);
+//   - once the app has tests (a vitest.config.ts and files in src/__tests__/), `vitest run` must pass for
+//     every block; `test: true` records its report, and `broken: 'test'` must type-check and lint but
+//     fail a test, with `expect` (a test's name) in the report;
 //   - a block with `build: true` also records what `npm run build-only` (vite build) prints, to show the
 //     chunks it makes.
 // The recorded output goes to content/generated/outputs.json, and the site shows exactly that text.
@@ -25,6 +28,8 @@ import { pathToFileURL } from 'node:url';
 import { ROOT, SCAFFOLD, codeBlocks, isProject, timeline, scaffoldFiles } from './blocks.mjs';
 import { SETUP, LESSONS } from '../content/course.mjs';
 
+// On a failure, what was checked before it is kept, so the next run starts from there.
+let keepProgress = () => {};
 const OUT = join(ROOT, 'content', 'generated', 'outputs.json');
 const DEMOS = join(ROOT, 'demos');
 const DEMO_BASE = '/vue-playbook/demos/';
@@ -53,7 +58,8 @@ const DEPS_FIXTURE = join(ROOT, 'build', 'fixtures', 'deps');
     cpSync(join(DEPS_FIXTURE, 'package.json'), join(DEPS, 'package.json'));
     cpSync(join(DEPS_FIXTURE, 'package-lock.json'), join(DEPS, 'package-lock.json'));
     console.log('Installing the scaffold’s dependencies (npm ci)…');
-    const r = spawnSync('npm', ['ci', '--no-audit', '--no-fund'], { cwd: DEPS, encoding: 'utf8' });
+    // npm 11, the npm of Node.js 26, which wrote the lock file: npm 10 reads it as incomplete.
+    const r = spawnSync('npx', ['--yes', 'npm@11.21.3', 'ci', '--no-audit', '--no-fund'], { cwd: DEPS, encoding: 'utf8' });
     if (r.status !== 0) { console.error(r.stdout + r.stderr); process.exit(1); }
     writeFileSync(marker, stamp);
   }
@@ -69,6 +75,7 @@ const withNewline = code => code.replace(/\n?$/, '\n');
 const previous = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : {};
 const results = {};
 let checked = 0, reused = 0;
+keepProgress = () => writeFileSync(OUT, `${JSON.stringify({ ...previous, ...results }, null, 1)}\n`);
 
 const bin = name => join(DEPS, 'node_modules', '.bin', name);
 const clean = s => s
@@ -97,7 +104,7 @@ function writeApp(files) {
   symlinkSync(join(DEPS, 'node_modules'), join(WORK, 'node_modules'), 'dir');
 }
 
-const fail = (where, msg, out) => { console.error(`\n✗ ${where}: ${msg}${out ? `\n\n${out}\n` : ''}`); process.exit(1); };
+const fail = (where, msg, out) => { keepProgress(); console.error(`\n✗ ${where}: ${msg}${out ? `\n\n${out}\n` : ''}`); process.exit(1); };
 
 for (const [name, body] of pages) {
   for (const b of codeBlocks(body)) {
@@ -138,12 +145,30 @@ for (const [name, body] of pages) {
       if (eslint.exit === 0) fail(where, 'marked broken by lint, but ESLint passes');
       if (!eslint.out.includes(b.expect)) fail(where, `ESLint fails, but not with “${b.expect}”`, eslint.out);
       result.lint = eslint.out;
+    } else if (b.broken === 'test') {
+      if (types.exit !== 0) fail(where, 'marked broken by a test, but it does not type-check', types.out);
+      if (!lintOk) fail(where, 'marked broken by a test, but oxlint or ESLint complains', [oxlint.out, eslint.out].filter(Boolean).join('\n\n'));
     } else if (b.broken) {
-      fail(where, `broken must be 'types' or 'lint', not ${JSON.stringify(b.broken)}`);
+      fail(where, `broken must be 'types', 'lint' or 'test', not ${JSON.stringify(b.broken)}`);
     } else {
       if (types.exit !== 0) fail(where, 'vue-tsc fails', types.out);
       if (!lintOk) fail(where, 'oxlint or ESLint complains', [oxlint.out, eslint.out].filter(Boolean).join('\n\n'));
       result.ok = true;
+    }
+
+    const hasTests = 'vitest.config.ts' in b.files && Object.keys(b.files).some(p => p.startsWith('src/__tests__/') && b.files[p] !== null);
+    if (b.broken === 'test' && !hasTests) fail(where, 'marked broken by a test, but the app has no tests');
+    if (hasTests && b.broken !== 'types' && b.broken !== 'lint') {
+      const tested = sh('vitest', ['run', '--reporter=verbose']);
+      if (b.broken === 'test') {
+        if (tested.exit === 0) fail(where, 'marked broken by a test, but every test passes', tested.out);
+        if (!tested.out.includes(b.expect)) fail(where, `a test fails, but not “${b.expect}”`, tested.out);
+        result.test = tested.out.trim();
+        result.testFailed = true;
+      } else {
+        if (tested.exit !== 0) fail(where, 'a test fails', tested.out);
+        if (b.test) result.test = tested.out.trim();
+      }
     }
 
     if (b.build) {
@@ -157,7 +182,9 @@ for (const [name, body] of pages) {
     if (b.demo) {
       const outDir = join(DEMOS, b.key);
       // Built for the folder it is served from, so the router's history and absolute urls work in it.
-      const built = sh('vite', ['build', '--base', `${DEMO_BASE}${b.key}/`, '--outDir', outDir, '--emptyOutDir', '--logLevel', 'warn']);
+      // In the app's demo mode once it has one (.env.demo): a production build has no mock API to answer.
+      const mode = '.env.demo' in b.files ? ['--mode', 'demo'] : [];
+      const built = sh('vite', ['build', ...mode, '--base', `${DEMO_BASE}${b.key}/`, '--outDir', outDir, '--emptyOutDir', '--logLevel', 'warn']);
       if (built.exit !== 0) fail(where, 'vite build fails', built.out);
       if (built.out) fail(where, 'vite build warns', built.out);
       // A demo is part of a lesson, not a page of its own: search engines leave it out.
@@ -167,6 +194,7 @@ for (const [name, body] of pages) {
     }
     results[b.key] = result;
     checked++;
+    keepProgress();
     process.stdout.write(`✓ ${where}\n`);
   }
 }

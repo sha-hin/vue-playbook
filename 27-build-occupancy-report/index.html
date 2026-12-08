@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>Build the occupancy report: Vue for Laravel developers, week 4 day 6 | Vue Playbook</title>
+<meta name="description" content="Day 27 of Vue for Laravel developers, the Week 4 build day: an occupancy report of a year of bookings, computed in a tested module, shown in an accessible table, and built for production.">
+<link rel="canonical" href="https://sha-hin.dev/vue-playbook/27-build-occupancy-report/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Mohamed Shahin">
+<meta name="theme-color" content="#f1f3f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1218" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="Vue Playbook">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Build the occupancy report: Vue for Laravel developers, week 4 day 6 | Vue Playbook">
+<meta property="og:description" content="Day 27 of Vue for Laravel developers, the Week 4 build day: an occupancy report of a year of bookings, computed in a tested module, shown in an accessible table, and built for production.">
+<meta property="og:url" content="https://sha-hin.dev/vue-playbook/27-build-occupancy-report/">
+<meta property="og:image" content="https://sha-hin.dev/vue-playbook/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vue Playbook: Vue for Laravel developers in 6 weeks">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Build the occupancy report: Vue for Laravel developers, week 4 day 6 | Vue Playbook">
+<meta name="twitter:description" content="Day 27 of Vue for Laravel developers, the Week 4 build day: an occupancy report of a year of bookings, computed in a tested module, shown in an accessible table, and built for production.">
+<meta name="twitter:image" content="https://sha-hin.dev/vue-playbook/assets/og.png">
+<link rel="icon" href="../assets/favicon.svg?v=b66b7d823e" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=ffedfe6e66">
+<script defer src="https://static.sha-hin.dev/a.js" data-host-url="https://static.sha-hin.dev" data-website-id="37b7903a-c779-475f-b20f-18fe98cd4d70" data-domains="sha-hin.dev,sha-hin.github.io"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Week 4, Day 6: Build the occupancy report","description":"Day 27 of Vue for Laravel developers, the Week 4 build day: an occupancy report of a year of bookings, computed in a tested module, shown in an accessible table, and built for production.","url":"https://sha-hin.dev/vue-playbook/27-build-occupancy-report/","mainEntityOfPage":"https://sha-hin.dev/vue-playbook/27-build-occupancy-report/","image":"https://sha-hin.dev/vue-playbook/assets/og.png","inLanguage":"en","datePublished":"2026-12-08","dateModified":"2026-12-08","author":{"@type":"Person","name":"Mohamed Shahin","url":"https://sha-hin.dev"},"publisher":{"@type":"Person","name":"Mohamed Shahin","url":"https://sha-hin.dev"},"isPartOf":{"@id":"https://sha-hin.dev/vue-playbook/#website"},"about":["performance","Vitest","accessibility","Vue.js","TypeScript"],"proficiencyLevel":"Beginner"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vue Playbook","item":"https://sha-hin.dev/vue-playbook/"},{"@type":"ListItem","position":2,"name":"Week 4, Day 6: Build the occupancy report","item":"https://sha-hin.dev/vue-playbook/27-build-occupancy-report/"}]}]}</script>
+</head>
+<body data-page="27-build-occupancy-report" data-prefix="../">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#8a94a3"/></marker>
+<marker id="arx" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#d1453b"/></marker>
+</defs></svg>
+<div class="wrap">
+<div class="topbar">
+<a class="brand" href="../">Vue Playbook</a>
+<div class="tools">
+<button type="button" class="searchbtn" aria-label="Search lessons and concepts (Ctrl K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search</span><span class="keys" aria-hidden="true"><kbd class="k-mod">Ctrl</kbd><kbd>K</kbd></span></button>
+<button type="button" class="iconbtn theme-toggle" aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div>
+</div>
+<main>
+<article class="chapter"><header class="chead">
+<p class="crumbs"><a href="../">Course</a> › Week 4 · Making it production-ready › Day 6 · lesson 27 of 42 · 30 min reading + 60–90 min practice</p>
+<h1>Build the occupancy report</h1>
+<p class="subtitle">A year of bookings as a report: fast, tested, accessible and deployed.</p>
+<p class="tags"><span class="ptag">performance</span><span class="ptag">Vitest</span><span class="ptag">accessibility</span></p>
+</header>
+<details class="toc scene-toc"><summary>On this page</summary><ol><li><a href="#today">Today in the app</a></li><li><a href="#the-brief">The brief</a></li><li><a href="#one-way-to-build-it">One way to build it</a></li><li><a href="#check-your-version">Check your version</a></li><li><a href="#remember">Remember</a></li></ol></details>
+<section class="incident task" id="today" aria-label="What we add today">
+<p class="inc-head"><span class="inc-dot" aria-hidden="true"></span>Today in the app</p>
+<p class="inc-msg">An Occupancy page shows, for any month of the year, how many nights each room is booked and what they bring in, with totals, from a module whose tests cover the edges of a month.</p>
+</section>
+<section class="lead"><p>No new idea today: a feature built with this week’s tools. The report reads all 2,888 bookings, so it must be quick; it does arithmetic with dates, so it must be tested; it is a table of numbers, so it must read well with a screen reader; and it ships, so it must not grow the first download.</p></section>
+<section id="the-brief"><h2>The brief</h2><div class="blocks"><div class="block"><div class="tablewrap"><table><thead><tr><th scope="col">The report must</th><th scope="col">You need</th></tr></thead>
+<tbody><tr><th scope="row">Show, for a month, each room’s nights booked, its occupancy and its revenue, with a total row</th><td>A module of plain functions, and a table with <code>&lt;caption&gt;</code>, <code>&lt;th scope&gt;</code> and <code>&lt;tfoot&gt;</code></td></tr><tr><th scope="row">Count a stay across the end of a month in each month for its own nights, and leave cancelled bookings out</th><td>Tests for those edges, written before you trust the numbers, <a href="../25-test-suite/">the test suite</a></td></tr><tr><th scope="row">Keep the month in the url</th><td>A writable computed on the query, <a href="../16-list-and-details-pages/">the list and details pages</a></td></tr><tr><th scope="row">Load its code only when visited, and be reached from the menu</th><td>A lazy child route, <a href="../17-layout-and-protected-area/">the protected area</a>, and the build report to check it</td></tr><tr><th scope="row">Never show an empty table while loading or after a failure</th><td>The store’s <code>loaded</code> and <code>error</code>, <a href="../18-shared-state/">shared state</a></td></tr></tbody></table></div></div><div class="block"><p class="rule"><span>Rule</span>Build it yourself first. The version below is one good answer, not the only one.</p></div></div></section>
+<section id="one-way-to-build-it"><h2>One way to build it</h2><div class="blocks"><div class="block"><h3>1. The numbers, in a module of their own</h3><p>The arithmetic knows nothing of Vue: bookings and a month in, rooms and nights out. That makes it fast to test and easy to trust:</p><div class="codebox">
+<div class="filehead"><span class="path">src/occupancy.ts</span><span class="badge new">new file</span></div>
+<pre class="code"><code><span class="k">import</span> { nightsBetween } <span class="k">from</span> <span class="s">'./dates'</span>
+<span class="k">import</span> <span class="k">type</span> { <span class="t">Booking</span> } <span class="k">from</span> <span class="s">'./types'</span>
+
+<span class="k">export</span> <span class="k">interface</span> <span class="t">RoomOccupancy</span> {
+  room: <span class="k">string</span>
+  <span class="c">/** Nights of the month the room is booked, cancelled bookings left out. */</span>
+  nightsBooked: <span class="k">number</span>
+  <span class="c">/** What those nights bring in, in cents. */</span>
+  revenueCents: <span class="k">number</span>
+}
+
+<span class="k">export</span> <span class="k">interface</span> <span class="t">MonthOccupancy</span> {
+  <span class="c">/** The month, as YYYY-MM. */</span>
+  month: <span class="k">string</span>
+  <span class="c">/** How many nights the month has. */</span>
+  nights: <span class="k">number</span>
+  rooms: <span class="t">RoomOccupancy</span>[]
+}
+
+<span class="c">/** The first day of a YYYY-MM month, and the first day of the next one. */</span>
+<span class="k">export</span> <span class="k">function</span> <span class="f">monthBounds</span>(month: <span class="k">string</span>): { start: <span class="k">string</span>; end: <span class="k">string</span> } {
+  <span class="k">const</span> match = /^(\d{<span class="n">4</span>})-(\d{<span class="n">2</span>})$/.<span class="f">exec</span>(month)
+  <span class="k">const</span> year = <span class="t">Number</span>(match?.[<span class="n">1</span>])
+  <span class="k">const</span> <span class="k">number</span> = <span class="t">Number</span>(match?.[<span class="n">2</span>])
+  <span class="k">if</span> (match === <span class="k">null</span> || <span class="k">number</span> &lt; <span class="n">1</span> || <span class="k">number</span> &gt; <span class="n">12</span>) {
+    <span class="k">throw</span> <span class="k">new</span> <span class="t">Error</span>(<span class="s">`Not a YYYY-MM month: ${month}`</span>)
+  }
+  <span class="c">// Date.UTC counts months from 0, so the month's own number is the next month.</span>
+  <span class="k">return</span> {
+    start: <span class="s">`${month}-01`</span>,
+    end: <span class="k">new</span> <span class="t">Date</span>(<span class="t">Date</span>.<span class="t">UTC</span>(year, <span class="k">number</span>, <span class="n">1</span>)).<span class="f">toISOString</span>().<span class="f">slice</span>(<span class="n">0</span>, <span class="n">10</span>),
+  }
+}
+
+<span class="c">/**</span>
+<span class="c"> * Every room that has bookings, with the nights it is booked in \`month\`. A stay across the end of a</span>
+<span class="c"> * month counts in each month for its own nights.</span>
+<span class="c"> */</span>
+<span class="k">export</span> <span class="k">function</span> <span class="f">occupancyFor</span>(bookings: <span class="k">readonly</span> <span class="t">Booking</span>[], month: <span class="k">string</span>): <span class="t">MonthOccupancy</span> {
+  <span class="k">const</span> { start, end } = <span class="f">monthBounds</span>(month)
+  <span class="k">const</span> byRoom = <span class="k">new</span> <span class="t">Map</span>&lt;<span class="k">string</span>, <span class="t">RoomOccupancy</span>&gt;()
+  <span class="k">for</span> (<span class="k">const</span> booking <span class="k">of</span> bookings) {
+    <span class="k">const</span> room = byRoom.<span class="f">get</span>(booking.room) ?? {
+      room: booking.room,
+      nightsBooked: <span class="n">0</span>,
+      revenueCents: <span class="n">0</span>,
+    }
+    byRoom.<span class="f">set</span>(booking.room, room)
+    <span class="k">if</span> (booking.status === <span class="s">'cancelled'</span>) {
+      <span class="k">continue</span>
+    }
+    <span class="k">const</span> <span class="k">from</span> = booking.checkIn &gt; start ? booking.checkIn : start
+    <span class="k">const</span> to = booking.checkOut &lt; end ? booking.checkOut : end
+    <span class="k">if</span> (<span class="k">from</span> &lt; to) {
+      <span class="k">const</span> nights = <span class="f">nightsBetween</span>(<span class="k">from</span>, to)
+      room.nightsBooked += nights
+      room.revenueCents += nights * booking.nightlyRateCents
+    }
+  }
+  <span class="k">const</span> rooms = [...byRoom.<span class="f">values</span>()].<span class="f">sort</span>((a, b) =&gt;
+    a.room.<span class="f">localeCompare</span>(b.room, <span class="s">'en'</span>, { numeric: <span class="k">true</span> }),
+  )
+  <span class="k">return</span> { month, nights: <span class="f">nightsBetween</span>(start, end), rooms }
+}</code></pre>
+</div><p>One pass over the bookings with a <code>Map</code>, whatever their number. Days written YYYY-MM-DD compare as text in date order, so the overlap of a stay with the month needs no dates at all, only <code>&gt;</code> and <code>&lt;</code>.</p></div><div class="block"><h3>2. Its tests</h3><div class="codebox">
+<div class="filehead"><span class="path">src/__tests__/occupancy.spec.ts</span><span class="badge new">new file</span></div>
+<pre class="code"><code><span class="k">import</span> { describe, expect, it } <span class="k">from</span> <span class="s">'vitest'</span>
+<span class="k">import</span> { monthBounds, occupancyFor } <span class="k">from</span> <span class="s">'../occupancy'</span>
+<span class="k">import</span> <span class="k">type</span> { <span class="t">Booking</span> } <span class="k">from</span> <span class="s">'../types'</span>
+
+<span class="k">const</span> stay: <span class="t">Booking</span> = {
+  id: <span class="n">1</span>,
+  guest: <span class="s">'Sara Haddad'</span>,
+  room: <span class="s">'Room 101'</span>,
+  checkIn: <span class="s">'2027-01-29'</span>,
+  checkOut: <span class="s">'2027-02-03'</span>,
+  nightlyRateCents: <span class="n">10000</span>,
+  status: <span class="s">'confirmed'</span>,
+}
+
+<span class="f">describe</span>(<span class="s">'monthBounds'</span>, () =&gt; {
+  <span class="f">it</span>(<span class="s">'ends on the first day of the next month, across a year'</span>, () =&gt; {
+    <span class="f">expect</span>(<span class="f">monthBounds</span>(<span class="s">'2027-12'</span>)).<span class="f">toEqual</span>({ start: <span class="s">'2027-12-01'</span>, end: <span class="s">'2028-01-01'</span> })
+  })
+
+  <span class="f">it</span>(<span class="s">'refuses a month that does not exist'</span>, () =&gt; {
+    <span class="f">expect</span>(() =&gt; <span class="f">monthBounds</span>(<span class="s">'2027-13'</span>)).<span class="f">toThrow</span>(<span class="s">'Not a YYYY-MM month: 2027-13'</span>)
+  })
+})
+
+<span class="f">describe</span>(<span class="s">'occupancyFor'</span>, () =&gt; {
+  <span class="f">it</span>(<span class="s">'counts a stay across the end of a month in each month for its own nights'</span>, () =&gt; {
+    <span class="f">expect</span>(<span class="f">occupancyFor</span>([stay], <span class="s">'2027-01'</span>).rooms).<span class="f">toEqual</span>([
+      { room: <span class="s">'Room 101'</span>, nightsBooked: <span class="n">3</span>, revenueCents: <span class="n">30000</span> },
+    ])
+    <span class="f">expect</span>(<span class="f">occupancyFor</span>([stay], <span class="s">'2027-02'</span>).rooms).<span class="f">toEqual</span>([
+      { room: <span class="s">'Room 101'</span>, nightsBooked: <span class="n">2</span>, revenueCents: <span class="n">20000</span> },
+    ])
+  })
+
+  <span class="f">it</span>(<span class="s">'knows how many nights the month has'</span>, () =&gt; {
+    <span class="f">expect</span>(<span class="f">occupancyFor</span>([], <span class="s">'2027-02'</span>).nights).<span class="f">toBe</span>(<span class="n">28</span>)
+    <span class="f">expect</span>(<span class="f">occupancyFor</span>([], <span class="s">'2028-02'</span>).nights).<span class="f">toBe</span>(<span class="n">29</span>)
+  })
+
+  <span class="f">it</span>(<span class="s">'lists a room with only cancelled bookings, with no nights'</span>, () =&gt; {
+    <span class="k">const</span> cancelled: <span class="t">Booking</span> = { ...stay, room: <span class="s">'Room 102'</span>, status: <span class="s">'cancelled'</span> }
+
+    <span class="f">expect</span>(<span class="f">occupancyFor</span>([cancelled], <span class="s">'2027-01'</span>).rooms).<span class="f">toEqual</span>([
+      { room: <span class="s">'Room 102'</span>, nightsBooked: <span class="n">0</span>, revenueCents: <span class="n">0</span> },
+    ])
+  })
+
+  <span class="f">it</span>(<span class="s">'sorts rooms by their number, not their text'</span>, () =&gt; {
+    <span class="k">const</span> rooms = <span class="f">occupancyFor</span>(
+      [
+        { ...stay, room: <span class="s">'Room 110'</span> },
+        { ...stay, room: <span class="s">'Room 102'</span> },
+      ],
+      <span class="s">'2027-01'</span>,
+    ).rooms.<span class="f">map</span>((room) =&gt; room.room)
+
+    <span class="f">expect</span>(rooms).<span class="f">toEqual</span>([<span class="s">'Room 102'</span>, <span class="s">'Room 110'</span>])
+  })
+})</code></pre>
+</div><div class="output"><span>$ npm run test:unit -- --run --reporter=verbose</span><pre><code>RUN  v4.1.12 .
+
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; shows the stay and what it costs 27ms</span>
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; asks to cancel with the booking’s id 20ms</span>
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; links to the booking’s page 6ms</span>
+<span class="g"> ✓ src/__tests__/BookingCard.spec.ts &gt; BookingCard &gt; offers no cancel button for a cancelled booking 5ms</span>
+<span class="g"> ✓ src/__tests__/bookings.spec.ts &gt; the bookings store &gt; puts the booking the API saved in place of the old one 7ms</span>
+<span class="g"> ✓ src/__tests__/bookings.spec.ts &gt; the bookings store &gt; keeps the list when loading it again fails 4ms</span>
+<span class="g"> ✓ src/__tests__/bookings.spec.ts &gt; the bookings store &gt; drops a list that arrives after a sign-out 1ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; monthBounds &gt; ends on the first day of the next month, across a year 2ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; monthBounds &gt; refuses a month that does not exist 1ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; occupancyFor &gt; counts a stay across the end of a month in each month for its own nights 1ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; occupancyFor &gt; knows how many nights the month has 0ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; occupancyFor &gt; lists a room with only cancelled bookings, with no nights 0ms</span>
+<span class="g"> ✓ src/__tests__/occupancy.spec.ts &gt; occupancyFor &gt; sorts rooms by their number, not their text 8ms</span>
+<span class="g"> ✓ src/__tests__/useDebounce.spec.ts &gt; useDebounce &gt; follows the source once it has stopped changing for the delay 5ms</span>
+<span class="g"> ✓ src/__tests__/useDebounce.spec.ts &gt; useDebounce &gt; drops a waiting value when its scope stops 1ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; counts the nights between two days 2ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; counts a night across the change to summer time as one night 0ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsBetween &gt; refuses a day that is not YYYY-MM-DD 1ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; addNights &gt; moves into the next month and year 1ms</span>
+<span class="g"> ✓ src/__tests__/dates.spec.ts &gt; nightsLabel &gt; says night for one and nights for more 0ms</span>
+<span class="c"></span>
+<span class="c"> Test Files  5 passed (5)</span>
+<span class="c">      Tests  20 passed (20)</span>
+   Start at  23:12:29
+   Duration  4.46s (transform 466ms, setup 0ms, import 720ms, tests 101ms, environment 2.93s)</code></pre></div><p>February 2028 has 29 nights. A test with a leap year is cheap; a report wrong once every four years is not.</p></div><div class="block"><h3>3. The page</h3><div class="codebox">
+<div class="filehead"><span class="path">src/pages/OccupancyPage.vue</span><span class="badge new">new file</span></div>
+<pre class="code"><code><span class="k">&lt;script</span> <span class="v">setup</span> <span class="v">lang</span>=<span class="s">&quot;ts&quot;</span><span class="k">&gt;</span>
+<span class="k">import</span> { storeToRefs } <span class="k">from</span> <span class="s">'pinia'</span>
+<span class="k">import</span> { computed } <span class="k">from</span> <span class="s">'vue'</span>
+<span class="k">import</span> { useRoute, useRouter } <span class="k">from</span> <span class="s">'vue-router'</span>
+<span class="k">import</span> { formatCents } <span class="k">from</span> <span class="s">'../money'</span>
+<span class="k">import</span> { occupancyFor } <span class="k">from</span> <span class="s">'../occupancy'</span>
+<span class="k">import</span> { useBookingsStore } <span class="k">from</span> <span class="s">'../stores/bookings'</span>
+
+<span class="k">const</span> route = <span class="f">useRoute</span>()
+<span class="k">const</span> router = <span class="f">useRouter</span>()
+<span class="k">const</span> store = <span class="f">useBookingsStore</span>()
+<span class="k">const</span> { items, loaded, error } = <span class="f">storeToRefs</span>(store)
+
+<span class="k">void</span> store.<span class="f">load</span>()
+
+<span class="c">// The twelve months of the sample year. Once the app has real data, these are the months around today.</span>
+<span class="k">const</span> <span class="t">MONTHS</span> = <span class="t">Array</span>.<span class="k">from</span>(
+  { length: <span class="n">12</span> },
+  (_, index) =&gt; <span class="s">`2027-${String(index + 1).padStart(2, '0')}`</span>,
+)
+<span class="k">const</span> monthName = <span class="k">new</span> <span class="t">Intl</span>.<span class="t">DateTimeFormat</span>(<span class="s">'en-IE'</span>, {
+  month: <span class="s">'long'</span>,
+  year: <span class="s">'numeric'</span>,
+  timeZone: <span class="s">'UTC'</span>,
+})
+<span class="k">const</span> percent = <span class="k">new</span> <span class="t">Intl</span>.<span class="t">NumberFormat</span>(<span class="s">'en-IE'</span>, { style: <span class="s">'percent'</span> })
+
+<span class="k">function</span> <span class="f">nameOf</span>(month: <span class="k">string</span>): <span class="k">string</span> {
+  <span class="k">return</span> monthName.<span class="f">format</span>(<span class="k">new</span> <span class="t">Date</span>(<span class="s">`${month}-01T00:00:00Z`</span>))
+}
+
+<span class="c">// The month is in the url, as ?month=2027-03, so a report can be bookmarked and sent.</span>
+<span class="k">const</span> month = <span class="f">computed</span>({
+  get: () =&gt; {
+    <span class="k">const</span> value = route.query.month
+    <span class="k">return</span> <span class="k">typeof</span> value === <span class="s">'string'</span> &amp;&amp; <span class="t">MONTHS</span>.<span class="f">includes</span>(value) ? value : <span class="s">'2027-01'</span>
+  },
+  set: (value: <span class="k">string</span>) =&gt; {
+    <span class="k">void</span> router.<span class="f">replace</span>({ query: { ...route.query, month: value } })
+  },
+})
+
+<span class="k">const</span> report = <span class="f">computed</span>(() =&gt; <span class="f">occupancyFor</span>(items.value, month.value))
+<span class="k">const</span> totalNights = <span class="f">computed</span>(() =&gt;
+  report.value.rooms.<span class="f">reduce</span>((sum, room) =&gt; sum + room.nightsBooked, <span class="n">0</span>),
+)
+<span class="k">const</span> totalCents = <span class="f">computed</span>(() =&gt;
+  report.value.rooms.<span class="f">reduce</span>((sum, room) =&gt; sum + room.revenueCents, <span class="n">0</span>),
+)
+<span class="k">const</span> possibleNights = <span class="f">computed</span>(() =&gt; report.value.nights * report.value.rooms.length)
+<span class="k">&lt;/script</span><span class="k">&gt;</span>
+
+<span class="k">&lt;template</span><span class="k">&gt;</span>
+  <span class="k">&lt;h2</span><span class="k">&gt;</span>Occupancy<span class="k">&lt;/h2</span><span class="k">&gt;</span>
+
+  <span class="k">&lt;p</span> <span class="f">v-if</span>=<span class="s">&quot;!loaded &amp;&amp; error === null&quot;</span> <span class="v">class</span>=<span class="s">&quot;state&quot;</span><span class="k">&gt;</span>Loading the bookings…<span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;p</span> <span class="f">v-else-if</span>=<span class="s">&quot;!loaded&quot;</span> <span class="v">class</span>=<span class="s">&quot;state&quot;</span> <span class="v">role</span>=<span class="s">&quot;alert&quot;</span><span class="k">&gt;</span>The report could not be made: <span class="v">{{ error }}</span><span class="k">&lt;/p</span><span class="k">&gt;</span>
+  <span class="k">&lt;template</span> <span class="f">v-else</span><span class="k">&gt;</span>
+    <span class="k">&lt;p</span> <span class="f">v-if</span>=<span class="s">&quot;error !== null&quot;</span> <span class="v">class</span>=<span class="s">&quot;state&quot;</span> <span class="v">role</span>=<span class="s">&quot;alert&quot;</span><span class="k">&gt;</span>
+      The report may be out of date: <span class="v">{{ error }}</span>
+    <span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;label</span> <span class="v">class</span>=<span class="s">&quot;month&quot;</span><span class="k">&gt;</span>
+      Month
+      <span class="k">&lt;select</span> <span class="f">v-model</span>=<span class="s">&quot;month&quot;</span><span class="k">&gt;</span>
+        <span class="k">&lt;option</span> <span class="f">v-for</span>=<span class="s">&quot;value in MONTHS&quot;</span> <span class="f">:key</span>=<span class="s">&quot;value&quot;</span> <span class="f">:value</span>=<span class="s">&quot;value&quot;</span><span class="k">&gt;</span><span class="v">{{ nameOf(value) }}</span><span class="k">&lt;/option</span><span class="k">&gt;</span>
+      <span class="k">&lt;/select</span><span class="k">&gt;</span>
+    <span class="k">&lt;/label</span><span class="k">&gt;</span>
+
+    <span class="k">&lt;p</span> <span class="f">v-if</span>=<span class="s">&quot;report.rooms.length === 0&quot;</span><span class="k">&gt;</span>No bookings yet.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+    <span class="k">&lt;table</span> <span class="f">v-else</span><span class="k">&gt;</span>
+      <span class="k">&lt;caption</span><span class="k">&gt;</span>
+        Nights booked in each room in
+        {{
+          nameOf(month)
+        }}, out of
+        {{
+          report.nights
+        }}, cancelled bookings left out
+      <span class="k">&lt;/caption</span><span class="k">&gt;</span>
+      <span class="k">&lt;thead</span><span class="k">&gt;</span>
+        <span class="k">&lt;tr</span><span class="k">&gt;</span>
+          <span class="k">&lt;th</span> <span class="v">scope</span>=<span class="s">&quot;col&quot;</span><span class="k">&gt;</span>Room<span class="k">&lt;/th</span><span class="k">&gt;</span>
+          <span class="k">&lt;th</span> <span class="v">scope</span>=<span class="s">&quot;col&quot;</span><span class="k">&gt;</span>Nights<span class="k">&lt;/th</span><span class="k">&gt;</span>
+          <span class="k">&lt;th</span> <span class="v">scope</span>=<span class="s">&quot;col&quot;</span><span class="k">&gt;</span>Occupancy<span class="k">&lt;/th</span><span class="k">&gt;</span>
+          <span class="k">&lt;th</span> <span class="v">scope</span>=<span class="s">&quot;col&quot;</span><span class="k">&gt;</span>Revenue<span class="k">&lt;/th</span><span class="k">&gt;</span>
+        <span class="k">&lt;/tr</span><span class="k">&gt;</span>
+      <span class="k">&lt;/thead</span><span class="k">&gt;</span>
+      <span class="k">&lt;tbody</span><span class="k">&gt;</span>
+        <span class="k">&lt;tr</span> <span class="f">v-for</span>=<span class="s">&quot;room in report.rooms&quot;</span> <span class="f">:key</span>=<span class="s">&quot;room.room&quot;</span><span class="k">&gt;</span>
+          <span class="k">&lt;th</span> <span class="v">scope</span>=<span class="s">&quot;row&quot;</span><span class="k">&gt;</span><span class="v">{{ room.room }}</span><span class="k">&lt;/th</span><span class="k">&gt;</span>
+          <span class="k">&lt;td</span><span class="k">&gt;</span><span class="v">{{ room.nightsBooked }}</span><span class="k">&lt;/td</span><span class="k">&gt;</span>
+          <span class="k">&lt;td</span><span class="k">&gt;</span>
+            <span class="k">&lt;meter</span> <span class="v">min</span>=<span class="s">&quot;0&quot;</span> <span class="f">:max</span>=<span class="s">&quot;report.nights&quot;</span> <span class="f">:value</span>=<span class="s">&quot;room.nightsBooked&quot;</span> <span class="v">aria-hidden</span>=<span class="s">&quot;true&quot;</span> <span class="k">/&gt;</span>
+            <span class="v">{{ percent.format(room.nightsBooked / report.nights) }}</span>
+          <span class="k">&lt;/td</span><span class="k">&gt;</span>
+          <span class="k">&lt;td</span><span class="k">&gt;</span><span class="v">{{ formatCents(room.revenueCents) }}</span><span class="k">&lt;/td</span><span class="k">&gt;</span>
+        <span class="k">&lt;/tr</span><span class="k">&gt;</span>
+      <span class="k">&lt;/tbody</span><span class="k">&gt;</span>
+      <span class="k">&lt;tfoot</span><span class="k">&gt;</span>
+        <span class="k">&lt;tr</span><span class="k">&gt;</span>
+          <span class="k">&lt;th</span> <span class="v">scope</span>=<span class="s">&quot;row&quot;</span><span class="k">&gt;</span>All rooms<span class="k">&lt;/th</span><span class="k">&gt;</span>
+          <span class="k">&lt;td</span><span class="k">&gt;</span><span class="v">{{ totalNights }}</span><span class="k">&lt;/td</span><span class="k">&gt;</span>
+          <span class="k">&lt;td</span><span class="k">&gt;</span><span class="v">{{ percent.format(totalNights / possibleNights) }}</span><span class="k">&lt;/td</span><span class="k">&gt;</span>
+          <span class="k">&lt;td</span><span class="k">&gt;</span><span class="v">{{ formatCents(totalCents) }}</span><span class="k">&lt;/td</span><span class="k">&gt;</span>
+        <span class="k">&lt;/tr</span><span class="k">&gt;</span>
+      <span class="k">&lt;/tfoot</span><span class="k">&gt;</span>
+    <span class="k">&lt;/table</span><span class="k">&gt;</span>
+  <span class="k">&lt;/template</span><span class="k">&gt;</span>
+<span class="k">&lt;/template</span><span class="k">&gt;</span>
+
+<span class="k">&lt;style</span> <span class="v">scoped</span><span class="k">&gt;</span>
+.state {
+  <span class="t">padding</span>: <span class="n">24px</span> <span class="n">0</span>;
+  <span class="t">color</span>: <span class="f">var</span>(--muted);
+}
+
+.month {
+  <span class="t">display</span>: inline-flex;
+  <span class="t">gap</span>: <span class="n">8px</span>;
+  <span class="t">align-items</span>: baseline;
+  <span class="t">margin-bottom</span>: <span class="n">16px</span>;
+}
+
+table {
+  <span class="t">width</span>: <span class="n">100</span>%;
+  <span class="t">border-collapse</span>: collapse;
+}
+
+caption {
+  <span class="t">margin-bottom</span>: <span class="n">8px</span>;
+  <span class="t">color</span>: <span class="f">var</span>(--muted);
+  <span class="t">text-align</span>: left;
+}
+
+th,
+td {
+  <span class="t">padding</span>: <span class="n">6px</span> <span class="n">8px</span>;
+  <span class="t">border-bottom</span>: <span class="n">1px</span> solid <span class="f">var</span>(--line);
+  <span class="t">text-align</span>: left;
+}
+
+tfoot th,
+tfoot td {
+  <span class="t">font-weight</span>: <span class="n">600</span>;
+}
+
+meter {
+  <span class="t">width</span>: <span class="n">80px</span>;
+  <span class="t">margin-right</span>: <span class="n">8px</span>;
+}
+<span class="k">&lt;/style</span><span class="k">&gt;</span></code></pre>
+</div><p>The <code>&lt;caption&gt;</code> names the table, and each row’s room is a <code>&lt;th scope=&quot;row&quot;&gt;</code>: a screen reader says “Room 112, Occupancy, 74%” instead of “74%”. The <code>&lt;meter&gt;</code> is hidden from screen readers, because the percentage next to it says the same.</p><p>The report is a <code>computed</code> of the store’s list and the month: changing the month recomputes it once, in a few milliseconds for the whole year.</p></div><div class="block"><h3>4. The route and the menu</h3><div class="codebox changed">
+<div class="filehead"><span class="path">src/router/index.ts</span><span class="badge">changed since Week 4 · Day 3: <span class="plus">+6</span></span></div>
+<pre class="code diff" data-copy="import { createRouter, createWebHistory } from 'vue-router'
+import DashboardLayout from '../layouts/DashboardLayout.vue'
+import { useSessionStore } from '../stores/session'
+
+// What the routes may carry in `meta`, for the type checker.
+declare module 'vue-router' {
+  interface RouteMeta {
+    /** Only signed-in staff may see this route and every route nested in it. */
+    requiresAuth?: boolean
+    /** The page's title, shown in the browser's tab and read out by screen readers. */
+    title?: string
+  }
+}
+
+export const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
+  routes: [
+    {
+      path: '/login',
+      name: 'login',
+      meta: { title: 'Sign in' },
+      component: () =&gt; import('../pages/LoginPage.vue'),
+    },
+    {
+      path: '/',
+      component: DashboardLayout,
+      meta: { requiresAuth: true },
+      children: [
+        { path: '', name: 'bookings', component: () =&gt; import('../pages/BookingsPage.vue') },
+        {
+          path: 'bookings/new',
+          name: 'new-booking',
+          meta: { title: 'New booking' },
+          component: () =&gt; import('../pages/NewBookingPage.vue'),
+        },
+        {
+          path: 'bookings/:id(\\d+)',
+          name: 'booking',
+          meta: { title: 'Booking' },
+          component: () =&gt; import('../pages/BookingPage.vue'),
+          props: (route) =&gt; ({ id: Number(route.params.id) }),
+        },
+        {
+          path: 'bookings/:id(\\d+)/edit',
+          name: 'edit-booking',
+          meta: { title: 'Edit booking' },
+          component: () =&gt; import('../pages/EditBookingPage.vue'),
+          props: (route) =&gt; ({ id: Number(route.params.id) }),
+        },
+        {
+          path: 'guests',
+          name: 'guests',
+          meta: { title: 'Guests' },
+          component: () =&gt; import('../pages/GuestsPage.vue'),
+        },
+        {
+          path: 'reports/occupancy',
+          name: 'occupancy',
+          meta: { title: 'Occupancy' },
+          component: () =&gt; import('../pages/OccupancyPage.vue'),
+        },
+        {
+          path: 'guests/:name',
+          name: 'guest',
+          meta: { title: 'Guest' },
+          component: () =&gt; import('../pages/GuestPage.vue'),
+          props: true,
+        },
+      ],
+    },
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'not-found',
+      meta: { title: 'Page not found' },
+      component: () =&gt; import('../pages/NotFoundPage.vue'),
+    },
+  ],
+})
+
+// Before every navigation: a protected page sends staff who are not signed in to the sign-in page, which
+// brings them back to it afterwards.
+router.beforeEach((to) =&gt; {
+  const session = useSessionStore()
+  if (to.meta.requiresAuth === true &amp;&amp; !session.signedIn) {
+    return { name: 'login', query: { redirect: to.fullPath } }
+  }
+  return true
+})
+
+// Every page has a title of its own: the browser's tab, its history and screen readers name it.
+router.afterEach((to) =&gt; {
+  document.title = to.meta.title === undefined ? 'Bookings' : `${to.meta.title} · Bookings`
+})"><code><details class="fold"><summary>53 unchanged lines</summary><span class="ln"><span class="k">import</span> { createRouter, createWebHistory } <span class="k">from</span> <span class="s">'vue-router'</span></span><span class="ln"><span class="k">import</span> <span class="t">DashboardLayout</span> <span class="k">from</span> <span class="s">'../layouts/DashboardLayout.vue'</span></span><span class="ln"><span class="k">import</span> { useSessionStore } <span class="k">from</span> <span class="s">'../stores/session'</span></span><span class="ln"> </span><span class="ln"><span class="c">// What the routes may carry in `meta`, for the type checker.</span></span><span class="ln">declare module <span class="s">'vue-router'</span> {</span><span class="ln">  <span class="k">interface</span> <span class="t">RouteMeta</span> {</span><span class="ln">    <span class="c">/** Only signed-in staff may see this route and every route nested in it. */</span></span><span class="ln">    requiresAuth?: <span class="k">boolean</span></span><span class="ln">    <span class="c">/** The page's title, shown in the browser's tab and read out by screen readers. */</span></span><span class="ln">    title?: <span class="k">string</span></span><span class="ln">  }</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="k">export</span> <span class="k">const</span> router = <span class="f">createRouter</span>({</span><span class="ln">  history: <span class="f">createWebHistory</span>(<span class="k">import</span>.meta.env.<span class="t">BASE_URL</span>),</span><span class="ln">  routes: [</span><span class="ln">    {</span><span class="ln">      path: <span class="s">'/login'</span>,</span><span class="ln">      name: <span class="s">'login'</span>,</span><span class="ln">      meta: { title: <span class="s">'Sign in'</span> },</span><span class="ln">      component: () =&gt; <span class="k">import</span>(<span class="s">'../pages/LoginPage.vue'</span>),</span><span class="ln">    },</span><span class="ln">    {</span><span class="ln">      path: <span class="s">'/'</span>,</span><span class="ln">      component: <span class="t">DashboardLayout</span>,</span><span class="ln">      meta: { requiresAuth: <span class="k">true</span> },</span><span class="ln">      children: [</span><span class="ln">        { path: <span class="s">''</span>, name: <span class="s">'bookings'</span>, component: () =&gt; <span class="k">import</span>(<span class="s">'../pages/BookingsPage.vue'</span>) },</span><span class="ln">        {</span><span class="ln">          path: <span class="s">'bookings/new'</span>,</span><span class="ln">          name: <span class="s">'new-booking'</span>,</span><span class="ln">          meta: { title: <span class="s">'New booking'</span> },</span><span class="ln">          component: () =&gt; <span class="k">import</span>(<span class="s">'../pages/NewBookingPage.vue'</span>),</span><span class="ln">        },</span><span class="ln">        {</span><span class="ln">          path: <span class="s">'bookings/:id(\\d+)'</span>,</span><span class="ln">          name: <span class="s">'booking'</span>,</span><span class="ln">          meta: { title: <span class="s">'Booking'</span> },</span><span class="ln">          component: () =&gt; <span class="k">import</span>(<span class="s">'../pages/BookingPage.vue'</span>),</span><span class="ln">          props: (route) =&gt; ({ id: <span class="t">Number</span>(route.params.id) }),</span><span class="ln">        },</span><span class="ln">        {</span><span class="ln">          path: <span class="s">'bookings/:id(\\d+)/edit'</span>,</span><span class="ln">          name: <span class="s">'edit-booking'</span>,</span><span class="ln">          meta: { title: <span class="s">'Edit booking'</span> },</span><span class="ln">          component: () =&gt; <span class="k">import</span>(<span class="s">'../pages/EditBookingPage.vue'</span>),</span><span class="ln">          props: (route) =&gt; ({ id: <span class="t">Number</span>(route.params.id) }),</span><span class="ln">        },</span><span class="ln">        {</span><span class="ln">          path: <span class="s">'guests'</span>,</span><span class="ln">          name: <span class="s">'guests'</span>,</span><span class="ln">          meta: { title: <span class="s">'Guests'</span> },</span></details><span class="ln">          component: () =&gt; <span class="k">import</span>(<span class="s">'../pages/GuestsPage.vue'</span>),</span><span class="ln">        },</span><span class="ln">        {</span><span class="ln add">          path: <span class="s">'reports/occupancy'</span>,</span><span class="ln add">          name: <span class="s">'occupancy'</span>,</span><span class="ln add">          meta: { title: <span class="s">'Occupancy'</span> },</span><span class="ln add">          component: () =&gt; <span class="k">import</span>(<span class="s">'../pages/OccupancyPage.vue'</span>),</span><span class="ln add">        },</span><span class="ln add">        {</span><span class="ln">          path: <span class="s">'guests/:name'</span>,</span><span class="ln">          name: <span class="s">'guest'</span>,</span><span class="ln">          meta: { title: <span class="s">'Guest'</span> },</span><details class="fold"><summary>28 unchanged lines</summary><span class="ln">          component: () =&gt; <span class="k">import</span>(<span class="s">'../pages/GuestPage.vue'</span>),</span><span class="ln">          props: <span class="k">true</span>,</span><span class="ln">        },</span><span class="ln">      ],</span><span class="ln">    },</span><span class="ln">    {</span><span class="ln">      path: <span class="s">'/:pathMatch(.*)*'</span>,</span><span class="ln">      name: <span class="s">'not-found'</span>,</span><span class="ln">      meta: { title: <span class="s">'Page not found'</span> },</span><span class="ln">      component: () =&gt; <span class="k">import</span>(<span class="s">'../pages/NotFoundPage.vue'</span>),</span><span class="ln">    },</span><span class="ln">  ],</span><span class="ln">})</span><span class="ln"> </span><span class="ln"><span class="c">// Before every navigation: a protected page sends staff who are not signed in to the sign-in page, which</span></span><span class="ln"><span class="c">// brings them back to it afterwards.</span></span><span class="ln">router.<span class="f">beforeEach</span>((to) =&gt; {</span><span class="ln">  <span class="k">const</span> session = <span class="f">useSessionStore</span>()</span><span class="ln">  <span class="k">if</span> (to.meta.requiresAuth === <span class="k">true</span> &amp;&amp; !session.signedIn) {</span><span class="ln">    <span class="k">return</span> { name: <span class="s">'login'</span>, query: { redirect: to.fullPath } }</span><span class="ln">  }</span><span class="ln">  <span class="k">return</span> <span class="k">true</span></span><span class="ln">})</span><span class="ln"> </span><span class="ln"><span class="c">// Every page has a title of its own: the browser's tab, its history and screen readers name it.</span></span><span class="ln">router.<span class="f">afterEach</span>((to) =&gt; {</span><span class="ln">  document.title = to.meta.title === <span class="k">undefined</span> ? <span class="s">'Bookings'</span> : <span class="s">`${to.meta.title} · Bookings`</span></span><span class="ln">})</span></details></code></pre>
+</div></div><div class="block"><div class="codebox changed">
+<div class="filehead"><span class="path">src/layouts/DashboardLayout.vue</span><span class="badge">changed since Week 4 · Day 3: <span class="plus">+1</span></span></div>
+<pre class="code diff" data-copy="&lt;script setup lang=&quot;ts&quot;&gt;
+import { storeToRefs } from 'pinia'
+import { nextTick, useTemplateRef, watch } from 'vue'
+import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
+import AppHeader from '../components/AppHeader.vue'
+import ErrorBoundary from '../components/ErrorBoundary.vue'
+import { useSessionStore } from '../stores/session'
+
+const route = useRoute()
+const router = useRouter()
+const session = useSessionStore()
+const { currentUser } = storeToRefs(session)
+
+// After a move to another page, the focus goes to the page, so keyboard and screen reader users start
+// there, and not on a link that is no longer on the screen.
+const main = useTemplateRef('main')
+watch(
+  () =&gt; route.path,
+  async () =&gt; {
+    await nextTick()
+    main.value?.focus()
+  },
+)
+
+function leave(): void {
+  session.signOut()
+  void router.push({ name: 'login' })
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;AppHeader&gt;
+    &lt;span v-if=&quot;currentUser !== null&quot; class=&quot;user&quot;&gt;{{ currentUser.name }}&lt;/span&gt;
+    &lt;button type=&quot;button&quot; @click=&quot;leave&quot;&gt;Sign out&lt;/button&gt;
+  &lt;/AppHeader&gt;
+  &lt;nav aria-label=&quot;Main&quot;&gt;
+    &lt;RouterLink :to=&quot;{ name: 'bookings' }&quot;&gt;Bookings&lt;/RouterLink&gt;
+    &lt;RouterLink :to=&quot;{ name: 'guests' }&quot;&gt;Guests&lt;/RouterLink&gt;
+    &lt;RouterLink :to=&quot;{ name: 'occupancy' }&quot;&gt;Occupancy&lt;/RouterLink&gt;
+  &lt;/nav&gt;
+  &lt;main ref=&quot;main&quot; tabindex=&quot;-1&quot;&gt;
+    &lt;ErrorBoundary :reset-key=&quot;route.path&quot;&gt;
+      &lt;RouterView v-slot=&quot;{ Component, route: shown }&quot;&gt;
+        &lt;KeepAlive include=&quot;BookingsPage&quot;&gt;
+          &lt;Suspense :timeout=&quot;200&quot;&gt;
+            &lt;component :is=&quot;Component&quot; :key=&quot;shown.path&quot; /&gt;
+            &lt;template #fallback&gt;
+              &lt;p class=&quot;state&quot;&gt;Loading…&lt;/p&gt;
+            &lt;/template&gt;
+          &lt;/Suspense&gt;
+        &lt;/KeepAlive&gt;
+      &lt;/RouterView&gt;
+    &lt;/ErrorBoundary&gt;
+  &lt;/main&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+main:focus {
+  outline: none;
+}
+
+nav {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+nav a[aria-current='page'] {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.user {
+  color: var(--muted);
+}
+
+.state {
+  padding: 24px 0;
+  color: var(--muted);
+}
+&lt;/style&gt;"><code><details class="fold"><summary>35 unchanged lines</summary><span class="ln"><span class="k">&lt;script</span> <span class="v">setup</span> <span class="v">lang</span>=<span class="s">&quot;ts&quot;</span><span class="k">&gt;</span></span><span class="ln"><span class="k">import</span> { storeToRefs } <span class="k">from</span> <span class="s">'pinia'</span></span><span class="ln"><span class="k">import</span> { nextTick, useTemplateRef, watch } <span class="k">from</span> <span class="s">'vue'</span></span><span class="ln"><span class="k">import</span> { <span class="t">RouterLink</span>, <span class="t">RouterView</span>, useRoute, useRouter } <span class="k">from</span> <span class="s">'vue-router'</span></span><span class="ln"><span class="k">import</span> <span class="t">AppHeader</span> <span class="k">from</span> <span class="s">'../components/AppHeader.vue'</span></span><span class="ln"><span class="k">import</span> <span class="t">ErrorBoundary</span> <span class="k">from</span> <span class="s">'../components/ErrorBoundary.vue'</span></span><span class="ln"><span class="k">import</span> { useSessionStore } <span class="k">from</span> <span class="s">'../stores/session'</span></span><span class="ln"> </span><span class="ln"><span class="k">const</span> route = <span class="f">useRoute</span>()</span><span class="ln"><span class="k">const</span> router = <span class="f">useRouter</span>()</span><span class="ln"><span class="k">const</span> session = <span class="f">useSessionStore</span>()</span><span class="ln"><span class="k">const</span> { currentUser } = <span class="f">storeToRefs</span>(session)</span><span class="ln"> </span><span class="ln"><span class="c">// After a move to another page, the focus goes to the page, so keyboard and screen reader users start</span></span><span class="ln"><span class="c">// there, and not on a link that is no longer on the screen.</span></span><span class="ln"><span class="k">const</span> main = <span class="f">useTemplateRef</span>(<span class="s">'main'</span>)</span><span class="ln"><span class="f">watch</span>(</span><span class="ln">  () =&gt; route.path,</span><span class="ln">  <span class="k">async</span> () =&gt; {</span><span class="ln">    <span class="k">await</span> <span class="f">nextTick</span>()</span><span class="ln">    main.value?.<span class="f">focus</span>()</span><span class="ln">  },</span><span class="ln">)</span><span class="ln"> </span><span class="ln"><span class="k">function</span> <span class="f">leave</span>(): <span class="k">void</span> {</span><span class="ln">  session.<span class="f">signOut</span>()</span><span class="ln">  <span class="k">void</span> router.<span class="f">push</span>({ name: <span class="s">'login'</span> })</span><span class="ln">}</span><span class="ln"><span class="k">&lt;/script</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;template</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;AppHeader</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;span</span> <span class="f">v-if</span>=<span class="s">&quot;currentUser !== null&quot;</span> <span class="v">class</span>=<span class="s">&quot;user&quot;</span><span class="k">&gt;</span><span class="v">{{ currentUser.name }}</span><span class="k">&lt;/span</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;button</span> <span class="v">type</span>=<span class="s">&quot;button&quot;</span> <span class="f">@click</span>=<span class="s">&quot;leave&quot;</span><span class="k">&gt;</span>Sign out<span class="k">&lt;/button</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/AppHeader</span><span class="k">&gt;</span></span></details><span class="ln">  <span class="k">&lt;nav</span> <span class="v">aria-label</span>=<span class="s">&quot;Main&quot;</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;RouterLink</span> <span class="f">:to</span>=<span class="s">&quot;{ name: 'bookings' }&quot;</span><span class="k">&gt;</span>Bookings<span class="k">&lt;/RouterLink</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;RouterLink</span> <span class="f">:to</span>=<span class="s">&quot;{ name: 'guests' }&quot;</span><span class="k">&gt;</span>Guests<span class="k">&lt;/RouterLink</span><span class="k">&gt;</span></span><span class="ln add">    <span class="k">&lt;RouterLink</span> <span class="f">:to</span>=<span class="s">&quot;{ name: 'occupancy' }&quot;</span><span class="k">&gt;</span>Occupancy<span class="k">&lt;/RouterLink</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/nav</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;main</span> <span class="v">ref</span>=<span class="s">&quot;main&quot;</span> <span class="v">tabindex</span>=<span class="s">&quot;-1&quot;</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;ErrorBoundary</span> <span class="f">:reset-key</span>=<span class="s">&quot;route.path&quot;</span><span class="k">&gt;</span></span><details class="fold"><summary>39 unchanged lines</summary><span class="ln">      <span class="k">&lt;RouterView</span> <span class="f">v-slot</span>=<span class="s">&quot;{ Component, route: shown }&quot;</span><span class="k">&gt;</span></span><span class="ln">        <span class="k">&lt;KeepAlive</span> <span class="v">include</span>=<span class="s">&quot;BookingsPage&quot;</span><span class="k">&gt;</span></span><span class="ln">          <span class="k">&lt;Suspense</span> <span class="f">:timeout</span>=<span class="s">&quot;200&quot;</span><span class="k">&gt;</span></span><span class="ln">            <span class="k">&lt;component</span> <span class="f">:is</span>=<span class="s">&quot;Component&quot;</span> <span class="f">:key</span>=<span class="s">&quot;shown.path&quot;</span> <span class="k">/&gt;</span></span><span class="ln">            <span class="k">&lt;template</span> <span class="f">#fallback</span><span class="k">&gt;</span></span><span class="ln">              <span class="k">&lt;p</span> <span class="v">class</span>=<span class="s">&quot;state&quot;</span><span class="k">&gt;</span>Loading…<span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">            <span class="k">&lt;/template</span><span class="k">&gt;</span></span><span class="ln">          <span class="k">&lt;/Suspense</span><span class="k">&gt;</span></span><span class="ln">        <span class="k">&lt;/KeepAlive</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;/RouterView</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;/ErrorBoundary</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/main</span><span class="k">&gt;</span></span><span class="ln"><span class="k">&lt;/template</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;style</span> <span class="v">scoped</span><span class="k">&gt;</span></span><span class="ln">main:focus {</span><span class="ln">  <span class="t">outline</span>: none;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">nav {</span><span class="ln">  <span class="t">display</span>: flex;</span><span class="ln">  <span class="t">gap</span>: <span class="n">16px</span>;</span><span class="ln">  <span class="t">margin-bottom</span>: <span class="n">16px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">nav a[aria-current=<span class="s">'page'</span>] {</span><span class="ln">  <span class="t">font-weight</span>: <span class="n">600</span>;</span><span class="ln">  <span class="t">text-decoration</span>: none;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.user {</span><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--muted);</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.state {</span><span class="ln">  <span class="t">padding</span>: <span class="n">24px</span> <span class="n">0</span>;</span><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--muted);</span><span class="ln">}</span><span class="ln"><span class="k">&lt;/style</span><span class="k">&gt;</span></span></details></code></pre>
+</div><div class="output"><span>$ npm run build-only</span><pre><code>vite v8.4.2 building client environment for production...
+transforming...
+<span class="g">✓ 107 modules transformed.</span>
+rendering chunks...
+computing gzip size...
+dist/index.html                                     1.20 kB │ gzip:  0.48 kB
+dist/assets/GuestPage-iZrovltT.css                  0.13 kB │ gzip:  0.11 kB
+dist/assets/EditBookingPage-hpqJhsio.css            0.22 kB │ gzip:  0.16 kB
+dist/assets/NewBookingPage-DQlrOtji.css             0.22 kB │ gzip:  0.16 kB
+dist/assets/useSave-XSv2OKUD.css                    0.29 kB │ gzip:  0.19 kB
+dist/assets/StatusBadge-BACWilQX.css                0.31 kB │ gzip:  0.19 kB
+dist/assets/BaseModal-Dcb91EEh.css                  0.40 kB │ gzip:  0.27 kB
+dist/assets/LoginPage-DZ6UwQNQ.css                  0.41 kB │ gzip:  0.23 kB
+dist/assets/GuestsPage-DrkblF0z.css                 0.45 kB │ gzip:  0.25 kB
+dist/assets/OccupancyPage-Caxv0VB5.css              0.51 kB │ gzip:  0.25 kB
+dist/assets/BookingsTable-1xrD5kjN.css              0.56 kB │ gzip:  0.30 kB
+dist/assets/BookingPage-DXT_WouU.css                0.79 kB │ gzip:  0.37 kB
+dist/assets/index-DPU_rY3y.css                      1.73 kB │ gzip:  0.75 kB
+dist/assets/BookingsPage-CualG5Yt.css               1.91 kB │ gzip:  0.61 kB
+dist/assets/BookingsTable-CDLS30Ba.js               0.05 kB │ gzip:  0.07 kB
+dist/assets/money-SsBjYaKa.js                       0.11 kB │ gzip:  0.12 kB
+dist/assets/useApi--qCRhwkd-B_brSOyo.js             0.19 kB │ gzip:  0.16 kB
+dist/assets/StatusBadge-DtTRfhWb.js                 0.34 kB │ gzip:  0.27 kB
+dist/assets/dates-VeKNcwR9.js                       0.41 kB │ gzip:  0.30 kB
+dist/assets/NotFoundPage-BMsPej_r.js                0.47 kB │ gzip:  0.34 kB
+dist/assets/injectionSymbols-B38fr3Ur-DB_Nkb1d.js   0.75 kB │ gzip:  0.41 kB
+dist/assets/NewBookingPage-z6zh3sPz.js              1.07 kB │ gzip:  0.68 kB
+dist/assets/BookingsTable-BLd0mFjI.js               1.07 kB │ gzip:  0.56 kB
+dist/assets/BaseModal-BjH9JNFN.js                   1.12 kB │ gzip:  0.64 kB
+dist/assets/session-CyHbRwCe.js                     1.42 kB │ gzip:  0.72 kB
+dist/assets/LoginPage-DtJrgXRA.js                   1.46 kB │ gzip:  0.83 kB
+dist/assets/GuestPage-e4l0-jJM.js                   1.68 kB │ gzip:  0.89 kB
+dist/assets/preload-helper-DdBB-4Xk.js              1.71 kB │ gzip:  0.88 kB
+dist/assets/GuestsPage-CD0M_4Fz.js                  1.86 kB │ gzip:  1.06 kB
+dist/assets/EditBookingPage-Di3295qo.js             1.86 kB │ gzip:  1.04 kB
+dist/assets/BookingPage-D-LXUq3M.js                 3.33 kB │ gzip:  1.43 kB
+dist/assets/OccupancyPage-E-wYv8TJ.js               3.39 kB │ gzip:  1.69 kB
+dist/assets/useSave-C6zZwsAE.js                     3.90 kB │ gzip:  1.41 kB
+dist/assets/RouterLink-CPUnr16d-C_3LhRdN.js         4.57 kB │ gzip:  2.12 kB
+dist/assets/BookingsPage-D6sXkoha.js                8.48 kB │ gzip:  3.27 kB
+dist/assets/runtime-dom.esm-bundler-C7QJYqDh.js     9.28 kB │ gzip:  4.08 kB
+dist/assets/bookings-DJsuxp2f.js                    9.48 kB │ gzip:  4.24 kB
+dist/assets/index-B1DTV6Tz.js                      27.67 kB │ gzip: 11.09 kB
+dist/assets/runtime-core.esm-bundler-Da1LucJ1.js   72.83 kB │ gzip: 28.07 kB
+
+<span class="g">✓ built in 392ms</span></code></pre></div><div class="demo"><span>The app now: built from the code above, try it<a href="../demos/97718ddf7823b937/" target="_blank" rel="noopener">open in a new tab ↗</a></span>
+<div class="frame"><iframe src="../demos/97718ddf7823b937/" title="The bookings app at this point of the lesson" loading="lazy" scrolling="no" style="height:1500px"></iframe></div><p class="demo-note">Sign in with staff@example.com and demo-password, open Occupancy, and change the month.</p></div><p><code>OccupancyPage-….js</code> is a file of its own in the report above: staff who never open the report never download it.</p></div></div></section>
+<section id="check-your-version"><h2>Check your version</h2><div class="blocks"><div class="block"><div class="tablewrap"><table><thead><tr><th scope="col">Try</th><th scope="col">Expect</th></tr></thead>
+<tbody><tr><th scope="row">Open Occupancy, then pick March</th><td>The url says <code>?month=2027-03</code>, and Back goes to the page you came from, not to January</td></tr><tr><th scope="row">Find a stay from 29 January to 3 February</th><td>Three nights in January’s report, two in February’s</td></tr><tr><th scope="row">Cancel a booking, then open the report</th><td>Its nights and revenue are gone from its room</td></tr><tr><th scope="row">Read the table with a screen reader, or the browser’s accessibility tree</th><td>Each number is read with its room and its column</td></tr><tr><th scope="row"><code>npm run test:unit -- --run</code>, <code>npm run type-check</code> and <code>npm run lint</code></th><td>Every test passes, nothing to report</td></tr><tr><th scope="row"><code>npm run build-only</code></th><td>A file of its own for the report</td></tr></tbody></table></div><p>If your arithmetic lives in the page, move it into a module and test it: the edge of a month is where reports go wrong, and the page is the hardest place to test it.</p></div></div></section>
+<section class="remember" id="remember"><h2>Remember</h2><ul><li>Keep the arithmetic of a report in plain functions, and test the edges: month ends, leap years, empty rooms.</li><li>A table of numbers gets a caption, row and column headers, and a total row in <code>&lt;tfoot&gt;</code>.</li></ul>
+<button type="button" class="donebtn" data-scene="27" hidden>Mark this day as done</button></section>
+<section class="nextup"><p>Tomorrow: the Week 4 checkpoint. Broken versions of the app, and the tests that should catch them.</p><nav class="pager" aria-label="Lessons">
+<a rel="prev" href="../26-deploy-the-spa/"><small>← Week 4 · Day 5</small>Deploy the SPA</a>
+<a rel="next" href="../28-checkpoint-4/"><small>Week 4 · Day 7 →</small>Week 4 checkpoint</a>
+</nav></section></article>
+</main>
+<footer class="credit">By <a href="https://sha-hin.dev" data-umami-event="Visit portfolio">Mohamed Shahin</a> · PHP / Laravel developer · <a href="https://github.com/sha-hin/vue-playbook" data-umami-event="View source">Source on GitHub</a></footer>
+</div>
+<script id="course-data" type="application/json">{"lessons":[{"n":0,"title":"Day 0: Set up your machine","tags":["Node.js","npm","Vue (Official)","Vue DevTools"],"slug":"00-setup","ready":true,"label":"Day 0"},{"n":1,"title":"Create the app","tags":["create-vue","Vite","single-file components","\u003cscript setup>","{{ }} interpolation","vue-tsc","scoped styles"],"slug":"01-create-the-app","ready":true,"label":"Week 1 · Day 1"},{"n":2,"title":"A live rooms counter","tags":["ref",".value","reactivity","Ref\u003cT>","union types"],"slug":"02-rooms-counter","ready":true,"label":"Week 1 · Day 2"},{"n":3,"title":"Booking details","tags":["interface","import type","reactive","destructuring","computed"],"slug":"03-booking-details","ready":true,"label":"Week 1 · Day 3"},{"n":4,"title":"The bookings list","tags":["literal types","v-for",":key","v-bind",":class","v-if","v-show"],"slug":"04-bookings-list","ready":true,"label":"Week 1 · Day 4"},{"n":5,"title":"Search and filters","tags":["@click","event modifiers","v-model","watch","localStorage"],"slug":"05-search-and-filters","ready":true,"label":"Week 1 · Day 5"},{"n":6,"title":"Build the arrivals board","tags":["v-model","computed","v-for",":disabled"],"slug":"06-build-arrivals-board","ready":true,"label":"Week 1 · Day 6"},{"n":7,"title":"Week 1 checkpoint","tags":["reactivity","computed","watch"],"slug":"07-checkpoint-1","ready":true,"label":"Week 1 · Day 7"},{"n":8,"title":"A BookingCard component","tags":["components","defineProps","props","one-way data flow"],"slug":"08-booking-card","ready":true,"label":"Week 2 · Day 1"},{"n":9,"title":"Card actions and a date picker","tags":["defineEmits","emits","defineModel","v-model on components"],"slug":"09-card-actions-date-picker","ready":true,"label":"Week 2 · Day 2"},{"n":10,"title":"A modal and a table for any content","tags":["slots","named slots","scoped slots"],"slug":"10-modal-and-table","ready":true,"label":"Week 2 · Day 3"},{"n":11,"title":"Focus, click-outside and a theme","tags":["onMounted","onUnmounted","useTemplateRef","provide","inject","InjectionKey"],"slug":"11-focus-and-theme","ready":true,"label":"Week 2 · Day 4"},{"n":12,"title":"useFetch and useDebounce","tags":["composables","generics","MaybeRefOrGetter","toValue"],"slug":"12-composables","ready":true,"label":"Week 2 · Day 5"},{"n":13,"title":"Build the booking drawer","tags":["components","slots","emits"],"slug":"13-build-booking-drawer","ready":true,"label":"Week 2 · Day 6"},{"n":14,"title":"Week 2 checkpoint","tags":["props","emits","lifecycle"],"slug":"14-checkpoint-2","ready":true,"label":"Week 2 · Day 7"},{"n":15,"title":"Bookings from an API","tags":["fetch","mock API","AbortController","loading states"],"slug":"15-bookings-from-an-api","ready":true,"label":"Week 3 · Day 1"},{"n":16,"title":"The list and details pages","tags":["Vue Router","routes","route params","query strings","RouterLink"],"slug":"16-list-and-details-pages","ready":true,"label":"Week 3 · Day 2"},{"n":17,"title":"A dashboard layout and a protected area","tags":["nested routes","lazy routes","navigation guards","beforeEach"],"slug":"17-layout-and-protected-area","ready":true,"label":"Week 3 · Day 3"},{"n":18,"title":"The signed-in user and shared state","tags":["Pinia","defineStore","getters","actions","storeToRefs","401"],"slug":"18-shared-state","ready":true,"label":"Week 3 · Day 4"},{"n":19,"title":"The booking form","tags":["forms","validation errors","422","Partial","Pick"],"slug":"19-booking-form","ready":true,"label":"Week 3 · Day 5"},{"n":20,"title":"Build the guests pages","tags":["Vue Router","Pinia","fetch"],"slug":"20-build-guests-pages","ready":true,"label":"Week 3 · Day 6"},{"n":21,"title":"Week 3 checkpoint","tags":["failure handling","race conditions"],"slug":"21-checkpoint-3","ready":true,"label":"Week 3 · Day 7"},{"n":22,"title":"Nothing fails silently","tags":["onErrorCaptured","app.config.errorHandler","error handling"],"slug":"22-no-silent-failures","ready":true,"label":"Week 4 · Day 1"},{"n":23,"title":"Thousands of bookings, smoothly","tags":["shallowRef","v-memo","KeepAlive","defineAsyncComponent","bundle size"],"slug":"23-thousands-of-bookings","ready":true,"label":"Week 4 · Day 2"},{"n":24,"title":"Async pages and accessible forms","tags":["Suspense","async setup","accessibility","focus management"],"slug":"24-async-pages-accessible-forms","ready":true,"label":"Week 4 · Day 3"},{"n":25,"title":"A test suite","tags":["Vitest","Vue Test Utils","mount","testing composables","testing Pinia"],"slug":"25-test-suite","ready":true,"label":"Week 4 · Day 4"},{"n":26,"title":"Deploy the SPA","tags":["import.meta.env","vite build","static hosting","SPA fallback"],"slug":"26-deploy-the-spa","ready":true,"label":"Week 4 · Day 5"},{"n":27,"title":"Build the occupancy report","tags":["performance","Vitest","accessibility"],"slug":"27-build-occupancy-report","ready":true,"label":"Week 4 · Day 6"},{"n":28,"title":"Week 4 checkpoint","tags":["testing","error handling"],"slug":"28-checkpoint-4","ready":true,"label":"Week 4 · Day 7"},{"n":29,"title":"Public pages rendered on the server","tags":["SSR","createSSRApp","renderToString","CSR vs SSR"],"slug":"29-server-rendered-pages","ready":false,"label":"Week 5 · Day 1"},{"n":30,"title":"The Vite SSR build","tags":["Vite SSR","entry-server","entry-client","ssrLoadModule"],"slug":"30-vite-ssr-build","ready":false,"label":"Week 5 · Day 2"},{"n":31,"title":"Hydration and browser-only code","tags":["hydration","hydration mismatch","browser-only code"],"slug":"31-hydration","ready":false,"label":"Week 5 · Day 3"},{"n":32,"title":"Router and store on the server","tags":["app per request","state serialization","router on the server","Pinia SSR"],"slug":"32-state-per-request","ready":false,"label":"Week 5 · Day 4"},{"n":33,"title":"SEO for the public pages","tags":["head management","meta tags","SEO","Nuxt"],"slug":"33-seo","ready":false,"label":"Week 5 · Day 5"},{"n":34,"title":"Build the public room pages","tags":["SSR","hydration","SEO"],"slug":"34-build-public-room-pages","ready":false,"label":"Week 5 · Day 6"},{"n":35,"title":"Week 5 checkpoint","tags":["state per request","hydration"],"slug":"35-checkpoint-5","ready":false,"label":"Week 5 · Day 7"},{"n":36,"title":"The app on Laravel with Inertia","tags":["Inertia","createInertiaApp","Inertia::render","persistent layouts"],"slug":"36-laravel-and-inertia","ready":false,"label":"Week 6 · Day 1"},{"n":37,"title":"Navigation, shared data and typed routes","tags":["Link","router.visit","prefetching","HandleInertiaRequests","Wayfinder"],"slug":"37-navigation-and-shared-data","ready":false,"label":"Week 6 · Day 2"},{"n":38,"title":"Forms and data loading","tags":["useForm","Form component","partial reloads","deferred props","polling"],"slug":"38-forms-and-data-loading","ready":false,"label":"Week 6 · Day 3"},{"n":39,"title":"Optimistic updates and permissions","tags":["optimistic updates","useHttp","policies","authorization"],"slug":"39-optimistic-updates-and-permissions","ready":false,"label":"Week 6 · Day 4"},{"n":40,"title":"SSR, tests and the final deploy","tags":["Inertia SSR","assertInertia","deployment","asset versioning"],"slug":"40-ssr-tests-and-deploy","ready":false,"label":"Week 6 · Day 5"},{"n":41,"title":"Build the guests area on Inertia","tags":["Inertia","policies","useForm"],"slug":"41-build-guests-on-inertia","ready":false,"label":"Week 6 · Day 6"},{"n":42,"title":"Week 6 checkpoint","tags":["assertInertia","architecture"],"slug":"42-checkpoint-6","ready":false,"label":"Week 6 · Day 7"}],"concepts":[{"name":"create-vue","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"Vite","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"single-file components","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"\u003cscript setup>","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"{{ }} interpolation","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"vue-tsc","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"scoped styles","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"ref","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":".value","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"reactivity","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"Ref\u003cT>","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"union types","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"interface","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"import type","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"reactive","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"destructuring","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"computed","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"literal types","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-for","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":":key","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-bind","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":":class","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-if","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-show","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"@click","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"event modifiers","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"v-model","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"watch","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"localStorage","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":":disabled","lesson":6,"title":"Build the arrivals board","slug":"06-build-arrivals-board","ready":true},{"name":"components","lesson":8,"title":"A BookingCard component","slug":"08-booking-card","ready":true},{"name":"defineProps","lesson":8,"title":"A BookingCard component","slug":"08-booking-card","ready":true},{"name":"props","lesson":8,"title":"A BookingCard component","slug":"08-booking-card","ready":true},{"name":"one-way data flow","lesson":8,"title":"A BookingCard component","slug":"08-booking-card","ready":true},{"name":"defineEmits","lesson":9,"title":"Card actions and a date picker","slug":"09-card-actions-date-picker","ready":true},{"name":"emits","lesson":9,"title":"Card actions and a date picker","slug":"09-card-actions-date-picker","ready":true},{"name":"defineModel","lesson":9,"title":"Card actions and a date picker","slug":"09-card-actions-date-picker","ready":true},{"name":"v-model on components","lesson":9,"title":"Card actions and a date picker","slug":"09-card-actions-date-picker","ready":true},{"name":"slots","lesson":10,"title":"A modal and a table for any content","slug":"10-modal-and-table","ready":true},{"name":"named slots","lesson":10,"title":"A modal and a table for any content","slug":"10-modal-and-table","ready":true},{"name":"scoped slots","lesson":10,"title":"A modal and a table for any content","slug":"10-modal-and-table","ready":true},{"name":"onMounted","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"onUnmounted","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"useTemplateRef","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"provide","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"inject","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"InjectionKey","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"composables","lesson":12,"title":"useFetch and useDebounce","slug":"12-composables","ready":true},{"name":"generics","lesson":12,"title":"useFetch and useDebounce","slug":"12-composables","ready":true},{"name":"MaybeRefOrGetter","lesson":12,"title":"useFetch and useDebounce","slug":"12-composables","ready":true},{"name":"toValue","lesson":12,"title":"useFetch and useDebounce","slug":"12-composables","ready":true},{"name":"lifecycle","lesson":14,"title":"Week 2 checkpoint","slug":"14-checkpoint-2","ready":true},{"name":"fetch","lesson":15,"title":"Bookings from an API","slug":"15-bookings-from-an-api","ready":true},{"name":"mock API","lesson":15,"title":"Bookings from an API","slug":"15-bookings-from-an-api","ready":true},{"name":"AbortController","lesson":15,"title":"Bookings from an API","slug":"15-bookings-from-an-api","ready":true},{"name":"loading states","lesson":15,"title":"Bookings from an API","slug":"15-bookings-from-an-api","ready":true},{"name":"Vue Router","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"routes","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"route params","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"query strings","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"RouterLink","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"nested routes","lesson":17,"title":"A dashboard layout and a protected area","slug":"17-layout-and-protected-area","ready":true},{"name":"lazy routes","lesson":17,"title":"A dashboard layout and a protected area","slug":"17-layout-and-protected-area","ready":true},{"name":"navigation guards","lesson":17,"title":"A dashboard layout and a protected area","slug":"17-layout-and-protected-area","ready":true},{"name":"beforeEach","lesson":17,"title":"A dashboard layout and a protected area","slug":"17-layout-and-protected-area","ready":true},{"name":"Pinia","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"defineStore","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"getters","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"actions","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"storeToRefs","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"401","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"forms","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"validation errors","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"422","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"Partial","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"Pick","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"failure handling","lesson":21,"title":"Week 3 checkpoint","slug":"21-checkpoint-3","ready":true},{"name":"race conditions","lesson":21,"title":"Week 3 checkpoint","slug":"21-checkpoint-3","ready":true},{"name":"onErrorCaptured","lesson":22,"title":"Nothing fails silently","slug":"22-no-silent-failures","ready":true},{"name":"app.config.errorHandler","lesson":22,"title":"Nothing fails silently","slug":"22-no-silent-failures","ready":true},{"name":"error handling","lesson":22,"title":"Nothing fails silently","slug":"22-no-silent-failures","ready":true},{"name":"shallowRef","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"v-memo","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"KeepAlive","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"defineAsyncComponent","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"bundle size","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"Suspense","lesson":24,"title":"Async pages and accessible forms","slug":"24-async-pages-accessible-forms","ready":true},{"name":"async setup","lesson":24,"title":"Async pages and accessible forms","slug":"24-async-pages-accessible-forms","ready":true},{"name":"accessibility","lesson":24,"title":"Async pages and accessible forms","slug":"24-async-pages-accessible-forms","ready":true},{"name":"focus management","lesson":24,"title":"Async pages and accessible forms","slug":"24-async-pages-accessible-forms","ready":true},{"name":"Vitest","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"Vue Test Utils","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"mount","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"testing composables","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"testing Pinia","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"import.meta.env","lesson":26,"title":"Deploy the SPA","slug":"26-deploy-the-spa","ready":true},{"name":"vite build","lesson":26,"title":"Deploy the SPA","slug":"26-deploy-the-spa","ready":true},{"name":"static hosting","lesson":26,"title":"Deploy the SPA","slug":"26-deploy-the-spa","ready":true},{"name":"SPA fallback","lesson":26,"title":"Deploy the SPA","slug":"26-deploy-the-spa","ready":true},{"name":"performance","lesson":27,"title":"Build the occupancy report","slug":"27-build-occupancy-report","ready":true},{"name":"testing","lesson":28,"title":"Week 4 checkpoint","slug":"28-checkpoint-4","ready":true},{"name":"SSR","lesson":29,"title":"Public pages rendered on the server","slug":"29-server-rendered-pages","ready":false},{"name":"createSSRApp","lesson":29,"title":"Public pages rendered on the server","slug":"29-server-rendered-pages","ready":false},{"name":"renderToString","lesson":29,"title":"Public pages rendered on the server","slug":"29-server-rendered-pages","ready":false},{"name":"CSR vs SSR","lesson":29,"title":"Public pages rendered on the server","slug":"29-server-rendered-pages","ready":false},{"name":"Vite SSR","lesson":30,"title":"The Vite SSR build","slug":"30-vite-ssr-build","ready":false},{"name":"entry-server","lesson":30,"title":"The Vite SSR build","slug":"30-vite-ssr-build","ready":false},{"name":"entry-client","lesson":30,"title":"The Vite SSR build","slug":"30-vite-ssr-build","ready":false},{"name":"ssrLoadModule","lesson":30,"title":"The Vite SSR build","slug":"30-vite-ssr-build","ready":false},{"name":"hydration","lesson":31,"title":"Hydration and browser-only code","slug":"31-hydration","ready":false},{"name":"hydration mismatch","lesson":31,"title":"Hydration and browser-only code","slug":"31-hydration","ready":false},{"name":"browser-only code","lesson":31,"title":"Hydration and browser-only code","slug":"31-hydration","ready":false},{"name":"app per request","lesson":32,"title":"Router and store on the server","slug":"32-state-per-request","ready":false},{"name":"state serialization","lesson":32,"title":"Router and store on the server","slug":"32-state-per-request","ready":false},{"name":"router on the server","lesson":32,"title":"Router and store on the server","slug":"32-state-per-request","ready":false},{"name":"Pinia SSR","lesson":32,"title":"Router and store on the server","slug":"32-state-per-request","ready":false},{"name":"head management","lesson":33,"title":"SEO for the public pages","slug":"33-seo","ready":false},{"name":"meta tags","lesson":33,"title":"SEO for the public pages","slug":"33-seo","ready":false},{"name":"SEO","lesson":33,"title":"SEO for the public pages","slug":"33-seo","ready":false},{"name":"Nuxt","lesson":33,"title":"SEO for the public pages","slug":"33-seo","ready":false},{"name":"state per request","lesson":35,"title":"Week 5 checkpoint","slug":"35-checkpoint-5","ready":false},{"name":"Inertia","lesson":36,"title":"The app on Laravel with Inertia","slug":"36-laravel-and-inertia","ready":false},{"name":"createInertiaApp","lesson":36,"title":"The app on Laravel with Inertia","slug":"36-laravel-and-inertia","ready":false},{"name":"Inertia::render","lesson":36,"title":"The app on Laravel with Inertia","slug":"36-laravel-and-inertia","ready":false},{"name":"persistent layouts","lesson":36,"title":"The app on Laravel with Inertia","slug":"36-laravel-and-inertia","ready":false},{"name":"Link","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"router.visit","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"prefetching","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"HandleInertiaRequests","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"Wayfinder","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":false},{"name":"useForm","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"Form component","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"partial reloads","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"deferred props","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"polling","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":false},{"name":"optimistic updates","lesson":39,"title":"Optimistic updates and permissions","slug":"39-optimistic-updates-and-permissions","ready":false},{"name":"useHttp","lesson":39,"title":"Optimistic updates and permissions","slug":"39-optimistic-updates-and-permissions","ready":false},{"name":"policies","lesson":39,"title":"Optimistic updates and permissions","slug":"39-optimistic-updates-and-permissions","ready":false},{"name":"authorization","lesson":39,"title":"Optimistic updates and permissions","slug":"39-optimistic-updates-and-permissions","ready":false},{"name":"Inertia SSR","lesson":40,"title":"SSR, tests and the final deploy","slug":"40-ssr-tests-and-deploy","ready":false},{"name":"assertInertia","lesson":40,"title":"SSR, tests and the final deploy","slug":"40-ssr-tests-and-deploy","ready":false},{"name":"deployment","lesson":40,"title":"SSR, tests and the final deploy","slug":"40-ssr-tests-and-deploy","ready":false},{"name":"asset versioning","lesson":40,"title":"SSR, tests and the final deploy","slug":"40-ssr-tests-and-deploy","ready":false},{"name":"architecture","lesson":42,"title":"Week 6 checkpoint","slug":"42-checkpoint-6","ready":false}]}</script>
+<script src="../assets/site.js?v=9ff7050848" defer></script>
+</body>
+</html>
