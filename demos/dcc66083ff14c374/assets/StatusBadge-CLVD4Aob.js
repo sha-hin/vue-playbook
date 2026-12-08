@@ -1,0 +1,1 @@
+import{T as e,bt as t,l as n,m as r,yt as i}from"./runtime-core.esm-bundler-Da1LucJ1.js";import{t as a}from"./_plugin-vue_export-helper-BDNMzG2s.js";var o=a(r({__name:`StatusBadge`,props:{status:{},size:{default:`normal`}},setup(r){return(a,o)=>(e(),n(`span`,{class:i([`status`,[r.status,r.size]])},t(r.status),3))}}),[[`__scopeId`,`data-v-2044b976`]]);export{o as t};
