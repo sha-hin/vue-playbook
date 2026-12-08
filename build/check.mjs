@@ -1,0 +1,154 @@
+// Checks every file of the course app the way its own scripts would, and records what really happens.
+// For each project block (see blocks.mjs), the app is written out at that point of the course and:
+//   - Prettier must find the files the lessons wrote already formatted (run node build/fmt.mjs first);
+//   - oxlint and ESLint (the scaffold's `npm run lint`, without --fix) must report nothing;
+//   - vue-tsc (`npm run type-check`) must pass;
+//   - a block marked `broken: 'types'` must fail vue-tsc, with `expect` (e.g. 'TS2339') in the output;
+//   - a block marked `broken: 'lint'` must type-check but fail ESLint, with `expect` (a rule name) in it;
+//   - a block with `demo` is built with `vite build`, and the built app is kept in demos/<key>/, where the
+//     lesson page runs it in a frame.
+// The recorded output goes to content/generated/outputs.json, and the site shows exactly that text.
+// The build refuses to run if a block has no recorded result.
+//
+//   node build/check.mjs          # only blocks that changed since the last run
+//   node build/check.mjs --all    # every block again
+
+import { writeFileSync, readFileSync, mkdirSync, rmSync, existsSync, cpSync, symlinkSync, readdirSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { tmpdir } from 'node:os';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { pathToFileURL } from 'node:url';
+import { ROOT, SCAFFOLD, codeBlocks, isProject, timeline, scaffoldFiles } from './blocks.mjs';
+import { SETUP, LESSONS } from '../content/course.mjs';
+
+const OUT = join(ROOT, 'content', 'generated', 'outputs.json');
+const DEMOS = join(ROOT, 'demos');
+const ALL = process.argv.includes('--all');
+const WORK = join(tmpdir(), 'vue-playbook', 'bookings');
+const DEPS = join(tmpdir(), 'vue-playbook', 'deps');
+
+// The whole site is checked on one Node.js line, the current LTS (create-vue 3.24 itself accepts
+// ^22.18.0 || >=24.12.0). After moving to a new line, change NODE_MAJOR and run with --all.
+const NODE_MAJOR = 26;
+if (Number(process.versions.node.split('.')[0]) !== NODE_MAJOR) {
+  console.error(`This site is checked on Node.js ${NODE_MAJOR}; this is ${process.versions.node}.`);
+  process.exit(1);
+}
+
+// One install of the scaffold's locked dependencies, shared by every check.
+{
+  const lock = readFileSync(join(SCAFFOLD, 'package-lock.json'));
+  const stamp = createHash('sha256').update(lock).update(readFileSync(join(SCAFFOLD, 'package.json'))).digest('hex');
+  const marker = join(DEPS, '.stamp');
+  if (!existsSync(marker) || readFileSync(marker, 'utf8') !== stamp) {
+    rmSync(DEPS, { recursive: true, force: true });
+    mkdirSync(DEPS, { recursive: true });
+    cpSync(join(SCAFFOLD, 'package.json'), join(DEPS, 'package.json'));
+    cpSync(join(SCAFFOLD, 'package-lock.json'), join(DEPS, 'package-lock.json'));
+    console.log('Installing the scaffold’s dependencies (npm ci)…');
+    const r = spawnSync('npm', ['ci', '--no-audit', '--no-fund'], { cwd: DEPS, encoding: 'utf8' });
+    if (r.status !== 0) { console.error(r.stdout + r.stderr); process.exit(1); }
+    writeFileSync(marker, stamp);
+  }
+}
+
+const load = async file => (await import(pathToFileURL(join(ROOT, 'content', file)).href)).default;
+const pages = [[SETUP.slug, await load(`lessons/${SETUP.slug}.mjs`)]];
+for (const l of LESSONS.filter(l => l.ready)) pages.push([l.slug, await load(`lessons/${l.slug}.mjs`)]);
+timeline(pages);
+
+const SCAFFOLD_FILES = scaffoldFiles();
+const withNewline = code => code.replace(/\n?$/, '\n');
+const previous = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : {};
+const results = {};
+let checked = 0, reused = 0;
+
+const bin = name => join(DEPS, 'node_modules', '.bin', name);
+const clean = s => s
+  .replace(/\x1b\[[0-9;]*m/g, '')                       // colours
+  .replaceAll(`${WORK}/`, '').replaceAll(WORK, '.')        // absolute paths, as the reader's terminal shows them relative
+  .replaceAll('../deps/node_modules/', 'node_modules/').replaceAll(`${DEPS}/node_modules/`, 'node_modules/')   // the shared install, as the app's own node_modules
+  .replace(/[ \t]+$/gm, '')
+  .replace(/\n{3,}/g, '\n\n')
+  .trim();
+const sh = (cmd, args) => {
+  const r = spawnSync(bin(cmd), args, { cwd: WORK, encoding: 'utf8', env: { ...process.env, FORCE_COLOR: '0', NO_COLOR: '1' } });
+  if (r.error) throw r.error;
+  return { exit: r.status, out: clean(`${r.stdout}${r.stderr}`) };
+};
+
+function writeApp(files) {
+  rmSync(WORK, { recursive: true, force: true });
+  mkdirSync(dirname(WORK), { recursive: true });
+  cpSync(SCAFFOLD, WORK, { recursive: true });
+  for (const [p, code] of Object.entries(files)) {
+    const full = join(WORK, p);
+    if (code === null) { rmSync(full, { force: true }); continue; }
+    mkdirSync(dirname(full), { recursive: true });
+    writeFileSync(full, withNewline(code));
+  }
+  symlinkSync(join(DEPS, 'node_modules'), join(WORK, 'node_modules'), 'dir');
+}
+
+const fail = (where, msg, out) => { console.error(`\n✗ ${where}: ${msg}${out ? `\n\n${out}\n` : ''}`); process.exit(1); };
+
+for (const [name, body] of pages) {
+  for (const b of codeBlocks(body)) {
+    if (!isProject(b)) continue;
+    const where = `${name}: ${b.path}${b.broken ? ` (broken: ${b.broken})` : ''}`;
+    if (!ALL && previous[b.key] && (!b.demo || existsSync(join(DEMOS, b.key, 'index.html')))) { results[b.key] = previous[b.key]; reused++; continue; }
+    writeApp(b.files);
+
+    // What the app's own `npm run format` covers, src/, in the files the lessons changed (create-vue
+    // leaves its own files unformatted until the first `npm run format`).
+    const written = Object.entries(b.files).filter(([p, c]) => c !== null && p.startsWith('src/') && withNewline(c) !== SCAFFOLD_FILES[p]).map(([p]) => p);
+    const fmt = written.length ? sh('prettier', ['--check', ...written]) : { exit: 0 };
+    if (fmt.exit !== 0) fail(where, 'not Prettier-formatted: run node build/fmt.mjs', fmt.out);
+
+    const types = sh('vue-tsc', ['--build', '--force', '--pretty']);
+    const oxlint = sh('oxlint', ['.']);
+    const eslint = sh('eslint', ['.']);
+    const lintOk = oxlint.exit === 0 && eslint.exit === 0 && !/\bwarning\b/.test(eslint.out);
+    const result = {};
+
+    if (b.broken === 'types') {
+      if (types.exit === 0) fail(where, 'marked broken, but vue-tsc passes');
+      if (!types.out.includes(b.expect)) fail(where, `vue-tsc fails, but not with “${b.expect}”`, types.out);
+      result.types = types.out;
+      if (eslint.exit !== 0) result.lint = eslint.out;
+    } else if (b.broken === 'lint') {
+      if (types.exit !== 0) fail(where, 'marked broken by lint, but it does not type-check', types.out);
+      if (eslint.exit === 0) fail(where, 'marked broken by lint, but ESLint passes');
+      if (!eslint.out.includes(b.expect)) fail(where, `ESLint fails, but not with “${b.expect}”`, eslint.out);
+      result.lint = eslint.out;
+    } else if (b.broken) {
+      fail(where, `broken must be 'types' or 'lint', not ${JSON.stringify(b.broken)}`);
+    } else {
+      if (types.exit !== 0) fail(where, 'vue-tsc fails', types.out);
+      if (!lintOk) fail(where, 'oxlint or ESLint complains', [oxlint.out, eslint.out].filter(Boolean).join('\n\n'));
+      result.ok = true;
+    }
+
+    if (b.demo) {
+      const outDir = join(DEMOS, b.key);
+      const built = sh('vite', ['build', '--base', './', '--outDir', outDir, '--emptyOutDir', '--logLevel', 'warn']);
+      if (built.exit !== 0) fail(where, 'vite build fails', built.out);
+      if (built.out) fail(where, 'vite build warns', built.out);
+      // A demo is part of a lesson, not a page of its own: search engines leave it out.
+      const index = join(outDir, 'index.html');
+      writeFileSync(index, readFileSync(index, 'utf8').replace('<head>', '<head>\n    <meta name="robots" content="noindex">'));
+      result.demo = true;
+    }
+    results[b.key] = result;
+    checked++;
+    process.stdout.write(`✓ ${where}\n`);
+  }
+}
+
+// Demos nobody shows any more are removed, so the site never serves an app the lessons do not.
+if (existsSync(DEMOS)) for (const dir of readdirSync(DEMOS)) if (!results[dir]?.demo) rmSync(join(DEMOS, dir), { recursive: true, force: true });
+
+mkdirSync(dirname(OUT), { recursive: true });
+writeFileSync(OUT, `${JSON.stringify(results, null, 1)}\n`);
+console.log(`\nChecked ${checked} blocks, reused ${reused} unchanged results.`);

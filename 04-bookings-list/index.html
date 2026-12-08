@@ -1,0 +1,1294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>The bookings list: Vue for Laravel developers, week 1 day 4 | Vue Playbook</title>
+<meta name="description" content="Day 4 of Vue for Laravel developers: a union type for the booking status, rendering the bookings with v-for and :key, binding attributes and classes with v-bind, and showing parts with v-if, v-else and v-show.">
+<link rel="canonical" href="https://sha-hin.dev/vue-playbook/04-bookings-list/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Mohamed Shahin">
+<meta name="theme-color" content="#f1f3f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1218" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="Vue Playbook">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The bookings list: Vue for Laravel developers, week 1 day 4 | Vue Playbook">
+<meta property="og:description" content="Day 4 of Vue for Laravel developers: a union type for the booking status, rendering the bookings with v-for and :key, binding attributes and classes with v-bind, and showing parts with v-if, v-else and v-show.">
+<meta property="og:url" content="https://sha-hin.dev/vue-playbook/04-bookings-list/">
+<meta property="og:image" content="https://sha-hin.dev/vue-playbook/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vue Playbook: Vue for Laravel developers in 6 weeks">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The bookings list: Vue for Laravel developers, week 1 day 4 | Vue Playbook">
+<meta name="twitter:description" content="Day 4 of Vue for Laravel developers: a union type for the booking status, rendering the bookings with v-for and :key, binding attributes and classes with v-bind, and showing parts with v-if, v-else and v-show.">
+<meta name="twitter:image" content="https://sha-hin.dev/vue-playbook/assets/og.png">
+<link rel="icon" href="../assets/favicon.svg?v=b66b7d823e" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=ffedfe6e66">
+<script defer src="https://static.sha-hin.dev/a.js" data-host-url="https://static.sha-hin.dev" data-website-id="37b7903a-c779-475f-b20f-18fe98cd4d70" data-domains="sha-hin.dev,sha-hin.github.io"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Week 1, Day 4: The bookings list","description":"Day 4 of Vue for Laravel developers: a union type for the booking status, rendering the bookings with v-for and :key, binding attributes and classes with v-bind, and showing parts with v-if, v-else and v-show.","url":"https://sha-hin.dev/vue-playbook/04-bookings-list/","mainEntityOfPage":"https://sha-hin.dev/vue-playbook/04-bookings-list/","image":"https://sha-hin.dev/vue-playbook/assets/og.png","inLanguage":"en","datePublished":"2026-12-08","dateModified":"2026-12-08","author":{"@type":"Person","name":"Mohamed Shahin","url":"https://sha-hin.dev"},"publisher":{"@type":"Person","name":"Mohamed Shahin","url":"https://sha-hin.dev"},"isPartOf":{"@id":"https://sha-hin.dev/vue-playbook/#website"},"about":["literal types","v-for",":key","v-bind",":class","v-if","v-show","Vue.js","TypeScript"],"proficiencyLevel":"Beginner"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vue Playbook","item":"https://sha-hin.dev/vue-playbook/"},{"@type":"ListItem","position":2,"name":"Week 1, Day 4: The bookings list","item":"https://sha-hin.dev/vue-playbook/04-bookings-list/"}]}]}</script>
+</head>
+<body data-page="04-bookings-list" data-prefix="../">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#8a94a3"/></marker>
+<marker id="arx" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#d1453b"/></marker>
+</defs></svg>
+<div class="wrap">
+<div class="topbar">
+<a class="brand" href="../">Vue Playbook</a>
+<div class="tools">
+<button type="button" class="searchbtn" aria-label="Search lessons and concepts (Ctrl K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search</span><span class="keys" aria-hidden="true"><kbd class="k-mod">Ctrl</kbd><kbd>K</kbd></span></button>
+<button type="button" class="iconbtn theme-toggle" aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div>
+</div>
+<main>
+<article class="chapter"><header class="chead">
+<p class="crumbs"><a href="../">Course</a> › Week 1 · From empty project to a live list › Day 4 · lesson 4 of 30 · 30 min reading + 45 min practice</p>
+<h1>The bookings list</h1>
+<p class="subtitle">Render a list with <code>v-for</code> and <code>:key</code>, bind attributes and classes, and show parts with <code>v-if</code>.</p>
+<p class="tags"><span class="ptag">literal types</span><span class="ptag">v-for</span><span class="ptag">:key</span><span class="ptag">v-bind</span><span class="ptag">:class</span><span class="ptag">v-if</span><span class="ptag">v-show</span></p>
+</header>
+<details class="toc scene-toc"><summary>On this page</summary><ol><li><a href="#today">Today in the app</a></li><li><a href="#a-status-for-every-booking">A status for every booking</a></li><li><a href="#sample-data">Sample data</a></li><li><a href="#v-for-one-item-per-booking">v-for: one item per booking</a></li><li><a href="#v-bind-values-in-attributes">v-bind: values in attributes</a></li><li><a href="#v-if-show-parts-on-a-condition">v-if: show parts on a condition</a></li><li><a href="#php">Coming from PHP</a></li><li><a href="#practice">Practice</a></li><li><a href="#remember">Remember</a></li></ol></details>
+<section class="incident task" id="today" aria-label="What we add today">
+<p class="inc-head"><span class="inc-dot" aria-hidden="true"></span>Today in the app</p>
+<p class="inc-msg">The single booking card becomes the bookings list: every booking with its guest, room, dates, nights and price, a coloured status badge, and a different line for cancelled and pending bookings.</p>
+</section>
+<section class="lead"><p>Real data comes in lists. Today the app shows all its bookings, and the template learns its two most used directives: <code>v-for</code> to repeat a piece of HTML for each item, and <code>v-if</code> to show a piece only when a condition holds.</p></section>
+<section id="a-status-for-every-booking"><h2>A status for every booking</h2><div class="blocks"><div class="block"><h3>1. A union of exact strings</h3><p>A booking is confirmed, pending or cancelled, and never anything else. TypeScript can say exactly that: a union of <b>literal types</b>, the three strings themselves.</p><div class="codebox changed broken">
+<div class="filehead"><span class="path">src/types.ts</span><span class="badge">does not type-check</span></div>
+<pre class="code diff rejected" data-copy="export type BookingStatus = 'confirmed' | 'pending' | 'cancelled'
+
+export interface Booking {
+  id: number
+  guest: string
+  room: string
+  /** The day the guest arrives, as YYYY-MM-DD. */
+  checkIn: string
+  /** The day the guest leaves, as YYYY-MM-DD. */
+  checkOut: string
+  /** The price of one night, in cents. */
+  nightlyRateCents: number
+  status: BookingStatus
+}"><code><span class="ln add"><span class="k">export</span> <span class="k">type</span> <span class="t">BookingStatus</span> = <span class="s">'confirmed'</span> | <span class="s">'pending'</span> | <span class="s">'cancelled'</span></span><span class="ln add"> </span><span class="ln"><span class="k">export</span> <span class="k">interface</span> <span class="t">Booking</span> {</span><span class="ln">  id: <span class="k">number</span></span><span class="ln">  guest: <span class="k">string</span></span><span class="ln">  room: <span class="k">string</span></span><span class="ln">  <span class="c">/** The day the guest arrives, as YYYY-MM-DD. */</span></span><span class="ln">  checkIn: <span class="k">string</span></span><span class="ln">  <span class="c">/** The day the guest leaves, as YYYY-MM-DD. */</span></span><span class="ln">  checkOut: <span class="k">string</span></span><span class="ln">  <span class="c">/** The price of one night, in cents. */</span></span><span class="ln">  nightlyRateCents: <span class="k">number</span></span><span class="ln add">  status: <span class="t">BookingStatus</span></span><span class="ln">}</span></code></pre>
+</div><div class="output compiler"><span>$ npx vue-tsc --build</span><pre><code><span class="c">src/App.vue:29:7</span> - <span class="e">error</span> <span class="w">TS2741</span>: Property 'status' is missing in type '{ id: number; guest: string; room: string; checkIn: string; checkOut: string; nightlyRateCents: number; }' but required in type 'Booking'.
+
+<span class="c">29</span> const booking: Booking = reactive({
+<span class="c"> </span>        <span class="e">~~~~~~~</span>
+
+<span class="c"> </span> src/types.ts:13:3
+<span class="c"> </span>   13   status: BookingStatus
+<span class="c"> </span>        <span class="e">~~~~~~</span>
+<span class="c"> </span>   'status' is declared here.
+
+<span class="e">Found 1 error.</span></code></pre></div><p><code>type</code> gives a name to any type, here a union. The error is in <code>App.vue</code>, not in this file: the booking written there yesterday has no status. Change the interface, and the type checker lists every place that has to follow.</p></div><div class="block"><h3>2. Only the three values</h3><p>Give yesterday’s booking a status, and make a typo while doing it:</p><div class="codebox changed broken">
+<div class="filehead"><span class="path">src/App.vue</span><span class="badge">does not type-check</span></div>
+<pre class="code diff rejected" data-copy="&lt;script setup lang=&quot;ts&quot;&gt;
+import { computed, reactive, ref } from 'vue'
+import { addNights, nightsBetween, nightsLabel } from './dates'
+import { formatCents } from './money'
+import type { Booking } from './types'
+
+const appName = 'Bookings'
+const arrivalsToday = 3
+const departuresToday = 2
+const totalRooms = 6
+const roomsFree = ref(4)
+const lastCheckIn = ref&lt;string | null&gt;(null)
+
+function checkInGuest(): void {
+  if (roomsFree.value === 0) {
+    return
+  }
+  roomsFree.value--
+  lastCheckIn.value = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+}
+
+function checkOutGuest(): void {
+  if (roomsFree.value === totalRooms) {
+    return
+  }
+  roomsFree.value++
+}
+
+const booking: Booking = reactive({
+  id: 1042,
+  guest: 'Sara Haddad',
+  room: 'Garden 2',
+  checkIn: '2027-01-14',
+  checkOut: '2027-01-17',
+  nightlyRateCents: 9500,
+  status: 'canceled',
+})
+
+const nights = computed(() =&gt; nightsBetween(booking.checkIn, booking.checkOut))
+const totalCents = computed(() =&gt; nights.value * booking.nightlyRateCents)
+
+function extendStay(): void {
+  booking.checkOut = addNights(booking.checkOut, 1)
+}
+
+function shortenStay(): void {
+  if (nights.value &lt;= 1) {
+    return
+  }
+  booking.checkOut = addNights(booking.checkOut, -1)
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;header&gt;
+    &lt;h1&gt;{{ appName }}&lt;/h1&gt;
+    &lt;p&gt;{{ arrivalsToday }} arrivals and {{ departuresToday }} departures today&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;section class=&quot;rooms&quot;&gt;
+    &lt;p&gt;{{ roomsFree }} of {{ totalRooms }} rooms free tonight&lt;/p&gt;
+    &lt;button type=&quot;button&quot; @click=&quot;checkInGuest&quot;&gt;Check a guest in&lt;/button&gt;
+    &lt;button type=&quot;button&quot; @click=&quot;checkOutGuest&quot;&gt;Check a guest out&lt;/button&gt;
+  &lt;/section&gt;
+  &lt;p class=&quot;last&quot;&gt;Last check-in: {{ lastCheckIn ?? 'none yet' }}&lt;/p&gt;
+
+  &lt;article class=&quot;booking&quot;&gt;
+    &lt;h2&gt;{{ booking.guest }}&lt;/h2&gt;
+    &lt;p&gt;{{ booking.room }} · {{ booking.checkIn }} to {{ booking.checkOut }}&lt;/p&gt;
+    &lt;p&gt;{{ nightsLabel(nights) }} · {{ formatCents(totalCents) }}&lt;/p&gt;
+    &lt;div class=&quot;actions&quot;&gt;
+      &lt;button type=&quot;button&quot; @click=&quot;shortenStay&quot;&gt;One night less&lt;/button&gt;
+      &lt;button type=&quot;button&quot; @click=&quot;extendStay&quot;&gt;One night more&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.rooms {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.last {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.booking {
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+&lt;/style&gt;"><code><details class="fold"><summary>32 unchanged lines</summary><span class="ln"><span class="k">&lt;script</span> <span class="v">setup</span> <span class="v">lang</span>=<span class="s">&quot;ts&quot;</span><span class="k">&gt;</span></span><span class="ln"><span class="k">import</span> { computed, reactive, ref } <span class="k">from</span> <span class="s">'vue'</span></span><span class="ln"><span class="k">import</span> { addNights, nightsBetween, nightsLabel } <span class="k">from</span> <span class="s">'./dates'</span></span><span class="ln"><span class="k">import</span> { formatCents } <span class="k">from</span> <span class="s">'./money'</span></span><span class="ln"><span class="k">import</span> <span class="k">type</span> { <span class="t">Booking</span> } <span class="k">from</span> <span class="s">'./types'</span></span><span class="ln"> </span><span class="ln"><span class="k">const</span> appName = <span class="s">'Bookings'</span></span><span class="ln"><span class="k">const</span> arrivalsToday = <span class="n">3</span></span><span class="ln"><span class="k">const</span> departuresToday = <span class="n">2</span></span><span class="ln"><span class="k">const</span> totalRooms = <span class="n">6</span></span><span class="ln"><span class="k">const</span> roomsFree = <span class="f">ref</span>(<span class="n">4</span>)</span><span class="ln"><span class="k">const</span> lastCheckIn = <span class="f">ref</span>&lt;<span class="k">string</span> | <span class="k">null</span>&gt;(<span class="k">null</span>)</span><span class="ln"> </span><span class="ln"><span class="k">function</span> <span class="f">checkInGuest</span>(): <span class="k">void</span> {</span><span class="ln">  <span class="k">if</span> (roomsFree.value === <span class="n">0</span>) {</span><span class="ln">    <span class="k">return</span></span><span class="ln">  }</span><span class="ln">  roomsFree.value--</span><span class="ln">  lastCheckIn.value = <span class="k">new</span> <span class="t">Date</span>().<span class="f">toLocaleTimeString</span>(<span class="s">'en-GB'</span>, { hour: <span class="s">'2-digit'</span>, minute: <span class="s">'2-digit'</span> })</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="k">function</span> <span class="f">checkOutGuest</span>(): <span class="k">void</span> {</span><span class="ln">  <span class="k">if</span> (roomsFree.value === totalRooms) {</span><span class="ln">    <span class="k">return</span></span><span class="ln">  }</span><span class="ln">  roomsFree.value++</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="k">const</span> booking: <span class="t">Booking</span> = <span class="f">reactive</span>({</span><span class="ln">  id: <span class="n">1042</span>,</span><span class="ln">  guest: <span class="s">'Sara Haddad'</span>,</span><span class="ln">  room: <span class="s">'Garden 2'</span>,</span></details><span class="ln">  checkIn: <span class="s">'2027-01-14'</span>,</span><span class="ln">  checkOut: <span class="s">'2027-01-17'</span>,</span><span class="ln">  nightlyRateCents: <span class="n">9500</span>,</span><span class="ln add">  status: <span class="s">'canceled'</span>,</span><span class="ln">})</span><span class="ln"> </span><span class="ln"><span class="k">const</span> nights = <span class="f">computed</span>(() =&gt; <span class="f">nightsBetween</span>(booking.checkIn, booking.checkOut))</span><details class="fold"><summary>87 unchanged lines</summary><span class="ln"><span class="k">const</span> totalCents = <span class="f">computed</span>(() =&gt; nights.value * booking.nightlyRateCents)</span><span class="ln"> </span><span class="ln"><span class="k">function</span> <span class="f">extendStay</span>(): <span class="k">void</span> {</span><span class="ln">  booking.checkOut = <span class="f">addNights</span>(booking.checkOut, <span class="n">1</span>)</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="k">function</span> <span class="f">shortenStay</span>(): <span class="k">void</span> {</span><span class="ln">  <span class="k">if</span> (nights.value &lt;= <span class="n">1</span>) {</span><span class="ln">    <span class="k">return</span></span><span class="ln">  }</span><span class="ln">  booking.checkOut = <span class="f">addNights</span>(booking.checkOut, -<span class="n">1</span>)</span><span class="ln">}</span><span class="ln"><span class="k">&lt;/script</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;template</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;header</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;h1</span><span class="k">&gt;</span><span class="v">{{ appName }}</span><span class="k">&lt;/h1</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ arrivalsToday }}</span> arrivals and <span class="v">{{ departuresToday }}</span> departures today<span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/header</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln">  <span class="k">&lt;section</span> <span class="v">class</span>=<span class="s">&quot;rooms&quot;</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ roomsFree }}</span> of <span class="v">{{ totalRooms }}</span> rooms free tonight<span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;button</span> <span class="v">type</span>=<span class="s">&quot;button&quot;</span> <span class="f">@click</span>=<span class="s">&quot;checkInGuest&quot;</span><span class="k">&gt;</span>Check a guest in<span class="k">&lt;/button</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;button</span> <span class="v">type</span>=<span class="s">&quot;button&quot;</span> <span class="f">@click</span>=<span class="s">&quot;checkOutGuest&quot;</span><span class="k">&gt;</span>Check a guest out<span class="k">&lt;/button</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/section</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;p</span> <span class="v">class</span>=<span class="s">&quot;last&quot;</span><span class="k">&gt;</span>Last check-in: <span class="v">{{ lastCheckIn ?? 'none yet' }}</span><span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln">  <span class="k">&lt;article</span> <span class="v">class</span>=<span class="s">&quot;booking&quot;</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;h2</span><span class="k">&gt;</span><span class="v">{{ booking.guest }}</span><span class="k">&lt;/h2</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ booking.room }}</span> · <span class="v">{{ booking.checkIn }}</span> to <span class="v">{{ booking.checkOut }}</span><span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ nightsLabel(nights) }}</span> · <span class="v">{{ formatCents(totalCents) }}</span><span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;div</span> <span class="v">class</span>=<span class="s">&quot;actions&quot;</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;button</span> <span class="v">type</span>=<span class="s">&quot;button&quot;</span> <span class="f">@click</span>=<span class="s">&quot;shortenStay&quot;</span><span class="k">&gt;</span>One night less<span class="k">&lt;/button</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;button</span> <span class="v">type</span>=<span class="s">&quot;button&quot;</span> <span class="f">@click</span>=<span class="s">&quot;extendStay&quot;</span><span class="k">&gt;</span>One night more<span class="k">&lt;/button</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;/div</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/article</span><span class="k">&gt;</span></span><span class="ln"><span class="k">&lt;/template</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;style</span> <span class="v">scoped</span><span class="k">&gt;</span></span><span class="ln">header {</span><span class="ln">  <span class="t">display</span>: flex;</span><span class="ln">  <span class="t">align-items</span>: baseline;</span><span class="ln">  <span class="t">justify-content</span>: space-between;</span><span class="ln">  <span class="t">border-bottom</span>: <span class="n">1px</span> solid <span class="f">var</span>(--line);</span><span class="ln">  <span class="t">margin-bottom</span>: <span class="n">16px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">h1 {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span> <span class="n">0</span> <span class="n">8px</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">28px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">p {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--muted);</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.rooms {</span><span class="ln">  <span class="t">display</span>: flex;</span><span class="ln">  <span class="t">align-items</span>: center;</span><span class="ln">  <span class="t">gap</span>: <span class="n">12px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.last {</span><span class="ln">  <span class="t">margin-top</span>: <span class="n">8px</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">14px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.booking {</span><span class="ln">  <span class="t">margin-top</span>: <span class="n">24px</span>;</span><span class="ln">  <span class="t">padding</span>: <span class="n">16px</span>;</span><span class="ln">  <span class="t">border</span>: <span class="n">1px</span> solid <span class="f">var</span>(--line);</span><span class="ln">  <span class="t">border-radius</span>: <span class="n">8px</span>;</span><span class="ln">  <span class="t">background</span>: <span class="f">var</span>(--card);</span><span class="ln">}</span><span class="ln"> </span><span class="ln">h2 {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span> <span class="n">0</span> <span class="n">4px</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">20px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.actions {</span><span class="ln">  <span class="t">display</span>: flex;</span><span class="ln">  <span class="t">gap</span>: <span class="n">8px</span>;</span><span class="ln">  <span class="t">margin-top</span>: <span class="n">12px</span>;</span><span class="ln">}</span><span class="ln"><span class="k">&lt;/style</span><span class="k">&gt;</span></span></details></code></pre>
+</div><div class="output compiler"><span>$ npx vue-tsc --build</span><pre><code><span class="c">src/App.vue:29:7</span> - <span class="e">error</span> <span class="w">TS2322</span>: Type '{ id: number; guest: string; room: string; checkIn: string; checkOut: string; nightlyRateCents: number; status: &quot;canceled&quot;; }' is not assignable to type 'Booking'.
+<span class="c"> </span> Types of property 'status' are incompatible.
+<span class="c"> </span>   Type '&quot;canceled&quot;' is not assignable to type 'BookingStatus'. Did you mean '&quot;cancelled&quot;'?
+
+<span class="c">29</span> const booking: Booking = reactive({
+<span class="c"> </span>        <span class="e">~~~~~~~</span>
+
+<span class="e">Found 1 error.</span></code></pre></div><p>British and American spelling, the classic. A plain <code>string</code> field would accept <code>'canceled'</code>, and every check for <code>'cancelled'</code> would quietly miss that booking. The union makes the typo an error, and TypeScript even suggests the right spelling; your editor also offers the three values as you type.</p></div><div class="block"><div class="codebox changed">
+<div class="filehead"><span class="path">src/App.vue</span><span class="badge">changed since Week 1 · Day 3: <span class="plus">+1</span></span></div>
+<pre class="code diff" data-copy="&lt;script setup lang=&quot;ts&quot;&gt;
+import { computed, reactive, ref } from 'vue'
+import { addNights, nightsBetween, nightsLabel } from './dates'
+import { formatCents } from './money'
+import type { Booking } from './types'
+
+const appName = 'Bookings'
+const arrivalsToday = 3
+const departuresToday = 2
+const totalRooms = 6
+const roomsFree = ref(4)
+const lastCheckIn = ref&lt;string | null&gt;(null)
+
+function checkInGuest(): void {
+  if (roomsFree.value === 0) {
+    return
+  }
+  roomsFree.value--
+  lastCheckIn.value = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+}
+
+function checkOutGuest(): void {
+  if (roomsFree.value === totalRooms) {
+    return
+  }
+  roomsFree.value++
+}
+
+const booking: Booking = reactive({
+  id: 1042,
+  guest: 'Sara Haddad',
+  room: 'Garden 2',
+  checkIn: '2027-01-14',
+  checkOut: '2027-01-17',
+  nightlyRateCents: 9500,
+  status: 'confirmed',
+})
+
+const nights = computed(() =&gt; nightsBetween(booking.checkIn, booking.checkOut))
+const totalCents = computed(() =&gt; nights.value * booking.nightlyRateCents)
+
+function extendStay(): void {
+  booking.checkOut = addNights(booking.checkOut, 1)
+}
+
+function shortenStay(): void {
+  if (nights.value &lt;= 1) {
+    return
+  }
+  booking.checkOut = addNights(booking.checkOut, -1)
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;header&gt;
+    &lt;h1&gt;{{ appName }}&lt;/h1&gt;
+    &lt;p&gt;{{ arrivalsToday }} arrivals and {{ departuresToday }} departures today&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;section class=&quot;rooms&quot;&gt;
+    &lt;p&gt;{{ roomsFree }} of {{ totalRooms }} rooms free tonight&lt;/p&gt;
+    &lt;button type=&quot;button&quot; @click=&quot;checkInGuest&quot;&gt;Check a guest in&lt;/button&gt;
+    &lt;button type=&quot;button&quot; @click=&quot;checkOutGuest&quot;&gt;Check a guest out&lt;/button&gt;
+  &lt;/section&gt;
+  &lt;p class=&quot;last&quot;&gt;Last check-in: {{ lastCheckIn ?? 'none yet' }}&lt;/p&gt;
+
+  &lt;article class=&quot;booking&quot;&gt;
+    &lt;h2&gt;{{ booking.guest }}&lt;/h2&gt;
+    &lt;p&gt;{{ booking.room }} · {{ booking.checkIn }} to {{ booking.checkOut }}&lt;/p&gt;
+    &lt;p&gt;{{ nightsLabel(nights) }} · {{ formatCents(totalCents) }}&lt;/p&gt;
+    &lt;div class=&quot;actions&quot;&gt;
+      &lt;button type=&quot;button&quot; @click=&quot;shortenStay&quot;&gt;One night less&lt;/button&gt;
+      &lt;button type=&quot;button&quot; @click=&quot;extendStay&quot;&gt;One night more&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.rooms {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.last {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.booking {
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+&lt;/style&gt;"><code><details class="fold"><summary>32 unchanged lines</summary><span class="ln"><span class="k">&lt;script</span> <span class="v">setup</span> <span class="v">lang</span>=<span class="s">&quot;ts&quot;</span><span class="k">&gt;</span></span><span class="ln"><span class="k">import</span> { computed, reactive, ref } <span class="k">from</span> <span class="s">'vue'</span></span><span class="ln"><span class="k">import</span> { addNights, nightsBetween, nightsLabel } <span class="k">from</span> <span class="s">'./dates'</span></span><span class="ln"><span class="k">import</span> { formatCents } <span class="k">from</span> <span class="s">'./money'</span></span><span class="ln"><span class="k">import</span> <span class="k">type</span> { <span class="t">Booking</span> } <span class="k">from</span> <span class="s">'./types'</span></span><span class="ln"> </span><span class="ln"><span class="k">const</span> appName = <span class="s">'Bookings'</span></span><span class="ln"><span class="k">const</span> arrivalsToday = <span class="n">3</span></span><span class="ln"><span class="k">const</span> departuresToday = <span class="n">2</span></span><span class="ln"><span class="k">const</span> totalRooms = <span class="n">6</span></span><span class="ln"><span class="k">const</span> roomsFree = <span class="f">ref</span>(<span class="n">4</span>)</span><span class="ln"><span class="k">const</span> lastCheckIn = <span class="f">ref</span>&lt;<span class="k">string</span> | <span class="k">null</span>&gt;(<span class="k">null</span>)</span><span class="ln"> </span><span class="ln"><span class="k">function</span> <span class="f">checkInGuest</span>(): <span class="k">void</span> {</span><span class="ln">  <span class="k">if</span> (roomsFree.value === <span class="n">0</span>) {</span><span class="ln">    <span class="k">return</span></span><span class="ln">  }</span><span class="ln">  roomsFree.value--</span><span class="ln">  lastCheckIn.value = <span class="k">new</span> <span class="t">Date</span>().<span class="f">toLocaleTimeString</span>(<span class="s">'en-GB'</span>, { hour: <span class="s">'2-digit'</span>, minute: <span class="s">'2-digit'</span> })</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="k">function</span> <span class="f">checkOutGuest</span>(): <span class="k">void</span> {</span><span class="ln">  <span class="k">if</span> (roomsFree.value === totalRooms) {</span><span class="ln">    <span class="k">return</span></span><span class="ln">  }</span><span class="ln">  roomsFree.value++</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="k">const</span> booking: <span class="t">Booking</span> = <span class="f">reactive</span>({</span><span class="ln">  id: <span class="n">1042</span>,</span><span class="ln">  guest: <span class="s">'Sara Haddad'</span>,</span><span class="ln">  room: <span class="s">'Garden 2'</span>,</span></details><span class="ln">  checkIn: <span class="s">'2027-01-14'</span>,</span><span class="ln">  checkOut: <span class="s">'2027-01-17'</span>,</span><span class="ln">  nightlyRateCents: <span class="n">9500</span>,</span><span class="ln add">  status: <span class="s">'confirmed'</span>,</span><span class="ln">})</span><span class="ln"> </span><span class="ln"><span class="k">const</span> nights = <span class="f">computed</span>(() =&gt; <span class="f">nightsBetween</span>(booking.checkIn, booking.checkOut))</span><details class="fold"><summary>87 unchanged lines</summary><span class="ln"><span class="k">const</span> totalCents = <span class="f">computed</span>(() =&gt; nights.value * booking.nightlyRateCents)</span><span class="ln"> </span><span class="ln"><span class="k">function</span> <span class="f">extendStay</span>(): <span class="k">void</span> {</span><span class="ln">  booking.checkOut = <span class="f">addNights</span>(booking.checkOut, <span class="n">1</span>)</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="k">function</span> <span class="f">shortenStay</span>(): <span class="k">void</span> {</span><span class="ln">  <span class="k">if</span> (nights.value &lt;= <span class="n">1</span>) {</span><span class="ln">    <span class="k">return</span></span><span class="ln">  }</span><span class="ln">  booking.checkOut = <span class="f">addNights</span>(booking.checkOut, -<span class="n">1</span>)</span><span class="ln">}</span><span class="ln"><span class="k">&lt;/script</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;template</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;header</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;h1</span><span class="k">&gt;</span><span class="v">{{ appName }}</span><span class="k">&lt;/h1</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ arrivalsToday }}</span> arrivals and <span class="v">{{ departuresToday }}</span> departures today<span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/header</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln">  <span class="k">&lt;section</span> <span class="v">class</span>=<span class="s">&quot;rooms&quot;</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ roomsFree }}</span> of <span class="v">{{ totalRooms }}</span> rooms free tonight<span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;button</span> <span class="v">type</span>=<span class="s">&quot;button&quot;</span> <span class="f">@click</span>=<span class="s">&quot;checkInGuest&quot;</span><span class="k">&gt;</span>Check a guest in<span class="k">&lt;/button</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;button</span> <span class="v">type</span>=<span class="s">&quot;button&quot;</span> <span class="f">@click</span>=<span class="s">&quot;checkOutGuest&quot;</span><span class="k">&gt;</span>Check a guest out<span class="k">&lt;/button</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/section</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;p</span> <span class="v">class</span>=<span class="s">&quot;last&quot;</span><span class="k">&gt;</span>Last check-in: <span class="v">{{ lastCheckIn ?? 'none yet' }}</span><span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln">  <span class="k">&lt;article</span> <span class="v">class</span>=<span class="s">&quot;booking&quot;</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;h2</span><span class="k">&gt;</span><span class="v">{{ booking.guest }}</span><span class="k">&lt;/h2</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ booking.room }}</span> · <span class="v">{{ booking.checkIn }}</span> to <span class="v">{{ booking.checkOut }}</span><span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ nightsLabel(nights) }}</span> · <span class="v">{{ formatCents(totalCents) }}</span><span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;div</span> <span class="v">class</span>=<span class="s">&quot;actions&quot;</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;button</span> <span class="v">type</span>=<span class="s">&quot;button&quot;</span> <span class="f">@click</span>=<span class="s">&quot;shortenStay&quot;</span><span class="k">&gt;</span>One night less<span class="k">&lt;/button</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;button</span> <span class="v">type</span>=<span class="s">&quot;button&quot;</span> <span class="f">@click</span>=<span class="s">&quot;extendStay&quot;</span><span class="k">&gt;</span>One night more<span class="k">&lt;/button</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;/div</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/article</span><span class="k">&gt;</span></span><span class="ln"><span class="k">&lt;/template</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;style</span> <span class="v">scoped</span><span class="k">&gt;</span></span><span class="ln">header {</span><span class="ln">  <span class="t">display</span>: flex;</span><span class="ln">  <span class="t">align-items</span>: baseline;</span><span class="ln">  <span class="t">justify-content</span>: space-between;</span><span class="ln">  <span class="t">border-bottom</span>: <span class="n">1px</span> solid <span class="f">var</span>(--line);</span><span class="ln">  <span class="t">margin-bottom</span>: <span class="n">16px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">h1 {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span> <span class="n">0</span> <span class="n">8px</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">28px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">p {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--muted);</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.rooms {</span><span class="ln">  <span class="t">display</span>: flex;</span><span class="ln">  <span class="t">align-items</span>: center;</span><span class="ln">  <span class="t">gap</span>: <span class="n">12px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.last {</span><span class="ln">  <span class="t">margin-top</span>: <span class="n">8px</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">14px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.booking {</span><span class="ln">  <span class="t">margin-top</span>: <span class="n">24px</span>;</span><span class="ln">  <span class="t">padding</span>: <span class="n">16px</span>;</span><span class="ln">  <span class="t">border</span>: <span class="n">1px</span> solid <span class="f">var</span>(--line);</span><span class="ln">  <span class="t">border-radius</span>: <span class="n">8px</span>;</span><span class="ln">  <span class="t">background</span>: <span class="f">var</span>(--card);</span><span class="ln">}</span><span class="ln"> </span><span class="ln">h2 {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span> <span class="n">0</span> <span class="n">4px</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">20px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.actions {</span><span class="ln">  <span class="t">display</span>: flex;</span><span class="ln">  <span class="t">gap</span>: <span class="n">8px</span>;</span><span class="ln">  <span class="t">margin-top</span>: <span class="n">12px</span>;</span><span class="ln">}</span><span class="ln"><span class="k">&lt;/style</span><span class="k">&gt;</span></span></details></code></pre>
+</div><p>With <code>'confirmed'</code>, the app type-checks again. It is the last time the single card appears: the list takes its place.</p></div></div></section>
+<section id="sample-data"><h2>Sample data</h2><div class="blocks"><div class="block"><h3>3. A few bookings</h3><p>Until the app has an API, in Week 3, the bookings come from a module of sample data:</p><div class="codebox">
+<div class="filehead"><span class="path">src/data/bookings.ts</span><span class="badge new">new file</span></div>
+<pre class="code"><code><span class="k">import</span> <span class="k">type</span> { <span class="t">Booking</span> } <span class="k">from</span> <span class="s">'../types'</span>
+
+<span class="c">// Sample data until the app has an API. A function, not a shared array: every caller gets its own</span>
+<span class="c">// copy, so changing one booking never changes another caller's data.</span>
+<span class="k">export</span> <span class="k">function</span> <span class="f">sampleBookings</span>(): <span class="t">Booking</span>[] {
+  <span class="k">return</span> [
+    {
+      id: <span class="n">1042</span>,
+      guest: <span class="s">'Sara Haddad'</span>,
+      room: <span class="s">'Garden 2'</span>,
+      checkIn: <span class="s">'2027-01-14'</span>,
+      checkOut: <span class="s">'2027-01-17'</span>,
+      nightlyRateCents: <span class="n">9500</span>,
+      status: <span class="s">'confirmed'</span>,
+    },
+    {
+      id: <span class="n">1043</span>,
+      guest: <span class="s">'Tom Becker'</span>,
+      room: <span class="s">'Sea View 1'</span>,
+      checkIn: <span class="s">'2027-01-15'</span>,
+      checkOut: <span class="s">'2027-01-22'</span>,
+      nightlyRateCents: <span class="n">14500</span>,
+      status: <span class="s">'pending'</span>,
+    },
+    {
+      id: <span class="n">1044</span>,
+      guest: <span class="s">'Lina Okafor'</span>,
+      room: <span class="s">'Garden 1'</span>,
+      checkIn: <span class="s">'2027-01-16'</span>,
+      checkOut: <span class="s">'2027-01-18'</span>,
+      nightlyRateCents: <span class="n">9500</span>,
+      status: <span class="s">'cancelled'</span>,
+    },
+    {
+      id: <span class="n">1045</span>,
+      guest: <span class="s">'Ahmed Nasser'</span>,
+      room: <span class="s">'Loft'</span>,
+      checkIn: <span class="s">'2027-01-18'</span>,
+      checkOut: <span class="s">'2027-01-21'</span>,
+      nightlyRateCents: <span class="n">18000</span>,
+      status: <span class="s">'confirmed'</span>,
+    },
+    {
+      id: <span class="n">1046</span>,
+      guest: <span class="s">'Maria Rossi'</span>,
+      room: <span class="s">'Sea View 2'</span>,
+      checkIn: <span class="s">'2027-01-20'</span>,
+      checkOut: <span class="s">'2027-01-27'</span>,
+      nightlyRateCents: <span class="n">14500</span>,
+      status: <span class="s">'confirmed'</span>,
+    },
+    {
+      id: <span class="n">1047</span>,
+      guest: <span class="s">'Jonas Berg'</span>,
+      room: <span class="s">'Garden 2'</span>,
+      checkIn: <span class="s">'2027-01-23'</span>,
+      checkOut: <span class="s">'2027-01-24'</span>,
+      nightlyRateCents: <span class="n">9500</span>,
+      status: <span class="s">'pending'</span>,
+    },
+  ]
+}</code></pre>
+</div><p><code>Booking[]</code> is an array of bookings. Because the return type is written, every object in it is checked against the interface: a missing field or a wrong status is an error in this file.</p></div></div></section>
+<section id="v-for-one-item-per-booking"><h2>v-for: one item per booking</h2><div class="blocks"><div class="block"><h3>4. Repeat an element</h3><p><code>v-for=&quot;booking in bookings&quot;</code> renders the element once for each item, with <code>booking</code> set to that item inside it. The single card and the rooms counter go: the list replaces the first, and the second has done its job of teaching <code>ref</code>.</p><div class="codebox changed broken">
+<div class="filehead"><span class="path">src/App.vue</span><span class="badge">ESLint says no</span></div>
+<pre class="code diff rejected" data-copy="&lt;script setup lang=&quot;ts&quot;&gt;
+import { sampleBookings } from './data/bookings'
+import { nightsBetween, nightsLabel } from './dates'
+import { formatCents } from './money'
+import type { Booking } from './types'
+
+const appName = 'Bookings'
+const bookings = sampleBookings()
+
+function totalCents(booking: Booking): number {
+  return nightsBetween(booking.checkIn, booking.checkOut) * booking.nightlyRateCents
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;header&gt;
+    &lt;h1&gt;{{ appName }}&lt;/h1&gt;
+    &lt;p&gt;{{ bookings.length }} bookings&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;ul class=&quot;bookings&quot;&gt;
+    &lt;li v-for=&quot;booking in bookings&quot; class=&quot;booking&quot;&gt;
+      &lt;h2&gt;{{ booking.guest }}&lt;/h2&gt;
+      &lt;p&gt;{{ booking.room }} · {{ booking.checkIn }} to {{ booking.checkOut }}&lt;/p&gt;
+      &lt;p&gt;
+        {{ nightsLabel(nightsBetween(booking.checkIn, booking.checkOut)) }} ·
+        {{ formatCents(totalCents(booking)) }}
+      &lt;/p&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.bookings {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.booking {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+&lt;/style&gt;"><code><span class="ln"><span class="k">&lt;script</span> <span class="v">setup</span> <span class="v">lang</span>=<span class="s">&quot;ts&quot;</span><span class="k">&gt;</span></span><span class="ln del"><span class="k">import</span> { computed, reactive, ref } <span class="k">from</span> <span class="s">'vue'</span></span><span class="ln del"><span class="k">import</span> { addNights, nightsBetween, nightsLabel } <span class="k">from</span> <span class="s">'./dates'</span></span><span class="ln add"><span class="k">import</span> { sampleBookings } <span class="k">from</span> <span class="s">'./data/bookings'</span></span><span class="ln add"><span class="k">import</span> { nightsBetween, nightsLabel } <span class="k">from</span> <span class="s">'./dates'</span></span><span class="ln"><span class="k">import</span> { formatCents } <span class="k">from</span> <span class="s">'./money'</span></span><span class="ln"><span class="k">import</span> <span class="k">type</span> { <span class="t">Booking</span> } <span class="k">from</span> <span class="s">'./types'</span></span><span class="ln"> </span><span class="ln"><span class="k">const</span> appName = <span class="s">'Bookings'</span></span><span class="ln del"><span class="k">const</span> arrivalsToday = <span class="n">3</span></span><span class="ln del"><span class="k">const</span> departuresToday = <span class="n">2</span></span><span class="ln del"><span class="k">const</span> totalRooms = <span class="n">6</span></span><span class="ln del"><span class="k">const</span> roomsFree = <span class="f">ref</span>(<span class="n">4</span>)</span><span class="ln del"><span class="k">const</span> lastCheckIn = <span class="f">ref</span>&lt;<span class="k">string</span> | <span class="k">null</span>&gt;(<span class="k">null</span>)</span><span class="ln del"> </span><span class="ln del"><span class="k">function</span> <span class="f">checkInGuest</span>(): <span class="k">void</span> {</span><span class="ln del">  <span class="k">if</span> (roomsFree.value === <span class="n">0</span>) {</span><span class="ln del">    <span class="k">return</span></span><span class="ln del">  }</span><span class="ln del">  roomsFree.value--</span><span class="ln del">  lastCheckIn.value = <span class="k">new</span> <span class="t">Date</span>().<span class="f">toLocaleTimeString</span>(<span class="s">'en-GB'</span>, { hour: <span class="s">'2-digit'</span>, minute: <span class="s">'2-digit'</span> })</span><span class="ln del">}</span><span class="ln del"> </span><span class="ln del"><span class="k">function</span> <span class="f">checkOutGuest</span>(): <span class="k">void</span> {</span><span class="ln del">  <span class="k">if</span> (roomsFree.value === totalRooms) {</span><span class="ln del">    <span class="k">return</span></span><span class="ln del">  }</span><span class="ln del">  roomsFree.value++</span><span class="ln del">}</span><span class="ln del"> </span><span class="ln del"><span class="k">const</span> booking: <span class="t">Booking</span> = <span class="f">reactive</span>({</span><span class="ln del">  id: <span class="n">1042</span>,</span><span class="ln del">  guest: <span class="s">'Sara Haddad'</span>,</span><span class="ln del">  room: <span class="s">'Garden 2'</span>,</span><span class="ln del">  checkIn: <span class="s">'2027-01-14'</span>,</span><span class="ln del">  checkOut: <span class="s">'2027-01-17'</span>,</span><span class="ln del">  nightlyRateCents: <span class="n">9500</span>,</span><span class="ln del">  status: <span class="s">'confirmed'</span>,</span><span class="ln del">})</span><span class="ln del"> </span><span class="ln del"><span class="k">const</span> nights = <span class="f">computed</span>(() =&gt; <span class="f">nightsBetween</span>(booking.checkIn, booking.checkOut))</span><span class="ln del"><span class="k">const</span> totalCents = <span class="f">computed</span>(() =&gt; nights.value * booking.nightlyRateCents)</span><span class="ln del"> </span><span class="ln del"><span class="k">function</span> <span class="f">extendStay</span>(): <span class="k">void</span> {</span><span class="ln del">  booking.checkOut = <span class="f">addNights</span>(booking.checkOut, <span class="n">1</span>)</span><span class="ln del">}</span><span class="ln del"> </span><span class="ln del"><span class="k">function</span> <span class="f">shortenStay</span>(): <span class="k">void</span> {</span><span class="ln del">  <span class="k">if</span> (nights.value &lt;= <span class="n">1</span>) {</span><span class="ln del">    <span class="k">return</span></span><span class="ln del">  }</span><span class="ln del">  booking.checkOut = <span class="f">addNights</span>(booking.checkOut, -<span class="n">1</span>)</span><span class="ln add"><span class="k">const</span> bookings = <span class="f">sampleBookings</span>()</span><span class="ln add"> </span><span class="ln add"><span class="k">function</span> <span class="f">totalCents</span>(booking: <span class="t">Booking</span>): <span class="k">number</span> {</span><span class="ln add">  <span class="k">return</span> <span class="f">nightsBetween</span>(booking.checkIn, booking.checkOut) * booking.nightlyRateCents</span><span class="ln">}</span><span class="ln"><span class="k">&lt;/script</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;template</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;header</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;h1</span><span class="k">&gt;</span><span class="v">{{ appName }}</span><span class="k">&lt;/h1</span><span class="k">&gt;</span></span><span class="ln del">    <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ arrivalsToday }}</span> arrivals and <span class="v">{{ departuresToday }}</span> departures today<span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln add">    <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ bookings.length }}</span> bookings<span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/header</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln del">  <span class="k">&lt;section</span> <span class="v">class</span>=<span class="s">&quot;rooms&quot;</span><span class="k">&gt;</span></span><span class="ln del">    <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ roomsFree }}</span> of <span class="v">{{ totalRooms }}</span> rooms free tonight<span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln del">    <span class="k">&lt;button</span> <span class="v">type</span>=<span class="s">&quot;button&quot;</span> <span class="f">@click</span>=<span class="s">&quot;checkInGuest&quot;</span><span class="k">&gt;</span>Check a guest in<span class="k">&lt;/button</span><span class="k">&gt;</span></span><span class="ln del">    <span class="k">&lt;button</span> <span class="v">type</span>=<span class="s">&quot;button&quot;</span> <span class="f">@click</span>=<span class="s">&quot;checkOutGuest&quot;</span><span class="k">&gt;</span>Check a guest out<span class="k">&lt;/button</span><span class="k">&gt;</span></span><span class="ln del">  <span class="k">&lt;/section</span><span class="k">&gt;</span></span><span class="ln del">  <span class="k">&lt;p</span> <span class="v">class</span>=<span class="s">&quot;last&quot;</span><span class="k">&gt;</span>Last check-in: <span class="v">{{ lastCheckIn ?? 'none yet' }}</span><span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln del"> </span><span class="ln del">  <span class="k">&lt;article</span> <span class="v">class</span>=<span class="s">&quot;booking&quot;</span><span class="k">&gt;</span></span><span class="ln del">    <span class="k">&lt;h2</span><span class="k">&gt;</span><span class="v">{{ booking.guest }}</span><span class="k">&lt;/h2</span><span class="k">&gt;</span></span><span class="ln del">    <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ booking.room }}</span> · <span class="v">{{ booking.checkIn }}</span> to <span class="v">{{ booking.checkOut }}</span><span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln del">    <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ nightsLabel(nights) }}</span> · <span class="v">{{ formatCents(totalCents) }}</span><span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln del">    <span class="k">&lt;div</span> <span class="v">class</span>=<span class="s">&quot;actions&quot;</span><span class="k">&gt;</span></span><span class="ln del">      <span class="k">&lt;button</span> <span class="v">type</span>=<span class="s">&quot;button&quot;</span> <span class="f">@click</span>=<span class="s">&quot;shortenStay&quot;</span><span class="k">&gt;</span>One night less<span class="k">&lt;/button</span><span class="k">&gt;</span></span><span class="ln del">      <span class="k">&lt;button</span> <span class="v">type</span>=<span class="s">&quot;button&quot;</span> <span class="f">@click</span>=<span class="s">&quot;extendStay&quot;</span><span class="k">&gt;</span>One night more<span class="k">&lt;/button</span><span class="k">&gt;</span></span><span class="ln del">    <span class="k">&lt;/div</span><span class="k">&gt;</span></span><span class="ln del">  <span class="k">&lt;/article</span><span class="k">&gt;</span></span><span class="ln add">  <span class="k">&lt;ul</span> <span class="v">class</span>=<span class="s">&quot;bookings&quot;</span><span class="k">&gt;</span></span><span class="ln add">    <span class="k">&lt;li</span> <span class="f">v-for</span>=<span class="s">&quot;booking in bookings&quot;</span> <span class="v">class</span>=<span class="s">&quot;booking&quot;</span><span class="k">&gt;</span></span><span class="ln add">      <span class="k">&lt;h2</span><span class="k">&gt;</span><span class="v">{{ booking.guest }}</span><span class="k">&lt;/h2</span><span class="k">&gt;</span></span><span class="ln add">      <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ booking.room }}</span> · <span class="v">{{ booking.checkIn }}</span> to <span class="v">{{ booking.checkOut }}</span><span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln add">      <span class="k">&lt;p</span><span class="k">&gt;</span></span><span class="ln add">        <span class="v">{{ nightsLabel(nightsBetween(booking.checkIn, booking.checkOut)) }}</span> ·</span><span class="ln add">        <span class="v">{{ formatCents(totalCents(booking)) }}</span></span><span class="ln add">      <span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln add">    <span class="k">&lt;/li</span><span class="k">&gt;</span></span><span class="ln add">  <span class="k">&lt;/ul</span><span class="k">&gt;</span></span><span class="ln"><span class="k">&lt;/template</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;style</span> <span class="v">scoped</span><span class="k">&gt;</span></span><details class="fold"><summary>15 unchanged lines</summary><span class="ln">header {</span><span class="ln">  <span class="t">display</span>: flex;</span><span class="ln">  <span class="t">align-items</span>: baseline;</span><span class="ln">  <span class="t">justify-content</span>: space-between;</span><span class="ln">  <span class="t">border-bottom</span>: <span class="n">1px</span> solid <span class="f">var</span>(--line);</span><span class="ln">  <span class="t">margin-bottom</span>: <span class="n">16px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">h1 {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span> <span class="n">0</span> <span class="n">8px</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">28px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">p {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span>;</span></details><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--muted);</span><span class="ln">}</span><span class="ln"> </span><span class="ln del">.rooms {</span><span class="ln del">  <span class="t">display</span>: flex;</span><span class="ln del">  <span class="t">align-items</span>: center;</span><span class="ln add">.bookings {</span><span class="ln add">  <span class="t">display</span>: grid;</span><span class="ln">  <span class="t">gap</span>: <span class="n">12px</span>;</span><span class="ln del">}</span><span class="ln del"> </span><span class="ln del">.last {</span><span class="ln del">  <span class="t">margin-top</span>: <span class="n">8px</span>;</span><span class="ln del">  <span class="t">font-size</span>: <span class="n">14px</span>;</span><span class="ln add">  <span class="t">margin</span>: <span class="n">0</span>;</span><span class="ln add">  <span class="t">padding</span>: <span class="n">0</span>;</span><span class="ln add">  <span class="t">list-style</span>: none;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.booking {</span><span class="ln del">  <span class="t">margin-top</span>: <span class="n">24px</span>;</span><span class="ln">  <span class="t">padding</span>: <span class="n">16px</span>;</span><span class="ln">  <span class="t">border</span>: <span class="n">1px</span> solid <span class="f">var</span>(--line);</span><span class="ln">  <span class="t">border-radius</span>: <span class="n">8px</span>;</span><span class="ln">  <span class="t">background</span>: <span class="f">var</span>(--card);</span><span class="ln">}</span><span class="ln"> </span><span class="ln">h2 {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span> <span class="n">0</span> <span class="n">4px</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">20px</span>;</span><span class="ln">}</span><span class="ln del"> </span><span class="ln del">.actions {</span><span class="ln del">  <span class="t">display</span>: flex;</span><span class="ln del">  <span class="t">gap</span>: <span class="n">8px</span>;</span><span class="ln del">  <span class="t">margin-top</span>: <span class="n">12px</span>;</span><span class="ln del">}</span><span class="ln"><span class="k">&lt;/style</span><span class="k">&gt;</span></span></code></pre>
+</div><div class="output compiler"><span>$ npx eslint .</span><pre><code><span class="t">src/App.vue</span>
+<span class="c">  22:5</span>  <span class="e">error</span>  Elements in iteration expect to have 'v-bind:key' directives  <span class="w">vue/require-v-for-key</span>
+
+<span class="e">✖ 1 problem (1 error, 0 warnings)</span></code></pre></div><p>vue-tsc is happy: <code>booking</code> is a <code>Booking</code> inside the loop, and every field is checked. ESLint is not, and its Vue rules are right.</p></div><div class="block"><h3>5. :key</h3><p>Give every item a key that identifies it:</p><div class="codebox changed">
+<div class="filehead"><span class="path">src/App.vue</span><span class="badge">changed since the version above: <span class="plus">+22</span> <span class="minus">−77</span></span></div>
+<pre class="code diff" data-copy="&lt;script setup lang=&quot;ts&quot;&gt;
+import { sampleBookings } from './data/bookings'
+import { nightsBetween, nightsLabel } from './dates'
+import { formatCents } from './money'
+import type { Booking } from './types'
+
+const appName = 'Bookings'
+const bookings = sampleBookings()
+
+function totalCents(booking: Booking): number {
+  return nightsBetween(booking.checkIn, booking.checkOut) * booking.nightlyRateCents
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;header&gt;
+    &lt;h1&gt;{{ appName }}&lt;/h1&gt;
+    &lt;p&gt;{{ bookings.length }} bookings&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;ul class=&quot;bookings&quot;&gt;
+    &lt;li v-for=&quot;booking in bookings&quot; :key=&quot;booking.id&quot; class=&quot;booking&quot;&gt;
+      &lt;h2&gt;{{ booking.guest }}&lt;/h2&gt;
+      &lt;p&gt;{{ booking.room }} · {{ booking.checkIn }} to {{ booking.checkOut }}&lt;/p&gt;
+      &lt;p&gt;
+        {{ nightsLabel(nightsBetween(booking.checkIn, booking.checkOut)) }} ·
+        {{ formatCents(totalCents(booking)) }}
+      &lt;/p&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.bookings {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.booking {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+&lt;/style&gt;"><code><span class="ln"><span class="k">&lt;script</span> <span class="v">setup</span> <span class="v">lang</span>=<span class="s">&quot;ts&quot;</span><span class="k">&gt;</span></span><span class="ln del"><span class="k">import</span> { computed, reactive, ref } <span class="k">from</span> <span class="s">'vue'</span></span><span class="ln del"><span class="k">import</span> { addNights, nightsBetween, nightsLabel } <span class="k">from</span> <span class="s">'./dates'</span></span><span class="ln add"><span class="k">import</span> { sampleBookings } <span class="k">from</span> <span class="s">'./data/bookings'</span></span><span class="ln add"><span class="k">import</span> { nightsBetween, nightsLabel } <span class="k">from</span> <span class="s">'./dates'</span></span><span class="ln"><span class="k">import</span> { formatCents } <span class="k">from</span> <span class="s">'./money'</span></span><span class="ln"><span class="k">import</span> <span class="k">type</span> { <span class="t">Booking</span> } <span class="k">from</span> <span class="s">'./types'</span></span><span class="ln"> </span><span class="ln"><span class="k">const</span> appName = <span class="s">'Bookings'</span></span><span class="ln del"><span class="k">const</span> arrivalsToday = <span class="n">3</span></span><span class="ln del"><span class="k">const</span> departuresToday = <span class="n">2</span></span><span class="ln del"><span class="k">const</span> totalRooms = <span class="n">6</span></span><span class="ln del"><span class="k">const</span> roomsFree = <span class="f">ref</span>(<span class="n">4</span>)</span><span class="ln del"><span class="k">const</span> lastCheckIn = <span class="f">ref</span>&lt;<span class="k">string</span> | <span class="k">null</span>&gt;(<span class="k">null</span>)</span><span class="ln del"> </span><span class="ln del"><span class="k">function</span> <span class="f">checkInGuest</span>(): <span class="k">void</span> {</span><span class="ln del">  <span class="k">if</span> (roomsFree.value === <span class="n">0</span>) {</span><span class="ln del">    <span class="k">return</span></span><span class="ln del">  }</span><span class="ln del">  roomsFree.value--</span><span class="ln del">  lastCheckIn.value = <span class="k">new</span> <span class="t">Date</span>().<span class="f">toLocaleTimeString</span>(<span class="s">'en-GB'</span>, { hour: <span class="s">'2-digit'</span>, minute: <span class="s">'2-digit'</span> })</span><span class="ln del">}</span><span class="ln del"> </span><span class="ln del"><span class="k">function</span> <span class="f">checkOutGuest</span>(): <span class="k">void</span> {</span><span class="ln del">  <span class="k">if</span> (roomsFree.value === totalRooms) {</span><span class="ln del">    <span class="k">return</span></span><span class="ln del">  }</span><span class="ln del">  roomsFree.value++</span><span class="ln del">}</span><span class="ln del"> </span><span class="ln del"><span class="k">const</span> booking: <span class="t">Booking</span> = <span class="f">reactive</span>({</span><span class="ln del">  id: <span class="n">1042</span>,</span><span class="ln del">  guest: <span class="s">'Sara Haddad'</span>,</span><span class="ln del">  room: <span class="s">'Garden 2'</span>,</span><span class="ln del">  checkIn: <span class="s">'2027-01-14'</span>,</span><span class="ln del">  checkOut: <span class="s">'2027-01-17'</span>,</span><span class="ln del">  nightlyRateCents: <span class="n">9500</span>,</span><span class="ln del">  status: <span class="s">'confirmed'</span>,</span><span class="ln del">})</span><span class="ln del"> </span><span class="ln del"><span class="k">const</span> nights = <span class="f">computed</span>(() =&gt; <span class="f">nightsBetween</span>(booking.checkIn, booking.checkOut))</span><span class="ln del"><span class="k">const</span> totalCents = <span class="f">computed</span>(() =&gt; nights.value * booking.nightlyRateCents)</span><span class="ln del"> </span><span class="ln del"><span class="k">function</span> <span class="f">extendStay</span>(): <span class="k">void</span> {</span><span class="ln del">  booking.checkOut = <span class="f">addNights</span>(booking.checkOut, <span class="n">1</span>)</span><span class="ln del">}</span><span class="ln del"> </span><span class="ln del"><span class="k">function</span> <span class="f">shortenStay</span>(): <span class="k">void</span> {</span><span class="ln del">  <span class="k">if</span> (nights.value &lt;= <span class="n">1</span>) {</span><span class="ln del">    <span class="k">return</span></span><span class="ln del">  }</span><span class="ln del">  booking.checkOut = <span class="f">addNights</span>(booking.checkOut, -<span class="n">1</span>)</span><span class="ln add"><span class="k">const</span> bookings = <span class="f">sampleBookings</span>()</span><span class="ln add"> </span><span class="ln add"><span class="k">function</span> <span class="f">totalCents</span>(booking: <span class="t">Booking</span>): <span class="k">number</span> {</span><span class="ln add">  <span class="k">return</span> <span class="f">nightsBetween</span>(booking.checkIn, booking.checkOut) * booking.nightlyRateCents</span><span class="ln">}</span><span class="ln"><span class="k">&lt;/script</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;template</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;header</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;h1</span><span class="k">&gt;</span><span class="v">{{ appName }}</span><span class="k">&lt;/h1</span><span class="k">&gt;</span></span><span class="ln del">    <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ arrivalsToday }}</span> arrivals and <span class="v">{{ departuresToday }}</span> departures today<span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln add">    <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ bookings.length }}</span> bookings<span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/header</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln del">  <span class="k">&lt;section</span> <span class="v">class</span>=<span class="s">&quot;rooms&quot;</span><span class="k">&gt;</span></span><span class="ln del">    <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ roomsFree }}</span> of <span class="v">{{ totalRooms }}</span> rooms free tonight<span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln del">    <span class="k">&lt;button</span> <span class="v">type</span>=<span class="s">&quot;button&quot;</span> <span class="f">@click</span>=<span class="s">&quot;checkInGuest&quot;</span><span class="k">&gt;</span>Check a guest in<span class="k">&lt;/button</span><span class="k">&gt;</span></span><span class="ln del">    <span class="k">&lt;button</span> <span class="v">type</span>=<span class="s">&quot;button&quot;</span> <span class="f">@click</span>=<span class="s">&quot;checkOutGuest&quot;</span><span class="k">&gt;</span>Check a guest out<span class="k">&lt;/button</span><span class="k">&gt;</span></span><span class="ln del">  <span class="k">&lt;/section</span><span class="k">&gt;</span></span><span class="ln del">  <span class="k">&lt;p</span> <span class="v">class</span>=<span class="s">&quot;last&quot;</span><span class="k">&gt;</span>Last check-in: <span class="v">{{ lastCheckIn ?? 'none yet' }}</span><span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln del"> </span><span class="ln del">  <span class="k">&lt;article</span> <span class="v">class</span>=<span class="s">&quot;booking&quot;</span><span class="k">&gt;</span></span><span class="ln del">    <span class="k">&lt;h2</span><span class="k">&gt;</span><span class="v">{{ booking.guest }}</span><span class="k">&lt;/h2</span><span class="k">&gt;</span></span><span class="ln del">    <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ booking.room }}</span> · <span class="v">{{ booking.checkIn }}</span> to <span class="v">{{ booking.checkOut }}</span><span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln del">    <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ nightsLabel(nights) }}</span> · <span class="v">{{ formatCents(totalCents) }}</span><span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln del">    <span class="k">&lt;div</span> <span class="v">class</span>=<span class="s">&quot;actions&quot;</span><span class="k">&gt;</span></span><span class="ln del">      <span class="k">&lt;button</span> <span class="v">type</span>=<span class="s">&quot;button&quot;</span> <span class="f">@click</span>=<span class="s">&quot;shortenStay&quot;</span><span class="k">&gt;</span>One night less<span class="k">&lt;/button</span><span class="k">&gt;</span></span><span class="ln del">      <span class="k">&lt;button</span> <span class="v">type</span>=<span class="s">&quot;button&quot;</span> <span class="f">@click</span>=<span class="s">&quot;extendStay&quot;</span><span class="k">&gt;</span>One night more<span class="k">&lt;/button</span><span class="k">&gt;</span></span><span class="ln del">    <span class="k">&lt;/div</span><span class="k">&gt;</span></span><span class="ln del">  <span class="k">&lt;/article</span><span class="k">&gt;</span></span><span class="ln add">  <span class="k">&lt;ul</span> <span class="v">class</span>=<span class="s">&quot;bookings&quot;</span><span class="k">&gt;</span></span><span class="ln add">    <span class="k">&lt;li</span> <span class="f">v-for</span>=<span class="s">&quot;booking in bookings&quot;</span> <span class="f">:key</span>=<span class="s">&quot;booking.id&quot;</span> <span class="v">class</span>=<span class="s">&quot;booking&quot;</span><span class="k">&gt;</span></span><span class="ln add">      <span class="k">&lt;h2</span><span class="k">&gt;</span><span class="v">{{ booking.guest }}</span><span class="k">&lt;/h2</span><span class="k">&gt;</span></span><span class="ln add">      <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ booking.room }}</span> · <span class="v">{{ booking.checkIn }}</span> to <span class="v">{{ booking.checkOut }}</span><span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln add">      <span class="k">&lt;p</span><span class="k">&gt;</span></span><span class="ln add">        <span class="v">{{ nightsLabel(nightsBetween(booking.checkIn, booking.checkOut)) }}</span> ·</span><span class="ln add">        <span class="v">{{ formatCents(totalCents(booking)) }}</span></span><span class="ln add">      <span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln add">    <span class="k">&lt;/li</span><span class="k">&gt;</span></span><span class="ln add">  <span class="k">&lt;/ul</span><span class="k">&gt;</span></span><span class="ln"><span class="k">&lt;/template</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;style</span> <span class="v">scoped</span><span class="k">&gt;</span></span><details class="fold"><summary>15 unchanged lines</summary><span class="ln">header {</span><span class="ln">  <span class="t">display</span>: flex;</span><span class="ln">  <span class="t">align-items</span>: baseline;</span><span class="ln">  <span class="t">justify-content</span>: space-between;</span><span class="ln">  <span class="t">border-bottom</span>: <span class="n">1px</span> solid <span class="f">var</span>(--line);</span><span class="ln">  <span class="t">margin-bottom</span>: <span class="n">16px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">h1 {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span> <span class="n">0</span> <span class="n">8px</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">28px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">p {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span>;</span></details><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--muted);</span><span class="ln">}</span><span class="ln"> </span><span class="ln del">.rooms {</span><span class="ln del">  <span class="t">display</span>: flex;</span><span class="ln del">  <span class="t">align-items</span>: center;</span><span class="ln add">.bookings {</span><span class="ln add">  <span class="t">display</span>: grid;</span><span class="ln">  <span class="t">gap</span>: <span class="n">12px</span>;</span><span class="ln del">}</span><span class="ln del"> </span><span class="ln del">.last {</span><span class="ln del">  <span class="t">margin-top</span>: <span class="n">8px</span>;</span><span class="ln del">  <span class="t">font-size</span>: <span class="n">14px</span>;</span><span class="ln add">  <span class="t">margin</span>: <span class="n">0</span>;</span><span class="ln add">  <span class="t">padding</span>: <span class="n">0</span>;</span><span class="ln add">  <span class="t">list-style</span>: none;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.booking {</span><span class="ln del">  <span class="t">margin-top</span>: <span class="n">24px</span>;</span><span class="ln">  <span class="t">padding</span>: <span class="n">16px</span>;</span><span class="ln">  <span class="t">border</span>: <span class="n">1px</span> solid <span class="f">var</span>(--line);</span><span class="ln">  <span class="t">border-radius</span>: <span class="n">8px</span>;</span><span class="ln">  <span class="t">background</span>: <span class="f">var</span>(--card);</span><span class="ln">}</span><span class="ln"> </span><span class="ln">h2 {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span> <span class="n">0</span> <span class="n">4px</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">20px</span>;</span><span class="ln">}</span><span class="ln del"> </span><span class="ln del">.actions {</span><span class="ln del">  <span class="t">display</span>: flex;</span><span class="ln del">  <span class="t">gap</span>: <span class="n">8px</span>;</span><span class="ln del">  <span class="t">margin-top</span>: <span class="n">12px</span>;</span><span class="ln del">}</span><span class="ln"><span class="k">&lt;/style</span><span class="k">&gt;</span></span></code></pre>
+</div><div class="demo"><span>The app now: built from the code above, try it<a href="../demos/1c363add098285ea/" target="_blank" rel="noopener">open in a new tab ↗</a></span>
+<div class="frame"><iframe src="../demos/1c363add098285ea/" title="The bookings app at this point of the lesson" loading="lazy" style="height:160px"></iframe></div></div><p>When the list changes, Vue compares the old items with the new ones to touch as little of the page as it can. The key is how it tells which old item is which new one. Without it, Vue matches them by position, and a removed or reordered booking can leave another booking’s state, such as a typed text or an open panel, in the wrong row.</p><p>Use the record’s id. Never use the position in the list (<code>v-for=&quot;(booking, index) in bookings&quot; :key=&quot;index&quot;</code>): it is the same as no key at all.</p><p>The template calls <code>nightsBetween</code>, <code>nightsLabel</code> and <code>totalCents</code> once per row. A <code>computed</code> belongs to a whole component and cannot be made per item; Week 2 gives each row its own component, and each component its own computed values.</p></div></div></section>
+<section id="v-bind-values-in-attributes"><h2>v-bind: values in attributes</h2><div class="blocks"><div class="block"><h3>6. :attribute=&quot;expression&quot;</h3><p><code>{{ }}</code> only works between tags. To put a value in an attribute, prefix the attribute with <code>:</code>, short for <code>v-bind:</code>, and its value becomes an expression. A <code>&lt;time&gt;</code> element tells browsers and screen readers that its text is a date:</p><div class="codebox changed">
+<div class="filehead"><span class="path">src/App.vue</span><span class="badge">changed since the version above: <span class="plus">+4</span> <span class="minus">−1</span></span></div>
+<pre class="code diff" data-copy="&lt;script setup lang=&quot;ts&quot;&gt;
+import { sampleBookings } from './data/bookings'
+import { nightsBetween, nightsLabel } from './dates'
+import { formatCents } from './money'
+import type { Booking } from './types'
+
+const appName = 'Bookings'
+const bookings = sampleBookings()
+
+function totalCents(booking: Booking): number {
+  return nightsBetween(booking.checkIn, booking.checkOut) * booking.nightlyRateCents
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;header&gt;
+    &lt;h1&gt;{{ appName }}&lt;/h1&gt;
+    &lt;p&gt;{{ bookings.length }} bookings&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;ul class=&quot;bookings&quot;&gt;
+    &lt;li v-for=&quot;booking in bookings&quot; :key=&quot;booking.id&quot; class=&quot;booking&quot;&gt;
+      &lt;h2&gt;{{ booking.guest }}&lt;/h2&gt;
+      &lt;p&gt;
+        {{ booking.room }} · &lt;time :datetime=&quot;booking.checkIn&quot;&gt;{{ booking.checkIn }}&lt;/time&gt; to
+        &lt;time :datetime=&quot;booking.checkOut&quot;&gt;{{ booking.checkOut }}&lt;/time&gt;
+      &lt;/p&gt;
+      &lt;p&gt;
+        {{ nightsLabel(nightsBetween(booking.checkIn, booking.checkOut)) }} ·
+        {{ formatCents(totalCents(booking)) }}
+      &lt;/p&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.bookings {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.booking {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+&lt;/style&gt;"><code><details class="fold"><summary>20 unchanged lines</summary><span class="ln"><span class="k">&lt;script</span> <span class="v">setup</span> <span class="v">lang</span>=<span class="s">&quot;ts&quot;</span><span class="k">&gt;</span></span><span class="ln"><span class="k">import</span> { sampleBookings } <span class="k">from</span> <span class="s">'./data/bookings'</span></span><span class="ln"><span class="k">import</span> { nightsBetween, nightsLabel } <span class="k">from</span> <span class="s">'./dates'</span></span><span class="ln"><span class="k">import</span> { formatCents } <span class="k">from</span> <span class="s">'./money'</span></span><span class="ln"><span class="k">import</span> <span class="k">type</span> { <span class="t">Booking</span> } <span class="k">from</span> <span class="s">'./types'</span></span><span class="ln"> </span><span class="ln"><span class="k">const</span> appName = <span class="s">'Bookings'</span></span><span class="ln"><span class="k">const</span> bookings = <span class="f">sampleBookings</span>()</span><span class="ln"> </span><span class="ln"><span class="k">function</span> <span class="f">totalCents</span>(booking: <span class="t">Booking</span>): <span class="k">number</span> {</span><span class="ln">  <span class="k">return</span> <span class="f">nightsBetween</span>(booking.checkIn, booking.checkOut) * booking.nightlyRateCents</span><span class="ln">}</span><span class="ln"><span class="k">&lt;/script</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;template</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;header</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;h1</span><span class="k">&gt;</span><span class="v">{{ appName }}</span><span class="k">&lt;/h1</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ bookings.length }}</span> bookings<span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/header</span><span class="k">&gt;</span></span><span class="ln"> </span></details><span class="ln">  <span class="k">&lt;ul</span> <span class="v">class</span>=<span class="s">&quot;bookings&quot;</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;li</span> <span class="f">v-for</span>=<span class="s">&quot;booking in bookings&quot;</span> <span class="f">:key</span>=<span class="s">&quot;booking.id&quot;</span> <span class="v">class</span>=<span class="s">&quot;booking&quot;</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;h2</span><span class="k">&gt;</span><span class="v">{{ booking.guest }}</span><span class="k">&lt;/h2</span><span class="k">&gt;</span></span><span class="ln del">      <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ booking.room }}</span> · <span class="v">{{ booking.checkIn }}</span> to <span class="v">{{ booking.checkOut }}</span><span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;p</span><span class="k">&gt;</span></span><span class="ln add">        <span class="v">{{ booking.room }}</span> · <span class="k">&lt;time</span> <span class="f">:datetime</span>=<span class="s">&quot;booking.checkIn&quot;</span><span class="k">&gt;</span><span class="v">{{ booking.checkIn }}</span><span class="k">&lt;/time</span><span class="k">&gt;</span> to</span><span class="ln add">        <span class="k">&lt;time</span> <span class="f">:datetime</span>=<span class="s">&quot;booking.checkOut&quot;</span><span class="k">&gt;</span><span class="v">{{ booking.checkOut }}</span><span class="k">&lt;/time</span><span class="k">&gt;</span></span><span class="ln add">      <span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln add">      <span class="k">&lt;p</span><span class="k">&gt;</span></span><span class="ln">        <span class="v">{{ nightsLabel(nightsBetween(booking.checkIn, booking.checkOut)) }}</span> ·</span><span class="ln">        <span class="v">{{ formatCents(totalCents(booking)) }}</span></span><span class="ln">      <span class="k">&lt;/p</span><span class="k">&gt;</span></span><details class="fold"><summary>43 unchanged lines</summary><span class="ln">    <span class="k">&lt;/li</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/ul</span><span class="k">&gt;</span></span><span class="ln"><span class="k">&lt;/template</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;style</span> <span class="v">scoped</span><span class="k">&gt;</span></span><span class="ln">header {</span><span class="ln">  <span class="t">display</span>: flex;</span><span class="ln">  <span class="t">align-items</span>: baseline;</span><span class="ln">  <span class="t">justify-content</span>: space-between;</span><span class="ln">  <span class="t">border-bottom</span>: <span class="n">1px</span> solid <span class="f">var</span>(--line);</span><span class="ln">  <span class="t">margin-bottom</span>: <span class="n">16px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">h1 {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span> <span class="n">0</span> <span class="n">8px</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">28px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">p {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--muted);</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.bookings {</span><span class="ln">  <span class="t">display</span>: grid;</span><span class="ln">  <span class="t">gap</span>: <span class="n">12px</span>;</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">padding</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">list-style</span>: none;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.booking {</span><span class="ln">  <span class="t">padding</span>: <span class="n">16px</span>;</span><span class="ln">  <span class="t">border</span>: <span class="n">1px</span> solid <span class="f">var</span>(--line);</span><span class="ln">  <span class="t">border-radius</span>: <span class="n">8px</span>;</span><span class="ln">  <span class="t">background</span>: <span class="f">var</span>(--card);</span><span class="ln">}</span><span class="ln"> </span><span class="ln">h2 {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span> <span class="n">0</span> <span class="n">4px</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">20px</span>;</span><span class="ln">}</span><span class="ln"><span class="k">&lt;/style</span><span class="k">&gt;</span></span></details></code></pre>
+</div><p><code>:datetime=&quot;booking.checkIn&quot;</code> sets the attribute to the value of <code>booking.checkIn</code>. Without the colon, <code>datetime=&quot;booking.checkIn&quot;</code> would set it to those fifteen characters. <code>:key</code> from step 5 is a binding too.</p></div><div class="block"><h3>7. :class</h3><p><code>class</code> is the attribute you bind most, and Vue gives it two extras: a binding is <b>added</b> to a plain <code>class</code> on the same element, and it accepts an object whose keys are class names, each kept or dropped by its value.</p><div class="codebox changed">
+<div class="filehead"><span class="path">src/App.vue</span><span class="badge">changed since the version above: <span class="plus">+40</span> <span class="minus">−2</span></span></div>
+<pre class="code diff" data-copy="&lt;script setup lang=&quot;ts&quot;&gt;
+import { sampleBookings } from './data/bookings'
+import { nightsBetween, nightsLabel } from './dates'
+import { formatCents } from './money'
+import type { Booking } from './types'
+
+const appName = 'Bookings'
+const bookings = sampleBookings()
+
+function totalCents(booking: Booking): number {
+  return nightsBetween(booking.checkIn, booking.checkOut) * booking.nightlyRateCents
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;header&gt;
+    &lt;h1&gt;{{ appName }}&lt;/h1&gt;
+    &lt;p&gt;{{ bookings.length }} bookings&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;ul class=&quot;bookings&quot;&gt;
+    &lt;li
+      v-for=&quot;booking in bookings&quot;
+      :key=&quot;booking.id&quot;
+      class=&quot;booking&quot;
+      :class=&quot;{ cancelled: booking.status === 'cancelled' }&quot;
+    &gt;
+      &lt;div class=&quot;row&quot;&gt;
+        &lt;h2&gt;{{ booking.guest }}&lt;/h2&gt;
+        &lt;span class=&quot;status&quot; :class=&quot;booking.status&quot;&gt;{{ booking.status }}&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;p&gt;
+        {{ booking.room }} · &lt;time :datetime=&quot;booking.checkIn&quot;&gt;{{ booking.checkIn }}&lt;/time&gt; to
+        &lt;time :datetime=&quot;booking.checkOut&quot;&gt;{{ booking.checkOut }}&lt;/time&gt;
+      &lt;/p&gt;
+      &lt;p&gt;
+        {{ nightsLabel(nightsBetween(booking.checkIn, booking.checkOut)) }} ·
+        {{ formatCents(totalCents(booking)) }}
+      &lt;/p&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.bookings {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.booking {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.status {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e2f4ec;
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.status.pending {
+  background: #fff4dc;
+  color: #8a5a00;
+}
+
+.status.cancelled {
+  background: #eef0f3;
+  color: var(--muted);
+}
+
+.booking.cancelled h2 {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+&lt;/style&gt;"><code><details class="fold"><summary>18 unchanged lines</summary><span class="ln"><span class="k">&lt;script</span> <span class="v">setup</span> <span class="v">lang</span>=<span class="s">&quot;ts&quot;</span><span class="k">&gt;</span></span><span class="ln"><span class="k">import</span> { sampleBookings } <span class="k">from</span> <span class="s">'./data/bookings'</span></span><span class="ln"><span class="k">import</span> { nightsBetween, nightsLabel } <span class="k">from</span> <span class="s">'./dates'</span></span><span class="ln"><span class="k">import</span> { formatCents } <span class="k">from</span> <span class="s">'./money'</span></span><span class="ln"><span class="k">import</span> <span class="k">type</span> { <span class="t">Booking</span> } <span class="k">from</span> <span class="s">'./types'</span></span><span class="ln"> </span><span class="ln"><span class="k">const</span> appName = <span class="s">'Bookings'</span></span><span class="ln"><span class="k">const</span> bookings = <span class="f">sampleBookings</span>()</span><span class="ln"> </span><span class="ln"><span class="k">function</span> <span class="f">totalCents</span>(booking: <span class="t">Booking</span>): <span class="k">number</span> {</span><span class="ln">  <span class="k">return</span> <span class="f">nightsBetween</span>(booking.checkIn, booking.checkOut) * booking.nightlyRateCents</span><span class="ln">}</span><span class="ln"><span class="k">&lt;/script</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;template</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;header</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;h1</span><span class="k">&gt;</span><span class="v">{{ appName }}</span><span class="k">&lt;/h1</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ bookings.length }}</span> bookings<span class="k">&lt;/p</span><span class="k">&gt;</span></span></details><span class="ln">  <span class="k">&lt;/header</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln">  <span class="k">&lt;ul</span> <span class="v">class</span>=<span class="s">&quot;bookings&quot;</span><span class="k">&gt;</span></span><span class="ln del">    <span class="k">&lt;li</span> <span class="f">v-for</span>=<span class="s">&quot;booking in bookings&quot;</span> <span class="f">:key</span>=<span class="s">&quot;booking.id&quot;</span> <span class="v">class</span>=<span class="s">&quot;booking&quot;</span><span class="k">&gt;</span></span><span class="ln del">      <span class="k">&lt;h2</span><span class="k">&gt;</span><span class="v">{{ booking.guest }}</span><span class="k">&lt;/h2</span><span class="k">&gt;</span></span><span class="ln add">    <span class="k">&lt;li</span></span><span class="ln add">      <span class="f">v-for</span>=<span class="s">&quot;booking in bookings&quot;</span></span><span class="ln add">      <span class="f">:key</span>=<span class="s">&quot;booking.id&quot;</span></span><span class="ln add">      <span class="v">class</span>=<span class="s">&quot;booking&quot;</span></span><span class="ln add">      <span class="f">:class</span>=<span class="s">&quot;{ cancelled: booking.status === 'cancelled' }&quot;</span></span><span class="ln add">    <span class="k">&gt;</span></span><span class="ln add">      <span class="k">&lt;div</span> <span class="v">class</span>=<span class="s">&quot;row&quot;</span><span class="k">&gt;</span></span><span class="ln add">        <span class="k">&lt;h2</span><span class="k">&gt;</span><span class="v">{{ booking.guest }}</span><span class="k">&lt;/h2</span><span class="k">&gt;</span></span><span class="ln add">        <span class="k">&lt;span</span> <span class="v">class</span>=<span class="s">&quot;status&quot;</span> <span class="f">:class</span>=<span class="s">&quot;booking.status&quot;</span><span class="k">&gt;</span><span class="v">{{ booking.status }}</span><span class="k">&lt;/span</span><span class="k">&gt;</span></span><span class="ln add">      <span class="k">&lt;/div</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;p</span><span class="k">&gt;</span></span><span class="ln">        <span class="v">{{ booking.room }}</span> · <span class="k">&lt;time</span> <span class="f">:datetime</span>=<span class="s">&quot;booking.checkIn&quot;</span><span class="k">&gt;</span><span class="v">{{ booking.checkIn }}</span><span class="k">&lt;/time</span><span class="k">&gt;</span> to</span><span class="ln">        <span class="k">&lt;time</span> <span class="f">:datetime</span>=<span class="s">&quot;booking.checkOut&quot;</span><span class="k">&gt;</span><span class="v">{{ booking.checkOut }}</span><span class="k">&lt;/time</span><span class="k">&gt;</span></span><details class="fold"><summary>44 unchanged lines</summary><span class="ln">      <span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;p</span><span class="k">&gt;</span></span><span class="ln">        <span class="v">{{ nightsLabel(nightsBetween(booking.checkIn, booking.checkOut)) }}</span> ·</span><span class="ln">        <span class="v">{{ formatCents(totalCents(booking)) }}</span></span><span class="ln">      <span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;/li</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/ul</span><span class="k">&gt;</span></span><span class="ln"><span class="k">&lt;/template</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;style</span> <span class="v">scoped</span><span class="k">&gt;</span></span><span class="ln">header {</span><span class="ln">  <span class="t">display</span>: flex;</span><span class="ln">  <span class="t">align-items</span>: baseline;</span><span class="ln">  <span class="t">justify-content</span>: space-between;</span><span class="ln">  <span class="t">border-bottom</span>: <span class="n">1px</span> solid <span class="f">var</span>(--line);</span><span class="ln">  <span class="t">margin-bottom</span>: <span class="n">16px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">h1 {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span> <span class="n">0</span> <span class="n">8px</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">28px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">p {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--muted);</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.bookings {</span><span class="ln">  <span class="t">display</span>: grid;</span><span class="ln">  <span class="t">gap</span>: <span class="n">12px</span>;</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">padding</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">list-style</span>: none;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.booking {</span><span class="ln">  <span class="t">padding</span>: <span class="n">16px</span>;</span><span class="ln">  <span class="t">border</span>: <span class="n">1px</span> solid <span class="f">var</span>(--line);</span><span class="ln">  <span class="t">border-radius</span>: <span class="n">8px</span>;</span><span class="ln">  <span class="t">background</span>: <span class="f">var</span>(--card);</span><span class="ln">}</span><span class="ln"> </span><span class="ln">h2 {</span></details><span class="ln">  <span class="t">margin</span>: <span class="n">0</span> <span class="n">0</span> <span class="n">4px</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">20px</span>;</span><span class="ln">}</span><span class="ln add"> </span><span class="ln add">.row {</span><span class="ln add">  <span class="t">display</span>: flex;</span><span class="ln add">  <span class="t">align-items</span>: baseline;</span><span class="ln add">  <span class="t">justify-content</span>: space-between;</span><span class="ln add">  <span class="t">gap</span>: <span class="n">12px</span>;</span><span class="ln add">}</span><span class="ln add"> </span><span class="ln add">.status {</span><span class="ln add">  <span class="t">padding</span>: <span class="n">2px</span> <span class="n">8px</span>;</span><span class="ln add">  <span class="t">border-radius</span>: <span class="n">999px</span>;</span><span class="ln add">  <span class="t">background</span>: <span class="n">#e2f4ec</span>;</span><span class="ln add">  <span class="t">color</span>: <span class="f">var</span>(--accent);</span><span class="ln add">  <span class="t">font-size</span>: <span class="n">13px</span>;</span><span class="ln add">}</span><span class="ln add"> </span><span class="ln add">.status.pending {</span><span class="ln add">  <span class="t">background</span>: <span class="n">#fff4dc</span>;</span><span class="ln add">  <span class="t">color</span>: <span class="n">#8a5a00</span>;</span><span class="ln add">}</span><span class="ln add"> </span><span class="ln add">.status.cancelled {</span><span class="ln add">  <span class="t">background</span>: <span class="n">#eef0f3</span>;</span><span class="ln add">  <span class="t">color</span>: <span class="f">var</span>(--muted);</span><span class="ln add">}</span><span class="ln add"> </span><span class="ln add">.booking.cancelled h2 {</span><span class="ln add">  <span class="t">color</span>: <span class="f">var</span>(--muted);</span><span class="ln add">  <span class="t">text-decoration</span>: line-through;</span><span class="ln add">}</span><span class="ln"><span class="k">&lt;/style</span><span class="k">&gt;</span></span></code></pre>
+</div><div class="demo"><span>The app now: built from the code above, try it<a href="../demos/1c97b9cafccceaf9/" target="_blank" rel="noopener">open in a new tab ↗</a></span>
+<div class="frame"><iframe src="../demos/1c97b9cafccceaf9/" title="The bookings app at this point of the lesson" loading="lazy" style="height:600px"></iframe></div></div><p>The badge uses a string: <code>class=&quot;status&quot; :class=&quot;booking.status&quot;</code> renders <code>class=&quot;status pending&quot;</code> for a pending booking. The row uses an object: <code>{ cancelled: booking.status === 'cancelled' }</code> adds <code>cancelled</code> only when the condition is true. Each status’s colour lives in CSS, where it belongs.</p></div></div></section>
+<section id="v-if-show-parts-on-a-condition"><h2>v-if: show parts on a condition</h2><div class="blocks"><div class="block"><h3>8. v-if and v-else</h3><p>A cancelled booking has nothing to pay, and a pending one waits for its deposit. <code>v-if</code> renders an element only when its expression is true; <code>v-else</code>, right after it, renders when it is not.</p><div class="codebox changed">
+<div class="filehead"><span class="path">src/App.vue</span><span class="badge">changed since the version above: <span class="plus">+9</span> <span class="minus">−1</span></span></div>
+<pre class="code diff" data-copy="&lt;script setup lang=&quot;ts&quot;&gt;
+import { sampleBookings } from './data/bookings'
+import { nightsBetween, nightsLabel } from './dates'
+import { formatCents } from './money'
+import type { Booking } from './types'
+
+const appName = 'Bookings'
+const bookings = sampleBookings()
+
+function totalCents(booking: Booking): number {
+  return nightsBetween(booking.checkIn, booking.checkOut) * booking.nightlyRateCents
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;header&gt;
+    &lt;h1&gt;{{ appName }}&lt;/h1&gt;
+    &lt;p&gt;{{ bookings.length }} bookings&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;ul class=&quot;bookings&quot;&gt;
+    &lt;li
+      v-for=&quot;booking in bookings&quot;
+      :key=&quot;booking.id&quot;
+      class=&quot;booking&quot;
+      :class=&quot;{ cancelled: booking.status === 'cancelled' }&quot;
+    &gt;
+      &lt;div class=&quot;row&quot;&gt;
+        &lt;h2&gt;{{ booking.guest }}&lt;/h2&gt;
+        &lt;span class=&quot;status&quot; :class=&quot;booking.status&quot;&gt;{{ booking.status }}&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;p&gt;
+        {{ booking.room }} · &lt;time :datetime=&quot;booking.checkIn&quot;&gt;{{ booking.checkIn }}&lt;/time&gt; to
+        &lt;time :datetime=&quot;booking.checkOut&quot;&gt;{{ booking.checkOut }}&lt;/time&gt;
+      &lt;/p&gt;
+      &lt;p v-if=&quot;booking.status === 'cancelled'&quot;&gt;Cancelled: nothing to pay&lt;/p&gt;
+      &lt;p v-else&gt;
+        {{ nightsLabel(nightsBetween(booking.checkIn, booking.checkOut)) }} ·
+        {{ formatCents(totalCents(booking)) }}
+      &lt;/p&gt;
+      &lt;p v-if=&quot;booking.status === 'pending'&quot; class=&quot;note&quot;&gt;Waiting for the deposit&lt;/p&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.bookings {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.booking {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.status {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e2f4ec;
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.status.pending {
+  background: #fff4dc;
+  color: #8a5a00;
+}
+
+.status.cancelled {
+  background: #eef0f3;
+  color: var(--muted);
+}
+
+.booking.cancelled h2 {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.note {
+  margin-top: 8px;
+  color: #8a5a00;
+  font-size: 14px;
+}
+&lt;/style&gt;"><code><details class="fold"><summary>32 unchanged lines</summary><span class="ln"><span class="k">&lt;script</span> <span class="v">setup</span> <span class="v">lang</span>=<span class="s">&quot;ts&quot;</span><span class="k">&gt;</span></span><span class="ln"><span class="k">import</span> { sampleBookings } <span class="k">from</span> <span class="s">'./data/bookings'</span></span><span class="ln"><span class="k">import</span> { nightsBetween, nightsLabel } <span class="k">from</span> <span class="s">'./dates'</span></span><span class="ln"><span class="k">import</span> { formatCents } <span class="k">from</span> <span class="s">'./money'</span></span><span class="ln"><span class="k">import</span> <span class="k">type</span> { <span class="t">Booking</span> } <span class="k">from</span> <span class="s">'./types'</span></span><span class="ln"> </span><span class="ln"><span class="k">const</span> appName = <span class="s">'Bookings'</span></span><span class="ln"><span class="k">const</span> bookings = <span class="f">sampleBookings</span>()</span><span class="ln"> </span><span class="ln"><span class="k">function</span> <span class="f">totalCents</span>(booking: <span class="t">Booking</span>): <span class="k">number</span> {</span><span class="ln">  <span class="k">return</span> <span class="f">nightsBetween</span>(booking.checkIn, booking.checkOut) * booking.nightlyRateCents</span><span class="ln">}</span><span class="ln"><span class="k">&lt;/script</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;template</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;header</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;h1</span><span class="k">&gt;</span><span class="v">{{ appName }}</span><span class="k">&lt;/h1</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ bookings.length }}</span> bookings<span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/header</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln">  <span class="k">&lt;ul</span> <span class="v">class</span>=<span class="s">&quot;bookings&quot;</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;li</span></span><span class="ln">      <span class="f">v-for</span>=<span class="s">&quot;booking in bookings&quot;</span></span><span class="ln">      <span class="f">:key</span>=<span class="s">&quot;booking.id&quot;</span></span><span class="ln">      <span class="v">class</span>=<span class="s">&quot;booking&quot;</span></span><span class="ln">      <span class="f">:class</span>=<span class="s">&quot;{ cancelled: booking.status === 'cancelled' }&quot;</span></span><span class="ln">    <span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;div</span> <span class="v">class</span>=<span class="s">&quot;row&quot;</span><span class="k">&gt;</span></span><span class="ln">        <span class="k">&lt;h2</span><span class="k">&gt;</span><span class="v">{{ booking.guest }}</span><span class="k">&lt;/h2</span><span class="k">&gt;</span></span><span class="ln">        <span class="k">&lt;span</span> <span class="v">class</span>=<span class="s">&quot;status&quot;</span> <span class="f">:class</span>=<span class="s">&quot;booking.status&quot;</span><span class="k">&gt;</span><span class="v">{{ booking.status }}</span><span class="k">&lt;/span</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;/div</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;p</span><span class="k">&gt;</span></span></details><span class="ln">        <span class="v">{{ booking.room }}</span> · <span class="k">&lt;time</span> <span class="f">:datetime</span>=<span class="s">&quot;booking.checkIn&quot;</span><span class="k">&gt;</span><span class="v">{{ booking.checkIn }}</span><span class="k">&lt;/time</span><span class="k">&gt;</span> to</span><span class="ln">        <span class="k">&lt;time</span> <span class="f">:datetime</span>=<span class="s">&quot;booking.checkOut&quot;</span><span class="k">&gt;</span><span class="v">{{ booking.checkOut }}</span><span class="k">&lt;/time</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln del">      <span class="k">&lt;p</span><span class="k">&gt;</span></span><span class="ln add">      <span class="k">&lt;p</span> <span class="f">v-if</span>=<span class="s">&quot;booking.status === 'cancelled'&quot;</span><span class="k">&gt;</span>Cancelled: nothing to pay<span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln add">      <span class="k">&lt;p</span> <span class="f">v-else</span><span class="k">&gt;</span></span><span class="ln">        <span class="v">{{ nightsLabel(nightsBetween(booking.checkIn, booking.checkOut)) }}</span> ·</span><span class="ln">        <span class="v">{{ formatCents(totalCents(booking)) }}</span></span><span class="ln">      <span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln add">      <span class="k">&lt;p</span> <span class="f">v-if</span>=<span class="s">&quot;booking.status === 'pending'&quot;</span> <span class="v">class</span>=<span class="s">&quot;note&quot;</span><span class="k">&gt;</span>Waiting for the deposit<span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;/li</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/ul</span><span class="k">&gt;</span></span><span class="ln"><span class="k">&lt;/template</span><span class="k">&gt;</span></span><details class="fold"><summary>66 unchanged lines</summary><span class="ln"> </span><span class="ln"><span class="k">&lt;style</span> <span class="v">scoped</span><span class="k">&gt;</span></span><span class="ln">header {</span><span class="ln">  <span class="t">display</span>: flex;</span><span class="ln">  <span class="t">align-items</span>: baseline;</span><span class="ln">  <span class="t">justify-content</span>: space-between;</span><span class="ln">  <span class="t">border-bottom</span>: <span class="n">1px</span> solid <span class="f">var</span>(--line);</span><span class="ln">  <span class="t">margin-bottom</span>: <span class="n">16px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">h1 {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span> <span class="n">0</span> <span class="n">8px</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">28px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">p {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--muted);</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.bookings {</span><span class="ln">  <span class="t">display</span>: grid;</span><span class="ln">  <span class="t">gap</span>: <span class="n">12px</span>;</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">padding</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">list-style</span>: none;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.booking {</span><span class="ln">  <span class="t">padding</span>: <span class="n">16px</span>;</span><span class="ln">  <span class="t">border</span>: <span class="n">1px</span> solid <span class="f">var</span>(--line);</span><span class="ln">  <span class="t">border-radius</span>: <span class="n">8px</span>;</span><span class="ln">  <span class="t">background</span>: <span class="f">var</span>(--card);</span><span class="ln">}</span><span class="ln"> </span><span class="ln">h2 {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span> <span class="n">0</span> <span class="n">4px</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">20px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.row {</span><span class="ln">  <span class="t">display</span>: flex;</span><span class="ln">  <span class="t">align-items</span>: baseline;</span><span class="ln">  <span class="t">justify-content</span>: space-between;</span><span class="ln">  <span class="t">gap</span>: <span class="n">12px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.status {</span><span class="ln">  <span class="t">padding</span>: <span class="n">2px</span> <span class="n">8px</span>;</span><span class="ln">  <span class="t">border-radius</span>: <span class="n">999px</span>;</span><span class="ln">  <span class="t">background</span>: <span class="n">#e2f4ec</span>;</span><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--accent);</span><span class="ln">  <span class="t">font-size</span>: <span class="n">13px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.status.pending {</span><span class="ln">  <span class="t">background</span>: <span class="n">#fff4dc</span>;</span><span class="ln">  <span class="t">color</span>: <span class="n">#8a5a00</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.status.cancelled {</span><span class="ln">  <span class="t">background</span>: <span class="n">#eef0f3</span>;</span><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--muted);</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.booking.cancelled h2 {</span></details><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--muted);</span><span class="ln">  <span class="t">text-decoration</span>: line-through;</span><span class="ln">}</span><span class="ln add"> </span><span class="ln add">.note {</span><span class="ln add">  <span class="t">margin-top</span>: <span class="n">8px</span>;</span><span class="ln add">  <span class="t">color</span>: <span class="n">#8a5a00</span>;</span><span class="ln add">  <span class="t">font-size</span>: <span class="n">14px</span>;</span><span class="ln add">}</span><span class="ln"><span class="k">&lt;/style</span><span class="k">&gt;</span></span></code></pre>
+</div><div class="demo"><span>The app now: built from the code above, try it<a href="../demos/c209bfa34b9063dc/" target="_blank" rel="noopener">open in a new tab ↗</a></span>
+<div class="frame"><iframe src="../demos/c209bfa34b9063dc/" title="The bookings app at this point of the lesson" loading="lazy" style="height:640px"></iframe></div></div><p><code>v-else</code> must come straight after the element with <code>v-if</code> (<code>v-else-if=&quot;…&quot;</code> can sit between them). When the condition is false, the element is not hidden: it is not in the page at all.</p></div><div class="block"><h3>9. v-if on the same element as v-for</h3><p>Hiding the cancelled bookings looks like one more <code>v-if</code>, on the <code>&lt;li&gt;</code>:</p><div class="codebox changed broken">
+<div class="filehead"><span class="path">src/App.vue</span><span class="badge">does not type-check</span></div>
+<pre class="code diff rejected" data-copy="&lt;script setup lang=&quot;ts&quot;&gt;
+import { sampleBookings } from './data/bookings'
+import { nightsBetween, nightsLabel } from './dates'
+import { formatCents } from './money'
+import type { Booking } from './types'
+
+const appName = 'Bookings'
+const bookings = sampleBookings()
+
+function totalCents(booking: Booking): number {
+  return nightsBetween(booking.checkIn, booking.checkOut) * booking.nightlyRateCents
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;header&gt;
+    &lt;h1&gt;{{ appName }}&lt;/h1&gt;
+    &lt;p&gt;{{ bookings.length }} bookings&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;ul class=&quot;bookings&quot;&gt;
+    &lt;li
+      v-for=&quot;booking in bookings&quot;
+      v-if=&quot;booking.status !== 'cancelled'&quot;
+      :key=&quot;booking.id&quot;
+      class=&quot;booking&quot;
+    &gt;
+      &lt;div class=&quot;row&quot;&gt;
+        &lt;h2&gt;{{ booking.guest }}&lt;/h2&gt;
+        &lt;span class=&quot;status&quot; :class=&quot;booking.status&quot;&gt;{{ booking.status }}&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;p&gt;
+        {{ booking.room }} · &lt;time :datetime=&quot;booking.checkIn&quot;&gt;{{ booking.checkIn }}&lt;/time&gt; to
+        &lt;time :datetime=&quot;booking.checkOut&quot;&gt;{{ booking.checkOut }}&lt;/time&gt;
+      &lt;/p&gt;
+      &lt;p v-if=&quot;booking.status === 'cancelled'&quot;&gt;Cancelled: nothing to pay&lt;/p&gt;
+      &lt;p v-else&gt;
+        {{ nightsLabel(nightsBetween(booking.checkIn, booking.checkOut)) }} ·
+        {{ formatCents(totalCents(booking)) }}
+      &lt;/p&gt;
+      &lt;p v-if=&quot;booking.status === 'pending'&quot; class=&quot;note&quot;&gt;Waiting for the deposit&lt;/p&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.bookings {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.booking {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.status {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e2f4ec;
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.status.pending {
+  background: #fff4dc;
+  color: #8a5a00;
+}
+
+.status.cancelled {
+  background: #eef0f3;
+  color: var(--muted);
+}
+
+.booking.cancelled h2 {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.note {
+  margin-top: 8px;
+  color: #8a5a00;
+  font-size: 14px;
+}
+&lt;/style&gt;"><code><details class="fold"><summary>20 unchanged lines</summary><span class="ln"><span class="k">&lt;script</span> <span class="v">setup</span> <span class="v">lang</span>=<span class="s">&quot;ts&quot;</span><span class="k">&gt;</span></span><span class="ln"><span class="k">import</span> { sampleBookings } <span class="k">from</span> <span class="s">'./data/bookings'</span></span><span class="ln"><span class="k">import</span> { nightsBetween, nightsLabel } <span class="k">from</span> <span class="s">'./dates'</span></span><span class="ln"><span class="k">import</span> { formatCents } <span class="k">from</span> <span class="s">'./money'</span></span><span class="ln"><span class="k">import</span> <span class="k">type</span> { <span class="t">Booking</span> } <span class="k">from</span> <span class="s">'./types'</span></span><span class="ln"> </span><span class="ln"><span class="k">const</span> appName = <span class="s">'Bookings'</span></span><span class="ln"><span class="k">const</span> bookings = <span class="f">sampleBookings</span>()</span><span class="ln"> </span><span class="ln"><span class="k">function</span> <span class="f">totalCents</span>(booking: <span class="t">Booking</span>): <span class="k">number</span> {</span><span class="ln">  <span class="k">return</span> <span class="f">nightsBetween</span>(booking.checkIn, booking.checkOut) * booking.nightlyRateCents</span><span class="ln">}</span><span class="ln"><span class="k">&lt;/script</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;template</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;header</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;h1</span><span class="k">&gt;</span><span class="v">{{ appName }}</span><span class="k">&lt;/h1</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ bookings.length }}</span> bookings<span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/header</span><span class="k">&gt;</span></span><span class="ln"> </span></details><span class="ln">  <span class="k">&lt;ul</span> <span class="v">class</span>=<span class="s">&quot;bookings&quot;</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;li</span></span><span class="ln">      <span class="f">v-for</span>=<span class="s">&quot;booking in bookings&quot;</span></span><span class="ln add">      <span class="f">v-if</span>=<span class="s">&quot;booking.status !== 'cancelled'&quot;</span></span><span class="ln">      <span class="f">:key</span>=<span class="s">&quot;booking.id&quot;</span></span><span class="ln">      <span class="v">class</span>=<span class="s">&quot;booking&quot;</span></span><span class="ln del">      <span class="f">:class</span>=<span class="s">&quot;{ cancelled: booking.status === 'cancelled' }&quot;</span></span><span class="ln">    <span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;div</span> <span class="v">class</span>=<span class="s">&quot;row&quot;</span><span class="k">&gt;</span></span><span class="ln">        <span class="k">&lt;h2</span><span class="k">&gt;</span><span class="v">{{ booking.guest }}</span><span class="k">&lt;/h2</span><span class="k">&gt;</span></span><details class="fold"><summary>91 unchanged lines</summary><span class="ln">        <span class="k">&lt;span</span> <span class="v">class</span>=<span class="s">&quot;status&quot;</span> <span class="f">:class</span>=<span class="s">&quot;booking.status&quot;</span><span class="k">&gt;</span><span class="v">{{ booking.status }}</span><span class="k">&lt;/span</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;/div</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;p</span><span class="k">&gt;</span></span><span class="ln">        <span class="v">{{ booking.room }}</span> · <span class="k">&lt;time</span> <span class="f">:datetime</span>=<span class="s">&quot;booking.checkIn&quot;</span><span class="k">&gt;</span><span class="v">{{ booking.checkIn }}</span><span class="k">&lt;/time</span><span class="k">&gt;</span> to</span><span class="ln">        <span class="k">&lt;time</span> <span class="f">:datetime</span>=<span class="s">&quot;booking.checkOut&quot;</span><span class="k">&gt;</span><span class="v">{{ booking.checkOut }}</span><span class="k">&lt;/time</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;p</span> <span class="f">v-if</span>=<span class="s">&quot;booking.status === 'cancelled'&quot;</span><span class="k">&gt;</span>Cancelled: nothing to pay<span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;p</span> <span class="f">v-else</span><span class="k">&gt;</span></span><span class="ln">        <span class="v">{{ nightsLabel(nightsBetween(booking.checkIn, booking.checkOut)) }}</span> ·</span><span class="ln">        <span class="v">{{ formatCents(totalCents(booking)) }}</span></span><span class="ln">      <span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;p</span> <span class="f">v-if</span>=<span class="s">&quot;booking.status === 'pending'&quot;</span> <span class="v">class</span>=<span class="s">&quot;note&quot;</span><span class="k">&gt;</span>Waiting for the deposit<span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;/li</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/ul</span><span class="k">&gt;</span></span><span class="ln"><span class="k">&lt;/template</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;style</span> <span class="v">scoped</span><span class="k">&gt;</span></span><span class="ln">header {</span><span class="ln">  <span class="t">display</span>: flex;</span><span class="ln">  <span class="t">align-items</span>: baseline;</span><span class="ln">  <span class="t">justify-content</span>: space-between;</span><span class="ln">  <span class="t">border-bottom</span>: <span class="n">1px</span> solid <span class="f">var</span>(--line);</span><span class="ln">  <span class="t">margin-bottom</span>: <span class="n">16px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">h1 {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span> <span class="n">0</span> <span class="n">8px</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">28px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">p {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--muted);</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.bookings {</span><span class="ln">  <span class="t">display</span>: grid;</span><span class="ln">  <span class="t">gap</span>: <span class="n">12px</span>;</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">padding</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">list-style</span>: none;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.booking {</span><span class="ln">  <span class="t">padding</span>: <span class="n">16px</span>;</span><span class="ln">  <span class="t">border</span>: <span class="n">1px</span> solid <span class="f">var</span>(--line);</span><span class="ln">  <span class="t">border-radius</span>: <span class="n">8px</span>;</span><span class="ln">  <span class="t">background</span>: <span class="f">var</span>(--card);</span><span class="ln">}</span><span class="ln"> </span><span class="ln">h2 {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span> <span class="n">0</span> <span class="n">4px</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">20px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.row {</span><span class="ln">  <span class="t">display</span>: flex;</span><span class="ln">  <span class="t">align-items</span>: baseline;</span><span class="ln">  <span class="t">justify-content</span>: space-between;</span><span class="ln">  <span class="t">gap</span>: <span class="n">12px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.status {</span><span class="ln">  <span class="t">padding</span>: <span class="n">2px</span> <span class="n">8px</span>;</span><span class="ln">  <span class="t">border-radius</span>: <span class="n">999px</span>;</span><span class="ln">  <span class="t">background</span>: <span class="n">#e2f4ec</span>;</span><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--accent);</span><span class="ln">  <span class="t">font-size</span>: <span class="n">13px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.status.pending {</span><span class="ln">  <span class="t">background</span>: <span class="n">#fff4dc</span>;</span><span class="ln">  <span class="t">color</span>: <span class="n">#8a5a00</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.status.cancelled {</span><span class="ln">  <span class="t">background</span>: <span class="n">#eef0f3</span>;</span><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--muted);</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.booking.cancelled h2 {</span><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--muted);</span><span class="ln">  <span class="t">text-decoration</span>: line-through;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.note {</span><span class="ln">  <span class="t">margin-top</span>: <span class="n">8px</span>;</span><span class="ln">  <span class="t">color</span>: <span class="n">#8a5a00</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">14px</span>;</span><span class="ln">}</span><span class="ln"><span class="k">&lt;/style</span><span class="k">&gt;</span></span></details></code></pre>
+</div><div class="output compiler"><span>$ npx vue-tsc --build</span><pre><code><span class="c">src/App.vue:24:13</span> - <span class="e">error</span> <span class="w">TS2339</span>: Property 'booking' does not exist on type 'ComponentPublicInstance&lt;{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase&lt;any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions&gt;, ... 4 more ..., any&gt;'.
+
+<span class="c">24</span>       v-if=&quot;booking.status !== 'cancelled'&quot;
+<span class="c"> </span>              <span class="e">~~~~~~~</span>
+
+<span class="e">Found 1 error.</span></code></pre></div><div class="output compiler"><span>$ npx eslint .</span><pre><code><span class="t">src/App.vue</span>
+<span class="c">  24:7</span>  <span class="e">error</span>  The 'bookings' variable inside 'v-for' directive should be replaced with a computed property that returns filtered array instead. You should not mix 'v-for' with 'v-if'  <span class="w">vue/no-use-v-if-with-v-for</span>
+
+<span class="e">✖ 1 problem (1 error, 0 warnings)</span></code></pre></div><p>On the same element, <code>v-if</code> is evaluated <b>before</b> <code>v-for</code>, so <code>booking</code> does not exist yet when the condition runs. The fix is not to change the order: filter the list in the script and loop over the result, and Vue renders only what is left. Tomorrow’s filters do exactly that, with a <code>computed</code>.</p></div><div class="block"><h3>10. An empty list</h3><p>A list can be empty, and an empty page looks broken. <code>v-if</code> on the list and <code>v-else</code> on a message:</p><div class="codebox changed">
+<div class="filehead"><span class="path">src/App.vue</span><span class="badge">changed since the version above: <span class="plus">+2</span> <span class="minus">−1</span></span></div>
+<pre class="code diff" data-copy="&lt;script setup lang=&quot;ts&quot;&gt;
+import { sampleBookings } from './data/bookings'
+import { nightsBetween, nightsLabel } from './dates'
+import { formatCents } from './money'
+import type { Booking } from './types'
+
+const appName = 'Bookings'
+const bookings = sampleBookings()
+
+function totalCents(booking: Booking): number {
+  return nightsBetween(booking.checkIn, booking.checkOut) * booking.nightlyRateCents
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;header&gt;
+    &lt;h1&gt;{{ appName }}&lt;/h1&gt;
+    &lt;p&gt;{{ bookings.length }} bookings&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;p v-if=&quot;bookings.length === 0&quot;&gt;No bookings yet.&lt;/p&gt;
+  &lt;ul v-else class=&quot;bookings&quot;&gt;
+    &lt;li
+      v-for=&quot;booking in bookings&quot;
+      :key=&quot;booking.id&quot;
+      class=&quot;booking&quot;
+      :class=&quot;{ cancelled: booking.status === 'cancelled' }&quot;
+    &gt;
+      &lt;div class=&quot;row&quot;&gt;
+        &lt;h2&gt;{{ booking.guest }}&lt;/h2&gt;
+        &lt;span class=&quot;status&quot; :class=&quot;booking.status&quot;&gt;{{ booking.status }}&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;p&gt;
+        {{ booking.room }} · &lt;time :datetime=&quot;booking.checkIn&quot;&gt;{{ booking.checkIn }}&lt;/time&gt; to
+        &lt;time :datetime=&quot;booking.checkOut&quot;&gt;{{ booking.checkOut }}&lt;/time&gt;
+      &lt;/p&gt;
+      &lt;p v-if=&quot;booking.status === 'cancelled'&quot;&gt;Cancelled: nothing to pay&lt;/p&gt;
+      &lt;p v-else&gt;
+        {{ nightsLabel(nightsBetween(booking.checkIn, booking.checkOut)) }} ·
+        {{ formatCents(totalCents(booking)) }}
+      &lt;/p&gt;
+      &lt;p v-if=&quot;booking.status === 'pending'&quot; class=&quot;note&quot;&gt;Waiting for the deposit&lt;/p&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.bookings {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.booking {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.status {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e2f4ec;
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.status.pending {
+  background: #fff4dc;
+  color: #8a5a00;
+}
+
+.status.cancelled {
+  background: #eef0f3;
+  color: var(--muted);
+}
+
+.booking.cancelled h2 {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.note {
+  margin-top: 8px;
+  color: #8a5a00;
+  font-size: 14px;
+}
+&lt;/style&gt;"><code><details class="fold"><summary>17 unchanged lines</summary><span class="ln"><span class="k">&lt;script</span> <span class="v">setup</span> <span class="v">lang</span>=<span class="s">&quot;ts&quot;</span><span class="k">&gt;</span></span><span class="ln"><span class="k">import</span> { sampleBookings } <span class="k">from</span> <span class="s">'./data/bookings'</span></span><span class="ln"><span class="k">import</span> { nightsBetween, nightsLabel } <span class="k">from</span> <span class="s">'./dates'</span></span><span class="ln"><span class="k">import</span> { formatCents } <span class="k">from</span> <span class="s">'./money'</span></span><span class="ln"><span class="k">import</span> <span class="k">type</span> { <span class="t">Booking</span> } <span class="k">from</span> <span class="s">'./types'</span></span><span class="ln"> </span><span class="ln"><span class="k">const</span> appName = <span class="s">'Bookings'</span></span><span class="ln"><span class="k">const</span> bookings = <span class="f">sampleBookings</span>()</span><span class="ln"> </span><span class="ln"><span class="k">function</span> <span class="f">totalCents</span>(booking: <span class="t">Booking</span>): <span class="k">number</span> {</span><span class="ln">  <span class="k">return</span> <span class="f">nightsBetween</span>(booking.checkIn, booking.checkOut) * booking.nightlyRateCents</span><span class="ln">}</span><span class="ln"><span class="k">&lt;/script</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;template</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;header</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;h1</span><span class="k">&gt;</span><span class="v">{{ appName }}</span><span class="k">&lt;/h1</span><span class="k">&gt;</span></span></details><span class="ln">    <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ bookings.length }}</span> bookings<span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/header</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln del">  <span class="k">&lt;ul</span> <span class="v">class</span>=<span class="s">&quot;bookings&quot;</span><span class="k">&gt;</span></span><span class="ln add">  <span class="k">&lt;p</span> <span class="f">v-if</span>=<span class="s">&quot;bookings.length === 0&quot;</span><span class="k">&gt;</span>No bookings yet.<span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln add">  <span class="k">&lt;ul</span> <span class="f">v-else</span> <span class="v">class</span>=<span class="s">&quot;bookings&quot;</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;li</span></span><span class="ln">      <span class="f">v-for</span>=<span class="s">&quot;booking in bookings&quot;</span></span><span class="ln">      <span class="f">:key</span>=<span class="s">&quot;booking.id&quot;</span></span><details class="fold"><summary>96 unchanged lines</summary><span class="ln">      <span class="v">class</span>=<span class="s">&quot;booking&quot;</span></span><span class="ln">      <span class="f">:class</span>=<span class="s">&quot;{ cancelled: booking.status === 'cancelled' }&quot;</span></span><span class="ln">    <span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;div</span> <span class="v">class</span>=<span class="s">&quot;row&quot;</span><span class="k">&gt;</span></span><span class="ln">        <span class="k">&lt;h2</span><span class="k">&gt;</span><span class="v">{{ booking.guest }}</span><span class="k">&lt;/h2</span><span class="k">&gt;</span></span><span class="ln">        <span class="k">&lt;span</span> <span class="v">class</span>=<span class="s">&quot;status&quot;</span> <span class="f">:class</span>=<span class="s">&quot;booking.status&quot;</span><span class="k">&gt;</span><span class="v">{{ booking.status }}</span><span class="k">&lt;/span</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;/div</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;p</span><span class="k">&gt;</span></span><span class="ln">        <span class="v">{{ booking.room }}</span> · <span class="k">&lt;time</span> <span class="f">:datetime</span>=<span class="s">&quot;booking.checkIn&quot;</span><span class="k">&gt;</span><span class="v">{{ booking.checkIn }}</span><span class="k">&lt;/time</span><span class="k">&gt;</span> to</span><span class="ln">        <span class="k">&lt;time</span> <span class="f">:datetime</span>=<span class="s">&quot;booking.checkOut&quot;</span><span class="k">&gt;</span><span class="v">{{ booking.checkOut }}</span><span class="k">&lt;/time</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;p</span> <span class="f">v-if</span>=<span class="s">&quot;booking.status === 'cancelled'&quot;</span><span class="k">&gt;</span>Cancelled: nothing to pay<span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;p</span> <span class="f">v-else</span><span class="k">&gt;</span></span><span class="ln">        <span class="v">{{ nightsLabel(nightsBetween(booking.checkIn, booking.checkOut)) }}</span> ·</span><span class="ln">        <span class="v">{{ formatCents(totalCents(booking)) }}</span></span><span class="ln">      <span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;p</span> <span class="f">v-if</span>=<span class="s">&quot;booking.status === 'pending'&quot;</span> <span class="v">class</span>=<span class="s">&quot;note&quot;</span><span class="k">&gt;</span>Waiting for the deposit<span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;/li</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/ul</span><span class="k">&gt;</span></span><span class="ln"><span class="k">&lt;/template</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;style</span> <span class="v">scoped</span><span class="k">&gt;</span></span><span class="ln">header {</span><span class="ln">  <span class="t">display</span>: flex;</span><span class="ln">  <span class="t">align-items</span>: baseline;</span><span class="ln">  <span class="t">justify-content</span>: space-between;</span><span class="ln">  <span class="t">border-bottom</span>: <span class="n">1px</span> solid <span class="f">var</span>(--line);</span><span class="ln">  <span class="t">margin-bottom</span>: <span class="n">16px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">h1 {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span> <span class="n">0</span> <span class="n">8px</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">28px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">p {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--muted);</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.bookings {</span><span class="ln">  <span class="t">display</span>: grid;</span><span class="ln">  <span class="t">gap</span>: <span class="n">12px</span>;</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">padding</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">list-style</span>: none;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.booking {</span><span class="ln">  <span class="t">padding</span>: <span class="n">16px</span>;</span><span class="ln">  <span class="t">border</span>: <span class="n">1px</span> solid <span class="f">var</span>(--line);</span><span class="ln">  <span class="t">border-radius</span>: <span class="n">8px</span>;</span><span class="ln">  <span class="t">background</span>: <span class="f">var</span>(--card);</span><span class="ln">}</span><span class="ln"> </span><span class="ln">h2 {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span> <span class="n">0</span> <span class="n">4px</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">20px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.row {</span><span class="ln">  <span class="t">display</span>: flex;</span><span class="ln">  <span class="t">align-items</span>: baseline;</span><span class="ln">  <span class="t">justify-content</span>: space-between;</span><span class="ln">  <span class="t">gap</span>: <span class="n">12px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.status {</span><span class="ln">  <span class="t">padding</span>: <span class="n">2px</span> <span class="n">8px</span>;</span><span class="ln">  <span class="t">border-radius</span>: <span class="n">999px</span>;</span><span class="ln">  <span class="t">background</span>: <span class="n">#e2f4ec</span>;</span><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--accent);</span><span class="ln">  <span class="t">font-size</span>: <span class="n">13px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.status.pending {</span><span class="ln">  <span class="t">background</span>: <span class="n">#fff4dc</span>;</span><span class="ln">  <span class="t">color</span>: <span class="n">#8a5a00</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.status.cancelled {</span><span class="ln">  <span class="t">background</span>: <span class="n">#eef0f3</span>;</span><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--muted);</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.booking.cancelled h2 {</span><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--muted);</span><span class="ln">  <span class="t">text-decoration</span>: line-through;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.note {</span><span class="ln">  <span class="t">margin-top</span>: <span class="n">8px</span>;</span><span class="ln">  <span class="t">color</span>: <span class="n">#8a5a00</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">14px</span>;</span><span class="ln">}</span><span class="ln"><span class="k">&lt;/style</span><span class="k">&gt;</span></span></details></code></pre>
+</div><div class="demo"><span>The app now: built from the code above, try it<a href="../demos/4cbd26d910e1529c/" target="_blank" rel="noopener">open in a new tab ↗</a></span>
+<div class="frame"><iframe src="../demos/4cbd26d910e1529c/" title="The bookings app at this point of the lesson" loading="lazy" style="height:640px"></iframe></div></div><p>With the sample data the message never shows; from tomorrow, when a search can match nothing, it will.</p></div><div class="block"><h3>v-show</h3><div class="tablewrap"><table><thead><tr><th scope="col"></th><th scope="col"><code>v-if</code></th><th scope="col"><code>v-show</code></th></tr></thead>
+<tbody><tr><th scope="row">When false</th><td>The element is not rendered at all</td><td>Rendered, hidden with <code>display: none</code></td></tr><tr><th scope="row">Switching</th><td>Creates or destroys the element</td><td>Only changes a style</td></tr><tr><th scope="row"><code>v-else</code></th><td>Yes</td><td>No</td></tr><tr><th scope="row">Use it for</th><td>Most cases, and content that is rarely shown</td><td>Something toggled often, such as a panel opened and closed many times</td></tr></tbody></table></div></div></div></section>
+<section id="php" class="laravel"><h2>Coming from PHP</h2><p><code>v-for</code> and <code>v-if</code> are a template’s <code>foreach</code> and <code>if</code>, written as attributes on the element they repeat or guard:</p><div class="blocks"><div class="block"><div class="codebox">
+<div class="filehead"><span class="path">bookings.php</span></div>
+<pre class="code"><code>&lt;ul <span class="k">class</span>=<span class="s">&quot;bookings&quot;</span>&gt;
+    &lt;?php <span class="k">foreach</span> (<span class="v">$bookings</span> <span class="k">as</span> <span class="v">$booking</span>): ?&gt;
+        &lt;li <span class="k">class</span>=<span class="s">&quot;booking&quot;</span>&gt;
+            &lt;h2&gt;&lt;?= <span class="f">htmlspecialchars</span>(<span class="v">$booking</span>-&gt;guest) ?&gt;&lt;/h2&gt;
+            &lt;?php <span class="k">if</span> (<span class="v">$booking</span>-&gt;status === <span class="t">BookingStatus</span>::<span class="t">Pending</span>): ?&gt;
+                &lt;p <span class="k">class</span>=<span class="s">&quot;note&quot;</span>&gt;<span class="t">Waiting</span> <span class="k">for</span> the deposit&lt;/p&gt;
+            &lt;?php endif ?&gt;
+        &lt;/li&gt;
+    &lt;?php endforeach ?&gt;
+&lt;/ul&gt;</code></pre>
+</div><p>A literal union plays the part of a PHP backed enum: a closed set of values the type checker knows. The difference: the union’s values are plain strings at run time, so the data needs no conversion on its way in from JSON, and there is no <code>BookingStatus::from()</code> to call.</p><p>And <code>:key</code> has no PHP counterpart: PHP prints the list once, while Vue updates it in place, and needs to know which row is which to do that.</p></div></div></section>
+<section class="tests" id="practice"><details><summary><span>Practice</span><small>The Vue tutorial, steps 3, 6 and 7, two guide pages, and one exercise</small></summary>
+<div class="testbody"><p>In <a href="https://vuejs.org/tutorial/">the Vue tutorial</a>, do steps 3 (Attribute Bindings), 6 (Conditional Rendering) and 7 (List Rendering). Then read <a href="https://vuejs.org/guide/essentials/list">List Rendering</a> and <a href="https://vuejs.org/guide/essentials/class-and-style">Class and Style Bindings</a> in the guide.</p><p><b>Exercise.</b> In the header, next to the number of bookings, show how many are pending, as in “6 bookings · 2 pending”, and show the pending part only when there is at least one.</p><div class="blocks"><div class="block"><details class="solution"><summary>Show the solution</summary><div class="codebox changed">
+<div class="filehead"><span class="path">src/App.vue</span><span class="badge">changed since the version above: <span class="plus">+6</span> <span class="minus">−1</span></span></div>
+<pre class="code diff" data-copy="&lt;script setup lang=&quot;ts&quot;&gt;
+import { sampleBookings } from './data/bookings'
+import { nightsBetween, nightsLabel } from './dates'
+import { formatCents } from './money'
+import type { Booking } from './types'
+
+const appName = 'Bookings'
+const bookings = sampleBookings()
+
+function totalCents(booking: Booking): number {
+  return nightsBetween(booking.checkIn, booking.checkOut) * booking.nightlyRateCents
+}
+
+const pendingCount = bookings.filter((booking) =&gt; booking.status === 'pending').length
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;header&gt;
+    &lt;h1&gt;{{ appName }}&lt;/h1&gt;
+    &lt;p&gt;
+      {{ bookings.length }} bookings
+      &lt;span v-if=&quot;pendingCount &gt; 0&quot;&gt;· {{ pendingCount }} pending&lt;/span&gt;
+    &lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;p v-if=&quot;bookings.length === 0&quot;&gt;No bookings yet.&lt;/p&gt;
+  &lt;ul v-else class=&quot;bookings&quot;&gt;
+    &lt;li
+      v-for=&quot;booking in bookings&quot;
+      :key=&quot;booking.id&quot;
+      class=&quot;booking&quot;
+      :class=&quot;{ cancelled: booking.status === 'cancelled' }&quot;
+    &gt;
+      &lt;div class=&quot;row&quot;&gt;
+        &lt;h2&gt;{{ booking.guest }}&lt;/h2&gt;
+        &lt;span class=&quot;status&quot; :class=&quot;booking.status&quot;&gt;{{ booking.status }}&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;p&gt;
+        {{ booking.room }} · &lt;time :datetime=&quot;booking.checkIn&quot;&gt;{{ booking.checkIn }}&lt;/time&gt; to
+        &lt;time :datetime=&quot;booking.checkOut&quot;&gt;{{ booking.checkOut }}&lt;/time&gt;
+      &lt;/p&gt;
+      &lt;p v-if=&quot;booking.status === 'cancelled'&quot;&gt;Cancelled: nothing to pay&lt;/p&gt;
+      &lt;p v-else&gt;
+        {{ nightsLabel(nightsBetween(booking.checkIn, booking.checkOut)) }} ·
+        {{ formatCents(totalCents(booking)) }}
+      &lt;/p&gt;
+      &lt;p v-if=&quot;booking.status === 'pending'&quot; class=&quot;note&quot;&gt;Waiting for the deposit&lt;/p&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.bookings {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.booking {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.status {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e2f4ec;
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.status.pending {
+  background: #fff4dc;
+  color: #8a5a00;
+}
+
+.status.cancelled {
+  background: #eef0f3;
+  color: var(--muted);
+}
+
+.booking.cancelled h2 {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.note {
+  margin-top: 8px;
+  color: #8a5a00;
+  font-size: 14px;
+}
+&lt;/style&gt;"><code><details class="fold"><summary>9 unchanged lines</summary><span class="ln"><span class="k">&lt;script</span> <span class="v">setup</span> <span class="v">lang</span>=<span class="s">&quot;ts&quot;</span><span class="k">&gt;</span></span><span class="ln"><span class="k">import</span> { sampleBookings } <span class="k">from</span> <span class="s">'./data/bookings'</span></span><span class="ln"><span class="k">import</span> { nightsBetween, nightsLabel } <span class="k">from</span> <span class="s">'./dates'</span></span><span class="ln"><span class="k">import</span> { formatCents } <span class="k">from</span> <span class="s">'./money'</span></span><span class="ln"><span class="k">import</span> <span class="k">type</span> { <span class="t">Booking</span> } <span class="k">from</span> <span class="s">'./types'</span></span><span class="ln"> </span><span class="ln"><span class="k">const</span> appName = <span class="s">'Bookings'</span></span><span class="ln"><span class="k">const</span> bookings = <span class="f">sampleBookings</span>()</span><span class="ln"> </span></details><span class="ln"><span class="k">function</span> <span class="f">totalCents</span>(booking: <span class="t">Booking</span>): <span class="k">number</span> {</span><span class="ln">  <span class="k">return</span> <span class="f">nightsBetween</span>(booking.checkIn, booking.checkOut) * booking.nightlyRateCents</span><span class="ln">}</span><span class="ln add"> </span><span class="ln add"><span class="k">const</span> pendingCount = bookings.<span class="f">filter</span>((booking) =&gt; booking.status === <span class="s">'pending'</span>).length</span><span class="ln"><span class="k">&lt;/script</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;template</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;header</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;h1</span><span class="k">&gt;</span><span class="v">{{ appName }}</span><span class="k">&lt;/h1</span><span class="k">&gt;</span></span><span class="ln del">    <span class="k">&lt;p</span><span class="k">&gt;</span><span class="v">{{ bookings.length }}</span> bookings<span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln add">    <span class="k">&lt;p</span><span class="k">&gt;</span></span><span class="ln add">      <span class="v">{{ bookings.length }}</span> bookings</span><span class="ln add">      <span class="k">&lt;span</span> <span class="f">v-if</span>=<span class="s">&quot;pendingCount &gt; 0&quot;</span><span class="k">&gt;</span>· <span class="v">{{ pendingCount }}</span> pending<span class="k">&lt;/span</span><span class="k">&gt;</span></span><span class="ln add">    <span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/header</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln">  <span class="k">&lt;p</span> <span class="f">v-if</span>=<span class="s">&quot;bookings.length === 0&quot;</span><span class="k">&gt;</span>No bookings yet.<span class="k">&lt;/p</span><span class="k">&gt;</span></span><details class="fold"><summary>100 unchanged lines</summary><span class="ln">  <span class="k">&lt;ul</span> <span class="f">v-else</span> <span class="v">class</span>=<span class="s">&quot;bookings&quot;</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;li</span></span><span class="ln">      <span class="f">v-for</span>=<span class="s">&quot;booking in bookings&quot;</span></span><span class="ln">      <span class="f">:key</span>=<span class="s">&quot;booking.id&quot;</span></span><span class="ln">      <span class="v">class</span>=<span class="s">&quot;booking&quot;</span></span><span class="ln">      <span class="f">:class</span>=<span class="s">&quot;{ cancelled: booking.status === 'cancelled' }&quot;</span></span><span class="ln">    <span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;div</span> <span class="v">class</span>=<span class="s">&quot;row&quot;</span><span class="k">&gt;</span></span><span class="ln">        <span class="k">&lt;h2</span><span class="k">&gt;</span><span class="v">{{ booking.guest }}</span><span class="k">&lt;/h2</span><span class="k">&gt;</span></span><span class="ln">        <span class="k">&lt;span</span> <span class="v">class</span>=<span class="s">&quot;status&quot;</span> <span class="f">:class</span>=<span class="s">&quot;booking.status&quot;</span><span class="k">&gt;</span><span class="v">{{ booking.status }}</span><span class="k">&lt;/span</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;/div</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;p</span><span class="k">&gt;</span></span><span class="ln">        <span class="v">{{ booking.room }}</span> · <span class="k">&lt;time</span> <span class="f">:datetime</span>=<span class="s">&quot;booking.checkIn&quot;</span><span class="k">&gt;</span><span class="v">{{ booking.checkIn }}</span><span class="k">&lt;/time</span><span class="k">&gt;</span> to</span><span class="ln">        <span class="k">&lt;time</span> <span class="f">:datetime</span>=<span class="s">&quot;booking.checkOut&quot;</span><span class="k">&gt;</span><span class="v">{{ booking.checkOut }}</span><span class="k">&lt;/time</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;p</span> <span class="f">v-if</span>=<span class="s">&quot;booking.status === 'cancelled'&quot;</span><span class="k">&gt;</span>Cancelled: nothing to pay<span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;p</span> <span class="f">v-else</span><span class="k">&gt;</span></span><span class="ln">        <span class="v">{{ nightsLabel(nightsBetween(booking.checkIn, booking.checkOut)) }}</span> ·</span><span class="ln">        <span class="v">{{ formatCents(totalCents(booking)) }}</span></span><span class="ln">      <span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">      <span class="k">&lt;p</span> <span class="f">v-if</span>=<span class="s">&quot;booking.status === 'pending'&quot;</span> <span class="v">class</span>=<span class="s">&quot;note&quot;</span><span class="k">&gt;</span>Waiting for the deposit<span class="k">&lt;/p</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;/li</span><span class="k">&gt;</span></span><span class="ln">  <span class="k">&lt;/ul</span><span class="k">&gt;</span></span><span class="ln"><span class="k">&lt;/template</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;style</span> <span class="v">scoped</span><span class="k">&gt;</span></span><span class="ln">header {</span><span class="ln">  <span class="t">display</span>: flex;</span><span class="ln">  <span class="t">align-items</span>: baseline;</span><span class="ln">  <span class="t">justify-content</span>: space-between;</span><span class="ln">  <span class="t">border-bottom</span>: <span class="n">1px</span> solid <span class="f">var</span>(--line);</span><span class="ln">  <span class="t">margin-bottom</span>: <span class="n">16px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">h1 {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span> <span class="n">0</span> <span class="n">8px</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">28px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">p {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--muted);</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.bookings {</span><span class="ln">  <span class="t">display</span>: grid;</span><span class="ln">  <span class="t">gap</span>: <span class="n">12px</span>;</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">padding</span>: <span class="n">0</span>;</span><span class="ln">  <span class="t">list-style</span>: none;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.booking {</span><span class="ln">  <span class="t">padding</span>: <span class="n">16px</span>;</span><span class="ln">  <span class="t">border</span>: <span class="n">1px</span> solid <span class="f">var</span>(--line);</span><span class="ln">  <span class="t">border-radius</span>: <span class="n">8px</span>;</span><span class="ln">  <span class="t">background</span>: <span class="f">var</span>(--card);</span><span class="ln">}</span><span class="ln"> </span><span class="ln">h2 {</span><span class="ln">  <span class="t">margin</span>: <span class="n">0</span> <span class="n">0</span> <span class="n">4px</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">20px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.row {</span><span class="ln">  <span class="t">display</span>: flex;</span><span class="ln">  <span class="t">align-items</span>: baseline;</span><span class="ln">  <span class="t">justify-content</span>: space-between;</span><span class="ln">  <span class="t">gap</span>: <span class="n">12px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.status {</span><span class="ln">  <span class="t">padding</span>: <span class="n">2px</span> <span class="n">8px</span>;</span><span class="ln">  <span class="t">border-radius</span>: <span class="n">999px</span>;</span><span class="ln">  <span class="t">background</span>: <span class="n">#e2f4ec</span>;</span><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--accent);</span><span class="ln">  <span class="t">font-size</span>: <span class="n">13px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.status.pending {</span><span class="ln">  <span class="t">background</span>: <span class="n">#fff4dc</span>;</span><span class="ln">  <span class="t">color</span>: <span class="n">#8a5a00</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.status.cancelled {</span><span class="ln">  <span class="t">background</span>: <span class="n">#eef0f3</span>;</span><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--muted);</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.booking.cancelled h2 {</span><span class="ln">  <span class="t">color</span>: <span class="f">var</span>(--muted);</span><span class="ln">  <span class="t">text-decoration</span>: line-through;</span><span class="ln">}</span><span class="ln"> </span><span class="ln">.note {</span><span class="ln">  <span class="t">margin-top</span>: <span class="n">8px</span>;</span><span class="ln">  <span class="t">color</span>: <span class="n">#8a5a00</span>;</span><span class="ln">  <span class="t">font-size</span>: <span class="n">14px</span>;</span><span class="ln">}</span><span class="ln"><span class="k">&lt;/style</span><span class="k">&gt;</span></span></details></code></pre>
+</div><p><code>pendingCount</code> is a plain value, worked out once: today’s list never changes. Tomorrow bookings can be cancelled, and then it has to become a <code>computed</code>.</p></details></div></div></div></details></section>
+<section class="remember" id="remember"><h2>Remember</h2><ul><li>A closed set of values is a union of string literals, not a <code>string</code>.</li><li>Every <code>v-for</code> gets a <code>:key</code> with the record’s id, never its index.</li><li>Never put <code>v-if</code> on the element with <code>v-for</code>: filter the list in a <code>computed</code> and loop over that.</li></ul>
+<button type="button" class="donebtn" data-scene="4" hidden>Mark this day as done</button></section>
+<section class="nextup"><p>Tomorrow: the list starts listening. Search, filter by status, cancel a booking, and remember the search.</p><nav class="pager" aria-label="Lessons">
+<a rel="prev" href="../03-booking-details/"><small>← Week 1 · Day 3</small>Booking details</a>
+<a rel="next" href="../05-search-and-filters/"><small>Week 1 · Day 5 →</small>Search and filters</a>
+</nav></section></article>
+</main>
+<footer class="credit">By <a href="https://sha-hin.dev" data-umami-event="Visit portfolio">Mohamed Shahin</a> · PHP / Laravel developer · <a href="https://github.com/sha-hin/vue-playbook" data-umami-event="View source">Source on GitHub</a></footer>
+</div>
+<script id="course-data" type="application/json">{"lessons":[{"n":0,"title":"Day 0: Set up your machine","tags":["Node.js","npm","Vue (Official)","Vue DevTools"],"slug":"00-setup","ready":true,"label":"Day 0"},{"n":1,"title":"Create the app","tags":["create-vue","Vite","single-file components","\u003cscript setup>","{{ }} interpolation","vue-tsc","scoped styles"],"slug":"01-create-the-app","ready":true,"label":"Week 1 · Day 1"},{"n":2,"title":"A live rooms counter","tags":["ref",".value","reactivity","Ref\u003cT>","union types"],"slug":"02-rooms-counter","ready":true,"label":"Week 1 · Day 2"},{"n":3,"title":"Booking details","tags":["interface","import type","reactive","destructuring","computed"],"slug":"03-booking-details","ready":true,"label":"Week 1 · Day 3"},{"n":4,"title":"The bookings list","tags":["literal types","v-for",":key","v-bind",":class","v-if","v-show"],"slug":"04-bookings-list","ready":true,"label":"Week 1 · Day 4"},{"n":5,"title":"Search and filters","tags":["@click","event modifiers","v-model","watch","localStorage"],"slug":"05-search-and-filters","ready":true,"label":"Week 1 · Day 5"},{"n":6,"title":"A BookingCard component","tags":["components","defineProps","props","one-way data flow"],"slug":"06-booking-card","ready":false,"label":"Week 2 · Day 1"},{"n":7,"title":"Card actions and a date picker","tags":["defineEmits","emits","defineModel","v-model on components"],"slug":"07-card-actions-date-picker","ready":false,"label":"Week 2 · Day 2"},{"n":8,"title":"A modal and a table for any content","tags":["slots","named slots","scoped slots"],"slug":"08-modal-and-table","ready":false,"label":"Week 2 · Day 3"},{"n":9,"title":"Focus, click-outside and a theme","tags":["onMounted","onUnmounted","useTemplateRef","provide","inject","InjectionKey"],"slug":"09-focus-and-theme","ready":false,"label":"Week 2 · Day 4"},{"n":10,"title":"useFetch and useDebounce","tags":["composables","generics","MaybeRefOrGetter","toValue"],"slug":"10-composables","ready":false,"label":"Week 2 · Day 5"},{"n":11,"title":"Bookings from an API","tags":["fetch","mock API","AbortController","loading states"],"slug":"11-bookings-from-an-api","ready":false,"label":"Week 3 · Day 1"},{"n":12,"title":"The list and details pages","tags":["Vue Router","routes","route params","query strings","RouterLink"],"slug":"12-list-and-details-pages","ready":false,"label":"Week 3 · Day 2"},{"n":13,"title":"A dashboard layout and a protected area","tags":["nested routes","lazy routes","navigation guards","beforeEach"],"slug":"13-layout-and-protected-area","ready":false,"label":"Week 3 · Day 3"},{"n":14,"title":"The signed-in user and shared state","tags":["Pinia","defineStore","getters","actions","storeToRefs","401"],"slug":"14-shared-state","ready":false,"label":"Week 3 · Day 4"},{"n":15,"title":"The booking form","tags":["forms","validation errors","422","Partial","Pick"],"slug":"15-booking-form","ready":false,"label":"Week 3 · Day 5"},{"n":16,"title":"Nothing fails silently","tags":["onErrorCaptured","app.config.errorHandler","error handling"],"slug":"16-no-silent-failures","ready":false,"label":"Week 4 · Day 1"},{"n":17,"title":"Thousands of bookings, smoothly","tags":["shallowRef","v-memo","KeepAlive","defineAsyncComponent","bundle size"],"slug":"17-thousands-of-bookings","ready":false,"label":"Week 4 · Day 2"},{"n":18,"title":"Async pages and accessible forms","tags":["Suspense","async setup","accessibility","focus management"],"slug":"18-async-pages-accessible-forms","ready":false,"label":"Week 4 · Day 3"},{"n":19,"title":"A test suite","tags":["Vitest","Vue Test Utils","mount","testing composables","testing Pinia"],"slug":"19-test-suite","ready":false,"label":"Week 4 · Day 4"},{"n":20,"title":"Deploy the SPA","tags":["import.meta.env","vite build","static hosting","SPA fallback"],"slug":"20-deploy-the-spa","ready":false,"label":"Week 4 · Day 5"},{"n":21,"title":"Public pages rendered on the server","tags":["SSR","createSSRApp","renderToString","CSR vs SSR"],"slug":"21-server-rendered-pages","ready":false,"label":"Week 5 · Day 1"},{"n":22,"title":"The Vite SSR build","tags":["Vite SSR","entry-server","entry-client","ssrLoadModule"],"slug":"22-vite-ssr-build","ready":false,"label":"Week 5 · Day 2"},{"n":23,"title":"Hydration and browser-only code","tags":["hydration","hydration mismatch","browser-only code"],"slug":"23-hydration","ready":false,"label":"Week 5 · Day 3"},{"n":24,"title":"Router and store on the server","tags":["app per request","state serialization","router on the server","Pinia SSR"],"slug":"24-state-per-request","ready":false,"label":"Week 5 · Day 4"},{"n":25,"title":"SEO for the public pages","tags":["head management","meta tags","SEO","Nuxt"],"slug":"25-seo","ready":false,"label":"Week 5 · Day 5"},{"n":26,"title":"The app on Laravel with Inertia","tags":["Inertia","createInertiaApp","Inertia::render","persistent layouts"],"slug":"26-laravel-and-inertia","ready":false,"label":"Week 6 · Day 1"},{"n":27,"title":"Navigation, shared data and typed routes","tags":["Link","router.visit","prefetching","HandleInertiaRequests","Wayfinder"],"slug":"27-navigation-and-shared-data","ready":false,"label":"Week 6 · Day 2"},{"n":28,"title":"Forms and data loading","tags":["useForm","Form component","partial reloads","deferred props","polling"],"slug":"28-forms-and-data-loading","ready":false,"label":"Week 6 · Day 3"},{"n":29,"title":"Optimistic updates and permissions","tags":["optimistic updates","useHttp","policies","authorization"],"slug":"29-optimistic-updates-and-permissions","ready":false,"label":"Week 6 · Day 4"},{"n":30,"title":"SSR, tests and the final deploy","tags":["Inertia SSR","assertInertia","deployment","asset versioning"],"slug":"30-ssr-tests-and-deploy","ready":false,"label":"Week 6 · Day 5"}],"concepts":[{"name":"create-vue","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"Vite","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"single-file components","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"\u003cscript setup>","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"{{ }} interpolation","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"vue-tsc","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"scoped styles","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"ref","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":".value","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"reactivity","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"Ref\u003cT>","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"union types","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"interface","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"import type","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"reactive","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"destructuring","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"computed","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"literal types","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-for","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":":key","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-bind","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":":class","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-if","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-show","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"@click","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"event modifiers","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"v-model","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"watch","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"localStorage","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"components","lesson":6,"title":"A BookingCard component","slug":"06-booking-card","ready":false},{"name":"defineProps","lesson":6,"title":"A BookingCard component","slug":"06-booking-card","ready":false},{"name":"props","lesson":6,"title":"A BookingCard component","slug":"06-booking-card","ready":false},{"name":"one-way data flow","lesson":6,"title":"A BookingCard component","slug":"06-booking-card","ready":false},{"name":"defineEmits","lesson":7,"title":"Card actions and a date picker","slug":"07-card-actions-date-picker","ready":false},{"name":"emits","lesson":7,"title":"Card actions and a date picker","slug":"07-card-actions-date-picker","ready":false},{"name":"defineModel","lesson":7,"title":"Card actions and a date picker","slug":"07-card-actions-date-picker","ready":false},{"name":"v-model on components","lesson":7,"title":"Card actions and a date picker","slug":"07-card-actions-date-picker","ready":false},{"name":"slots","lesson":8,"title":"A modal and a table for any content","slug":"08-modal-and-table","ready":false},{"name":"named slots","lesson":8,"title":"A modal and a table for any content","slug":"08-modal-and-table","ready":false},{"name":"scoped slots","lesson":8,"title":"A modal and a table for any content","slug":"08-modal-and-table","ready":false},{"name":"onMounted","lesson":9,"title":"Focus, click-outside and a theme","slug":"09-focus-and-theme","ready":false},{"name":"onUnmounted","lesson":9,"title":"Focus, click-outside and a theme","slug":"09-focus-and-theme","ready":false},{"name":"useTemplateRef","lesson":9,"title":"Focus, click-outside and a theme","slug":"09-focus-and-theme","ready":false},{"name":"provide","lesson":9,"title":"Focus, click-outside and a theme","slug":"09-focus-and-theme","ready":false},{"name":"inject","lesson":9,"title":"Focus, click-outside and a theme","slug":"09-focus-and-theme","ready":false},{"name":"InjectionKey","lesson":9,"title":"Focus, click-outside and a theme","slug":"09-focus-and-theme","ready":false},{"name":"composables","lesson":10,"title":"useFetch and useDebounce","slug":"10-composables","ready":false},{"name":"generics","lesson":10,"title":"useFetch and useDebounce","slug":"10-composables","ready":false},{"name":"MaybeRefOrGetter","lesson":10,"title":"useFetch and useDebounce","slug":"10-composables","ready":false},{"name":"toValue","lesson":10,"title":"useFetch and useDebounce","slug":"10-composables","ready":false},{"name":"fetch","lesson":11,"title":"Bookings from an API","slug":"11-bookings-from-an-api","ready":false},{"name":"mock API","lesson":11,"title":"Bookings from an API","slug":"11-bookings-from-an-api","ready":false},{"name":"AbortController","lesson":11,"title":"Bookings from an API","slug":"11-bookings-from-an-api","ready":false},{"name":"loading states","lesson":11,"title":"Bookings from an API","slug":"11-bookings-from-an-api","ready":false},{"name":"Vue Router","lesson":12,"title":"The list and details pages","slug":"12-list-and-details-pages","ready":false},{"name":"routes","lesson":12,"title":"The list and details pages","slug":"12-list-and-details-pages","ready":false},{"name":"route params","lesson":12,"title":"The list and details pages","slug":"12-list-and-details-pages","ready":false},{"name":"query strings","lesson":12,"title":"The list and details pages","slug":"12-list-and-details-pages","ready":false},{"name":"RouterLink","lesson":12,"title":"The list and details pages","slug":"12-list-and-details-pages","ready":false},{"name":"nested routes","lesson":13,"title":"A dashboard layout and a protected area","slug":"13-layout-and-protected-area","ready":false},{"name":"lazy routes","lesson":13,"title":"A dashboard layout and a protected area","slug":"13-layout-and-protected-area","ready":false},{"name":"navigation guards","lesson":13,"title":"A dashboard layout and a protected area","slug":"13-layout-and-protected-area","ready":false},{"name":"beforeEach","lesson":13,"title":"A dashboard layout and a protected area","slug":"13-layout-and-protected-area","ready":false},{"name":"Pinia","lesson":14,"title":"The signed-in user and shared state","slug":"14-shared-state","ready":false},{"name":"defineStore","lesson":14,"title":"The signed-in user and shared state","slug":"14-shared-state","ready":false},{"name":"getters","lesson":14,"title":"The signed-in user and shared state","slug":"14-shared-state","ready":false},{"name":"actions","lesson":14,"title":"The signed-in user and shared state","slug":"14-shared-state","ready":false},{"name":"storeToRefs","lesson":14,"title":"The signed-in user and shared state","slug":"14-shared-state","ready":false},{"name":"401","lesson":14,"title":"The signed-in user and shared state","slug":"14-shared-state","ready":false},{"name":"forms","lesson":15,"title":"The booking form","slug":"15-booking-form","ready":false},{"name":"validation errors","lesson":15,"title":"The booking form","slug":"15-booking-form","ready":false},{"name":"422","lesson":15,"title":"The booking form","slug":"15-booking-form","ready":false},{"name":"Partial","lesson":15,"title":"The booking form","slug":"15-booking-form","ready":false},{"name":"Pick","lesson":15,"title":"The booking form","slug":"15-booking-form","ready":false},{"name":"onErrorCaptured","lesson":16,"title":"Nothing fails silently","slug":"16-no-silent-failures","ready":false},{"name":"app.config.errorHandler","lesson":16,"title":"Nothing fails silently","slug":"16-no-silent-failures","ready":false},{"name":"error handling","lesson":16,"title":"Nothing fails silently","slug":"16-no-silent-failures","ready":false},{"name":"shallowRef","lesson":17,"title":"Thousands of bookings, smoothly","slug":"17-thousands-of-bookings","ready":false},{"name":"v-memo","lesson":17,"title":"Thousands of bookings, smoothly","slug":"17-thousands-of-bookings","ready":false},{"name":"KeepAlive","lesson":17,"title":"Thousands of bookings, smoothly","slug":"17-thousands-of-bookings","ready":false},{"name":"defineAsyncComponent","lesson":17,"title":"Thousands of bookings, smoothly","slug":"17-thousands-of-bookings","ready":false},{"name":"bundle size","lesson":17,"title":"Thousands of bookings, smoothly","slug":"17-thousands-of-bookings","ready":false},{"name":"Suspense","lesson":18,"title":"Async pages and accessible forms","slug":"18-async-pages-accessible-forms","ready":false},{"name":"async setup","lesson":18,"title":"Async pages and accessible forms","slug":"18-async-pages-accessible-forms","ready":false},{"name":"accessibility","lesson":18,"title":"Async pages and accessible forms","slug":"18-async-pages-accessible-forms","ready":false},{"name":"focus management","lesson":18,"title":"Async pages and accessible forms","slug":"18-async-pages-accessible-forms","ready":false},{"name":"Vitest","lesson":19,"title":"A test suite","slug":"19-test-suite","ready":false},{"name":"Vue Test Utils","lesson":19,"title":"A test suite","slug":"19-test-suite","ready":false},{"name":"mount","lesson":19,"title":"A test suite","slug":"19-test-suite","ready":false},{"name":"testing composables","lesson":19,"title":"A test suite","slug":"19-test-suite","ready":false},{"name":"testing Pinia","lesson":19,"title":"A test suite","slug":"19-test-suite","ready":false},{"name":"import.meta.env","lesson":20,"title":"Deploy the SPA","slug":"20-deploy-the-spa","ready":false},{"name":"vite build","lesson":20,"title":"Deploy the SPA","slug":"20-deploy-the-spa","ready":false},{"name":"static hosting","lesson":20,"title":"Deploy the SPA","slug":"20-deploy-the-spa","ready":false},{"name":"SPA fallback","lesson":20,"title":"Deploy the SPA","slug":"20-deploy-the-spa","ready":false},{"name":"SSR","lesson":21,"title":"Public pages rendered on the server","slug":"21-server-rendered-pages","ready":false},{"name":"createSSRApp","lesson":21,"title":"Public pages rendered on the server","slug":"21-server-rendered-pages","ready":false},{"name":"renderToString","lesson":21,"title":"Public pages rendered on the server","slug":"21-server-rendered-pages","ready":false},{"name":"CSR vs SSR","lesson":21,"title":"Public pages rendered on the server","slug":"21-server-rendered-pages","ready":false},{"name":"Vite SSR","lesson":22,"title":"The Vite SSR build","slug":"22-vite-ssr-build","ready":false},{"name":"entry-server","lesson":22,"title":"The Vite SSR build","slug":"22-vite-ssr-build","ready":false},{"name":"entry-client","lesson":22,"title":"The Vite SSR build","slug":"22-vite-ssr-build","ready":false},{"name":"ssrLoadModule","lesson":22,"title":"The Vite SSR build","slug":"22-vite-ssr-build","ready":false},{"name":"hydration","lesson":23,"title":"Hydration and browser-only code","slug":"23-hydration","ready":false},{"name":"hydration mismatch","lesson":23,"title":"Hydration and browser-only code","slug":"23-hydration","ready":false},{"name":"browser-only code","lesson":23,"title":"Hydration and browser-only code","slug":"23-hydration","ready":false},{"name":"app per request","lesson":24,"title":"Router and store on the server","slug":"24-state-per-request","ready":false},{"name":"state serialization","lesson":24,"title":"Router and store on the server","slug":"24-state-per-request","ready":false},{"name":"router on the server","lesson":24,"title":"Router and store on the server","slug":"24-state-per-request","ready":false},{"name":"Pinia SSR","lesson":24,"title":"Router and store on the server","slug":"24-state-per-request","ready":false},{"name":"head management","lesson":25,"title":"SEO for the public pages","slug":"25-seo","ready":false},{"name":"meta tags","lesson":25,"title":"SEO for the public pages","slug":"25-seo","ready":false},{"name":"SEO","lesson":25,"title":"SEO for the public pages","slug":"25-seo","ready":false},{"name":"Nuxt","lesson":25,"title":"SEO for the public pages","slug":"25-seo","ready":false},{"name":"Inertia","lesson":26,"title":"The app on Laravel with Inertia","slug":"26-laravel-and-inertia","ready":false},{"name":"createInertiaApp","lesson":26,"title":"The app on Laravel with Inertia","slug":"26-laravel-and-inertia","ready":false},{"name":"Inertia::render","lesson":26,"title":"The app on Laravel with Inertia","slug":"26-laravel-and-inertia","ready":false},{"name":"persistent layouts","lesson":26,"title":"The app on Laravel with Inertia","slug":"26-laravel-and-inertia","ready":false},{"name":"Link","lesson":27,"title":"Navigation, shared data and typed routes","slug":"27-navigation-and-shared-data","ready":false},{"name":"router.visit","lesson":27,"title":"Navigation, shared data and typed routes","slug":"27-navigation-and-shared-data","ready":false},{"name":"prefetching","lesson":27,"title":"Navigation, shared data and typed routes","slug":"27-navigation-and-shared-data","ready":false},{"name":"HandleInertiaRequests","lesson":27,"title":"Navigation, shared data and typed routes","slug":"27-navigation-and-shared-data","ready":false},{"name":"Wayfinder","lesson":27,"title":"Navigation, shared data and typed routes","slug":"27-navigation-and-shared-data","ready":false},{"name":"useForm","lesson":28,"title":"Forms and data loading","slug":"28-forms-and-data-loading","ready":false},{"name":"Form component","lesson":28,"title":"Forms and data loading","slug":"28-forms-and-data-loading","ready":false},{"name":"partial reloads","lesson":28,"title":"Forms and data loading","slug":"28-forms-and-data-loading","ready":false},{"name":"deferred props","lesson":28,"title":"Forms and data loading","slug":"28-forms-and-data-loading","ready":false},{"name":"polling","lesson":28,"title":"Forms and data loading","slug":"28-forms-and-data-loading","ready":false},{"name":"optimistic updates","lesson":29,"title":"Optimistic updates and permissions","slug":"29-optimistic-updates-and-permissions","ready":false},{"name":"useHttp","lesson":29,"title":"Optimistic updates and permissions","slug":"29-optimistic-updates-and-permissions","ready":false},{"name":"policies","lesson":29,"title":"Optimistic updates and permissions","slug":"29-optimistic-updates-and-permissions","ready":false},{"name":"authorization","lesson":29,"title":"Optimistic updates and permissions","slug":"29-optimistic-updates-and-permissions","ready":false},{"name":"Inertia SSR","lesson":30,"title":"SSR, tests and the final deploy","slug":"30-ssr-tests-and-deploy","ready":false},{"name":"assertInertia","lesson":30,"title":"SSR, tests and the final deploy","slug":"30-ssr-tests-and-deploy","ready":false},{"name":"deployment","lesson":30,"title":"SSR, tests and the final deploy","slug":"30-ssr-tests-and-deploy","ready":false},{"name":"asset versioning","lesson":30,"title":"SSR, tests and the final deploy","slug":"30-ssr-tests-and-deploy","ready":false}]}</script>
+<script src="../assets/site.js?v=d9c347bc21" defer></script>
+</body>
+</html>

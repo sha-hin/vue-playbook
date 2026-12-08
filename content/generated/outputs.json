@@ -1,0 +1,183 @@
+{
+ "213d2c067471ba4f": {
+  "ok": true,
+  "demo": true
+ },
+ "bc0593b19a1462d8": {
+  "ok": true
+ },
+ "c6be3a902dad721a": {
+  "ok": true
+ },
+ "281ed49001e04432": {
+  "ok": true,
+  "demo": true
+ },
+ "25061445ab61226d": {
+  "ok": true,
+  "demo": true
+ },
+ "2512a21be2445d12": {
+  "types": "src/App.vue:10:11 - error TS2339: Property 'arivalsToday' does not exist on type 'ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any>'.\n\n10     <p>{{ arivalsToday }} arrivals and {{ departuresToday }} departures today</p>\n             ~~~~~~~~~~~~\n\nFound 1 error.",
+  "lint": "src/App.vue\n  3:7  error  'arrivalsToday' is assigned a value but never used  @typescript-eslint/no-unused-vars\n\n✖ 1 problem (1 error, 0 warnings)"
+ },
+ "c73f0576fb85fb63": {
+  "types": "src/App.vue:3:7 - error TS2322: Type 'string' is not assignable to type 'number'.\n\n3 const arrivalsToday: number = 'three'\n        ~~~~~~~~~~~~~\n\nFound 1 error."
+ },
+ "c45bc292c930b9b5": {
+  "ok": true
+ },
+ "d4938ef1dd47126b": {
+  "ok": true
+ },
+ "08a512ddaa6e6393": {
+  "ok": true,
+  "demo": true
+ },
+ "7feeba50e0b51757": {
+  "ok": true
+ },
+ "e6122998f1b1ec21": {
+  "ok": true
+ },
+ "7c1f62d5d11858d0": {
+  "ok": true,
+  "demo": true
+ },
+ "0bf55f456d307fb3": {
+  "ok": true,
+  "demo": true
+ },
+ "84aee6d2be9adc85": {
+  "types": "src/App.vue:10:3 - error TS2588: Cannot assign to 'roomsFree' because it is a constant.\n\n10   roomsFree--\n     ~~~~~~~~~\n\nFound 1 error.",
+  "lint": "src/App.vue\n  10:3  error  Must use `.value` to read or write the value wrapped by `ref()`  vue/no-ref-as-operand\n\n✖ 1 problem (1 error, 0 warnings)\n  1 error and 0 warnings potentially fixable with the `--fix` option."
+ },
+ "8a5244c48880e833": {
+  "types": "src/App.vue:21:21 - error TS2551: Property 'value' does not exist on type 'number'. Did you mean 'valueOf'?\n\n21     <p>{{ roomsFree.value }} rooms free tonight</p>\n                       ~~~~~\n\n  node_modules/typescript/lib/lib.es5.d.ts:583:5\n    583     valueOf(): number;\n            ~~~~~~~~~~~~~~~~~~\n    'valueOf' is declared here.\n\nFound 1 error."
+ },
+ "ca069e100015df0e": {
+  "types": "src/App.vue:12:3 - error TS2322: Type 'string' is not assignable to type 'null'.\n\n12   lastCheckIn.value = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })\n     ~~~~~~~~~~~~~~~~~\n\nFound 1 error."
+ },
+ "50f14697fc1e26b2": {
+  "ok": true,
+  "demo": true
+ },
+ "7bfd8ef7f80ff923": {
+  "ok": true,
+  "demo": true
+ },
+ "50f791d3c4281519": {
+  "ok": true
+ },
+ "fd0b51341505b2fe": {
+  "ok": true
+ },
+ "27fa08575f96e618": {
+  "ok": true
+ },
+ "84ee29f05f657405": {
+  "ok": true,
+  "demo": true
+ },
+ "b1ce3ffb0480e4be": {
+  "types": "src/App.vue:4:10 - error TS1484: 'Booking' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.\n\n4 import { Booking } from './types'\n           ~~~~~~~\n\nFound 1 error."
+ },
+ "cb58598468745b31": {
+  "types": "src/App.vue:28:7 - error TS2741: Property 'room' is missing in type '{ id: number; guest: string; checkIn: string; checkOut: string; nightlyRateCents: number; }' but required in type 'Booking'.\n\n28 const booking: Booking = reactive({\n         ~~~~~~~\n\n  src/types.ts:4:3\n    4   room: string\n        ~~~~\n    'room' is declared here.\n\nFound 1 error."
+ },
+ "7c2c44b8a2b42cd9": {
+  "ok": true,
+  "demo": true
+ },
+ "2c572fed56bcdb29": {
+  "ok": true
+ },
+ "55139d279ab07d4b": {
+  "ok": true
+ },
+ "e803ab10bc3f9661": {
+  "ok": true,
+  "demo": true
+ },
+ "05eb48f2ec941271": {
+  "types": "src/App.vue:49:10 - error TS2540: Cannot assign to 'value' because it is a read-only property.\n\n49   nights.value = nights.value - 1\n            ~~~~~\n\nFound 1 error."
+ },
+ "63b40245bbe32988": {
+  "ok": true
+ },
+ "f864cb0396199156": {
+  "types": "src/App.vue:29:7 - error TS2741: Property 'status' is missing in type '{ id: number; guest: string; room: string; checkIn: string; checkOut: string; nightlyRateCents: number; }' but required in type 'Booking'.\n\n29 const booking: Booking = reactive({\n         ~~~~~~~\n\n  src/types.ts:13:3\n    13   status: BookingStatus\n         ~~~~~~\n    'status' is declared here.\n\nFound 1 error."
+ },
+ "5a873fef17dccdf2": {
+  "types": "src/App.vue:29:7 - error TS2322: Type '{ id: number; guest: string; room: string; checkIn: string; checkOut: string; nightlyRateCents: number; status: \"canceled\"; }' is not assignable to type 'Booking'.\n  Types of property 'status' are incompatible.\n    Type '\"canceled\"' is not assignable to type 'BookingStatus'. Did you mean '\"cancelled\"'?\n\n29 const booking: Booking = reactive({\n         ~~~~~~~\n\nFound 1 error."
+ },
+ "4d832f730bf98d78": {
+  "ok": true
+ },
+ "deb0ec9245281844": {
+  "ok": true
+ },
+ "cd184a5ef9a76357": {
+  "lint": "src/App.vue\n  22:5  error  Elements in iteration expect to have 'v-bind:key' directives  vue/require-v-for-key\n\n✖ 1 problem (1 error, 0 warnings)"
+ },
+ "1c363add098285ea": {
+  "ok": true,
+  "demo": true
+ },
+ "601b0f415fd1fdb1": {
+  "ok": true
+ },
+ "1c97b9cafccceaf9": {
+  "ok": true,
+  "demo": true
+ },
+ "c209bfa34b9063dc": {
+  "ok": true,
+  "demo": true
+ },
+ "56129d06ca492661": {
+  "types": "src/App.vue:24:13 - error TS2339: Property 'booking' does not exist on type 'ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any>'.\n\n24       v-if=\"booking.status !== 'cancelled'\"\n               ~~~~~~~\n\nFound 1 error.",
+  "lint": "src/App.vue\n  24:7  error  The 'bookings' variable inside 'v-for' directive should be replaced with a computed property that returns filtered array instead. You should not mix 'v-for' with 'v-if'  vue/no-use-v-if-with-v-for\n\n✖ 1 problem (1 error, 0 warnings)"
+ },
+ "4cbd26d910e1529c": {
+  "ok": true,
+  "demo": true
+ },
+ "cc1e1892d1ad201d": {
+  "ok": true
+ },
+ "8810e8881f8aef3f": {
+  "ok": true
+ },
+ "e50bd009fde950e2": {
+  "ok": true,
+  "demo": true
+ },
+ "7cb46ee43712ab86": {
+  "ok": true,
+  "demo": true
+ },
+ "2a16f5f630dcad4f": {
+  "ok": true,
+  "demo": true
+ },
+ "8052564b93c162b0": {
+  "ok": true,
+  "demo": true
+ },
+ "c0bd05ef0bc5f900": {
+  "ok": true,
+  "demo": true
+ },
+ "791da15a73da0697": {
+  "ok": true,
+  "demo": true
+ },
+ "b1ac185fa7e7b501": {
+  "ok": true,
+  "demo": true
+ },
+ "8c5fe6f96fe2845c": {
+  "ok": true
+ }
+}

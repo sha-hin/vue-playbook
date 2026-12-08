@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /vue-playbook/demos/
+
+Sitemap: https://sha-hin.dev/vue-playbook/sitemap.xml
