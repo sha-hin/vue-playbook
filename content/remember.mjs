@@ -33,4 +33,5 @@ export default {
   29: ['Public pages need their content in the HTML the server sends; pages behind a sign-in can be drawn in the browser.', 'On the server a component runs its setup and renders once: browser-only code goes in `onMounted`.'],
   30: ['A server renders many requests in one process: make a new app, router and stores for each one.', 'The client entry hydrates what the server rendered and draws the rest; the server entry renders only the pages meant for it.'],
   31: ['The first render in the browser must match the server’s: apply what only the browser knows in `onMounted`.', 'Turn on mismatch details outside production, and treat every hydration warning as a bug.', 'Mark an expected difference with `data-allow-mismatch`, never a real one.'],
+  32: ['Load a server-rendered page’s data in `onServerPrefetch`, and send the stores’ state with the page, escaped with devalue.', 'A store that already holds what the server sent does not load it again.', 'Anything with state is made per request; a module variable on the server is shared by every visitor.', 'Set the page’s HTTP status from the page with `useSSRContext()`.'],
 };

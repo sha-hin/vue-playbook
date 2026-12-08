@@ -20,7 +20,7 @@ VITE_MOCK_API=true`;
 const ENV_PRODUCTION = String.raw`# npm run build: the real API, at VITE_API_URL, and no mock.
 VITE_MOCK_API=false`;
 
-const ENV_DEMO = String.raw`# npm run build -- --mode demo: a build that answers with the mock API, to show the app without a
+const ENV_DEMO = String.raw`# npm run build-only -- --mode demo: a build that answers with the mock API, to show the app without a
 # server. The demos on this site are built this way.
 VITE_MOCK_API=true`;
 

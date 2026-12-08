@@ -12,7 +12,7 @@
 //     every block; `test: true` records its report, and `broken: 'test'` must type-check and lint but
 //     fail a test, with `expect` (a test's name) in the report;
 //   - in an app with a server (server.ts, src/entry-server.ts), a block with `serve: [paths]` builds it,
-//     starts the server in production and records what it sends for each path; its demo is the pages
+//     starts the server in production (in the demo mode, with the mock API, once there is one) and records what it sends for each path; its demo is the pages
 //     the server renders, saved as files (`demo.paths`, '/' always included);
 //   - a block with `run: 'node <file>'` runs it in the app with Node.js and records what it prints;
 //   - a block with `build: true` also records what `npm run build-only` (vite build) prints, to show the
@@ -239,7 +239,7 @@ for (const [name, body] of pages) {
     const mode = '.env.demo' in b.files ? ['--mode', 'demo'] : [];
     if (b.serve) {
       if (!ssr) fail(where, 'serve needs an app with server.ts and src/entry-server.ts');
-      ssrBuild(where, '/', []);
+      ssrBuild(where, '/', mode);
       result.serve = await servePages(where, '/', b.serve, async (path, response) => `$ curl -s http://localhost:5173${path}\n${await response.text()}`);
     }
 

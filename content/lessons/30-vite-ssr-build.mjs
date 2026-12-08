@@ -104,8 +104,9 @@ const SERVER = read('server.ts');
 const TSCONFIG_NODE = edit(DAY29.tsconfigNode, ['    "scripts/**/*"\n', '    "scripts/**/*",\n    "server.ts"\n']);
 const PACKAGE_JSON = edit(DAY25.pkg,
   ['    "dev": "vite",\n', '    "dev": "node server.ts",\n'],
+  ['    "build": "run-p type-check \\"build-only {@}\\" --",\n', '    "build": "run-p type-check \\"build-only -- {@}\\" --",\n'],
   ['    "preview": "vite preview",\n', '    "preview": "cross-env NODE_ENV=production node server.ts",\n'],
-  ['    "build-only": "vite build",\n', '    "build-only": "run-s build:client build:server",\n    "build:client": "vite build --outDir dist/client",\n    "build:server": "vite build --ssr src/entry-server.ts --outDir dist/server",\n'],
+  ['    "build-only": "vite build",\n', '    "build-only": "run-s \\"build:client -- {@}\\" \\"build:server -- {@}\\" --",\n    "build:client": "vite build --outDir dist/client",\n    "build:server": "vite build --ssr src/entry-server.ts --outDir dist/server",\n'],
   ['  "dependencies": {\n', '  "dependencies": {\n    "compression": "^1.8.1",\n    "express": "^5.2.1",\n'],
   ['    "pinia": "^4.1.0",\n', '    "pinia": "^4.1.0",\n    "sirv": "^3.0.2",\n'],
   ['    "@tsconfig/node24": "^24.0.5",\n', '    "@tsconfig/node24": "^24.0.5",\n    "@types/compression": "^1.8.1",\n    "@types/express": "^5.0.6",\n'],
@@ -248,7 +249,7 @@ export default {
         {
           title: '9. Scripts for both builds',
           text: [
-            '`npm run dev` and `npm run preview` now start the server. `build-only` makes two builds: `dist/client`, the files the browser downloads, as before; and `dist/server`, the server entry bundled for Node.js with `--ssr`:',
+            '`npm run dev` and `npm run preview` now start the server. `build-only` makes two builds: `dist/client`, the files the browser downloads, as before; and `dist/server`, the server entry bundled for Node.js with `--ssr`. `{@}` hands both of them what follows `--`, so `npm run build -- --mode demo` builds both in the demo mode. The `--` before each `{@}`, in `build` too, makes npm pass `--mode` on to Vite instead of reading it as an npm setting, which the scaffold’s `build` did:',
           ],
           path: 'package.json',
           project: true,
@@ -271,6 +272,7 @@ export default {
           path: 'server.ts',
           project: true,
           serve: ['/rooms', '/'],
+          serveLabel: '$ npm run build -- --mode demo && npm run preview',
           code: SERVER,
           demo: { height: 900, open: 'rooms/', paths: ['/rooms'], caption: 'This page was rendered by the server: open it in a new tab and look at its source, the content is there. The staff area at the root of the demo is drawn in the browser, as before.' },
           after: [
