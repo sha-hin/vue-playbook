@@ -25,6 +25,7 @@ import { SETUP, LESSONS } from '../content/course.mjs';
 
 const OUT = join(ROOT, 'content', 'generated', 'outputs.json');
 const DEMOS = join(ROOT, 'demos');
+const DEMO_BASE = '/vue-playbook/demos/';
 const ALL = process.argv.includes('--all');
 const WORK = join(tmpdir(), 'vue-playbook', 'bookings');
 const DEPS = join(tmpdir(), 'vue-playbook', 'deps');
@@ -37,16 +38,18 @@ if (Number(process.versions.node.split('.')[0]) !== NODE_MAJOR) {
   process.exit(1);
 }
 
-// One install of the scaffold's locked dependencies, shared by every check.
+// One install of every package any version of the app uses (build/fixtures/deps: the scaffold's
+// dependencies plus those the lessons add with npm install), shared by every check.
+const DEPS_FIXTURE = join(ROOT, 'build', 'fixtures', 'deps');
 {
-  const lock = readFileSync(join(SCAFFOLD, 'package-lock.json'));
-  const stamp = createHash('sha256').update(lock).update(readFileSync(join(SCAFFOLD, 'package.json'))).digest('hex');
+  const lock = readFileSync(join(DEPS_FIXTURE, 'package-lock.json'));
+  const stamp = createHash('sha256').update(lock).update(readFileSync(join(DEPS_FIXTURE, 'package.json'))).digest('hex');
   const marker = join(DEPS, '.stamp');
   if (!existsSync(marker) || readFileSync(marker, 'utf8') !== stamp) {
     rmSync(DEPS, { recursive: true, force: true });
     mkdirSync(DEPS, { recursive: true });
-    cpSync(join(SCAFFOLD, 'package.json'), join(DEPS, 'package.json'));
-    cpSync(join(SCAFFOLD, 'package-lock.json'), join(DEPS, 'package-lock.json'));
+    cpSync(join(DEPS_FIXTURE, 'package.json'), join(DEPS, 'package.json'));
+    cpSync(join(DEPS_FIXTURE, 'package-lock.json'), join(DEPS, 'package-lock.json'));
     console.log('Installing the scaffold’s dependencies (npm ci)…');
     const r = spawnSync('npm', ['ci', '--no-audit', '--no-fund'], { cwd: DEPS, encoding: 'utf8' });
     if (r.status !== 0) { console.error(r.stdout + r.stderr); process.exit(1); }
@@ -108,7 +111,14 @@ for (const [name, body] of pages) {
     // leaves its own files unformatted until the first `npm run format`).
     const written = Object.entries(b.files).filter(([p, c]) => c !== null && p.startsWith('src/') && withNewline(c) !== SCAFFOLD_FILES[p]).map(([p]) => p);
     const fmt = written.length ? sh('prettier', ['--check', ...written]) : { exit: 0 };
-    if (fmt.exit !== 0) fail(where, 'not Prettier-formatted: run node build/fmt.mjs', fmt.out);
+    if (fmt.exit !== 0) {
+      // What Prettier would change, so a block put together from pieces can be fixed by hand.
+      const diffs = written.map(p => {
+        const pretty = spawnSync(bin('prettier'), [p], { cwd: WORK, encoding: 'utf8' }).stdout;
+        return spawnSync('diff', ['-u', p, '-'], { cwd: WORK, input: pretty, encoding: 'utf8' }).stdout;
+      }).filter(Boolean).join('\n');
+      fail(where, 'not Prettier-formatted: run node build/fmt.mjs', `${fmt.out}\n\n${diffs}`);
+    }
 
     const types = sh('vue-tsc', ['--build', '--force', '--pretty']);
     const oxlint = sh('oxlint', ['.']);
@@ -136,7 +146,8 @@ for (const [name, body] of pages) {
 
     if (b.demo) {
       const outDir = join(DEMOS, b.key);
-      const built = sh('vite', ['build', '--base', './', '--outDir', outDir, '--emptyOutDir', '--logLevel', 'warn']);
+      // Built for the folder it is served from, so the router's history and absolute urls work in it.
+      const built = sh('vite', ['build', '--base', `${DEMO_BASE}${b.key}/`, '--outDir', outDir, '--emptyOutDir', '--logLevel', 'warn']);
       if (built.exit !== 0) fail(where, 'vite build fails', built.out);
       if (built.out) fail(where, 'vite build warns', built.out);
       // A demo is part of a lesson, not a page of its own: search engines leave it out.

@@ -252,6 +252,7 @@ const APP_STYLE = edit(APP_DAY10.style,
   ['header {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  border-bottom: 1px solid var(--line);\n  margin-bottom: 16px;\n}\n\nh1 {\n  margin: 0 0 8px;\n  font-size: 28px;\n}\n\n', ''],
 );
 
+export const HEADER_DAY11 = HEADER;
 export const APP_DAY11 = { script: APP_SCRIPT, template: APP_TEMPLATE, style: APP_STYLE };
 export const MODAL_DAY11 = { script: MODAL_FINAL_SCRIPT, template: MODAL_FINAL_TEMPLATE, style: MODAL_FOCUS_STYLE };
 export const MAIN_CSS_DAY11 = MAIN_CSS;

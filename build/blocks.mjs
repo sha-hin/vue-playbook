@@ -61,6 +61,7 @@ const SCAFFOLD_HASH = (() => {
   const h = createHash('sha256');
   for (const [p, c] of Object.entries(scaffoldFiles()).sort()) h.update(`${p}\0${c}\0`);
   h.update(readFileSync(join(SCAFFOLD, 'package-lock.json')));
+  h.update(readFileSync(join(ROOT, 'build', 'fixtures', 'deps', 'package-lock.json')));
   return h.digest('hex');
 })();
 

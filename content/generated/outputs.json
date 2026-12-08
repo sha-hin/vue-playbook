@@ -1,430 +1,521 @@
 {
- "213d2c067471ba4f": {
+ "c1da9faeeff1a031": {
   "ok": true,
   "demo": true
  },
- "bc0593b19a1462d8": {
+ "1c95f219724d78fc": {
   "ok": true
  },
- "c6be3a902dad721a": {
+ "4b4ea9f508b56044": {
   "ok": true
  },
- "281ed49001e04432": {
+ "9de87e0d78dd41ac": {
   "ok": true,
   "demo": true
  },
- "25061445ab61226d": {
+ "70b455831efa59f8": {
   "ok": true,
   "demo": true
  },
- "2512a21be2445d12": {
+ "1724966970118026": {
   "types": "src/App.vue:10:11 - error TS2339: Property 'arivalsToday' does not exist on type 'ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any>'.\n\n10     <p>{{ arivalsToday }} arrivals and {{ departuresToday }} departures today</p>\n             ~~~~~~~~~~~~\n\nFound 1 error.",
   "lint": "src/App.vue\n  3:7  error  'arrivalsToday' is assigned a value but never used  @typescript-eslint/no-unused-vars\n\n✖ 1 problem (1 error, 0 warnings)"
  },
- "c73f0576fb85fb63": {
+ "b954447fbcdc6e47": {
   "types": "src/App.vue:3:7 - error TS2322: Type 'string' is not assignable to type 'number'.\n\n3 const arrivalsToday: number = 'three'\n        ~~~~~~~~~~~~~\n\nFound 1 error."
  },
- "c45bc292c930b9b5": {
+ "9f047ccb75680386": {
   "ok": true
  },
- "d4938ef1dd47126b": {
+ "f1213cc33a1590f0": {
   "ok": true
  },
- "08a512ddaa6e6393": {
+ "c87d6c23bcd5ff52": {
   "ok": true,
   "demo": true
  },
- "7feeba50e0b51757": {
+ "5ab3b16e7d3258c5": {
   "ok": true
  },
- "e6122998f1b1ec21": {
+ "688160020f28edf0": {
   "ok": true
  },
- "7c1f62d5d11858d0": {
+ "a6cccdb6b3c42924": {
   "ok": true,
   "demo": true
  },
- "0bf55f456d307fb3": {
+ "6acbfd0e5ef9d421": {
   "ok": true,
   "demo": true
  },
- "84aee6d2be9adc85": {
+ "200a27592e8ddf1c": {
   "types": "src/App.vue:10:3 - error TS2588: Cannot assign to 'roomsFree' because it is a constant.\n\n10   roomsFree--\n     ~~~~~~~~~\n\nFound 1 error.",
   "lint": "src/App.vue\n  10:3  error  Must use `.value` to read or write the value wrapped by `ref()`  vue/no-ref-as-operand\n\n✖ 1 problem (1 error, 0 warnings)\n  1 error and 0 warnings potentially fixable with the `--fix` option."
  },
- "8a5244c48880e833": {
+ "5d2edac33c631b30": {
   "types": "src/App.vue:21:21 - error TS2551: Property 'value' does not exist on type 'number'. Did you mean 'valueOf'?\n\n21     <p>{{ roomsFree.value }} rooms free tonight</p>\n                       ~~~~~\n\n  node_modules/typescript/lib/lib.es5.d.ts:583:5\n    583     valueOf(): number;\n            ~~~~~~~~~~~~~~~~~~\n    'valueOf' is declared here.\n\nFound 1 error."
  },
- "ca069e100015df0e": {
+ "954d7bf300993e36": {
   "types": "src/App.vue:12:3 - error TS2322: Type 'string' is not assignable to type 'null'.\n\n12   lastCheckIn.value = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })\n     ~~~~~~~~~~~~~~~~~\n\nFound 1 error."
  },
- "50f14697fc1e26b2": {
+ "b21483497287eca3": {
   "ok": true,
   "demo": true
  },
- "7bfd8ef7f80ff923": {
+ "6c061e3506a90536": {
   "ok": true,
   "demo": true
  },
- "50f791d3c4281519": {
+ "aa47cb7f18581d44": {
   "ok": true
  },
- "fd0b51341505b2fe": {
+ "c608f62749d98835": {
   "ok": true
  },
- "27fa08575f96e618": {
+ "ff483a9c4dbd4241": {
   "ok": true
  },
- "84ee29f05f657405": {
+ "a18d02983915d7a4": {
   "ok": true,
   "demo": true
  },
- "b1ce3ffb0480e4be": {
+ "1f7ac7da30576a4f": {
   "types": "src/App.vue:4:10 - error TS1484: 'Booking' is a type and must be imported using a type-only import when 'verbatimModuleSyntax' is enabled.\n\n4 import { Booking } from './types'\n           ~~~~~~~\n\nFound 1 error."
  },
- "cb58598468745b31": {
+ "80e2cacc1ade7412": {
   "types": "src/App.vue:28:7 - error TS2741: Property 'room' is missing in type '{ id: number; guest: string; checkIn: string; checkOut: string; nightlyRateCents: number; }' but required in type 'Booking'.\n\n28 const booking: Booking = reactive({\n         ~~~~~~~\n\n  src/types.ts:4:3\n    4   room: string\n        ~~~~\n    'room' is declared here.\n\nFound 1 error."
  },
- "7c2c44b8a2b42cd9": {
+ "6ad8d6b9d01deb72": {
   "ok": true,
   "demo": true
  },
- "2c572fed56bcdb29": {
+ "7aa84d74e92e1282": {
   "ok": true
  },
- "55139d279ab07d4b": {
+ "3daeba62000bb3ab": {
   "ok": true
  },
- "e803ab10bc3f9661": {
+ "841cc96b411e3867": {
   "ok": true,
   "demo": true
  },
- "05eb48f2ec941271": {
+ "955e279a3fcd935f": {
   "types": "src/App.vue:49:10 - error TS2540: Cannot assign to 'value' because it is a read-only property.\n\n49   nights.value = nights.value - 1\n            ~~~~~\n\nFound 1 error."
  },
- "63b40245bbe32988": {
+ "fa089040d8c1571b": {
   "ok": true
  },
- "f864cb0396199156": {
+ "4e0b5e6e8947a6dc": {
   "types": "src/App.vue:29:7 - error TS2741: Property 'status' is missing in type '{ id: number; guest: string; room: string; checkIn: string; checkOut: string; nightlyRateCents: number; }' but required in type 'Booking'.\n\n29 const booking: Booking = reactive({\n         ~~~~~~~\n\n  src/types.ts:13:3\n    13   status: BookingStatus\n         ~~~~~~\n    'status' is declared here.\n\nFound 1 error."
  },
- "5a873fef17dccdf2": {
+ "2d859b929824158b": {
   "types": "src/App.vue:29:7 - error TS2322: Type '{ id: number; guest: string; room: string; checkIn: string; checkOut: string; nightlyRateCents: number; status: \"canceled\"; }' is not assignable to type 'Booking'.\n  Types of property 'status' are incompatible.\n    Type '\"canceled\"' is not assignable to type 'BookingStatus'. Did you mean '\"cancelled\"'?\n\n29 const booking: Booking = reactive({\n         ~~~~~~~\n\nFound 1 error."
  },
- "4d832f730bf98d78": {
+ "4e315a1ba7a020b8": {
   "ok": true
  },
- "deb0ec9245281844": {
+ "153172a6d2693c51": {
   "ok": true
  },
- "cd184a5ef9a76357": {
+ "2c47864acd4ba825": {
   "lint": "src/App.vue\n  22:5  error  Elements in iteration expect to have 'v-bind:key' directives  vue/require-v-for-key\n\n✖ 1 problem (1 error, 0 warnings)"
  },
- "1c363add098285ea": {
+ "e12b5874b53621a5": {
   "ok": true,
   "demo": true
  },
- "601b0f415fd1fdb1": {
+ "46b86534d69db851": {
   "ok": true
  },
- "9c69cfc19eedbe86": {
+ "dada73efa429dd0b": {
   "ok": true,
   "demo": true
  },
- "1a661c0399bb3123": {
+ "cdf8710acaf4ecf5": {
   "ok": true,
   "demo": true
  },
- "ed05034cbb95bbd3": {
+ "299615aa6c9346c1": {
   "types": "src/App.vue:24:13 - error TS2339: Property 'booking' does not exist on type 'ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any>'.\n\n24       v-if=\"booking.status !== 'cancelled'\"\n               ~~~~~~~\n\nFound 1 error.",
   "lint": "src/App.vue\n  24:7  error  The 'bookings' variable inside 'v-for' directive should be replaced with a computed property that returns filtered array instead. You should not mix 'v-for' with 'v-if'  vue/no-use-v-if-with-v-for\n\n✖ 1 problem (1 error, 0 warnings)"
  },
- "5fae468393d2ff09": {
+ "8f2c4bd84e4531c6": {
   "ok": true,
   "demo": true
  },
- "e96e518663d80fb7": {
+ "2d7efc66ec8739c6": {
   "ok": true
  },
- "333fa969fc1eca5c": {
+ "dcdd4f8caf3ee4b9": {
   "ok": true
  },
- "0e71b917d2ac3008": {
+ "58b25b9d43345037": {
   "ok": true,
   "demo": true
  },
- "891103d175c7aacb": {
+ "5ab4de449d81fcf1": {
   "ok": true,
   "demo": true
  },
- "e1c94b433ca4cb82": {
+ "6b820e47ab53da68": {
   "ok": true,
   "demo": true
  },
- "84ec8c0aadc03310": {
+ "762baa243c1ea5e1": {
   "ok": true,
   "demo": true
  },
- "bc2d81ba5d010e66": {
+ "4aa0aef2baf294e8": {
   "ok": true,
   "demo": true
  },
- "8a801938fe4217c5": {
+ "75ca18cdb73519a8": {
   "ok": true,
   "demo": true
  },
- "e88e3792dfe480b9": {
+ "bd8802a7fe8eaf2e": {
   "ok": true,
   "demo": true
  },
- "51db12f7e1e83ba4": {
+ "b9047706a3a8361e": {
   "ok": true
  },
- "481436f69d6b1763": {
+ "6be6fd5814f0da0d": {
   "ok": true,
   "demo": true
  },
- "9d58e7feed389ad2": {
+ "e51c173967b4d994": {
   "ok": true
  },
- "1c10676ec79e1962": {
+ "ab704d568c13c2d9": {
   "ok": true,
   "demo": true
  },
- "d61556f4c3428928": {
+ "6e4656567b0b14ec": {
   "ok": true,
   "demo": true
  },
- "945132112e0fd6a6": {
+ "ce11042033ddbd19": {
   "ok": true
  },
- "2f1938b9e8e9efe7": {
+ "85f9a6862dbc397f": {
   "types": "src/App.vue:74:7 - error TS2367: This comparison appears to be unintentional because the types 'Ref<string, string>' and 'string' have no overlap.\n\n74   if (day === '') {\n         ~~~~~~~~~~\n\nFound 1 error.",
   "lint": "src/App.vue\n  74:7  error  Must use `.value` to read or write the value wrapped by `ref()`  vue/no-ref-as-operand\n\n✖ 1 problem (1 error, 0 warnings)\n  1 error and 0 warnings potentially fixable with the `--fix` option."
  },
- "cba039fa2ab356a8": {
+ "0877789b6afc4b4f": {
   "ok": true
  },
- "3ccb9f7a3d921e2d": {
+ "be1e432904e45c0f": {
   "lint": "src/App.vue\n  68:36  error  Must use `.value` to read or write the value wrapped by `ref()`  vue/no-ref-as-operand\n\n✖ 1 problem (1 error, 0 warnings)\n  1 error and 0 warnings potentially fixable with the `--fix` option."
  },
- "8626f43350489b4a": {
+ "dd3512977afbf770": {
   "ok": true
  },
- "47878a32348c2cc4": {
+ "1991f3ea95473e24": {
   "types": "src/App.vue:36:7 - error TS2769: No overload matches this call.\n  The last overload gave the following error.\n    Argument of type 'string' is not assignable to parameter of type 'object'.\n\n36 watch(search.value, saveSearch)\n         ~~~~~~~~~~~~\n\n  node_modules/@vue/runtime-core/dist/runtime-core.d.ts:1534:25\n    1534 export declare function watch<T extends object, Immediate extends Readonly<boolean> = false>(source: T, cb: WatchCallback<T, MaybeUndefined<T, Immediate>>, options?: WatchOptions<Immediate>): WatchHandle;\n                                 ~~~~~\n    The last overload is declared here.\n\nFound 1 error."
  },
- "77e80fd56a9b07ef": {
+ "280db6c5564d194b": {
   "ok": true,
   "demo": true
  },
- "6ae5a95ddfb727e5": {
+ "3c4d46990633942e": {
   "ok": true
  },
- "14d93b22fb34849d": {
+ "523181735de79655": {
   "ok": true,
   "demo": true
  },
- "b0292b57acd6ed2b": {
+ "d6579d0ac2d3106a": {
   "types": "src/App.vue:139:10 - error TS2345: Argument of type '{}' is not assignable to parameter of type '{ readonly status: BookingStatus; } & VNodeProps & AllowedComponentProps & ComponentCustomProps & Record<...>'.\n  Property 'status' is missing in type '{}' but required in type '{ readonly status: BookingStatus; }'.\n\n139         <StatusBadge />\n             ~~~~~~~~~~~\n\n  src/components/StatusBadge.vue:5:3\n    5   status: BookingStatus\n        ~~~~~~\n    'status' is declared here.\n\nFound 1 error."
  },
- "ba394046dac65d6d": {
+ "c40f6d4bfab9f925": {
   "ok": true
  },
- "fe63434ca1bb7ccd": {
+ "f67ebea3333a534c": {
   "ok": true,
   "demo": true
  },
- "188c337034e35ed1": {
+ "28686db2c1cacf5e": {
   "lint": "src/components/BookingCard.vue\n  16:3  error  Unexpected mutation of \"booking\" prop  vue/no-mutating-props\n\n✖ 1 problem (1 error, 0 warnings)"
  },
- "c9c01e15af4b916a": {
+ "e1b6302a443149cd": {
   "ok": true
  },
- "e871911c835aed12": {
+ "db3dc0669c78b66b": {
   "ok": true,
   "demo": true
  },
- "6223640308b01c7f": {
+ "0a25262d5192620c": {
   "ok": true
  },
- "837da84b82217ba3": {
+ "b279adf2a1477498": {
   "ok": true
  },
- "b6720caf3f1d4127": {
+ "5d7fa13c6a3067bb": {
   "ok": true
  },
- "c519e00c38bce462": {
+ "d4d2dbca54ac9610": {
   "ok": true,
   "demo": true
  },
- "786747639dcd5459": {
+ "0d330974512ef2b0": {
   "types": "src/components/BookingCard.vue:34:52 - error TS2345: Argument of type 'Booking' is not assignable to parameter of type 'number'.\n\n34       <button type=\"button\" @click=\"emit('cancel', booking)\">Cancel booking</button>\n                                                      ~~~~~~~\n\nFound 1 error."
  },
- "875952ab36d03e1e": {
+ "4b7b10427bbfd860": {
   "ok": true
  },
- "a5cd5321cc88841c": {
+ "04c1bce35e65954d": {
   "ok": true,
   "demo": true
  },
- "e11e1b8287658892": {
+ "9dd8a1f6904e9213": {
   "ok": true
  },
- "1dd8bccf7bbe0d66": {
+ "d1c46edc7473ae2b": {
   "ok": true
  },
- "76b3fcefa9993fa5": {
+ "5550b16f063ff119": {
   "types": "src/components/StatusSelect.vue:10:5 - error TS2820: Type '\"canceled\"' is not assignable to type 'StatusFilter'. Did you mean '\"cancelled\"'?\n\n10   { value: 'canceled', label: 'Cancelled' },\n       ~~~~~\n\n  src/components/StatusSelect.vue:6:18\n    6 const OPTIONS: { value: StatusFilter; label: string }[] = [\n                       ~~~~~\n    The expected type comes from property 'value' which is declared here on type '{ value: StatusFilter; label: string; }'\n\nFound 1 error."
  },
- "5a61a46bee65468b": {
+ "9262305503e8c445": {
   "ok": true,
   "demo": true
  },
- "adcf60c8e980797f": {
+ "893b15cb30b695f8": {
   "ok": true
  },
- "f824f94ab1fdb5f1": {
+ "68d90a97cb19b71d": {
   "ok": true
  },
- "ca2b478df6564dc1": {
+ "dd4d520002cc1932": {
   "ok": true
  },
- "9bb5a882dbfde3b1": {
+ "3d54b56295c78181": {
   "ok": true,
   "demo": true
  },
- "acc686225218f0b0": {
+ "217bfd6b85172b32": {
   "ok": true
  },
- "406fe70f8b34bc38": {
+ "8d2291c9d3107d74": {
   "ok": true,
   "demo": true
  },
- "35ef0379b17a05b0": {
+ "c9e44b54311426e0": {
   "ok": true
  },
- "ecbe5337f4cd56fc": {
+ "270c199b00213ff4": {
   "ok": true,
   "demo": true
  },
- "352bddcfe0d91464": {
+ "8ff4fc490f13ecf5": {
   "types": "src/App.vue:149:29 - error TS2551: Property 'statuz' does not exist on type 'Booking'. Did you mean 'status'?\n\n149       <button v-if=\"booking.statuz !== 'cancelled'\" type=\"button\" @click=\"askToCancel(booking.id)\">\n                                ~~~~~~\n\n  src/types.ts:16:3\n    16   status: BookingStatus\n         ~~~~~~\n    'status' is declared here.\n\nFound 1 error."
  },
- "a285f5344648c5eb": {
+ "99c2d4a4632d9f74": {
   "ok": true
  },
- "8ebf665d5cd14b2d": {
+ "48512404bdf761c3": {
   "ok": true,
   "demo": true
  },
- "fe3025d876e49bac": {
+ "ce7b5bc69e9562ad": {
   "ok": true,
   "demo": true
  },
- "90d12051f18923d4": {
+ "62d7acfd428df7eb": {
   "ok": true,
   "demo": true
  },
- "b9a28077c780c4a8": {
+ "fe88f348f6017de7": {
   "ok": true
  },
- "d43babc34b62c2be": {
+ "539fff9b926e0fa4": {
   "types": "src/components/ThemeToggle.vue:6:9 - error TS2339: Property 'theme' does not exist on type 'ThemeContext | undefined'.\n\n6 const { theme, toggle } = context\n          ~~~~~\n\nsrc/components/ThemeToggle.vue:6:16 - error TS2339: Property 'toggle' does not exist on type 'ThemeContext | undefined'.\n\n6 const { theme, toggle } = context\n                 ~~~~~~\n\nFound 2 errors."
  },
- "31563de3cc056aca": {
+ "66b5c24bc8d1a6cd": {
   "ok": true
  },
- "ff0319970b6eba5d": {
+ "7bf94b9b7d24f8f9": {
   "ok": true
  },
- "c9608f64dc5df2e5": {
+ "2d51decf1ade766d": {
   "ok": true
  },
- "2dfc558d2b4989ba": {
+ "740d0a73388604af": {
   "ok": true,
   "demo": true
  },
- "bf453ede8870f8e1": {
+ "0272b97992f2afd2": {
   "ok": true
  },
- "68764dc9f1a0c13d": {
+ "645d069be441a27e": {
   "ok": true
  },
- "73a31e3b9ac6b29e": {
+ "126327877c1060d6": {
   "ok": true,
   "demo": true
  },
- "782f939da8ffe5cf": {
+ "cf2726fdfa527490": {
   "ok": true
  },
- "1a8100dc35ffb2a2": {
+ "ee335356c51dbae1": {
   "deferred": true
  },
- "1a91cdfa44faac0c": {
+ "bc9b3f9ae8d73178": {
   "deferred": true
  },
- "5b9260213e6eb153": {
+ "ffe881f399eaab28": {
   "types": "src/App.vue:70:10 - error TS18047: 'bookings.value' is possibly 'null'.\n\n70   return bookings.value.filter(\n            ~~~~~~~~~~~~~~\n\nsrc/App.vue:81:3 - error TS18047: 'bookings.value' is possibly 'null'.\n\n81   bookings.value.filter((booking) => booking.status !== 'cancelled'),\n     ~~~~~~~~~~~~~~\n\nsrc/App.vue:91:19 - error TS18047: 'bookings.value' is possibly 'null'.\n\n91   const booking = bookings.value.find((candidate) => candidate.id === id)\n                     ~~~~~~~~~~~~~~\n\nsrc/App.vue:107:3 - error TS18047: 'bookings.value' is possibly 'null'.\n\n107   bookings.value.find((booking) => booking.id === confirmingId.value),\n      ~~~~~~~~~~~~~~\n\nsrc/App.vue:123:44 - error TS18047: 'bookings.value' is possibly 'null'.\n\n123   <AppHeader :shown=\"shown.length\" :total=\"bookings.length\" />\n                                               ~~~~~~~~\n\nFound 5 errors.",
   "lint": "src/App.vue\n  40:15  error  'error' is assigned a value but never used    @typescript-eslint/no-unused-vars\n  40:22  error  'loading' is assigned a value but never used  @typescript-eslint/no-unused-vars\n\n✖ 2 problems (2 errors, 0 warnings)"
  },
- "9f53e1159064eb91": {
+ "889d5969322bedb8": {
   "ok": true,
   "demo": true
  },
- "b0b5a4a33e5fd150": {
+ "ff3b368a14e50f98": {
   "ok": true,
   "demo": true
  },
- "2e5f4c424505c6f2": {
+ "364317943393f7e5": {
   "ok": true
  },
- "a6b29767c434ede3": {
+ "b378dd88b32991fb": {
   "ok": true
  },
- "904f5f3efa6f0559": {
+ "5a5690fea8d861fe": {
   "ok": true
  },
- "f1ff14401141798f": {
+ "42c13ec313b4dad9": {
   "ok": true
  },
- "a6f58bcf68acacaf": {
+ "b4ddcd84d5b8002a": {
   "ok": true
  },
- "f28c1bb22f6f2f3d": {
+ "18ca7c22d25c7af9": {
   "ok": true
  },
- "fb4e5847e14a52dd": {
+ "8bbb8aa587bfd96c": {
   "ok": true,
   "demo": true
  },
- "bf9eecad35f81162": {
+ "1031f1d6e99145b2": {
   "ok": true,
   "demo": true
  },
- "bea7ce08f8003f0a": {
+ "9248e08a3c158797": {
   "ok": true
  },
- "3693fff524d53d0b": {
+ "e35d639047d9c0f7": {
   "lint": "src/components/BookingDrawer.vue\n  25:3  error  Unexpected mutation of \"booking\" prop  vue/no-mutating-props\n\n✖ 1 problem (1 error, 0 warnings)"
  },
- "a0e16957c89ab0aa": {
+ "8c34a262a0e08d67": {
   "ok": true
  },
- "2c274384873d9205": {
+ "d9e5255b3a30690b": {
   "types": "src/components/BookingCard.vue:35:42 - error TS2769: No overload matches this call.\n  Overload 1 of 2, '(evt: \"details\", id: number): void', gave the following error.\n    Argument of type '\"open\"' is not assignable to parameter of type '\"details\"'.\n  Overload 2 of 2, '(evt: \"cancel\", id: number): void', gave the following error.\n    Argument of type '\"open\"' is not assignable to parameter of type '\"cancel\"'.\n\n35       <button type=\"button\" @click=\"emit('open', booking.id)\">Details</button>\n                                            ~~~~~~\n\nFound 1 error."
  },
- "5999d7b6455dcfe8": {
+ "7a5f9f23b5bdb563": {
   "ok": true
  },
- "be034344b10d1753": {
+ "45bf3e20e82bb3ee": {
   "lint": "src/App.vue\n  130:10  error  'confirmDeposit' is defined but never used  @typescript-eslint/no-unused-vars\n\n✖ 1 problem (1 error, 0 warnings)",
   "demo": true
  },
- "f0cc7f8fd35b248c": {
+ "48efca92a63bbce3": {
   "ok": true
  },
- "617d6e9cd5b16c19": {
+ "b5016c5921ae3e3c": {
   "types": "src/components/BookingDrawer.vue:20:30 - error TS2339: Property 'dialog' does not exist on type '{ panel: HTMLElement; }'.\n\n20 const panel = useTemplateRef('dialog')\n                                ~~~~~~~~\n\nFound 1 error."
+ },
+ "99b4b986a40eda6a": {
+  "ok": true
+ },
+ "9e76a28a009cfee8": {
+  "deferred": true
+ },
+ "df536855136c6dde": {
+  "ok": true
+ },
+ "2ad627fa5079c187": {
+  "ok": true
+ },
+ "50e1fa0022a07076": {
+  "ok": true
+ },
+ "216472e7f6635602": {
+  "ok": true
+ },
+ "8350c61604f340ff": {
+  "ok": true
+ },
+ "279c8ff44fdb67ec": {
+  "ok": true
+ },
+ "44c5a446de5cd13f": {
+  "ok": true
+ },
+ "7adfcba53181ff60": {
+  "ok": true
+ },
+ "97c1b578986a5c9d": {
+  "ok": true
+ },
+ "185aeed804090aa9": {
+  "deferred": true
+ },
+ "e9bfcfbada970807": {
+  "ok": true,
+  "demo": true
+ },
+ "d20019d27517b16a": {
+  "ok": true,
+  "demo": true
+ },
+ "0b23244292b7f22b": {
+  "ok": true
+ },
+ "84e0500eafa0a582": {
+  "ok": true
+ },
+ "b99767420023a22d": {
+  "deferred": true
+ },
+ "1b18cfe4ef58b8ee": {
+  "deferred": true
+ },
+ "2fa2599d4094d801": {
+  "deferred": true
+ },
+ "a89122d706e48797": {
+  "deferred": true
+ },
+ "0135300662564602": {
+  "deferred": true
+ },
+ "e28a9b3bfd259568": {
+  "deferred": true
+ },
+ "32917ac8bfd0babb": {
+  "deferred": true
+ },
+ "ec239859d2543ec7": {
+  "deferred": true
+ },
+ "0372edb0c562af40": {
+  "deferred": true
+ },
+ "772f13c8dbcb8031": {
+  "ok": true,
+  "demo": true
+ },
+ "538faaa1ff6bc6c7": {
+  "ok": true
+ },
+ "239f2e1e6e1aaa33": {
+  "ok": true,
+  "demo": true
+ },
+ "2ac27f1bd8da5a13": {
+  "ok": true
  }
 }

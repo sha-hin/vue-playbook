@@ -247,6 +247,7 @@ const APP_TEMPLATE = edit(APP_DAY12.template,
 );
 
 export const WEEK2 = {
+  modal: MODAL,
   app: { script: APP_SCRIPT, template: APP_TEMPLATE, style: APP_DAY12.style },
   card: { script: CARD_SCRIPT, template: CARD_TEMPLATE, style: CARD_STYLE },
   drawer: { script: DRAWER_SCRIPT, template: DRAWER_TEMPLATE, style: DRAWER_STYLE },

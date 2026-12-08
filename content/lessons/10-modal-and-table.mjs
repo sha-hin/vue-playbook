@@ -235,6 +235,7 @@ const VIEW_STYLE = String.raw`
 }`;
 const APP3_STYLE = APP2_STYLE + VIEW_STYLE;
 
+export const TABLE_DAY10 = TABLE();
 export const APP_DAY10 = { script: APP3_SCRIPT, template: APP3_TEMPLATE_WITH(), style: APP3_STYLE };
 export const MODAL_DAY10 = { script: MODAL_SCRIPT, template: MODAL_TEMPLATE, style: MODAL_STYLE_2 };
 

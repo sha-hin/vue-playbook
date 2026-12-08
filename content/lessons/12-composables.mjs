@@ -292,6 +292,7 @@ const APP2_TEMPLATE = String.raw`  <AppHeader :shown="shown.length" :total="book
   </BaseModal>`;
 const APP2_STYLE = `${A.style}\n\n.state {\n  padding: 24px 0;\n}`;
 
+export const FILES_DAY12 = { fetch: FETCH, parse: PARSE, debounce: DEBOUNCE };
 export const APP_DAY12 = { script: APP2_SCRIPT, template: APP2_TEMPLATE, style: APP2_STYLE };
 
 export default {
