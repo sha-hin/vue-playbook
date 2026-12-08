@@ -217,5 +217,214 @@
  "77e80fd56a9b07ef": {
   "ok": true,
   "demo": true
+ },
+ "6ae5a95ddfb727e5": {
+  "ok": true
+ },
+ "14d93b22fb34849d": {
+  "ok": true,
+  "demo": true
+ },
+ "b0292b57acd6ed2b": {
+  "types": "src/App.vue:139:10 - error TS2345: Argument of type '{}' is not assignable to parameter of type '{ readonly status: BookingStatus; } & VNodeProps & AllowedComponentProps & ComponentCustomProps & Record<...>'.\n  Property 'status' is missing in type '{}' but required in type '{ readonly status: BookingStatus; }'.\n\n139         <StatusBadge />\n             ~~~~~~~~~~~\n\n  src/components/StatusBadge.vue:5:3\n    5   status: BookingStatus\n        ~~~~~~\n    'status' is declared here.\n\nFound 1 error."
+ },
+ "ba394046dac65d6d": {
+  "ok": true
+ },
+ "fe63434ca1bb7ccd": {
+  "ok": true,
+  "demo": true
+ },
+ "188c337034e35ed1": {
+  "lint": "src/components/BookingCard.vue\n  16:3  error  Unexpected mutation of \"booking\" prop  vue/no-mutating-props\n\n✖ 1 problem (1 error, 0 warnings)"
+ },
+ "c9c01e15af4b916a": {
+  "ok": true
+ },
+ "e871911c835aed12": {
+  "ok": true,
+  "demo": true
+ },
+ "6223640308b01c7f": {
+  "ok": true
+ },
+ "837da84b82217ba3": {
+  "ok": true
+ },
+ "b6720caf3f1d4127": {
+  "ok": true
+ },
+ "c519e00c38bce462": {
+  "ok": true,
+  "demo": true
+ },
+ "786747639dcd5459": {
+  "types": "src/components/BookingCard.vue:34:52 - error TS2345: Argument of type 'Booking' is not assignable to parameter of type 'number'.\n\n34       <button type=\"button\" @click=\"emit('cancel', booking)\">Cancel booking</button>\n                                                      ~~~~~~~\n\nFound 1 error."
+ },
+ "875952ab36d03e1e": {
+  "ok": true
+ },
+ "a5cd5321cc88841c": {
+  "ok": true,
+  "demo": true
+ },
+ "e11e1b8287658892": {
+  "ok": true
+ },
+ "1dd8bccf7bbe0d66": {
+  "ok": true
+ },
+ "76b3fcefa9993fa5": {
+  "types": "src/components/StatusSelect.vue:10:5 - error TS2820: Type '\"canceled\"' is not assignable to type 'StatusFilter'. Did you mean '\"cancelled\"'?\n\n10   { value: 'canceled', label: 'Cancelled' },\n       ~~~~~\n\n  src/components/StatusSelect.vue:6:18\n    6 const OPTIONS: { value: StatusFilter; label: string }[] = [\n                       ~~~~~\n    The expected type comes from property 'value' which is declared here on type '{ value: StatusFilter; label: string; }'\n\nFound 1 error."
+ },
+ "5a61a46bee65468b": {
+  "ok": true,
+  "demo": true
+ },
+ "adcf60c8e980797f": {
+  "ok": true
+ },
+ "f824f94ab1fdb5f1": {
+  "ok": true
+ },
+ "ca2b478df6564dc1": {
+  "ok": true
+ },
+ "9bb5a882dbfde3b1": {
+  "ok": true,
+  "demo": true
+ },
+ "acc686225218f0b0": {
+  "ok": true
+ },
+ "406fe70f8b34bc38": {
+  "ok": true,
+  "demo": true
+ },
+ "35ef0379b17a05b0": {
+  "ok": true
+ },
+ "ecbe5337f4cd56fc": {
+  "ok": true,
+  "demo": true
+ },
+ "352bddcfe0d91464": {
+  "types": "src/App.vue:149:29 - error TS2551: Property 'statuz' does not exist on type 'Booking'. Did you mean 'status'?\n\n149       <button v-if=\"booking.statuz !== 'cancelled'\" type=\"button\" @click=\"askToCancel(booking.id)\">\n                                ~~~~~~\n\n  src/types.ts:16:3\n    16   status: BookingStatus\n         ~~~~~~\n    'status' is declared here.\n\nFound 1 error."
+ },
+ "a285f5344648c5eb": {
+  "ok": true
+ },
+ "8ebf665d5cd14b2d": {
+  "ok": true,
+  "demo": true
+ },
+ "fe3025d876e49bac": {
+  "ok": true,
+  "demo": true
+ },
+ "90d12051f18923d4": {
+  "ok": true,
+  "demo": true
+ },
+ "b9a28077c780c4a8": {
+  "ok": true
+ },
+ "d43babc34b62c2be": {
+  "types": "src/components/ThemeToggle.vue:6:9 - error TS2339: Property 'theme' does not exist on type 'ThemeContext | undefined'.\n\n6 const { theme, toggle } = context\n          ~~~~~\n\nsrc/components/ThemeToggle.vue:6:16 - error TS2339: Property 'toggle' does not exist on type 'ThemeContext | undefined'.\n\n6 const { theme, toggle } = context\n                 ~~~~~~\n\nFound 2 errors."
+ },
+ "31563de3cc056aca": {
+  "ok": true
+ },
+ "ff0319970b6eba5d": {
+  "ok": true
+ },
+ "c9608f64dc5df2e5": {
+  "ok": true
+ },
+ "2dfc558d2b4989ba": {
+  "ok": true,
+  "demo": true
+ },
+ "bf453ede8870f8e1": {
+  "ok": true
+ },
+ "68764dc9f1a0c13d": {
+  "ok": true
+ },
+ "73a31e3b9ac6b29e": {
+  "ok": true,
+  "demo": true
+ },
+ "782f939da8ffe5cf": {
+  "ok": true
+ },
+ "1a8100dc35ffb2a2": {
+  "deferred": true
+ },
+ "1a91cdfa44faac0c": {
+  "deferred": true
+ },
+ "5b9260213e6eb153": {
+  "types": "src/App.vue:70:10 - error TS18047: 'bookings.value' is possibly 'null'.\n\n70   return bookings.value.filter(\n            ~~~~~~~~~~~~~~\n\nsrc/App.vue:81:3 - error TS18047: 'bookings.value' is possibly 'null'.\n\n81   bookings.value.filter((booking) => booking.status !== 'cancelled'),\n     ~~~~~~~~~~~~~~\n\nsrc/App.vue:91:19 - error TS18047: 'bookings.value' is possibly 'null'.\n\n91   const booking = bookings.value.find((candidate) => candidate.id === id)\n                     ~~~~~~~~~~~~~~\n\nsrc/App.vue:107:3 - error TS18047: 'bookings.value' is possibly 'null'.\n\n107   bookings.value.find((booking) => booking.id === confirmingId.value),\n      ~~~~~~~~~~~~~~\n\nsrc/App.vue:123:44 - error TS18047: 'bookings.value' is possibly 'null'.\n\n123   <AppHeader :shown=\"shown.length\" :total=\"bookings.length\" />\n                                               ~~~~~~~~\n\nFound 5 errors.",
+  "lint": "src/App.vue\n  40:15  error  'error' is assigned a value but never used    @typescript-eslint/no-unused-vars\n  40:22  error  'loading' is assigned a value but never used  @typescript-eslint/no-unused-vars\n\n✖ 2 problems (2 errors, 0 warnings)"
+ },
+ "9f53e1159064eb91": {
+  "ok": true,
+  "demo": true
+ },
+ "b0b5a4a33e5fd150": {
+  "ok": true,
+  "demo": true
+ },
+ "2e5f4c424505c6f2": {
+  "ok": true
+ },
+ "a6b29767c434ede3": {
+  "ok": true
+ },
+ "904f5f3efa6f0559": {
+  "ok": true
+ },
+ "f1ff14401141798f": {
+  "ok": true
+ },
+ "a6f58bcf68acacaf": {
+  "ok": true
+ },
+ "f28c1bb22f6f2f3d": {
+  "ok": true
+ },
+ "fb4e5847e14a52dd": {
+  "ok": true,
+  "demo": true
+ },
+ "bf9eecad35f81162": {
+  "ok": true,
+  "demo": true
+ },
+ "bea7ce08f8003f0a": {
+  "ok": true
+ },
+ "3693fff524d53d0b": {
+  "lint": "src/components/BookingDrawer.vue\n  25:3  error  Unexpected mutation of \"booking\" prop  vue/no-mutating-props\n\n✖ 1 problem (1 error, 0 warnings)"
+ },
+ "a0e16957c89ab0aa": {
+  "ok": true
+ },
+ "2c274384873d9205": {
+  "types": "src/components/BookingCard.vue:35:42 - error TS2769: No overload matches this call.\n  Overload 1 of 2, '(evt: \"details\", id: number): void', gave the following error.\n    Argument of type '\"open\"' is not assignable to parameter of type '\"details\"'.\n  Overload 2 of 2, '(evt: \"cancel\", id: number): void', gave the following error.\n    Argument of type '\"open\"' is not assignable to parameter of type '\"cancel\"'.\n\n35       <button type=\"button\" @click=\"emit('open', booking.id)\">Details</button>\n                                            ~~~~~~\n\nFound 1 error."
+ },
+ "5999d7b6455dcfe8": {
+  "ok": true
+ },
+ "be034344b10d1753": {
+  "lint": "src/App.vue\n  130:10  error  'confirmDeposit' is defined but never used  @typescript-eslint/no-unused-vars\n\n✖ 1 problem (1 error, 0 warnings)",
+  "demo": true
+ },
+ "f0cc7f8fd35b248c": {
+  "ok": true
+ },
+ "617d6e9cd5b16c19": {
+  "types": "src/components/BookingDrawer.vue:20:30 - error TS2339: Property 'dialog' does not exist on type '{ panel: HTMLElement; }'.\n\n20 const panel = useTemplateRef('dialog')\n                                ~~~~~~~~\n\nFound 1 error."
  }
 }

@@ -74,12 +74,17 @@ const stateHash = files => {
 //   b.files: the app's files written by lessons so far, this block included (null = deleted);
 //   b.key:   the key its result is recorded under.
 // pages: [[name, body], ...] in reading order.
+// A practice solution that spans files: blocks with the same `aside: 'name'` build on each other, on top
+// of the app, and the app goes on without all of them.
 export function timeline(pages) {
   let files = {};
+  const asides = {};
   for (const [, body] of pages) {
     for (const b of codeBlocks(body)) {
       if (!isProject(b)) continue;
-      const next = { ...files, [filePathOf(b)]: b.code };
+      const base = typeof b.aside === 'string' && asides[b.aside] ? asides[b.aside] : files;
+      const next = { ...base, [filePathOf(b)]: b.code };
+      if (typeof b.aside === 'string') asides[b.aside] = next;
       for (const p of b.remove || []) next[p] = null;
       b.files = next;
       b.key = createHash('sha256').update(JSON.stringify({

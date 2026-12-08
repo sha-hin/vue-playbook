@@ -5,6 +5,7 @@
 //   - vue-tsc (`npm run type-check`) must pass;
 //   - a block marked `broken: 'types'` must fail vue-tsc, with `expect` (e.g. 'TS2339') in the output;
 //   - a block marked `broken: 'lint'` must type-check but fail ESLint, with `expect` (a rule name) in it;
+//   - a block with `defer: true` is written into the app, and checked with the next block;
 //   - a block with `demo` is built with `vite build`, and the built app is kept in demos/<key>/, where the
 //     lesson page runs it in a frame.
 // The recorded output goes to content/generated/outputs.json, and the site shows exactly that text.
@@ -97,6 +98,9 @@ for (const [name, body] of pages) {
   for (const b of codeBlocks(body)) {
     if (!isProject(b)) continue;
     const where = `${name}: ${b.path}${b.broken ? ` (broken: ${b.broken})` : ''}`;
+    // A file that only works with the next block (a module whose callers change next) is written into
+    // the app but checked with that block: `defer: true`.
+    if (b.defer) { results[b.key] = { deferred: true }; continue; }
     if (!ALL && previous[b.key] && (!b.demo || existsSync(join(DEMOS, b.key, 'index.html')))) { results[b.key] = previous[b.key]; reused++; continue; }
     writeApp(b.files);
 

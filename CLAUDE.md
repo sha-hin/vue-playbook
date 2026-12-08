@@ -35,6 +35,8 @@
   app, unless `keep: true` (a change in one file that the next block fixes in another).
 - `demo: true` or `{ height, caption, wrong }` builds the app at that point and runs it in the page.
   `wrong: true` marks a demo that shows a bug on purpose; the caption says what to try.
+- `defer: true` writes a file into the app without checking it on its own, for a module whose callers only
+  change in the next block; that block checks everything.
 - A practice solution is `aside: true`: checked like the rest, but the app goes on without it.
 - On a checkpoint, a broken version has `noDiff: true` (change marks would point at the bug) and its folded
   fix has `against: 'previous'`, so the fix is shown as a change to the broken version.

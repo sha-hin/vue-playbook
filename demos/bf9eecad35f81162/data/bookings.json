@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1042,
+    "guest": "Sara Haddad",
+    "room": "Garden 2",
+    "checkIn": "2027-01-14",
+    "checkOut": "2027-01-17",
+    "nightlyRateCents": 9500,
+    "status": "confirmed"
+  },
+  {
+    "id": 1043,
+    "guest": "Tom Becker",
+    "room": "Sea View 1",
+    "checkIn": "2027-01-15",
+    "checkOut": "2027-01-22",
+    "nightlyRateCents": 14500,
+    "status": "pending"
+  },
+  {
+    "id": 1044,
+    "guest": "Lina Okafor",
+    "room": "Garden 1",
+    "checkIn": "2027-01-16",
+    "checkOut": "2027-01-18",
+    "nightlyRateCents": 9500,
+    "status": "cancelled"
+  },
+  {
+    "id": 1045,
+    "guest": "Ahmed Nasser",
+    "room": "Loft",
+    "checkIn": "2027-01-18",
+    "checkOut": "2027-01-21",
+    "nightlyRateCents": 18000,
+    "status": "confirmed"
+  },
+  {
+    "id": 1046,
+    "guest": "Maria Rossi",
+    "room": "Sea View 2",
+    "checkIn": "2027-01-20",
+    "checkOut": "2027-01-27",
+    "nightlyRateCents": 14500,
+    "status": "confirmed"
+  },
+  {
+    "id": 1047,
+    "guest": "Jonas Berg",
+    "room": "Garden 2",
+    "checkIn": "2027-01-23",
+    "checkOut": "2027-01-24",
+    "nightlyRateCents": 9500,
+    "status": "pending"
+  }
+]
