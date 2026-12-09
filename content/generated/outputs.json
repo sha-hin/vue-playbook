@@ -1088,5 +1088,710 @@
  "ee6cb0e5d634aa30": {
   "ok": true,
   "serve": "$ curl -s http://localhost:5173/rooms/loft | grep -E '<title>|description|og:'\n<title>Room not found · Rooms to stay</title>\n<meta property=\"og:type\" content=\"website\">\n\n$ curl -s -o /dev/null -w '%{http_code}\\n' http://localhost:5173/rooms/nope\n200"
+ },
+ "cfa7003b3ad942fe": {
+  "ok": true,
+  "deferred": true
+ },
+ "cf068cf7d0a44737": {
+  "ok": true,
+  "deferred": true
+ },
+ "0486c6af23d7a7fb": {
+  "ok": true,
+  "deferred": true
+ },
+ "91ee69176f9a49e7": {
+  "ok": true,
+  "deferred": true
+ },
+ "491f9719176a9473": {
+  "ok": true,
+  "deferred": true
+ },
+ "b4a311d0ea17d876": {
+  "ok": true,
+  "deferred": true
+ },
+ "bdb0628afd7a571e": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "$ php artisan migrate:fresh --seed",
+    "text": "  Dropping all tables ................................................................ 4.80ms DONE\n\n   INFO  Preparing database.\n\n  Creating migration table ........................................................... 2.79ms DONE\n\n   INFO  Running migrations.\n\n  0001_01_01_000000_create_users_table ............................................... 5.31ms DONE\n  0001_01_01_000001_create_cache_table ............................................... 3.67ms DONE\n  0001_01_01_000002_create_jobs_table ................................................ 4.61ms DONE\n  2024_01_01_000000_create_passkeys_table ............................................ 4.85ms DONE\n  2025_08_14_170933_add_two_factor_columns_to_users_table ............................ 3.97ms DONE\n  2026_12_09_000000_create_bookings_table ............................................ 2.41ms DONE\n\n   INFO  Seeding database.\n\n  Database\\Seeders\\BookingSeeder ......................................................... RUNNING\n  Database\\Seeders\\BookingSeeder ..................................................... 348 ms DONE",
+    "lang": "text"
+   }
+  ]
+ },
+ "1e9c57bf5460c110": {
+  "ok": true,
+  "deferred": true
+ },
+ "91318aa798b74b28": {
+  "ok": true,
+  "deferred": true
+ },
+ "8168819300b27964": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "$ php artisan route:list --path=bookings",
+    "text": "  GET|HEAD       bookings ............................... bookings.index › BookingController@index\n\n                                                                                Showing [1] routes",
+    "lang": "text"
+   }
+  ]
+ },
+ "e1276c09b1aebeeb": {
+  "ok": true,
+  "deferred": true
+ },
+ "c6c42da828db7dc0": {
+  "ok": true,
+  "deferred": true
+ },
+ "54dea75ba85f1e9b": {
+  "ok": true,
+  "deferred": true
+ },
+ "4dfa912b9c66747a": {
+  "ok": true,
+  "deferred": true
+ },
+ "81773ae0c4161c96": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "The two kinds of visit, signed in as the test user",
+    "text": "$ curl -s -b cookies.txt 'http://localhost:8000/' | grep data-page\n<script data-page=\"app\" type=\"application/json\">{\"component\":\"Welcome\",\"props\":{\"errors\":{},\"name\":\"Laravel\",\"auth\":{\"user\":{\"id\":1,\"name\":\"Test User\",\"email\":\"test@example.com\",\"email_verified_at\":\"2026-12-09T02:00:52.000000Z\",\"created_at\":\"2026-12-09T02:00:52.000000Z\",\"updated_at\":\"2026-12-09T02:00:52.000000Z\",\"two_factor_confirmed_at\":null}},\"sidebarOpen\":true},\"url\":\"\\/\",\"version\":\"b99ae616b2888e353e1f54ba3a83d51d\",\"sharedProps\":[\"errors\",\"name\",\"auth\",\"sidebarOpen\"]}</script>\n\n$ curl -s -b cookies.txt -H 'X-Inertia: true' -H 'X-Inertia-Version: b99ae616b2888e353e1f54ba3a83d51d' 'http://localhost:8000/bookings' | jq '.props.bookings |= .[:2]'\n{\n  \"component\": \"bookings/Index\",\n  \"props\": {\n    \"errors\": {},\n    \"name\": \"Laravel\",\n    \"auth\": {\n      \"user\": {\n        \"id\": 1,\n        \"name\": \"Test User\",\n        \"email\": \"test@example.com\",\n        \"email_verified_at\": \"2026-12-09T02:00:52.000000Z\",\n        \"created_at\": \"2026-12-09T02:00:52.000000Z\",\n        \"updated_at\": \"2026-12-09T02:00:52.000000Z\",\n        \"two_factor_confirmed_at\": null\n      }\n    },\n    \"sidebarOpen\": true,\n    \"bookings\": [\n      {\n        \"id\": 1,\n        \"guest\": \"Sara Haddad\",\n        \"room\": \"Garden 2\",\n        \"checkIn\": \"2027-01-14\",\n        \"checkOut\": \"2027-01-17\",\n        \"nightlyRateCents\": 9500,\n        \"status\": \"confirmed\"\n      },\n      {\n        \"id\": 2,\n        \"guest\": \"Tom Becker\",\n        \"room\": \"Sea View 1\",\n        \"checkIn\": \"2027-01-15\",\n        \"checkOut\": \"2027-01-22\",\n        \"nightlyRateCents\": 14500,\n        \"status\": \"pending\"\n      }\n    ]\n  },\n  \"url\": \"/bookings\",\n  \"version\": \"b99ae616b2888e353e1f54ba3a83d51d\",\n  \"sharedProps\": [\n    \"errors\",\n    \"name\",\n    \"auth\",\n    \"sidebarOpen\"\n  ]\n}",
+    "lang": "json"
+   }
+  ]
+ },
+ "ef6c0d43f9201b42": {
+  "ok": true,
+  "reports": []
+ },
+ "0cecded8e1ff65d9": {
+  "ok": true,
+  "reports": []
+ },
+ "e9e8d334698c49c4": {
+  "ok": true,
+  "reports": []
+ },
+ "fcca5fd9682b0cbc": {
+  "ok": true,
+  "deferred": true
+ },
+ "a01eb1c51938a019": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "$ php artisan route:list --path=bookings",
+    "text": "  GET|HEAD       bookings ............................... bookings.index › BookingController@index\n  GET|HEAD       bookings/{booking} ....................... bookings.show › BookingController@show\n\n                                                                                Showing [2] routes",
+    "lang": "text"
+   }
+  ]
+ },
+ "e9e63fce89184450": {
+  "ok": true,
+  "deferred": true
+ },
+ "74053adbeb3530f0": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "A booking, and one that does not exist",
+    "text": "$ curl -s -b cookies.txt -H 'X-Inertia: true' -H 'X-Inertia-Version: 5dc2f9cb278df8d96c41709eba5210f1' 'http://localhost:8000/bookings/1' | jq\n{\n  \"component\": \"bookings/Show\",\n  \"props\": {\n    \"errors\": {},\n    \"name\": \"Laravel\",\n    \"auth\": {\n      \"user\": {\n        \"id\": 1,\n        \"name\": \"Test User\",\n        \"email\": \"test@example.com\",\n        \"email_verified_at\": \"2026-12-09T02:02:08.000000Z\",\n        \"created_at\": \"2026-12-09T02:02:08.000000Z\",\n        \"updated_at\": \"2026-12-09T02:02:08.000000Z\",\n        \"two_factor_confirmed_at\": null\n      }\n    },\n    \"sidebarOpen\": true,\n    \"booking\": {\n      \"id\": 1,\n      \"guest\": \"Sara Haddad\",\n      \"room\": \"Garden 2\",\n      \"checkIn\": \"2027-01-14\",\n      \"checkOut\": \"2027-01-17\",\n      \"nightlyRateCents\": 9500,\n      \"status\": \"confirmed\"\n    }\n  },\n  \"url\": \"/bookings/1\",\n  \"version\": \"5dc2f9cb278df8d96c41709eba5210f1\",\n  \"sharedProps\": [\n    \"errors\",\n    \"name\",\n    \"auth\",\n    \"sidebarOpen\"\n  ]\n}\n\n$ curl -s -b cookies.txt -o /dev/null -w '%{http_code}\\n' 'http://localhost:8000/bookings/9999'\n404",
+    "lang": "json"
+   }
+  ]
+ },
+ "2d9929e1e7e4a2d8": {
+  "ok": true,
+  "reports": []
+ },
+ "502888e3b054a1ab": {
+  "ok": true,
+  "deferred": true
+ },
+ "842c1b0b337544b9": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "The pending bookings",
+    "text": "$ curl -s -b cookies.txt -H 'X-Inertia: true' -H 'X-Inertia-Version: ab8e9b5f6385a61550d136d2aecaed51' 'http://localhost:8000/bookings?status=pending' | jq '.props.bookings |= .[:2]'\n{\n  \"component\": \"bookings/Index\",\n  \"props\": {\n    \"errors\": {},\n    \"name\": \"Laravel\",\n    \"auth\": {\n      \"user\": {\n        \"id\": 1,\n        \"name\": \"Test User\",\n        \"email\": \"test@example.com\",\n        \"email_verified_at\": \"2026-12-09T02:02:40.000000Z\",\n        \"created_at\": \"2026-12-09T02:02:40.000000Z\",\n        \"updated_at\": \"2026-12-09T02:02:40.000000Z\",\n        \"two_factor_confirmed_at\": null\n      }\n    },\n    \"sidebarOpen\": true,\n    \"bookings\": [\n      {\n        \"id\": 2,\n        \"guest\": \"Tom Becker\",\n        \"room\": \"Sea View 1\",\n        \"checkIn\": \"2027-01-15\",\n        \"checkOut\": \"2027-01-22\",\n        \"nightlyRateCents\": 14500,\n        \"status\": \"pending\"\n      },\n      {\n        \"id\": 6,\n        \"guest\": \"Jonas Berg\",\n        \"room\": \"Garden 2\",\n        \"checkIn\": \"2027-01-23\",\n        \"checkOut\": \"2027-01-24\",\n        \"nightlyRateCents\": 9500,\n        \"status\": \"pending\"\n      }\n    ],\n    \"status\": \"pending\"\n  },\n  \"url\": \"/bookings?status=pending\",\n  \"version\": \"ab8e9b5f6385a61550d136d2aecaed51\",\n  \"sharedProps\": [\n    \"errors\",\n    \"name\",\n    \"auth\",\n    \"sidebarOpen\"\n  ]\n}",
+    "lang": "json"
+   }
+  ]
+ },
+ "0e5d6246f1ab6f68": {
+  "ok": true,
+  "deferred": true
+ },
+ "6c085d34605003c9": {
+  "ok": true,
+  "deferred": true
+ },
+ "e15735fbe1ac93ed": {
+  "ok": true,
+  "deferred": true
+ },
+ "d71cfdb9e25c180c": {
+  "ok": true,
+  "deferred": true
+ },
+ "7b6e7cc4e62ef5c0": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "A booking, with the shared count",
+    "text": "$ curl -s -b cookies.txt -H 'X-Inertia: true' -H 'X-Inertia-Version: dd63ebaa23896917911d49df72334a22' 'http://localhost:8000/bookings/1' | jq\n{\n  \"component\": \"bookings/Show\",\n  \"props\": {\n    \"errors\": {},\n    \"name\": \"Laravel\",\n    \"auth\": {\n      \"user\": {\n        \"id\": 1,\n        \"name\": \"Test User\",\n        \"email\": \"test@example.com\",\n        \"email_verified_at\": \"2026-12-09T02:02:57.000000Z\",\n        \"created_at\": \"2026-12-09T02:02:57.000000Z\",\n        \"updated_at\": \"2026-12-09T02:02:57.000000Z\",\n        \"two_factor_confirmed_at\": null\n      }\n    },\n    \"sidebarOpen\": true,\n    \"pendingBookings\": 56,\n    \"booking\": {\n      \"id\": 1,\n      \"guest\": \"Sara Haddad\",\n      \"room\": \"Garden 2\",\n      \"checkIn\": \"2027-01-14\",\n      \"checkOut\": \"2027-01-17\",\n      \"nightlyRateCents\": 9500,\n      \"status\": \"confirmed\"\n    }\n  },\n  \"url\": \"/bookings/1\",\n  \"version\": \"dd63ebaa23896917911d49df72334a22\",\n  \"sharedProps\": [\n    \"errors\",\n    \"name\",\n    \"auth\",\n    \"sidebarOpen\",\n    \"pendingBookings\"\n  ]\n}",
+    "lang": "json"
+   }
+  ]
+ },
+ "b059c9dd1a66b7b6": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "$ php artisan wayfinder:generate --with-form",
+    "text": " [Wayfinder] Generated actions in resources/js/actions\n\n [Wayfinder] Generated routes in resources/js/routes",
+    "lang": "text"
+   }
+  ]
+ },
+ "48f085cac88e9ed2": {
+  "ok": true,
+  "deferred": true
+ },
+ "ec8e8e8a2887921d": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "$ npm run types:check",
+    "text": "> types:check\n> vue-tsc --noEmit\n\nresources/js/pages/bookings/Show.vue(18,39): error TS2554: Expected 1-2 arguments, but got 0.",
+    "lang": "tsc",
+    "kind": "compiler"
+   }
+  ]
+ },
+ "9519b4a68b45c28e": {
+  "ok": true,
+  "reports": []
+ },
+ "66069cab028e3cc4": {
+  "ok": true,
+  "reports": []
+ },
+ "d3053f5b87bdd73f": {
+  "ok": true,
+  "deferred": true
+ },
+ "a1f2a036243f79c4": {
+  "ok": true,
+  "deferred": true
+ },
+ "ef94b368296402f3": {
+  "ok": true,
+  "deferred": true
+ },
+ "825a67f8ccceda77": {
+  "ok": true,
+  "deferred": true
+ },
+ "6a2add27848f71d2": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "$ php artisan route:list --path=bookings",
+    "text": "  GET|HEAD        bookings .............................. bookings.index › BookingController@index\n  POST            bookings .............................. bookings.store › BookingController@store\n  GET|HEAD        bookings/create ..................... bookings.create › BookingController@create\n  GET|HEAD        bookings/{booking} ...................... bookings.show › BookingController@show\n  PUT|PATCH       bookings/{booking} .................. bookings.update › BookingController@update\n  GET|HEAD        bookings/{booking}/edit ................. bookings.edit › BookingController@edit\n\n                                                                                Showing [6] routes",
+    "lang": "text"
+   }
+  ]
+ },
+ "4be4d3e9caacfbf9": {
+  "ok": true,
+  "deferred": true
+ },
+ "f73366fc8f3c8a2d": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "The form sent twice: wrong, then right",
+    "text": "$ curl -s -b cookies.txt -H 'X-Inertia: true' -H 'X-Inertia-Version: 64375123b3431a708d13b1041439bd06' -o /dev/null -w '%{http_code}\\n' 'http://localhost:8000/bookings/create'\n200\n\n$ curl -s -b cookies.txt -L -c cookies.txt -X POST -H \"X-XSRF-TOKEN: $XSRF\" -H 'Content-Type: application/json' -d '{\"guest\":\"\",\"room\":\"Attic\",\"checkIn\":\"2027-03-10\",\"checkOut\":\"2027-03-08\"}' -H 'X-Inertia: true' -H 'X-Inertia-Version: 64375123b3431a708d13b1041439bd06' 'http://localhost:8000/bookings' | jq '.props.errors'\n{\n  \"guest\": \"The guest field is required.\",\n  \"room\": \"The selected room is invalid.\",\n  \"checkOut\": \"The departure day field must be a date after arrival day.\"\n}\n\n$ curl -s -b cookies.txt -L -c cookies.txt -X POST -H \"X-XSRF-TOKEN: $XSRF\" -H 'Content-Type: application/json' -d '{\"guest\":\"Nour Saleh\",\"room\":\"Loft\",\"checkIn\":\"2027-01-05\",\"checkOut\":\"2027-01-08\"}' -H 'X-Inertia: true' -H 'X-Inertia-Version: 64375123b3431a708d13b1041439bd06' 'http://localhost:8000/bookings' | jq '.flash'\n{\n  \"toast\": {\n    \"type\": \"success\",\n    \"message\": \"Booking for Nour Saleh created.\"\n  }\n}",
+    "lang": "json"
+   }
+  ]
+ },
+ "28f552bb51413265": {
+  "ok": true,
+  "deferred": true
+ },
+ "c123bc0b737214c7": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "Moving a booking onto nights the room is already booked",
+    "text": "$ curl -s -b cookies.txt -H 'X-Inertia: true' -H 'X-Inertia-Version: f09535b02dce0eb36f91ad4e6bd0bb8b' -o /dev/null -w '%{http_code}\\n' 'http://localhost:8000/bookings/1/edit'\n200\n\n$ curl -s -b cookies.txt -L -c cookies.txt -X PUT -H \"X-XSRF-TOKEN: $XSRF\" -H 'Content-Type: application/json' -d '{\"guest\":\"Sara Haddad\",\"room\":\"Garden 2\",\"checkIn\":\"2027-01-23\",\"checkOut\":\"2027-01-25\"}' -H 'X-Inertia: true' -H 'X-Inertia-Version: f09535b02dce0eb36f91ad4e6bd0bb8b' 'http://localhost:8000/bookings/1' | jq '.props.errors'\n{\n  \"checkIn\": \"The room is already booked for some of these nights.\"\n}",
+    "lang": "json"
+   }
+  ]
+ },
+ "80ba75660628d5a7": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "A partial reload of the list",
+    "text": "$ curl -s -b cookies.txt -H 'X-Inertia: true' -H 'X-Inertia-Version: 07da946333a432b1f770b4c078efe4fa' -H 'X-Inertia-Partial-Data: bookings,status' -H 'X-Inertia-Partial-Component: bookings/Index' 'http://localhost:8000/bookings?status=cancelled' | jq '.props.bookings |= .[:2]'\n{\n  \"component\": \"bookings/Index\",\n  \"props\": {\n    \"errors\": {},\n    \"bookings\": [\n      {\n        \"id\": 3,\n        \"guest\": \"Lina Okafor\",\n        \"room\": \"Garden 1\",\n        \"checkIn\": \"2027-01-16\",\n        \"checkOut\": \"2027-01-18\",\n        \"nightlyRateCents\": 9500,\n        \"status\": \"cancelled\"\n      },\n      {\n        \"id\": 198,\n        \"guest\": \"Joshuah Herman\",\n        \"room\": \"Sea View 2\",\n        \"checkIn\": \"2027-02-03\",\n        \"checkOut\": \"2027-02-09\",\n        \"nightlyRateCents\": 14500,\n        \"status\": \"cancelled\"\n      }\n    ],\n    \"status\": \"cancelled\"\n  },\n  \"url\": \"/bookings?status=cancelled\",\n  \"version\": \"07da946333a432b1f770b4c078efe4fa\",\n  \"sharedProps\": [\n    \"errors\",\n    \"name\",\n    \"auth\",\n    \"sidebarOpen\",\n    \"pendingBookings\"\n  ]\n}",
+    "lang": "json"
+   }
+  ]
+ },
+ "56ada56a650b496d": {
+  "ok": true,
+  "deferred": true
+ },
+ "7f6d7ee3e4dfc97e": {
+  "ok": true,
+  "deferred": true
+ },
+ "2976fd946fd7533f": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "The second page of the list",
+    "text": "$ curl -s -b cookies.txt -H 'X-Inertia: true' -H 'X-Inertia-Version: 6b585b3d2b34d001c3b1441ad33040aa' -H 'X-Inertia-Partial-Data: bookings' -H 'X-Inertia-Partial-Component: bookings/Index' 'http://localhost:8000/bookings?page=2' | jq '.props.bookings.data |= .[:2]'\n{\n  \"component\": \"bookings/Index\",\n  \"props\": {\n    \"errors\": {},\n    \"bookings\": {\n      \"data\": [\n        {\n          \"id\": 115,\n          \"guest\": \"Aletha Thiel\",\n          \"room\": \"Garden 1\",\n          \"checkIn\": \"2027-03-22\",\n          \"checkOut\": \"2027-03-23\",\n          \"nightlyRateCents\": 9500,\n          \"status\": \"cancelled\"\n        },\n        {\n          \"id\": 101,\n          \"guest\": \"Mr. Mariano Dietrich\",\n          \"room\": \"Garden 2\",\n          \"checkIn\": \"2027-03-23\",\n          \"checkOut\": \"2027-03-25\",\n          \"nightlyRateCents\": 9500,\n          \"status\": \"confirmed\"\n        }\n      ],\n      \"meta\": {\n        \"total\": 306\n      }\n    }\n  },\n  \"url\": \"/bookings?page=2\",\n  \"version\": \"6b585b3d2b34d001c3b1441ad33040aa\",\n  \"sharedProps\": [\n    \"errors\",\n    \"name\",\n    \"auth\",\n    \"sidebarOpen\",\n    \"pendingBookings\"\n  ],\n  \"mergeProps\": [\n    \"bookings.data\"\n  ],\n  \"scrollProps\": {\n    \"bookings\": {\n      \"pageName\": \"page\",\n      \"previousPage\": 1,\n      \"nextPage\": 3,\n      \"currentPage\": 2,\n      \"reset\": false\n    }\n  }\n}",
+    "lang": "json"
+   }
+  ]
+ },
+ "8290e6e61a7ddfdc": {
+  "ok": true,
+  "deferred": true
+ },
+ "30051e2544bbdf2c": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "The page without the prop, then the request for it",
+    "text": "$ curl -s -b cookies.txt 'http://localhost:8000/bookings/1' | grep data-page\n<script data-page=\"app\" type=\"application/json\">{\"component\":\"bookings\\/Show\",\"props\":{\"errors\":{},\"name\":\"Laravel\",\"auth\":{\"user\":{\"id\":1,\"name\":\"Test User\",\"email\":\"test@example.com\",\"email_verified_at\":\"2026-12-09T02:05:40.000000Z\",\"created_at\":\"2026-12-09T02:05:40.000000Z\",\"updated_at\":\"2026-12-09T02:05:40.000000Z\",\"two_factor_confirmed_at\":null}},\"sidebarOpen\":true,\"pendingBookings\":56,\"booking\":{\"id\":1,\"guest\":\"Sara Haddad\",\"room\":\"Garden 2\",\"checkIn\":\"2027-01-14\",\"checkOut\":\"2027-01-17\",\"nightlyRateCents\":9500,\"status\":\"confirmed\"}},\"url\":\"\\/bookings\\/1\",\"version\":\"2cc275016b2eac75e1580288c1dbad0a\",\"sharedProps\":[\"errors\",\"name\",\"auth\",\"sidebarOpen\",\"pendingBookings\"],\"deferredProps\":{\"default\":[\"roomStays\"]}}</script>\n\n$ curl -s -b cookies.txt -H 'X-Inertia: true' -H 'X-Inertia-Version: 2cc275016b2eac75e1580288c1dbad0a' -H 'X-Inertia-Partial-Data: roomStays' -H 'X-Inertia-Partial-Component: bookings/Show' 'http://localhost:8000/bookings/1' | jq '.props.roomStays |= .[:2]'\n{\n  \"component\": \"bookings/Show\",\n  \"props\": {\n    \"errors\": {},\n    \"roomStays\": [\n      {\n        \"id\": 6,\n        \"guest\": \"Jonas Berg\",\n        \"room\": \"Garden 2\",\n        \"checkIn\": \"2027-01-23\",\n        \"checkOut\": \"2027-01-24\",\n        \"nightlyRateCents\": 9500,\n        \"status\": \"pending\"\n      },\n      {\n        \"id\": 285,\n        \"guest\": \"Mr. Raheem Bergstrom III\",\n        \"room\": \"Garden 2\",\n        \"checkIn\": \"2027-02-01\",\n        \"checkOut\": \"2027-02-04\",\n        \"nightlyRateCents\": 9500,\n        \"status\": \"confirmed\"\n      }\n    ]\n  },\n  \"url\": \"/bookings/1\",\n  \"version\": \"2cc275016b2eac75e1580288c1dbad0a\",\n  \"sharedProps\": [\n    \"errors\",\n    \"name\",\n    \"auth\",\n    \"sidebarOpen\",\n    \"pendingBookings\"\n  ]\n}",
+    "lang": "json"
+   }
+  ]
+ },
+ "28fd1ae8f48ef7c4": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "What each poll asks for",
+    "text": "$ curl -s -b cookies.txt -H 'X-Inertia: true' -H 'X-Inertia-Version: 0a4c52ba06e23f511f018682cccfce31' -H 'X-Inertia-Partial-Data: pendingBookings' -H 'X-Inertia-Partial-Component: bookings/Index' 'http://localhost:8000/bookings' | jq\n{\n  \"component\": \"bookings/Index\",\n  \"props\": {\n    \"errors\": {},\n    \"pendingBookings\": 56\n  },\n  \"url\": \"/bookings\",\n  \"version\": \"0a4c52ba06e23f511f018682cccfce31\",\n  \"sharedProps\": [\n    \"errors\",\n    \"name\",\n    \"auth\",\n    \"sidebarOpen\",\n    \"pendingBookings\"\n  ]\n}",
+    "lang": "json"
+   }
+  ]
+ },
+ "6e86092405b41470": {
+  "ok": true,
+  "reports": []
+ },
+ "15e476f27af0af7b": {
+  "ok": true,
+  "deferred": true
+ },
+ "e3594decd64d3d31": {
+  "ok": true,
+  "deferred": true
+ },
+ "38e9d0b19a8bec9f": {
+  "ok": true,
+  "deferred": true
+ },
+ "f06f5ca6018cfb1a": {
+  "ok": true,
+  "deferred": true
+ },
+ "a270844690636949": {
+  "ok": true,
+  "deferred": true
+ },
+ "bfe649fc24a23915": {
+  "ok": true,
+  "deferred": true
+ },
+ "19cef63f73ac08dc": {
+  "ok": true,
+  "deferred": true
+ },
+ "251a619a108e7b09": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "A staff user, and the request the page will not offer",
+    "text": "$ curl -s -b cookies.txt -H 'X-Inertia: true' -H 'X-Inertia-Version: 07123558c1076b6b702ba90c1fc9e178' 'http://localhost:8000/bookings/2' | jq '.props.can'\n{\n  \"changeStatus\": false\n}\n\n$ curl -s -b cookies.txt -X PATCH -H \"X-XSRF-TOKEN: $XSRF\" -H 'Content-Type: application/json' -d '{\"status\":\"confirmed\"}' -H 'X-Inertia: true' -H 'X-Inertia-Version: 07123558c1076b6b702ba90c1fc9e178' -o /dev/null -w '%{http_code}\\n' 'http://localhost:8000/bookings/2/status'\n403",
+    "lang": "json"
+   }
+  ]
+ },
+ "f13811b5dccf6e72": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "A manager confirms a pending booking",
+    "text": "$ curl -s -b cookies.txt -H 'X-Inertia: true' -H 'X-Inertia-Version: 2c8a6562d91d15f295780d3af9a2ce4c' 'http://localhost:8000/bookings/2' | jq '.props.can'\n{\n  \"changeStatus\": true\n}\n\n$ curl -s -b cookies.txt -L -c cookies.txt -X PATCH -H \"X-XSRF-TOKEN: $XSRF\" -H 'Content-Type: application/json' -d '{\"status\":\"confirmed\"}' -H 'X-Inertia: true' -H 'X-Inertia-Version: 2c8a6562d91d15f295780d3af9a2ce4c' 'http://localhost:8000/bookings/2/status' | jq '.props.booking'\n{\n  \"id\": 2,\n  \"guest\": \"Tom Becker\",\n  \"room\": \"Sea View 1\",\n  \"checkIn\": \"2027-01-15\",\n  \"checkOut\": \"2027-01-22\",\n  \"nightlyRateCents\": 14500,\n  \"status\": \"confirmed\"\n}",
+    "lang": "json"
+   }
+  ]
+ },
+ "c7d9d589a66e0ef3": {
+  "ok": true,
+  "deferred": true
+ },
+ "93c291a575f19f04": {
+  "ok": true,
+  "deferred": true
+ },
+ "1c67fbc71824519d": {
+  "ok": true,
+  "deferred": true
+ },
+ "227dc4545b6ead08": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "$ php artisan route:list --path=bookings",
+    "text": "  GET|HEAD        bookings .............................. bookings.index › BookingController@index\n  POST            bookings .............................. bookings.store › BookingController@store\n  GET|HEAD        bookings/availability ....... bookings.availability › RoomAvailabilityController\n  GET|HEAD        bookings/create ..................... bookings.create › BookingController@create\n  GET|HEAD        bookings/{booking} ...................... bookings.show › BookingController@show\n  PUT|PATCH       bookings/{booking} .................. bookings.update › BookingController@update\n  GET|HEAD        bookings/{booking}/edit ................. bookings.edit › BookingController@edit\n  PATCH           bookings/{booking}/status ..... bookings.status › BookingStatusController@update\n\n                                                                                Showing [8] routes",
+    "lang": "text"
+   }
+  ]
+ },
+ "f1b2a7b3b7a341d6": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "Two checks for Garden 2",
+    "text": "$ curl -s -b cookies.txt 'http://localhost:8000/bookings/availability?room=Garden%202&checkIn=2027-01-23&checkOut=2027-01-25&except=1'\n{\"available\":false}\n\n$ curl -s -b cookies.txt 'http://localhost:8000/bookings/availability?room=Garden%202&checkIn=2027-01-24&checkOut=2027-01-26&except=1'\n{\"available\":true}",
+    "lang": "json"
+   }
+  ]
+ },
+ "578c268adf67e22e": {
+  "ok": true,
+  "reports": []
+ },
+ "a0b4c1631811dd7e": {
+  "ok": true,
+  "deferred": true
+ },
+ "c2036ee8d340f570": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "$ php artisan test",
+    "text": "   PASS  Tests\\Unit\\ExampleTest\n  ✓ that true is true\n\n   PASS  Tests\\Feature\\Auth\\AuthenticationTest\n  ✓ login screen can be rendered                                                             0.20s\n  ✓ users can authenticate using the login screen                                            0.04s\n  ✓ users with two factor enabled are redirected to two factor challenge                     0.02s\n  ✓ users can not authenticate with invalid password                                         0.21s\n  ✓ users can logout                                                                         0.01s\n  ✓ users are rate limited                                                                   0.01s\n\n   PASS  Tests\\Feature\\Auth\\EmailVerificationTest\n  ✓ email verification screen can be rendered                                                0.02s\n  ✓ unverified users are redirected to the email verification prompt                         0.01s\n  ✓ email can be verified                                                                    0.01s\n  ✓ email is not verified with invalid hash                                                  0.01s\n  ✓ email is not verified with invalid user id                                               0.02s\n  ✓ verified user is redirected to dashboard from verification prompt                        0.01s\n  ✓ already verified user visiting verification link is redirected without firing event aga… 0.01s\n\n   PASS  Tests\\Feature\\Auth\\PasswordConfirmationTest\n  ✓ confirm password screen can be rendered                                                  0.02s\n  ✓ password confirmation requires authentication                                            0.01s\n\n   PASS  Tests\\Feature\\Auth\\PasswordResetTest\n  ✓ reset password link screen can be rendered                                               0.01s\n  ✓ reset password link can be requested                                                     0.22s\n  ✓ reset password screen can be rendered                                                    0.22s\n  ✓ password can be reset with valid token                                                   0.22s\n  ✓ password cannot be reset with invalid token                                              0.21s\n\n   PASS  Tests\\Feature\\Auth\\RegistrationTest\n  ✓ registration screen can be rendered                                                      0.03s\n  ✓ new users can register                                                                   0.07s\n\n   PASS  Tests\\Feature\\Auth\\TwoFactorChallengeTest\n  ✓ two factor challenge redirects to login when not authenticated                           0.01s\n  ✓ two factor challenge can be rendered                                                     0.02s\n\n   PASS  Tests\\Feature\\Auth\\VerificationNotificationTest\n  ✓ sends verification notification                                                          0.02s\n  ✓ does not send verification notification if email is verified                             0.01s\n\n   PASS  Tests\\Feature\\BookingTest\n  ✓ guests are sent to the sign-in page                                                      0.01s\n  ✓ the list sends the first page of bookings, in the order guests arrive                    0.02s\n  ✓ the list shows one status when the query string names it                                 0.02s\n  ✓ a new booking is pending and takes its room's rate                                       0.02s\n  ✓ a booking cannot share a night with another in the same room                             0.02s\n  ✓ a stay may begin on the day another one ends                                             0.01s\n  ✓ a booking's page sends the room's next stays after the page                              0.02s\n  ✓ staff may not confirm a booking                                                          0.01s\n  ✓ a manager confirms a pending booking                                                     0.01s\n  ✓ a cancelled booking stays cancelled                                                      0.02s\n\n   PASS  Tests\\Feature\\DashboardTest\n  ✓ guests are redirected to the login page                                                  0.01s\n  ✓ authenticated users can visit the dashboard                                              0.01s\n\n   PASS  Tests\\Feature\\ExampleTest\n  ✓ returns a successful response                                                            0.01s\n\n   PASS  Tests\\Feature\\Settings\\ProfileUpdateTest\n  ✓ profile page is displayed                                                                0.02s\n  ✓ profile information can be updated                                                       0.01s\n  ✓ email is stored in lowercase so the user can still log in                                0.02s\n  ✓ email must be unique regardless of case                                                  0.01s\n  ✓ email verification status is unchanged when the email address is unchanged               0.02s\n  ✓ user can delete their account                                                            0.01s\n  ✓ correct password must be provided to delete account                                      0.01s\n\n   PASS  Tests\\Feature\\Settings\\SecurityTest\n  ✓ security page is displayed                                                               0.02s\n  ✓ security page requires password confirmation when enabled                                0.01s\n  ✓ security page renders without two factor when feature is disabled                        0.01s\n  ✓ password can be updated                                                                  0.01s\n  ✓ correct password must be provided to update password                                     0.01s\n\n  Tests:    52 passed (220 assertions)\n  Duration: 2.09s",
+    "lang": "pest"
+   }
+  ]
+ },
+ "f66ac88d0dc1570f": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "A visit from a tab with the old scripts",
+    "text": "$ curl -s -b cookies.txt -H 'X-Inertia: true' -H 'X-Inertia-Version: a-version-from-before-the-deploy' -D - -o /dev/null 'http://localhost:8000/bookings' | grep -i -e '^HTTP' -e '^x-inertia-location'\nHTTP/1.1 409 Conflict\nX-Inertia-Location: http://localhost:8000/bookings",
+    "lang": "json"
+   }
+  ]
+ },
+ "b1a8066fce298de2": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "$ php artisan test",
+    "text": "   PASS  Tests\\Unit\\ExampleTest\n  ✓ that true is true\n\n   PASS  Tests\\Feature\\Auth\\AuthenticationTest\n  ✓ login screen can be rendered                                                             0.17s\n  ✓ users can authenticate using the login screen                                            0.03s\n  ✓ users with two factor enabled are redirected to two factor challenge                     0.01s\n  ✓ users can not authenticate with invalid password                                         0.21s\n  ✓ users can logout                                                                         0.01s\n  ✓ users are rate limited                                                                   0.01s\n\n   PASS  Tests\\Feature\\Auth\\EmailVerificationTest\n  ✓ email verification screen can be rendered                                                0.02s\n  ✓ unverified users are redirected to the email verification prompt                         0.01s\n  ✓ email can be verified                                                                    0.01s\n  ✓ email is not verified with invalid hash                                                  0.01s\n  ✓ email is not verified with invalid user id                                               0.01s\n  ✓ verified user is redirected to dashboard from verification prompt                        0.01s\n  ✓ already verified user visiting verification link is redirected without firing event aga… 0.01s\n\n   PASS  Tests\\Feature\\Auth\\PasswordConfirmationTest\n  ✓ confirm password screen can be rendered                                                  0.02s\n  ✓ password confirmation requires authentication                                            0.01s\n\n   PASS  Tests\\Feature\\Auth\\PasswordResetTest\n  ✓ reset password link screen can be rendered                                               0.01s\n  ✓ reset password link can be requested                                                     0.21s\n  ✓ reset password screen can be rendered                                                    0.22s\n  ✓ password can be reset with valid token                                                   0.22s\n  ✓ password cannot be reset with invalid token                                              0.21s\n\n   PASS  Tests\\Feature\\Auth\\RegistrationTest\n  ✓ registration screen can be rendered                                                      0.01s\n  ✓ new users can register                                                                   0.03s\n\n   PASS  Tests\\Feature\\Auth\\TwoFactorChallengeTest\n  ✓ two factor challenge redirects to login when not authenticated                           0.01s\n  ✓ two factor challenge can be rendered                                                     0.01s\n\n   PASS  Tests\\Feature\\Auth\\VerificationNotificationTest\n  ✓ sends verification notification                                                          0.01s\n  ✓ does not send verification notification if email is verified                             0.01s\n\n   PASS  Tests\\Feature\\BookingTest\n  ✓ guests are sent to the sign-in page                                                      0.01s\n  ✓ the list sends the first page of bookings, in the order guests arrive                    0.01s\n  ✓ the list shows one status when the query string names it                                 0.01s\n  ✓ a new booking is pending and takes its room's rate                                       0.02s\n  ✓ a booking cannot share a night with another in the same room                             0.01s\n  ✓ a stay may begin on the day another one ends                                             0.01s\n  ✓ a booking's page sends the room's next stays after the page                              0.02s\n  ✓ staff may not confirm a booking                                                          0.01s\n  ✓ a manager confirms a pending booking                                                     0.01s\n  ✓ a cancelled booking stays cancelled                                                      0.01s\n  ✓ the edit page sends the booking and the rooms                                            0.01s\n  ✓ guests cannot open the edit page                                                         0.01s\n\n   PASS  Tests\\Feature\\DashboardTest\n  ✓ guests are redirected to the login page                                                  0.01s\n  ✓ authenticated users can visit the dashboard                                              0.01s\n\n   PASS  Tests\\Feature\\ExampleTest\n  ✓ returns a successful response                                                            0.02s\n\n   PASS  Tests\\Feature\\Settings\\ProfileUpdateTest\n  ✓ profile page is displayed                                                                0.01s\n  ✓ profile information can be updated                                                       0.01s\n  ✓ email is stored in lowercase so the user can still log in                                0.02s\n  ✓ email must be unique regardless of case                                                  0.01s\n  ✓ email verification status is unchanged when the email address is unchanged               0.01s\n  ✓ user can delete their account                                                            0.01s\n  ✓ correct password must be provided to delete account                                      0.01s\n\n   PASS  Tests\\Feature\\Settings\\SecurityTest\n  ✓ security page is displayed                                                               0.02s\n  ✓ security page requires password confirmation when enabled                                0.01s\n  ✓ security page renders without two factor when feature is disabled                        0.01s\n  ✓ password can be updated                                                                  0.01s\n  ✓ correct password must be provided to update password                                     0.01s\n\n  Tests:    54 passed (233 assertions)\n  Duration: 1.96s",
+    "lang": "pest"
+   }
+  ]
+ },
+ "a77f92a3cfdd83f9": {
+  "ok": true,
+  "deferred": true
+ },
+ "20b74e7a2ed4651c": {
+  "ok": true,
+  "deferred": true
+ },
+ "2fb03a4588836306": {
+  "ok": true,
+  "deferred": true
+ },
+ "fefbaad0a9540488": {
+  "ok": true,
+  "deferred": true
+ },
+ "543f405e90caed3e": {
+  "ok": true,
+  "deferred": true
+ },
+ "a6921c1c5cffa328": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "The search, a guest’s page as staff, and a name with no bookings",
+    "text": "$ curl -s -b cookies.txt -H 'X-Inertia: true' -H 'X-Inertia-Version: 0ac405ab36b01378c83449058af7e2ef' -H 'X-Inertia-Partial-Data: guests,search' -H 'X-Inertia-Partial-Component: guests/Index' 'http://localhost:8000/guests?search=haddad' | jq\n{\n  \"component\": \"guests/Index\",\n  \"props\": {\n    \"errors\": {},\n    \"guests\": [\n      {\n        \"name\": \"Sara Haddad\",\n        \"stays\": 1,\n        \"nextStay\": \"2027-01-14\"\n      }\n    ],\n    \"search\": \"haddad\"\n  },\n  \"url\": \"/guests?search=haddad\",\n  \"version\": \"0ac405ab36b01378c83449058af7e2ef\",\n  \"sharedProps\": [\n    \"errors\",\n    \"name\",\n    \"auth\",\n    \"sidebarOpen\",\n    \"pendingBookings\"\n  ]\n}\n\n$ curl -s -b cookies.txt -H 'X-Inertia: true' -H 'X-Inertia-Version: 0ac405ab36b01378c83449058af7e2ef' 'http://localhost:8000/guests/Sara%20Haddad' | jq '.props.spentCents'\nnull\n\n$ curl -s -b cookies.txt -o /dev/null -w '%{http_code}\\n' 'http://localhost:8000/guests/Nobody'\n404",
+    "lang": "json"
+   }
+  ]
+ },
+ "c0b4e8ddbda98fe7": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "$ php artisan test",
+    "text": "   PASS  Tests\\Unit\\ExampleTest\n  ✓ that true is true\n\n   PASS  Tests\\Feature\\Auth\\AuthenticationTest\n  ✓ login screen can be rendered                                                             0.20s\n  ✓ users can authenticate using the login screen                                            0.03s\n  ✓ users with two factor enabled are redirected to two factor challenge                     0.01s\n  ✓ users can not authenticate with invalid password                                         0.21s\n  ✓ users can logout                                                                         0.01s\n  ✓ users are rate limited                                                                   0.01s\n\n   PASS  Tests\\Feature\\Auth\\EmailVerificationTest\n  ✓ email verification screen can be rendered                                                0.01s\n  ✓ unverified users are redirected to the email verification prompt                         0.01s\n  ✓ email can be verified                                                                    0.01s\n  ✓ email is not verified with invalid hash                                                  0.01s\n  ✓ email is not verified with invalid user id                                               0.01s\n  ✓ verified user is redirected to dashboard from verification prompt                        0.01s\n  ✓ already verified user visiting verification link is redirected without firing event aga… 0.01s\n\n   PASS  Tests\\Feature\\Auth\\PasswordConfirmationTest\n  ✓ confirm password screen can be rendered                                                  0.01s\n  ✓ password confirmation requires authentication                                            0.01s\n\n   PASS  Tests\\Feature\\Auth\\PasswordResetTest\n  ✓ reset password link screen can be rendered                                               0.01s\n  ✓ reset password link can be requested                                                     0.21s\n  ✓ reset password screen can be rendered                                                    0.22s\n  ✓ password can be reset with valid token                                                   0.23s\n  ✓ password cannot be reset with invalid token                                              0.21s\n\n   PASS  Tests\\Feature\\Auth\\RegistrationTest\n  ✓ registration screen can be rendered                                                      0.02s\n  ✓ new users can register                                                                   0.05s\n\n   PASS  Tests\\Feature\\Auth\\TwoFactorChallengeTest\n  ✓ two factor challenge redirects to login when not authenticated                           0.01s\n  ✓ two factor challenge can be rendered                                                     0.02s\n\n   PASS  Tests\\Feature\\Auth\\VerificationNotificationTest\n  ✓ sends verification notification                                                          0.02s\n  ✓ does not send verification notification if email is verified                             0.01s\n\n   PASS  Tests\\Feature\\BookingTest\n  ✓ guests are sent to the sign-in page                                                      0.01s\n  ✓ the list sends the first page of bookings, in the order guests arrive                    0.02s\n  ✓ the list shows one status when the query string names it                                 0.01s\n  ✓ a new booking is pending and takes its room's rate                                       0.01s\n  ✓ a booking cannot share a night with another in the same room                             0.01s\n  ✓ a stay may begin on the day another one ends                                             0.01s\n  ✓ a booking's page sends the room's next stays after the page                              0.02s\n  ✓ staff may not confirm a booking                                                          0.01s\n  ✓ a manager confirms a pending booking                                                     0.02s\n  ✓ a cancelled booking stays cancelled                                                      0.01s\n\n   PASS  Tests\\Feature\\DashboardTest\n  ✓ guests are redirected to the login page                                                  0.01s\n  ✓ authenticated users can visit the dashboard                                              0.01s\n\n   PASS  Tests\\Feature\\ExampleTest\n  ✓ returns a successful response                                                            0.01s\n\n   PASS  Tests\\Feature\\GuestTest\n  ✓ guests are sent to the sign-in page                                                      0.01s\n  ✓ each guest appears once, with their stays and their next one                             0.02s\n  ✓ the search matches part of a name                                                        0.01s\n  ✓ a name with no bookings is not a guest                                                   0.01s\n  ✓ only a manager sees what a guest has spent, without cancelled stays                      0.02s\n\n   PASS  Tests\\Feature\\Settings\\ProfileUpdateTest\n  ✓ profile page is displayed                                                                0.01s\n  ✓ profile information can be updated                                                       0.01s\n  ✓ email is stored in lowercase so the user can still log in                                0.02s\n  ✓ email must be unique regardless of case                                                  0.01s\n  ✓ email verification status is unchanged when the email address is unchanged               0.01s\n  ✓ user can delete their account                                                            0.01s\n  ✓ correct password must be provided to delete account                                      0.01s\n\n   PASS  Tests\\Feature\\Settings\\SecurityTest\n  ✓ security page is displayed                                                               0.02s\n  ✓ security page requires password confirmation when enabled                                0.01s\n  ✓ security page renders without two factor when feature is disabled                        0.01s\n  ✓ password can be updated                                                                  0.01s\n  ✓ correct password must be provided to update password                                     0.02s\n\n  Tests:    57 passed (267 assertions)\n  Duration: 2.06s",
+    "lang": "pest"
+   }
+  ]
+ },
+ "36c752d6ca4b0d1e": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "$ php artisan test",
+    "text": "   PASS  Tests\\Unit\\ExampleTest\n  ✓ that true is true\n\n   PASS  Tests\\Feature\\Auth\\AuthenticationTest\n  ✓ login screen can be rendered                                                             0.18s\n  ✓ users can authenticate using the login screen                                            0.03s\n  ✓ users with two factor enabled are redirected to two factor challenge                     0.01s\n  ✓ users can not authenticate with invalid password                                         0.21s\n  ✓ users can logout                                                                         0.01s\n  ✓ users are rate limited                                                                   0.01s\n\n   PASS  Tests\\Feature\\Auth\\EmailVerificationTest\n  ✓ email verification screen can be rendered                                                0.02s\n  ✓ unverified users are redirected to the email verification prompt                         0.01s\n  ✓ email can be verified                                                                    0.01s\n  ✓ email is not verified with invalid hash                                                  0.01s\n  ✓ email is not verified with invalid user id                                               0.02s\n  ✓ verified user is redirected to dashboard from verification prompt                        0.01s\n  ✓ already verified user visiting verification link is redirected without firing event aga… 0.01s\n\n   PASS  Tests\\Feature\\Auth\\PasswordConfirmationTest\n  ✓ confirm password screen can be rendered                                                  0.02s\n  ✓ password confirmation requires authentication                                            0.01s\n\n   PASS  Tests\\Feature\\Auth\\PasswordResetTest\n  ✓ reset password link screen can be rendered                                               0.01s\n  ✓ reset password link can be requested                                                     0.22s\n  ✓ reset password screen can be rendered                                                    0.22s\n  ✓ password can be reset with valid token                                                   0.23s\n  ✓ password cannot be reset with invalid token                                              0.21s\n\n   PASS  Tests\\Feature\\Auth\\RegistrationTest\n  ✓ registration screen can be rendered                                                      0.02s\n  ✓ new users can register                                                                   0.05s\n\n   PASS  Tests\\Feature\\Auth\\TwoFactorChallengeTest\n  ✓ two factor challenge redirects to login when not authenticated                           0.01s\n  ✓ two factor challenge can be rendered                                                     0.02s\n\n   PASS  Tests\\Feature\\Auth\\VerificationNotificationTest\n  ✓ sends verification notification                                                          0.02s\n  ✓ does not send verification notification if email is verified                             0.01s\n\n   FAIL  Tests\\Feature\\BookingTest\n  ✓ guests are sent to the sign-in page                                                      0.01s\n  ✓ the list sends the first page of bookings, in the order guests arrive                    0.02s\n  ✓ the list shows one status when the query string names it                                 0.02s\n  ✓ a new booking is pending and takes its room's rate                                       0.01s\n  ✓ a booking cannot share a night with another in the same room                             0.01s\n  ✓ a stay may begin on the day another one ends                                             0.01s\n  ⨯ a booking's page sends the room's next stays after the page                              0.04s\n  ✓ staff may not confirm a booking                                                          0.01s\n  ✓ a manager confirms a pending booking                                                     0.01s\n  ✓ a cancelled booking stays cancelled                                                      0.01s\n\n   PASS  Tests\\Feature\\DashboardTest\n  ✓ guests are redirected to the login page                                                  0.01s\n  ✓ authenticated users can visit the dashboard                                              0.01s\n\n   PASS  Tests\\Feature\\ExampleTest\n  ✓ returns a successful response                                                            0.01s\n\n   PASS  Tests\\Feature\\GuestTest\n  ✓ guests are sent to the sign-in page                                                      0.01s\n  ✓ each guest appears once, with their stays and their next one                             0.02s\n  ✓ the search matches part of a name                                                        0.02s\n  ✓ a name with no bookings is not a guest                                                   0.01s\n  ✓ only a manager sees what a guest has spent, without cancelled stays                      0.02s\n\n   PASS  Tests\\Feature\\Settings\\ProfileUpdateTest\n  ✓ profile page is displayed                                                                0.02s\n  ✓ profile information can be updated                                                       0.01s\n  ✓ email is stored in lowercase so the user can still log in                                0.02s\n  ✓ email must be unique regardless of case                                                  0.01s\n  ✓ email verification status is unchanged when the email address is unchanged               0.01s\n  ✓ user can delete their account                                                            0.01s\n  ✓ correct password must be provided to delete account                                      0.01s\n\n   PASS  Tests\\Feature\\Settings\\SecurityTest\n  ✓ security page is displayed                                                               0.02s\n  ✓ security page requires password confirmation when enabled                                0.01s\n  ✓ security page renders without two factor when feature is disabled                        0.01s\n  ✓ password can be updated                                                                  0.01s\n  ✓ correct password must be provided to update password                                     0.02s\n  ────────────────────────────────────────────────────────────────────────────────────────────────\n   FAILED  Tests\\Feature\\BookingTest > a booking's page sends the room's next stays after the pa…\n  Property [booking.id] does not exist.\nFailed asserting that false is true.\n\n  at tests/Feature/BookingTest.php:109\n    105▕     $this->actingAs(User::factory()->create())\n    106▕         ->get(route('bookings.show', $booking))\n    107▕         ->assertInertia(fn (Assert $page) => $page\n    108▕             ->component('bookings/Show')\n  ➜ 109▕             ->where('booking.id', $booking->id)\n    110▕             ->missing('roomStays')\n    111▕             ->loadDeferredProps(fn (Assert $reload) => $reload\n    112▕                 ->has('roomStays', 1)\n    113▕                 ->where('roomStays.0.id', $next->id)\n\n      +2 vendor frames\n  3   tests/Feature/BookingTest.php:107\n\n  Tests:    1 failed, 56 passed (251 assertions)\n  Duration: 2.08s",
+    "lang": "pest",
+    "kind": "compiler"
+   }
+  ]
+ },
+ "4c891f0f29c1df3c": {
+  "ok": true,
+  "reports": []
+ },
+ "9c2a431e5a6bc0c2": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "$ php artisan test",
+    "text": "   PASS  Tests\\Unit\\ExampleTest\n  ✓ that true is true\n\n   PASS  Tests\\Feature\\Auth\\AuthenticationTest\n  ✓ login screen can be rendered                                                             0.18s\n  ✓ users can authenticate using the login screen                                            0.03s\n  ✓ users with two factor enabled are redirected to two factor challenge                     0.01s\n  ✓ users can not authenticate with invalid password                                         0.22s\n  ✓ users can logout                                                                         0.02s\n  ✓ users are rate limited                                                                   0.01s\n\n   PASS  Tests\\Feature\\Auth\\EmailVerificationTest\n  ✓ email verification screen can be rendered                                                0.02s\n  ✓ unverified users are redirected to the email verification prompt                         0.01s\n  ✓ email can be verified                                                                    0.01s\n  ✓ email is not verified with invalid hash                                                  0.01s\n  ✓ email is not verified with invalid user id                                               0.01s\n  ✓ verified user is redirected to dashboard from verification prompt                        0.01s\n  ✓ already verified user visiting verification link is redirected without firing event aga… 0.01s\n\n   PASS  Tests\\Feature\\Auth\\PasswordConfirmationTest\n  ✓ confirm password screen can be rendered                                                  0.02s\n  ✓ password confirmation requires authentication                                            0.01s\n\n   PASS  Tests\\Feature\\Auth\\PasswordResetTest\n  ✓ reset password link screen can be rendered                                               0.01s\n  ✓ reset password link can be requested                                                     0.22s\n  ✓ reset password screen can be rendered                                                    0.22s\n  ✓ password can be reset with valid token                                                   0.23s\n  ✓ password cannot be reset with invalid token                                              0.21s\n\n   PASS  Tests\\Feature\\Auth\\RegistrationTest\n  ✓ registration screen can be rendered                                                      0.02s\n  ✓ new users can register                                                                   0.04s\n\n   PASS  Tests\\Feature\\Auth\\TwoFactorChallengeTest\n  ✓ two factor challenge redirects to login when not authenticated                           0.01s\n  ✓ two factor challenge can be rendered                                                     0.02s\n\n   PASS  Tests\\Feature\\Auth\\VerificationNotificationTest\n  ✓ sends verification notification                                                          0.02s\n  ✓ does not send verification notification if email is verified                             0.01s\n\n   FAIL  Tests\\Feature\\BookingTest\n  ✓ guests are sent to the sign-in page                                                      0.01s\n  ✓ the list sends the first page of bookings, in the order guests arrive                    0.02s\n  ✓ the list shows one status when the query string names it                                 0.01s\n  ✓ a new booking is pending and takes its room's rate                                       0.01s\n  ✓ a booking cannot share a night with another in the same room                             0.01s\n  ✓ a stay may begin on the day another one ends                                             0.01s\n  ✓ a booking's page sends the room's next stays after the page                              0.02s\n  ⨯ staff may not confirm a booking                                                          0.02s\n  ✓ a manager confirms a pending booking                                                     0.01s\n  ✓ a cancelled booking stays cancelled                                                      0.01s\n\n   PASS  Tests\\Feature\\DashboardTest\n  ✓ guests are redirected to the login page                                                  0.01s\n  ✓ authenticated users can visit the dashboard                                              0.01s\n\n   PASS  Tests\\Feature\\ExampleTest\n  ✓ returns a successful response                                                            0.01s\n\n   PASS  Tests\\Feature\\GuestTest\n  ✓ guests are sent to the sign-in page                                                      0.01s\n  ✓ each guest appears once, with their stays and their next one                             0.02s\n  ✓ the search matches part of a name                                                        0.01s\n  ✓ a name with no bookings is not a guest                                                   0.01s\n  ✓ only a manager sees what a guest has spent, without cancelled stays                      0.02s\n\n   PASS  Tests\\Feature\\Settings\\ProfileUpdateTest\n  ✓ profile page is displayed                                                                0.01s\n  ✓ profile information can be updated                                                       0.01s\n  ✓ email is stored in lowercase so the user can still log in                                0.02s\n  ✓ email must be unique regardless of case                                                  0.01s\n  ✓ email verification status is unchanged when the email address is unchanged               0.01s\n  ✓ user can delete their account                                                            0.01s\n  ✓ correct password must be provided to delete account                                      0.01s\n\n   PASS  Tests\\Feature\\Settings\\SecurityTest\n  ✓ security page is displayed                                                               0.02s\n  ✓ security page requires password confirmation when enabled                                0.01s\n  ✓ security page renders without two factor when feature is disabled                        0.01s\n  ✓ password can be updated                                                                  0.02s\n  ✓ correct password must be provided to update password                                     0.02s\n  ────────────────────────────────────────────────────────────────────────────────────────────────\n   FAILED  Tests\\Feature\\BookingTest > staff may not confirm a booking\n  Expected response status code [403] but received 302.\nFailed asserting that 302 is identical to 403.\n\n  at tests/Feature/BookingTest.php:123\n    119▕     $booking = booking();\n    120▕\n    121▕     $this->actingAs(User::factory()->create())\n    122▕         ->patch(route('bookings.status', $booking), ['status' => 'confirmed'])\n  ➜ 123▕         ->assertForbidden();\n    124▕\n    125▕     expect($booking->refresh()->status)->toBe(BookingStatus::Pending);\n    126▕ });\n    127▕\n\n  Tests:    1 failed, 56 passed (266 assertions)\n  Duration: 2.05s",
+    "lang": "pest",
+    "kind": "compiler"
+   }
+  ]
+ },
+ "6f32a09bf4e9a0ee": {
+  "ok": true,
+  "reports": []
+ },
+ "948c82a42a204c84": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "$ php artisan test",
+    "text": "   PASS  Tests\\Unit\\ExampleTest\n  ✓ that true is true\n\n   PASS  Tests\\Feature\\Auth\\AuthenticationTest\n  ✓ login screen can be rendered                                                             0.19s\n  ✓ users can authenticate using the login screen                                            0.03s\n  ✓ users with two factor enabled are redirected to two factor challenge                     0.01s\n  ✓ users can not authenticate with invalid password                                         0.21s\n  ✓ users can logout                                                                         0.02s\n  ✓ users are rate limited                                                                   0.01s\n\n   PASS  Tests\\Feature\\Auth\\EmailVerificationTest\n  ✓ email verification screen can be rendered                                                0.02s\n  ✓ unverified users are redirected to the email verification prompt                         0.01s\n  ✓ email can be verified                                                                    0.01s\n  ✓ email is not verified with invalid hash                                                  0.01s\n  ✓ email is not verified with invalid user id                                               0.01s\n  ✓ verified user is redirected to dashboard from verification prompt                        0.01s\n  ✓ already verified user visiting verification link is redirected without firing event aga… 0.01s\n\n   PASS  Tests\\Feature\\Auth\\PasswordConfirmationTest\n  ✓ confirm password screen can be rendered                                                  0.02s\n  ✓ password confirmation requires authentication                                            0.01s\n\n   PASS  Tests\\Feature\\Auth\\PasswordResetTest\n  ✓ reset password link screen can be rendered                                               0.01s\n  ✓ reset password link can be requested                                                     0.22s\n  ✓ reset password screen can be rendered                                                    0.22s\n  ✓ password can be reset with valid token                                                   0.22s\n  ✓ password cannot be reset with invalid token                                              0.21s\n\n   PASS  Tests\\Feature\\Auth\\RegistrationTest\n  ✓ registration screen can be rendered                                                      0.01s\n  ✓ new users can register                                                                   0.04s\n\n   PASS  Tests\\Feature\\Auth\\TwoFactorChallengeTest\n  ✓ two factor challenge redirects to login when not authenticated                           0.01s\n  ✓ two factor challenge can be rendered                                                     0.02s\n\n   PASS  Tests\\Feature\\Auth\\VerificationNotificationTest\n  ✓ sends verification notification                                                          0.02s\n  ✓ does not send verification notification if email is verified                             0.01s\n\n   FAIL  Tests\\Feature\\BookingTest\n  ✓ guests are sent to the sign-in page                                                      0.01s\n  ✓ the list sends the first page of bookings, in the order guests arrive                    0.02s\n  ✓ the list shows one status when the query string names it                                 0.01s\n  ✓ a new booking is pending and takes its room's rate                                       0.01s\n  ✓ a booking cannot share a night with another in the same room                             0.01s\n  ⨯ a stay may begin on the day another one ends                                             0.02s\n  ✓ a booking's page sends the room's next stays after the page                              0.02s\n  ✓ staff may not confirm a booking                                                          0.01s\n  ✓ a manager confirms a pending booking                                                     0.01s\n  ✓ a cancelled booking stays cancelled                                                      0.01s\n\n   PASS  Tests\\Feature\\DashboardTest\n  ✓ guests are redirected to the login page                                                  0.01s\n  ✓ authenticated users can visit the dashboard                                              0.01s\n\n   PASS  Tests\\Feature\\ExampleTest\n  ✓ returns a successful response                                                            0.01s\n\n   PASS  Tests\\Feature\\GuestTest\n  ✓ guests are sent to the sign-in page                                                      0.01s\n  ✓ each guest appears once, with their stays and their next one                             0.02s\n  ✓ the search matches part of a name                                                        0.02s\n  ✓ a name with no bookings is not a guest                                                   0.01s\n  ✓ only a manager sees what a guest has spent, without cancelled stays                      0.02s\n\n   PASS  Tests\\Feature\\Settings\\ProfileUpdateTest\n  ✓ profile page is displayed                                                                0.01s\n  ✓ profile information can be updated                                                       0.01s\n  ✓ email is stored in lowercase so the user can still log in                                0.02s\n  ✓ email must be unique regardless of case                                                  0.02s\n  ✓ email verification status is unchanged when the email address is unchanged               0.01s\n  ✓ user can delete their account                                                            0.01s\n  ✓ correct password must be provided to delete account                                      0.01s\n\n   PASS  Tests\\Feature\\Settings\\SecurityTest\n  ✓ security page is displayed                                                               0.02s\n  ✓ security page requires password confirmation when enabled                                0.01s\n  ✓ security page renders without two factor when feature is disabled                        0.01s\n  ✓ password can be updated                                                                  0.01s\n  ✓ correct password must be provided to update password                                     0.02s\n  ────────────────────────────────────────────────────────────────────────────────────────────────\n   FAILED  Tests\\Feature\\BookingTest > a stay may begin on the day another one ends\n  Session has unexpected errors:\n\n{\n    \"default\": [\n        \"The room is already booked for some of these nights.\"\n    ]\n}\nFailed asserting that true is false.\n\n  at tests/Feature/BookingTest.php:96\n     92▕             'room' => 'Garden 2',\n     93▕             'checkIn' => '2027-01-17',\n     94▕             'checkOut' => '2027-01-18',\n     95▕         ])\n  ➜  96▕         ->assertSessionHasNoErrors();\n     97▕\n     98▕     expect(Booking::count())->toBe(2);\n     99▕ });\n    100▕\n\n  Tests:    1 failed, 56 passed (266 assertions)\n  Duration: 2.06s",
+    "lang": "pest",
+    "kind": "compiler"
+   }
+  ]
+ },
+ "710811518500322d": {
+  "ok": true,
+  "reports": []
+ },
+ "91864bee2295edc6": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "$ vendor/bin/phpstan analyse",
+    "text": " ------ --------------------------------------------------------\n  Line   app/Http/Requests/BookingRequest.php\n ------ --------------------------------------------------------\n  53     Call to an undefined method (object|string)::getKey().\n         🪪  method.notFound\n ------ --------------------------------------------------------\n\n [ERROR] Found 1 error\n\nNote: Using configuration file phpstan.neon.",
+    "lang": "text",
+    "kind": "compiler"
+   }
+  ]
+ },
+ "42f03a9949e8ce78": {
+  "ok": true,
+  "reports": []
+ },
+ "a9582eda1ea37e46": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "$ npm run types:check",
+    "text": "> types:check\n> vue-tsc --noEmit\n\nresources/js/pages/bookings/Index.vue(88,33): error TS2339: Property 'length' does not exist on type '{ data: Booking[]; meta: { total: number; }; }'.",
+    "lang": "tsc",
+    "kind": "compiler"
+   }
+  ]
+ },
+ "b336663821eed1dc": {
+  "ok": true,
+  "reports": []
+ },
+ "c76d99f2a42c94d7": {
+  "ok": true,
+  "deferred": true
+ },
+ "822f536af4333a16": {
+  "ok": true,
+  "deferred": true
+ },
+ "b37c5f83ce32fdc3": {
+  "ok": true,
+  "deferred": true
+ },
+ "f48316f6536a3d04": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "$ npm run test:unit",
+    "text": "> test:unit\n> vp test run\n\n RUN  v5.1.1 .\n\n ✓ resources/js/lib/dates.test.ts (4 tests) 4ms\n\n Test Files  1 passed (1)\n      Tests  4 passed (4)\n   Start at  04:23:19\n   Duration  155ms (import 43%, transform 26%, tests 17%, worker 14%, environment 1%)",
+    "lang": "text"
+   }
+  ]
+ },
+ "89174c21e5f5bc52": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "A visit from a tab with the old scripts",
+    "text": "$ curl -s -b cookies.txt -H 'X-Inertia: true' -H 'X-Inertia-Version: a-version-from-before-the-deploy' -D - -o /dev/null 'http://localhost:8000/bookings' | grep -i -e '^HTTP' -e '^x-inertia-location'\nHTTP/1.1 409 Conflict\nX-Inertia-Location: http://localhost:8000/bookings",
+    "lang": "json"
+   }
+  ]
+ },
+ "229026f090b8df0a": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "$ php artisan test",
+    "text": "   PASS  Tests\\Unit\\ExampleTest\n  ✓ that true is true\n\n   PASS  Tests\\Feature\\Auth\\AuthenticationTest\n  ✓ login screen can be rendered                                                             0.17s\n  ✓ users can authenticate using the login screen                                            0.03s\n  ✓ users with two factor enabled are redirected to two factor challenge                     0.01s\n  ✓ users can not authenticate with invalid password                                         0.21s\n  ✓ users can logout                                                                         0.01s\n  ✓ users are rate limited                                                                   0.01s\n\n   PASS  Tests\\Feature\\Auth\\EmailVerificationTest\n  ✓ email verification screen can be rendered                                                0.02s\n  ✓ unverified users are redirected to the email verification prompt                         0.01s\n  ✓ email can be verified                                                                    0.01s\n  ✓ email is not verified with invalid hash                                                  0.01s\n  ✓ email is not verified with invalid user id                                               0.01s\n  ✓ verified user is redirected to dashboard from verification prompt                        0.01s\n  ✓ already verified user visiting verification link is redirected without firing event aga… 0.01s\n\n   PASS  Tests\\Feature\\Auth\\PasswordConfirmationTest\n  ✓ confirm password screen can be rendered                                                  0.02s\n  ✓ password confirmation requires authentication                                            0.01s\n\n   PASS  Tests\\Feature\\Auth\\PasswordResetTest\n  ✓ reset password link screen can be rendered                                               0.01s\n  ✓ reset password link can be requested                                                     0.22s\n  ✓ reset password screen can be rendered                                                    0.22s\n  ✓ password can be reset with valid token                                                   0.22s\n  ✓ password cannot be reset with invalid token                                              0.21s\n\n   PASS  Tests\\Feature\\Auth\\RegistrationTest\n  ✓ registration screen can be rendered                                                      0.01s\n  ✓ new users can register                                                                   0.04s\n\n   PASS  Tests\\Feature\\Auth\\TwoFactorChallengeTest\n  ✓ two factor challenge redirects to login when not authenticated                           0.01s\n  ✓ two factor challenge can be rendered                                                     0.02s\n\n   PASS  Tests\\Feature\\Auth\\VerificationNotificationTest\n  ✓ sends verification notification                                                          0.02s\n  ✓ does not send verification notification if email is verified                             0.01s\n\n   PASS  Tests\\Feature\\BookingTest\n  ✓ guests are sent to the sign-in page                                                      0.01s\n  ✓ the list sends the first page of bookings, in the order guests arrive                    0.02s\n  ✓ the list shows one status when the query string names it                                 0.01s\n  ✓ a new booking is pending and takes its room's rate                                       0.01s\n  ✓ a booking cannot share a night with another in the same room                             0.01s\n  ✓ a stay may begin on the day another one ends                                             0.01s\n  ✓ a booking's page sends the room's next stays after the page                              0.03s\n  ✓ staff may not confirm a booking                                                          0.01s\n  ✓ a manager confirms a pending booking                                                     0.01s\n  ✓ a cancelled booking stays cancelled                                                      0.01s\n  ✓ the edit page sends the booking and the rooms                                            0.01s\n  ✓ guests cannot open the edit page                                                         0.01s\n\n   PASS  Tests\\Feature\\DashboardTest\n  ✓ guests are redirected to the login page                                                  0.01s\n  ✓ authenticated users can visit the dashboard                                              0.01s\n\n   PASS  Tests\\Feature\\ExampleTest\n  ✓ returns a successful response                                                            0.01s\n\n   PASS  Tests\\Feature\\Settings\\ProfileUpdateTest\n  ✓ profile page is displayed                                                                0.01s\n  ✓ profile information can be updated                                                       0.01s\n  ✓ email is stored in lowercase so the user can still log in                                0.01s\n  ✓ email must be unique regardless of case                                                  0.01s\n  ✓ email verification status is unchanged when the email address is unchanged               0.01s\n  ✓ user can delete their account                                                            0.01s\n  ✓ correct password must be provided to delete account                                      0.01s\n\n   PASS  Tests\\Feature\\Settings\\SecurityTest\n  ✓ security page is displayed                                                               0.01s\n  ✓ security page requires password confirmation when enabled                                0.01s\n  ✓ security page renders without two factor when feature is disabled                        0.01s\n  ✓ password can be updated                                                                  0.01s\n  ✓ correct password must be provided to update password                                     0.01s\n\n  Tests:    54 passed (233 assertions)\n  Duration: 1.91s",
+    "lang": "pest"
+   }
+  ]
+ },
+ "9c7c0c0d7eecf1ac": {
+  "ok": true,
+  "deferred": true
+ },
+ "f0af617a136b4df5": {
+  "ok": true,
+  "deferred": true
+ },
+ "eab18109deb0bab8": {
+  "ok": true,
+  "deferred": true
+ },
+ "2035655ff305b1a9": {
+  "ok": true,
+  "deferred": true
+ },
+ "bd463af734761ffc": {
+  "ok": true,
+  "deferred": true
+ },
+ "743efa0b18df3967": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "The search, a guest’s page as staff, and a name with no bookings",
+    "text": "$ curl -s -b cookies.txt -H 'X-Inertia: true' -H 'X-Inertia-Version: 0ac405ab36b01378c83449058af7e2ef' -H 'X-Inertia-Partial-Data: guests,search' -H 'X-Inertia-Partial-Component: guests/Index' 'http://localhost:8000/guests?search=haddad' | jq\n{\n  \"component\": \"guests/Index\",\n  \"props\": {\n    \"errors\": {},\n    \"guests\": [\n      {\n        \"name\": \"Sara Haddad\",\n        \"stays\": 1,\n        \"nextStay\": \"2027-01-14\"\n      }\n    ],\n    \"search\": \"haddad\"\n  },\n  \"url\": \"/guests?search=haddad\",\n  \"version\": \"0ac405ab36b01378c83449058af7e2ef\",\n  \"sharedProps\": [\n    \"errors\",\n    \"name\",\n    \"auth\",\n    \"sidebarOpen\",\n    \"pendingBookings\"\n  ]\n}\n\n$ curl -s -b cookies.txt -H 'X-Inertia: true' -H 'X-Inertia-Version: 0ac405ab36b01378c83449058af7e2ef' 'http://localhost:8000/guests/Sara%20Haddad' | jq '.props.spentCents'\nnull\n\n$ curl -s -b cookies.txt -o /dev/null -w '%{http_code}\\n' 'http://localhost:8000/guests/Nobody'\n404",
+    "lang": "json"
+   }
+  ]
+ },
+ "64d31bc9e45f9247": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "$ php artisan test",
+    "text": "   PASS  Tests\\Unit\\ExampleTest\n  ✓ that true is true\n\n   PASS  Tests\\Feature\\Auth\\AuthenticationTest\n  ✓ login screen can be rendered                                                             0.18s\n  ✓ users can authenticate using the login screen                                            0.03s\n  ✓ users with two factor enabled are redirected to two factor challenge                     0.01s\n  ✓ users can not authenticate with invalid password                                         0.21s\n  ✓ users can logout                                                                         0.01s\n  ✓ users are rate limited                                                                   0.01s\n\n   PASS  Tests\\Feature\\Auth\\EmailVerificationTest\n  ✓ email verification screen can be rendered                                                0.02s\n  ✓ unverified users are redirected to the email verification prompt                         0.01s\n  ✓ email can be verified                                                                    0.01s\n  ✓ email is not verified with invalid hash                                                  0.01s\n  ✓ email is not verified with invalid user id                                               0.01s\n  ✓ verified user is redirected to dashboard from verification prompt                        0.01s\n  ✓ already verified user visiting verification link is redirected without firing event aga… 0.01s\n\n   PASS  Tests\\Feature\\Auth\\PasswordConfirmationTest\n  ✓ confirm password screen can be rendered                                                  0.02s\n  ✓ password confirmation requires authentication                                            0.01s\n\n   PASS  Tests\\Feature\\Auth\\PasswordResetTest\n  ✓ reset password link screen can be rendered                                               0.01s\n  ✓ reset password link can be requested                                                     0.22s\n  ✓ reset password screen can be rendered                                                    0.22s\n  ✓ password can be reset with valid token                                                   0.22s\n  ✓ password cannot be reset with invalid token                                              0.22s\n\n   PASS  Tests\\Feature\\Auth\\RegistrationTest\n  ✓ registration screen can be rendered                                                      0.02s\n  ✓ new users can register                                                                   0.04s\n\n   PASS  Tests\\Feature\\Auth\\TwoFactorChallengeTest\n  ✓ two factor challenge redirects to login when not authenticated                           0.01s\n  ✓ two factor challenge can be rendered                                                     0.02s\n\n   PASS  Tests\\Feature\\Auth\\VerificationNotificationTest\n  ✓ sends verification notification                                                          0.02s\n  ✓ does not send verification notification if email is verified                             0.01s\n\n   PASS  Tests\\Feature\\BookingTest\n  ✓ guests are sent to the sign-in page                                                      0.01s\n  ✓ the list sends the first page of bookings, in the order guests arrive                    0.02s\n  ✓ the list shows one status when the query string names it                                 0.01s\n  ✓ a new booking is pending and takes its room's rate                                       0.01s\n  ✓ a booking cannot share a night with another in the same room                             0.01s\n  ✓ a stay may begin on the day another one ends                                             0.01s\n  ✓ a booking's page sends the room's next stays after the page                              0.02s\n  ✓ staff may not confirm a booking                                                          0.01s\n  ✓ a manager confirms a pending booking                                                     0.01s\n  ✓ a cancelled booking stays cancelled                                                      0.01s\n\n   PASS  Tests\\Feature\\DashboardTest\n  ✓ guests are redirected to the login page                                                  0.01s\n  ✓ authenticated users can visit the dashboard                                              0.01s\n\n   PASS  Tests\\Feature\\ExampleTest\n  ✓ returns a successful response                                                            0.03s\n\n   PASS  Tests\\Feature\\GuestTest\n  ✓ guests are sent to the sign-in page                                                      0.01s\n  ✓ each guest appears once, with their stays and their next one                             0.02s\n  ✓ the search matches part of a name                                                        0.01s\n  ✓ a name with no bookings is not a guest                                                   0.01s\n  ✓ only a manager sees what a guest has spent, without cancelled stays                      0.02s\n\n   PASS  Tests\\Feature\\Settings\\ProfileUpdateTest\n  ✓ profile page is displayed                                                                0.01s\n  ✓ profile information can be updated                                                       0.01s\n  ✓ email is stored in lowercase so the user can still log in                                0.02s\n  ✓ email must be unique regardless of case                                                  0.01s\n  ✓ email verification status is unchanged when the email address is unchanged               0.01s\n  ✓ user can delete their account                                                            0.01s\n  ✓ correct password must be provided to delete account                                      0.01s\n\n   PASS  Tests\\Feature\\Settings\\SecurityTest\n  ✓ security page is displayed                                                               0.02s\n  ✓ security page requires password confirmation when enabled                                0.01s\n  ✓ security page renders without two factor when feature is disabled                        0.01s\n  ✓ password can be updated                                                                  0.01s\n  ✓ correct password must be provided to update password                                     0.02s\n\n  Tests:    57 passed (267 assertions)\n  Duration: 2.07s",
+    "lang": "pest"
+   }
+  ]
+ },
+ "e98f45e237e3b26f": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "$ php artisan test",
+    "text": "   PASS  Tests\\Unit\\ExampleTest\n  ✓ that true is true\n\n   PASS  Tests\\Feature\\Auth\\AuthenticationTest\n  ✓ login screen can be rendered                                                             0.18s\n  ✓ users can authenticate using the login screen                                            0.03s\n  ✓ users with two factor enabled are redirected to two factor challenge                     0.01s\n  ✓ users can not authenticate with invalid password                                         0.21s\n  ✓ users can logout                                                                         0.01s\n  ✓ users are rate limited                                                                   0.01s\n\n   PASS  Tests\\Feature\\Auth\\EmailVerificationTest\n  ✓ email verification screen can be rendered                                                0.02s\n  ✓ unverified users are redirected to the email verification prompt                         0.01s\n  ✓ email can be verified                                                                    0.01s\n  ✓ email is not verified with invalid hash                                                  0.01s\n  ✓ email is not verified with invalid user id                                               0.01s\n  ✓ verified user is redirected to dashboard from verification prompt                        0.01s\n  ✓ already verified user visiting verification link is redirected without firing event aga… 0.01s\n\n   PASS  Tests\\Feature\\Auth\\PasswordConfirmationTest\n  ✓ confirm password screen can be rendered                                                  0.02s\n  ✓ password confirmation requires authentication                                            0.01s\n\n   PASS  Tests\\Feature\\Auth\\PasswordResetTest\n  ✓ reset password link screen can be rendered                                               0.01s\n  ✓ reset password link can be requested                                                     0.22s\n  ✓ reset password screen can be rendered                                                    0.22s\n  ✓ password can be reset with valid token                                                   0.22s\n  ✓ password cannot be reset with invalid token                                              0.21s\n\n   PASS  Tests\\Feature\\Auth\\RegistrationTest\n  ✓ registration screen can be rendered                                                      0.01s\n  ✓ new users can register                                                                   0.04s\n\n   PASS  Tests\\Feature\\Auth\\TwoFactorChallengeTest\n  ✓ two factor challenge redirects to login when not authenticated                           0.01s\n  ✓ two factor challenge can be rendered                                                     0.02s\n\n   PASS  Tests\\Feature\\Auth\\VerificationNotificationTest\n  ✓ sends verification notification                                                          0.02s\n  ✓ does not send verification notification if email is verified                             0.01s\n\n   FAIL  Tests\\Feature\\BookingTest\n  ✓ guests are sent to the sign-in page                                                      0.01s\n  ✓ the list sends the first page of bookings, in the order guests arrive                    0.02s\n  ✓ the list shows one status when the query string names it                                 0.01s\n  ✓ a new booking is pending and takes its room's rate                                       0.01s\n  ✓ a booking cannot share a night with another in the same room                             0.01s\n  ✓ a stay may begin on the day another one ends                                             0.02s\n  ⨯ a booking's page sends the room's next stays after the page                              0.02s\n  ✓ staff may not confirm a booking                                                          0.01s\n  ✓ a manager confirms a pending booking                                                     0.01s\n  ✓ a cancelled booking stays cancelled                                                      0.01s\n\n   PASS  Tests\\Feature\\DashboardTest\n  ✓ guests are redirected to the login page                                                  0.01s\n  ✓ authenticated users can visit the dashboard                                              0.01s\n\n   PASS  Tests\\Feature\\ExampleTest\n  ✓ returns a successful response                                                            0.01s\n\n   PASS  Tests\\Feature\\GuestTest\n  ✓ guests are sent to the sign-in page                                                      0.01s\n  ✓ each guest appears once, with their stays and their next one                             0.02s\n  ✓ the search matches part of a name                                                        0.01s\n  ✓ a name with no bookings is not a guest                                                   0.01s\n  ✓ only a manager sees what a guest has spent, without cancelled stays                      0.02s\n\n   PASS  Tests\\Feature\\Settings\\ProfileUpdateTest\n  ✓ profile page is displayed                                                                0.01s\n  ✓ profile information can be updated                                                       0.01s\n  ✓ email is stored in lowercase so the user can still log in                                0.02s\n  ✓ email must be unique regardless of case                                                  0.01s\n  ✓ email verification status is unchanged when the email address is unchanged               0.01s\n  ✓ user can delete their account                                                            0.01s\n  ✓ correct password must be provided to delete account                                      0.01s\n\n   PASS  Tests\\Feature\\Settings\\SecurityTest\n  ✓ security page is displayed                                                               0.02s\n  ✓ security page requires password confirmation when enabled                                0.01s\n  ✓ security page renders without two factor when feature is disabled                        0.01s\n  ✓ password can be updated                                                                  0.01s\n  ✓ correct password must be provided to update password                                     0.02s\n  ────────────────────────────────────────────────────────────────────────────────────────────────\n   FAILED  Tests\\Feature\\BookingTest > a booking's page sends the room's next stays after the pa…\n  Property [booking.id] does not exist.\nFailed asserting that false is true.\n\n  at tests/Feature/BookingTest.php:109\n    105▕     $this->actingAs(User::factory()->create())\n    106▕         ->get(route('bookings.show', $booking))\n    107▕         ->assertInertia(fn (Assert $page) => $page\n    108▕             ->component('bookings/Show')\n  ➜ 109▕             ->where('booking.id', $booking->id)\n    110▕             ->missing('roomStays')\n    111▕             ->loadDeferredProps(fn (Assert $reload) => $reload\n    112▕                 ->has('roomStays', 1)\n    113▕                 ->where('roomStays.0.id', $next->id)\n\n      +2 vendor frames\n  3   tests/Feature/BookingTest.php:107\n\n  Tests:    1 failed, 56 passed (251 assertions)\n  Duration: 2.01s",
+    "lang": "pest",
+    "kind": "compiler"
+   }
+  ]
+ },
+ "a5d55210d9e26874": {
+  "ok": true,
+  "reports": []
+ },
+ "63e768e6802cadd6": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "$ php artisan test",
+    "text": "   PASS  Tests\\Unit\\ExampleTest\n  ✓ that true is true\n\n   PASS  Tests\\Feature\\Auth\\AuthenticationTest\n  ✓ login screen can be rendered                                                             0.18s\n  ✓ users can authenticate using the login screen                                            0.03s\n  ✓ users with two factor enabled are redirected to two factor challenge                     0.01s\n  ✓ users can not authenticate with invalid password                                         0.21s\n  ✓ users can logout                                                                         0.01s\n  ✓ users are rate limited                                                                   0.01s\n\n   PASS  Tests\\Feature\\Auth\\EmailVerificationTest\n  ✓ email verification screen can be rendered                                                0.01s\n  ✓ unverified users are redirected to the email verification prompt                         0.01s\n  ✓ email can be verified                                                                    0.01s\n  ✓ email is not verified with invalid hash                                                  0.01s\n  ✓ email is not verified with invalid user id                                               0.01s\n  ✓ verified user is redirected to dashboard from verification prompt                        0.01s\n  ✓ already verified user visiting verification link is redirected without firing event aga… 0.01s\n\n   PASS  Tests\\Feature\\Auth\\PasswordConfirmationTest\n  ✓ confirm password screen can be rendered                                                  0.01s\n  ✓ password confirmation requires authentication                                            0.01s\n\n   PASS  Tests\\Feature\\Auth\\PasswordResetTest\n  ✓ reset password link screen can be rendered                                               0.01s\n  ✓ reset password link can be requested                                                     0.21s\n  ✓ reset password screen can be rendered                                                    0.22s\n  ✓ password can be reset with valid token                                                   0.22s\n  ✓ password cannot be reset with invalid token                                              0.21s\n\n   PASS  Tests\\Feature\\Auth\\RegistrationTest\n  ✓ registration screen can be rendered                                                      0.02s\n  ✓ new users can register                                                                   0.03s\n\n   PASS  Tests\\Feature\\Auth\\TwoFactorChallengeTest\n  ✓ two factor challenge redirects to login when not authenticated                           0.01s\n  ✓ two factor challenge can be rendered                                                     0.01s\n\n   PASS  Tests\\Feature\\Auth\\VerificationNotificationTest\n  ✓ sends verification notification                                                          0.01s\n  ✓ does not send verification notification if email is verified                             0.01s\n\n   FAIL  Tests\\Feature\\BookingTest\n  ✓ guests are sent to the sign-in page                                                      0.01s\n  ✓ the list sends the first page of bookings, in the order guests arrive                    0.01s\n  ✓ the list shows one status when the query string names it                                 0.01s\n  ✓ a new booking is pending and takes its room's rate                                       0.01s\n  ✓ a booking cannot share a night with another in the same room                             0.01s\n  ✓ a stay may begin on the day another one ends                                             0.01s\n  ✓ a booking's page sends the room's next stays after the page                              0.02s\n  ⨯ staff may not confirm a booking                                                          0.01s\n  ✓ a manager confirms a pending booking                                                     0.01s\n  ✓ a cancelled booking stays cancelled                                                      0.01s\n\n   PASS  Tests\\Feature\\DashboardTest\n  ✓ guests are redirected to the login page                                                  0.01s\n  ✓ authenticated users can visit the dashboard                                              0.01s\n\n   PASS  Tests\\Feature\\ExampleTest\n  ✓ returns a successful response                                                            0.01s\n\n   PASS  Tests\\Feature\\GuestTest\n  ✓ guests are sent to the sign-in page                                                      0.01s\n  ✓ each guest appears once, with their stays and their next one                             0.02s\n  ✓ the search matches part of a name                                                        0.01s\n  ✓ a name with no bookings is not a guest                                                   0.01s\n  ✓ only a manager sees what a guest has spent, without cancelled stays                      0.01s\n\n   PASS  Tests\\Feature\\Settings\\ProfileUpdateTest\n  ✓ profile page is displayed                                                                0.01s\n  ✓ profile information can be updated                                                       0.01s\n  ✓ email is stored in lowercase so the user can still log in                                0.01s\n  ✓ email must be unique regardless of case                                                  0.02s\n  ✓ email verification status is unchanged when the email address is unchanged               0.01s\n  ✓ user can delete their account                                                            0.01s\n  ✓ correct password must be provided to delete account                                      0.01s\n\n   PASS  Tests\\Feature\\Settings\\SecurityTest\n  ✓ security page is displayed                                                               0.01s\n  ✓ security page requires password confirmation when enabled                                0.01s\n  ✓ security page renders without two factor when feature is disabled                        0.01s\n  ✓ password can be updated                                                                  0.01s\n  ✓ correct password must be provided to update password                                     0.01s\n  ────────────────────────────────────────────────────────────────────────────────────────────────\n   FAILED  Tests\\Feature\\BookingTest > staff may not confirm a booking\n  Expected response status code [403] but received 302.\nFailed asserting that 302 is identical to 403.\n\n  at tests/Feature/BookingTest.php:123\n    119▕     $booking = booking();\n    120▕\n    121▕     $this->actingAs(User::factory()->create())\n    122▕         ->patch(route('bookings.status', $booking), ['status' => 'confirmed'])\n  ➜ 123▕         ->assertForbidden();\n    124▕\n    125▕     expect($booking->refresh()->status)->toBe(BookingStatus::Pending);\n    126▕ });\n    127▕\n\n  Tests:    1 failed, 56 passed (266 assertions)\n  Duration: 1.91s",
+    "lang": "pest",
+    "kind": "compiler"
+   }
+  ]
+ },
+ "87dd9d5210029cb1": {
+  "ok": true,
+  "reports": []
+ },
+ "56832396cdebcea2": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "$ php artisan test",
+    "text": "   PASS  Tests\\Unit\\ExampleTest\n  ✓ that true is true\n\n   PASS  Tests\\Feature\\Auth\\AuthenticationTest\n  ✓ login screen can be rendered                                                             0.18s\n  ✓ users can authenticate using the login screen                                            0.03s\n  ✓ users with two factor enabled are redirected to two factor challenge                     0.01s\n  ✓ users can not authenticate with invalid password                                         0.21s\n  ✓ users can logout                                                                         0.01s\n  ✓ users are rate limited                                                                   0.01s\n\n   PASS  Tests\\Feature\\Auth\\EmailVerificationTest\n  ✓ email verification screen can be rendered                                                0.01s\n  ✓ unverified users are redirected to the email verification prompt                         0.01s\n  ✓ email can be verified                                                                    0.01s\n  ✓ email is not verified with invalid hash                                                  0.01s\n  ✓ email is not verified with invalid user id                                               0.01s\n  ✓ verified user is redirected to dashboard from verification prompt                        0.01s\n  ✓ already verified user visiting verification link is redirected without firing event aga… 0.01s\n\n   PASS  Tests\\Feature\\Auth\\PasswordConfirmationTest\n  ✓ confirm password screen can be rendered                                                  0.02s\n  ✓ password confirmation requires authentication                                            0.01s\n\n   PASS  Tests\\Feature\\Auth\\PasswordResetTest\n  ✓ reset password link screen can be rendered                                               0.01s\n  ✓ reset password link can be requested                                                     0.21s\n  ✓ reset password screen can be rendered                                                    0.22s\n  ✓ password can be reset with valid token                                                   0.22s\n  ✓ password cannot be reset with invalid token                                              0.21s\n\n   PASS  Tests\\Feature\\Auth\\RegistrationTest\n  ✓ registration screen can be rendered                                                      0.02s\n  ✓ new users can register                                                                   0.05s\n\n   PASS  Tests\\Feature\\Auth\\TwoFactorChallengeTest\n  ✓ two factor challenge redirects to login when not authenticated                           0.01s\n  ✓ two factor challenge can be rendered                                                     0.02s\n\n   PASS  Tests\\Feature\\Auth\\VerificationNotificationTest\n  ✓ sends verification notification                                                          0.02s\n  ✓ does not send verification notification if email is verified                             0.01s\n\n   FAIL  Tests\\Feature\\BookingTest\n  ✓ guests are sent to the sign-in page                                                      0.01s\n  ✓ the list sends the first page of bookings, in the order guests arrive                    0.02s\n  ✓ the list shows one status when the query string names it                                 0.02s\n  ✓ a new booking is pending and takes its room's rate                                       0.01s\n  ✓ a booking cannot share a night with another in the same room                             0.01s\n  ⨯ a stay may begin on the day another one ends                                             0.01s\n  ✓ a booking's page sends the room's next stays after the page                              0.02s\n  ✓ staff may not confirm a booking                                                          0.01s\n  ✓ a manager confirms a pending booking                                                     0.02s\n  ✓ a cancelled booking stays cancelled                                                      0.01s\n\n   PASS  Tests\\Feature\\DashboardTest\n  ✓ guests are redirected to the login page                                                  0.01s\n  ✓ authenticated users can visit the dashboard                                              0.01s\n\n   PASS  Tests\\Feature\\ExampleTest\n  ✓ returns a successful response                                                            0.01s\n\n   PASS  Tests\\Feature\\GuestTest\n  ✓ guests are sent to the sign-in page                                                      0.01s\n  ✓ each guest appears once, with their stays and their next one                             0.02s\n  ✓ the search matches part of a name                                                        0.01s\n  ✓ a name with no bookings is not a guest                                                   0.01s\n  ✓ only a manager sees what a guest has spent, without cancelled stays                      0.02s\n\n   PASS  Tests\\Feature\\Settings\\ProfileUpdateTest\n  ✓ profile page is displayed                                                                0.02s\n  ✓ profile information can be updated                                                       0.01s\n  ✓ email is stored in lowercase so the user can still log in                                0.02s\n  ✓ email must be unique regardless of case                                                  0.01s\n  ✓ email verification status is unchanged when the email address is unchanged               0.01s\n  ✓ user can delete their account                                                            0.01s\n  ✓ correct password must be provided to delete account                                      0.02s\n\n   PASS  Tests\\Feature\\Settings\\SecurityTest\n  ✓ security page is displayed                                                               0.02s\n  ✓ security page requires password confirmation when enabled                                0.01s\n  ✓ security page renders without two factor when feature is disabled                        0.01s\n  ✓ password can be updated                                                                  0.01s\n  ✓ correct password must be provided to update password                                     0.02s\n  ────────────────────────────────────────────────────────────────────────────────────────────────\n   FAILED  Tests\\Feature\\BookingTest > a stay may begin on the day another one ends\n  Session has unexpected errors:\n\n{\n    \"default\": [\n        \"The room is already booked for some of these nights.\"\n    ]\n}\nFailed asserting that true is false.\n\n  at tests/Feature/BookingTest.php:96\n     92▕             'room' => 'Garden 2',\n     93▕             'checkIn' => '2027-01-17',\n     94▕             'checkOut' => '2027-01-18',\n     95▕         ])\n  ➜  96▕         ->assertSessionHasNoErrors();\n     97▕\n     98▕     expect(Booking::count())->toBe(2);\n     99▕ });\n    100▕\n\n  Tests:    1 failed, 56 passed (266 assertions)\n  Duration: 2.04s",
+    "lang": "pest",
+    "kind": "compiler"
+   }
+  ]
+ },
+ "e171cf2fa46820fd": {
+  "ok": true,
+  "reports": []
+ },
+ "bf606e772e3cc6b0": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "$ vendor/bin/phpstan analyse",
+    "text": " ------ --------------------------------------------------------\n  Line   app/Http/Requests/BookingRequest.php\n ------ --------------------------------------------------------\n  53     Call to an undefined method (object|string)::getKey().\n         🪪  method.notFound\n ------ --------------------------------------------------------\n\n [ERROR] Found 1 error\n\nNote: Using configuration file phpstan.neon.",
+    "lang": "text",
+    "kind": "compiler"
+   }
+  ]
+ },
+ "bfa83829feafabc1": {
+  "ok": true,
+  "reports": []
+ },
+ "f74b72718266897a": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "$ npm run types:check",
+    "text": "> types:check\n> vue-tsc --noEmit\n\nresources/js/pages/bookings/Index.vue(88,33): error TS2339: Property 'length' does not exist on type '{ data: Booking[]; meta: { total: number; }; }'.",
+    "lang": "tsc",
+    "kind": "compiler"
+   }
+  ]
+ },
+ "1a71481c74f2b23a": {
+  "ok": true,
+  "reports": []
+ },
+ "25f7567bee08d7d4": {
+  "ok": true,
+  "reports": [
+   {
+    "label": "After npm run build:ssr and php artisan inertia:start-ssr",
+    "text": "$ curl -s -b cookies.txt 'http://localhost:8000/bookings/1' | grep -oE '<title[^>]*>[^<]*</title>|<h1[^>]*>[^<]*</h1>|<p[^>]*>Loading…</p>'\n<title data-inertia=\"\">Sara Haddad - Laravel</title>\n<h1 class=\"text-xl font-semibold\">Sara Haddad</h1>\n<p class=\"text-sm text-muted-foreground\">Loading…</p>",
+    "lang": "json"
+   }
+  ]
  }
 }

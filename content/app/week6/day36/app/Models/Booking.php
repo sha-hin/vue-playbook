@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Models;
+
+use App\Enums\BookingStatus;
+use Database\Factories\BookingFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
+
+/**
+ * @property int $id
+ * @property string $guest
+ * @property string $room
+ * @property Carbon $check_in
+ * @property Carbon $check_out
+ * @property int $nightly_rate_cents
+ * @property BookingStatus $status
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ */
+#[Fillable(['guest', 'room', 'check_in', 'check_out', 'nightly_rate_cents', 'status'])]
+class Booking extends Model
+{
+    /** @use HasFactory<BookingFactory> */
+    use HasFactory;
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'check_in' => 'date',
+            'check_out' => 'date',
+            'status' => BookingStatus::class,
+        ];
+    }
+}

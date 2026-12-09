@@ -173,7 +173,8 @@ const htmlFiles = dir => existsSync(dir) ? readdirSync(dir, { recursive: true })
 
 for (const [name, body] of pages) {
   for (const b of codeBlocks(body)) {
-    if (!isProject(b)) continue;
+    // The Laravel app has its own checker, build/check-laravel.mjs.
+    if (!isProject(b) || b.app === 'laravel') continue;
     const where = `${name}: ${b.path}${b.broken ? ` (broken: ${b.broken})` : ''}`;
     // A file that only works with the next block (a module whose callers change next) is written into
     // the app but checked with that block: `defer: true`.
@@ -312,5 +313,9 @@ for (const [name, body] of pages) {
 if (existsSync(DEMOS)) for (const dir of readdirSync(DEMOS)) if (!results[dir]?.demo) rmSync(join(DEMOS, dir), { recursive: true, force: true });
 
 mkdirSync(dirname(OUT), { recursive: true });
+// The Laravel app's results are build/check-laravel.mjs's to keep: carry them over as they are.
+for (const [, body] of pages) {
+  for (const b of codeBlocks(body)) if (isProject(b) && b.app === 'laravel' && previous[b.key]) results[b.key] = previous[b.key];
+}
 writeFileSync(OUT, `${JSON.stringify(results, null, 1)}\n`);
 console.log(`\nChecked ${checked} blocks, reused ${reused} unchanged results.`);

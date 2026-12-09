@@ -19,6 +19,11 @@ import { createHash } from 'node:crypto';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const SCAFFOLD = join(ROOT, 'build', 'fixtures', 'scaffold');
+// Week 6 builds a second app, from the Laravel Vue starter kit (a lesson with `app: 'laravel'`). Each app
+// has its own files, followed separately.
+export const LARAVEL = join(ROOT, 'build', 'fixtures', 'laravel');
+export const FIXTURES = { bookings: SCAFFOLD, laravel: LARAVEL };
+export const appOf = body => body.app || 'bookings';
 
 // Every block with code, in reading order, wherever it sits in a lesson.
 export function codeBlocks(lesson) {
@@ -43,30 +48,34 @@ export const isProject = b => !!b.project && !b.fragment;
 
 // The scaffold's own files, as create-vue wrote them (package-lock.json left out: it is not shown and
 // only the checker's install uses it).
-export function scaffoldFiles() {
+// For the Laravel app: the starter kit's files as `laravel new` wrote them, lock files and images left out.
+export function scaffoldFiles(app = 'bookings') {
+  const root = FIXTURES[app];
   const files = {};
   const walk = dir => {
     for (const name of readdirSync(dir)) {
       const full = join(dir, name);
       if (statSync(full).isDirectory()) { walk(full); continue; }
-      const rel = relative(SCAFFOLD, full);
-      if (rel === 'package-lock.json' || name.endsWith('.ico')) continue;
+      const rel = relative(root, full);
+      if (rel === 'package-lock.json' || rel === 'composer.lock' || /\.(ico|png)$/.test(name)) continue;
       files[rel] = readFileSync(full, 'utf8');
     }
   };
-  walk(SCAFFOLD);
+  walk(root);
   return files;
 }
-const SCAFFOLD_HASH = (() => {
+const fixtureHash = app => {
   const h = createHash('sha256');
-  for (const [p, c] of Object.entries(scaffoldFiles()).sort()) h.update(`${p}\0${c}\0`);
-  h.update(readFileSync(join(SCAFFOLD, 'package-lock.json')));
-  h.update(readFileSync(join(ROOT, 'build', 'fixtures', 'deps', 'package-lock.json')));
+  for (const [p, c] of Object.entries(scaffoldFiles(app)).sort()) h.update(`${p}\0${c}\0`);
+  h.update(readFileSync(join(FIXTURES[app], 'package-lock.json')));
+  if (app === 'laravel') h.update(readFileSync(join(LARAVEL, 'composer.lock')));
+  else h.update(readFileSync(join(ROOT, 'build', 'fixtures', 'deps', 'package-lock.json')));
   return h.digest('hex');
-})();
+};
+const FIXTURE_HASH = { bookings: fixtureHash('bookings'), laravel: fixtureHash('laravel') };
 
-const stateHash = files => {
-  const h = createHash('sha256').update(SCAFFOLD_HASH);
+const stateHash = (files, app) => {
+  const h = createHash('sha256').update(FIXTURE_HASH[app]);
   for (const [p, c] of Object.entries(files).sort()) h.update(`${p}\0${c === null ? '\u0001deleted' : c}\0`);
   return h.digest('hex');
 };
@@ -78,22 +87,25 @@ const stateHash = files => {
 // A practice solution that spans files: blocks with the same `aside: 'name'` build on each other, on top
 // of the app, and the app goes on without all of them.
 export function timeline(pages) {
-  let files = {};
+  const byApp = { bookings: {}, laravel: {} };
   const asides = {};
   for (const [, body] of pages) {
+    const app = appOf(body);
     for (const b of codeBlocks(body)) {
       if (!isProject(b)) continue;
+      b.app = app;
+      const files = byApp[app];
       const base = typeof b.aside === 'string' && asides[b.aside] ? asides[b.aside] : files;
       const next = { ...base, [filePathOf(b)]: b.code };
       if (typeof b.aside === 'string') asides[b.aside] = next;
       for (const p of b.remove || []) next[p] = null;
       b.files = next;
       b.key = createHash('sha256').update(JSON.stringify({
-        state: stateHash(next), file: filePathOf(b), broken: b.broken || null, expect: b.expect || null,
+        state: stateHash(next, app), file: filePathOf(b), broken: b.broken || null, expect: b.expect || null,
         demo: b.demo ? true : null, ...(b.build ? { build: true } : {}), ...(b.test ? { test: true } : {}), ...(b.run ? { run: b.run } : {}), ...(b.serve ? { serve: b.serve } : {}), ...(b.demo && b.demo.paths ? { paths: b.demo.paths } : {}),
       })).digest('hex').slice(0, 16);
-      if ((!b.broken || b.keep) && !b.aside) files = next;
+      if ((!b.broken || b.keep) && !b.aside) byApp[app] = next;
     }
   }
-  return files;
+  return byApp.bookings;
 }

@@ -125,6 +125,14 @@ const LANGS = {
     [String.raw`➜`, 'g'],
     [String.raw`https?:\/\/[^\s]+`, 'v'],
   ],
+  // php artisan test (Pest), without colours.
+  pest: [
+    [String.raw`^\s*(?:✓|PASS)[^\n]*`, 'g'],
+    [String.raw`^\s*(?:⨯|✗|FAIL|FAILED)[^\n]*`, 'e'],
+    [String.raw`^\s*(?:Tests|Duration):[^\n]*`, 'c'],
+    [String.raw`\b\d+ failed\b`, 'e'],
+    [String.raw`\b\d+ passed\b`, 'g'],
+  ],
   // vitest run, without colours: passed and failed files and tests, the summary.
   vitest: [
     [String.raw`^ ✓[^\n]*`, 'g'],

@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>Laravel Inertia with Vue: Build the guests area on Inertia | Vue Playbook</title>
+<meta name="description" content="Day 41 of Vue for Laravel developers, the Week 6 build day: the guests list and a guest’s page, built on Laravel and Inertia with a controller, a search with partial reloads, a policy and Pest tests, in place of an API, a router and a store.">
+<link rel="canonical" href="https://sha-hin.dev/vue-playbook/41-build-guests-on-inertia/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Mohamed Shahin">
+<meta name="theme-color" content="#f1f3f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1218" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="Vue Playbook">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Laravel Inertia with Vue: Build the guests area on Inertia | Vue Playbook">
+<meta property="og:description" content="Day 41 of Vue for Laravel developers, the Week 6 build day: the guests list and a guest’s page, built on Laravel and Inertia with a controller, a search with partial reloads, a policy and Pest tests, in place of an API, a router and a store.">
+<meta property="og:url" content="https://sha-hin.dev/vue-playbook/41-build-guests-on-inertia/">
+<meta property="og:image" content="https://sha-hin.dev/vue-playbook/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vue Playbook: Vue for Laravel developers in 6 weeks">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Laravel Inertia with Vue: Build the guests area on Inertia | Vue Playbook">
+<meta name="twitter:description" content="Day 41 of Vue for Laravel developers, the Week 6 build day: the guests list and a guest’s page, built on Laravel and Inertia with a controller, a search with partial reloads, a policy and Pest tests, in place of an API, a router and a store.">
+<meta name="twitter:image" content="https://sha-hin.dev/vue-playbook/assets/og.png">
+<link rel="icon" href="../assets/favicon.svg?v=b66b7d823e" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=ffedfe6e66">
+<script defer src="https://static.sha-hin.dev/a.js" data-host-url="https://static.sha-hin.dev" data-website-id="37b7903a-c779-475f-b20f-18fe98cd4d70" data-domains="sha-hin.dev,sha-hin.github.io"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Week 6, Day 6: Build the guests area on Inertia","description":"Day 41 of Vue for Laravel developers, the Week 6 build day: the guests list and a guest’s page, built on Laravel and Inertia with a controller, a search with partial reloads, a policy and Pest tests, in place of an API, a router and a store.","url":"https://sha-hin.dev/vue-playbook/41-build-guests-on-inertia/","mainEntityOfPage":"https://sha-hin.dev/vue-playbook/41-build-guests-on-inertia/","image":"https://sha-hin.dev/vue-playbook/assets/og.png","inLanguage":"en","datePublished":"2026-12-08","dateModified":"2026-12-09","author":{"@type":"Person","name":"Mohamed Shahin","url":"https://sha-hin.dev"},"publisher":{"@type":"Person","name":"Mohamed Shahin","url":"https://sha-hin.dev"},"isPartOf":{"@id":"https://sha-hin.dev/vue-playbook/#website"},"about":["Inertia","policies","useForm","Vue.js","TypeScript"],"proficiencyLevel":"Beginner"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vue Playbook","item":"https://sha-hin.dev/vue-playbook/"},{"@type":"ListItem","position":2,"name":"Week 6, Day 6: Build the guests area on Inertia","item":"https://sha-hin.dev/vue-playbook/41-build-guests-on-inertia/"}]}]}</script>
+</head>
+<body data-page="41-build-guests-on-inertia" data-prefix="../">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#8a94a3"/></marker>
+<marker id="arx" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#d1453b"/></marker>
+</defs></svg>
+<div class="wrap">
+<div class="topbar">
+<a class="brand" href="../">Vue Playbook</a>
+<div class="tools">
+<button type="button" class="searchbtn" aria-label="Search lessons and concepts (Ctrl K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search</span><span class="keys" aria-hidden="true"><kbd class="k-mod">Ctrl</kbd><kbd>K</kbd></span></button>
+<button type="button" class="iconbtn theme-toggle" aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div>
+</div>
+<main>
+<article class="chapter"><header class="chead">
+<p class="crumbs"><a href="../">Course</a> › Week 6 · Moving to Laravel + Inertia › Day 6 · lesson 41 of 42 · 35 min reading + 60–90 min practice</p>
+<h1>Build the guests area on Inertia</h1>
+<p class="subtitle">Week 3’s guests pages again, on Laravel: controllers, policies and Inertia pages instead of an API and a router.</p>
+<p class="tags"><span class="ptag">Inertia</span><span class="ptag">policies</span><span class="ptag">useForm</span></p>
+</header>
+<details class="toc scene-toc"><summary>On this page</summary><ol><li><a href="#today">Today in the app</a></li><li><a href="#the-brief">The brief</a></li><li><a href="#one-way-to-build-it">One way to build it</a></li><li><a href="#check-your-version">Check your version</a></li><li><a href="#remember">Remember</a></li></ol></details>
+<section class="incident task" id="today" aria-label="What we add today">
+<p class="inc-head"><span class="inc-dot" aria-hidden="true"></span>Today in the app</p>
+<p class="inc-msg">A guests list with a search, a page for each guest with their bookings, what they have spent shown to managers only, a link in the sidebar, and tests for all of it.</p>
+</section>
+<section class="lead"><p>In Week 3 the <a href="../20-build-guests-pages/">guests pages</a> took a store, an API module and two routes. Today the same feature is built the way this week has taught: a controller sends each page what it shows, and the pages only draw it. No new idea; each part of the brief is one of this week’s tools.</p></section>
+<section id="the-brief"><h2>The brief</h2><div class="blocks"><div class="block"><div class="tablewrap"><table><thead><tr><th scope="col">The guests pages must</th><th scope="col">You need</th></tr></thead>
+<tbody><tr><th scope="row">List every guest once, by name, with their number of stays and the day of their next one that is not cancelled</th><td>A grouped query in a controller, and <code>Inertia::render</code>, <a href="../36-laravel-and-inertia/">the app on Laravel</a></td></tr><tr><th scope="row">Filter the list by part of a name as the user types, without reloading the page or the sidebar</th><td><code>router.get</code> with <code>only</code>, <code>preserveState</code> and <code>replace</code>, <a href="../38-forms-and-data-loading/">partial reloads</a></td></tr><tr><th scope="row">Have a page per guest with their bookings, linked from the list, and answer 404 for a name with no bookings</th><td>A route parameter, Wayfinder, <code>setLayoutProps</code>, <a href="../37-navigation-and-shared-data/">typed routes</a></td></tr><tr><th scope="row">Show what a guest has spent to managers only</th><td>A policy method and a prop that is <code>null</code> for everyone else, <a href="../39-optimistic-updates-and-permissions/">permissions</a></td></tr><tr><th scope="row">Be in the sidebar, and be covered by tests</th><td><code>AppSidebar</code>, Pest and <code>assertInertia</code>, <a href="../40-ssr-tests-and-deploy/">tests</a></td></tr></tbody></table></div><p>A guest is the name on their bookings: there is no guests table. Keep that choice, and know its limit: two people with the same name are one guest.</p></div><div class="block"><p class="rule"><span>Rule</span>Build it yourself first. The version below is one good answer, not the only one.</p></div></div></section>
+<section id="one-way-to-build-it"><h2>One way to build it</h2><div class="blocks"><div class="block"><h3>1. The policy</h3><p>One more ability, about bookings in general rather than one booking:</p><div class="codebox changed">
+<div class="filehead"><span class="path">app/Policies/BookingPolicy.php</span><span class="badge">changed since Week 6 · Day 4: <span class="plus">+9</span> <span class="minus">−1</span></span></div>
+<pre class="code diff" data-copy="&lt;?php
+
+namespace App\Policies;
+
+use App\Models\Booking;
+use App\Models\User;
+
+/**
+ * Who may do what with a booking. Every signed-in user may see, create and change bookings; only a
+ * manager may decide on one, or see what guests have spent.
+ */
+class BookingPolicy
+{
+    /**
+     * Confirm or cancel a booking.
+     */
+    public function changeStatus(User $user, Booking $booking): bool
+    {
+        return $user-&gt;isManager();
+    }
+
+    /**
+     * See how much a guest has spent over all their stays.
+     */
+    public function viewRevenue(User $user): bool
+    {
+        return $user-&gt;isManager();
+    }
+}"><code><details class="fold"><summary>6 unchanged lines</summary><span class="ln">&lt;?php</span><span class="ln"> </span><span class="ln"><span class="k">namespace</span> <span class="t">App</span>\<span class="t">Policies</span>;</span><span class="ln"> </span><span class="ln"><span class="k">use</span> <span class="t">App</span>\<span class="t">Models</span>\<span class="t">Booking</span>;</span><span class="ln"><span class="k">use</span> <span class="t">App</span>\<span class="t">Models</span>\<span class="t">User</span>;</span></details><span class="ln"> </span><span class="ln"><span class="c">/**</span></span><span class="ln"><span class="c"> * Who may do what with a booking. Every signed-in user may see, create and change bookings; only a</span></span><span class="ln del"><span class="c"> * manager may decide on one.</span></span><span class="ln add"><span class="c"> * manager may decide on one, or see what guests have spent.</span></span><span class="ln"><span class="c"> */</span></span><span class="ln"><span class="k">class</span> <span class="t">BookingPolicy</span></span><span class="ln">{</span><span class="ln">    <span class="c">/**</span></span><span class="ln"><span class="c">     * Confirm or cancel a booking.</span></span><span class="ln"><span class="c">     */</span></span><span class="ln">    <span class="k">public</span> <span class="k">function</span> <span class="f">changeStatus</span>(<span class="t">User</span> <span class="v">$user</span>, <span class="t">Booking</span> <span class="v">$booking</span>): <span class="k">bool</span></span><span class="ln">    {</span><span class="ln">        <span class="k">return</span> <span class="v">$user</span>-&gt;<span class="f">isManager</span>();</span><span class="ln">    }</span><span class="ln add"> </span><span class="ln add">    <span class="c">/**</span></span><span class="ln add"><span class="c">     * See how much a guest has spent over all their stays.</span></span><span class="ln add"><span class="c">     */</span></span><span class="ln add">    <span class="k">public</span> <span class="k">function</span> <span class="f">viewRevenue</span>(<span class="t">User</span> <span class="v">$user</span>): <span class="k">bool</span></span><span class="ln add">    {</span><span class="ln add">        <span class="k">return</span> <span class="v">$user</span>-&gt;<span class="f">isManager</span>();</span><span class="ln add">    }</span><span class="ln">}</span></code></pre>
+</div></div><div class="block"><h3>2. The controller</h3><p>The list is one query grouped by name, so a guest with ten stays is one row. <code>toBase()</code> returns plain rows instead of <code>Booking</code> models, which these rows are not, and <code>map</code> gives each the shape the page’s type has. The guest’s page asks the policy with <code>Gate::allows('viewRevenue', Booking::class)</code>: the class, since the question is not about one booking.</p><div class="codebox">
+<div class="filehead"><span class="path">app/Http/Controllers/GuestController.php</span><span class="badge new">new file</span></div>
+<pre class="code"><code>&lt;?php
+
+<span class="k">namespace</span> <span class="t">App</span>\<span class="t">Http</span>\<span class="t">Controllers</span>;
+
+<span class="k">use</span> <span class="t">App</span>\<span class="t">Enums</span>\<span class="t">BookingStatus</span>;
+<span class="k">use</span> <span class="t">App</span>\<span class="t">Http</span>\<span class="t">Resources</span>\<span class="t">BookingResource</span>;
+<span class="k">use</span> <span class="t">App</span>\<span class="t">Models</span>\<span class="t">Booking</span>;
+<span class="k">use</span> <span class="t">Illuminate</span>\<span class="t">Http</span>\<span class="t">Request</span>;
+<span class="k">use</span> <span class="t">Illuminate</span>\<span class="t">Support</span>\<span class="t">Facades</span>\<span class="t">Gate</span>;
+<span class="k">use</span> <span class="t">Inertia</span>\<span class="t">Inertia</span>;
+<span class="k">use</span> <span class="t">Inertia</span>\<span class="t">Response</span>;
+
+<span class="c">/**</span>
+<span class="c"> * Guests are not records of their own: a guest is the name on their bookings. Two guests with the same</span>
+<span class="c"> * name are one guest here, which is the limit of that choice.</span>
+<span class="c"> */</span>
+<span class="k">class</span> <span class="t">GuestController</span> <span class="k">extends</span> <span class="t">Controller</span>
+{
+    <span class="c">/**</span>
+<span class="c">     * Every guest, by name, with how many stays they have and when the next one begins. The search</span>
+<span class="c">     * matches any part of the name.</span>
+<span class="c">     */</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="f">index</span>(<span class="t">Request</span> <span class="v">$request</span>): <span class="t">Response</span>
+    {
+        <span class="v">$search</span> = <span class="v">$request</span>-&gt;<span class="f">string</span>(<span class="s">'search'</span>)-&gt;<span class="f">trim</span>()-&gt;<span class="f">toString</span>();
+        <span class="v">$today</span> = <span class="f">now</span>()-&gt;<span class="f">toDateString</span>();
+
+        <span class="v">$guests</span> = <span class="t">Booking</span>::<span class="f">query</span>()
+            -&gt;<span class="f">selectRaw</span>(<span class="s">'guest, count(*) as stays'</span>)
+            -&gt;<span class="f">selectRaw</span>(<span class="s">'min(case when check_in &gt;= ? and status != ? then date(check_in) end) as next_stay'</span>, [<span class="v">$today</span>, <span class="t">BookingStatus</span>::<span class="t">Cancelled</span>-&gt;value])
+            -&gt;<span class="f">when</span>(<span class="v">$search</span> !== <span class="s">''</span>, <span class="k">fn</span> (<span class="v">$query</span>) =&gt; <span class="v">$query</span>-&gt;<span class="f">where</span>(<span class="s">'guest'</span>, <span class="s">'like'</span>, <span class="s">'%'</span>.<span class="v">$search</span>.<span class="s">'%'</span>))
+            -&gt;<span class="f">groupBy</span>(<span class="s">'guest'</span>)
+            -&gt;<span class="f">orderBy</span>(<span class="s">'guest'</span>)
+            -&gt;<span class="f">toBase</span>()
+            -&gt;<span class="f">get</span>()
+            -&gt;<span class="f">map</span>(<span class="k">fn</span> (<span class="k">object</span> <span class="v">$row</span>): <span class="k">array</span> =&gt; [
+                <span class="s">'name'</span> =&gt; (<span class="k">string</span>) <span class="v">$row</span>-&gt;guest,
+                <span class="s">'stays'</span> =&gt; (<span class="k">int</span>) <span class="v">$row</span>-&gt;stays,
+                <span class="s">'nextStay'</span> =&gt; <span class="v">$row</span>-&gt;next_stay === <span class="k">null</span> ? <span class="k">null</span> : (<span class="k">string</span>) <span class="v">$row</span>-&gt;next_stay,
+            ]);
+
+        <span class="k">return</span> <span class="t">Inertia</span>::<span class="f">render</span>(<span class="s">'guests/Index'</span>, [
+            <span class="s">'guests'</span> =&gt; <span class="v">$guests</span>,
+            <span class="s">'search'</span> =&gt; <span class="v">$search</span>,
+        ]);
+    }
+
+    <span class="c">/**</span>
+<span class="c">     * One guest's bookings, newest stay first; a name with no bookings is a 404. What they have spent</span>
+<span class="c">     * counts the stays that are not cancelled, and only a manager receives it.</span>
+<span class="c">     */</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="f">show</span>(<span class="k">string</span> <span class="v">$guest</span>): <span class="t">Response</span>
+    {
+        <span class="v">$bookings</span> = <span class="t">Booking</span>::<span class="f">query</span>()-&gt;<span class="f">where</span>(<span class="s">'guest'</span>, <span class="v">$guest</span>)-&gt;<span class="f">orderByDesc</span>(<span class="s">'check_in'</span>)-&gt;<span class="f">get</span>();
+
+        <span class="f">abort_if</span>(<span class="v">$bookings</span>-&gt;<span class="f">isEmpty</span>(), <span class="n">404</span>);
+
+        <span class="k">return</span> <span class="t">Inertia</span>::<span class="f">render</span>(<span class="s">'guests/Show'</span>, [
+            <span class="s">'name'</span> =&gt; <span class="v">$guest</span>,
+            <span class="s">'bookings'</span> =&gt; <span class="t">BookingResource</span>::<span class="f">collection</span>(<span class="v">$bookings</span>)-&gt;<span class="f">resolve</span>(),
+            <span class="s">'spentCents'</span> =&gt; <span class="t">Gate</span>::<span class="f">allows</span>(<span class="s">'viewRevenue'</span>, <span class="t">Booking</span>::class)
+                ? <span class="v">$bookings</span>
+                    -&gt;<span class="f">where</span>(<span class="s">'status'</span>, <span class="s">'!='</span>, <span class="t">BookingStatus</span>::<span class="t">Cancelled</span>)
+                    -&gt;<span class="f">sum</span>(<span class="k">fn</span> (<span class="t">Booking</span> <span class="v">$booking</span>): <span class="k">int</span> =&gt; (<span class="k">int</span>) <span class="v">$booking</span>-&gt;check_in-&gt;<span class="f">diffInDays</span>(<span class="v">$booking</span>-&gt;check_out) * <span class="v">$booking</span>-&gt;nightly_rate_cents)
+                : <span class="k">null</span>,
+        ]);
+    }
+}</code></pre>
+</div><p>The spend is computed from the bookings already loaded, in PHP. That is fine for the stays of one guest; a report over every guest would sum in the database instead.</p></div><div class="block"><h3>3. The routes</h3><div class="codebox changed">
+<div class="filehead"><span class="path">routes/web.php</span><span class="badge">changed since Week 6 · Day 4: <span class="plus">+3</span></span></div>
+<pre class="code diff" data-copy="&lt;?php
+
+use App\Http\Controllers\BookingController;
+use App\Http\Controllers\BookingStatusController;
+use App\Http\Controllers\GuestController;
+use App\Http\Controllers\RoomAvailabilityController;
+use Illuminate\Support\Facades\Route;
+
+Route::inertia('/', 'Welcome')-&gt;name('home');
+
+Route::middleware(['auth', 'verified'])-&gt;group(function () {
+    Route::inertia('dashboard', 'Dashboard')-&gt;name('dashboard');
+    // Before the resource, or bookings/{booking} would take &quot;availability&quot; for a booking's id.
+    Route::get('bookings/availability', RoomAvailabilityController::class)-&gt;name('bookings.availability');
+    Route::resource('bookings', BookingController::class)-&gt;except('destroy');
+    Route::patch('bookings/{booking}/status', [BookingStatusController::class, 'update'])-&gt;name('bookings.status');
+    Route::get('guests', [GuestController::class, 'index'])-&gt;name('guests.index');
+    Route::get('guests/{guest}', [GuestController::class, 'show'])-&gt;name('guests.show');
+});
+
+require __DIR__.'/settings.php';"><code><span class="ln">&lt;?php</span><span class="ln"> </span><span class="ln"><span class="k">use</span> <span class="t">App</span>\<span class="t">Http</span>\<span class="t">Controllers</span>\<span class="t">BookingController</span>;</span><span class="ln"><span class="k">use</span> <span class="t">App</span>\<span class="t">Http</span>\<span class="t">Controllers</span>\<span class="t">BookingStatusController</span>;</span><span class="ln add"><span class="k">use</span> <span class="t">App</span>\<span class="t">Http</span>\<span class="t">Controllers</span>\<span class="t">GuestController</span>;</span><span class="ln"><span class="k">use</span> <span class="t">App</span>\<span class="t">Http</span>\<span class="t">Controllers</span>\<span class="t">RoomAvailabilityController</span>;</span><span class="ln"><span class="k">use</span> <span class="t">Illuminate</span>\<span class="t">Support</span>\<span class="t">Facades</span>\<span class="t">Route</span>;</span><span class="ln"> </span><span class="ln"><span class="t">Route</span>::<span class="f">inertia</span>(<span class="s">'/'</span>, <span class="s">'Welcome'</span>)-&gt;<span class="f">name</span>(<span class="s">'home'</span>);</span><span class="ln"> </span><span class="ln"><span class="t">Route</span>::<span class="f">middleware</span>([<span class="s">'auth'</span>, <span class="s">'verified'</span>])-&gt;<span class="f">group</span>(<span class="k">function</span> () {</span><span class="ln">    <span class="t">Route</span>::<span class="f">inertia</span>(<span class="s">'dashboard'</span>, <span class="s">'Dashboard'</span>)-&gt;<span class="f">name</span>(<span class="s">'dashboard'</span>);</span><span class="ln">    <span class="c">// Before the resource, or bookings/{booking} would take &quot;availability&quot; for a booking's id.</span></span><span class="ln">    <span class="t">Route</span>::<span class="f">get</span>(<span class="s">'bookings/availability'</span>, <span class="t">RoomAvailabilityController</span>::class)-&gt;<span class="f">name</span>(<span class="s">'bookings.availability'</span>);</span><span class="ln">    <span class="t">Route</span>::<span class="f">resource</span>(<span class="s">'bookings'</span>, <span class="t">BookingController</span>::class)-&gt;<span class="f">except</span>(<span class="s">'destroy'</span>);</span><span class="ln">    <span class="t">Route</span>::<span class="f">patch</span>(<span class="s">'bookings/{booking}/status'</span>, [<span class="t">BookingStatusController</span>::class, <span class="s">'update'</span>])-&gt;<span class="f">name</span>(<span class="s">'bookings.status'</span>);</span><span class="ln add">    <span class="t">Route</span>::<span class="f">get</span>(<span class="s">'guests'</span>, [<span class="t">GuestController</span>::class, <span class="s">'index'</span>])-&gt;<span class="f">name</span>(<span class="s">'guests.index'</span>);</span><span class="ln add">    <span class="t">Route</span>::<span class="f">get</span>(<span class="s">'guests/{guest}'</span>, [<span class="t">GuestController</span>::class, <span class="s">'show'</span>])-&gt;<span class="f">name</span>(<span class="s">'guests.show'</span>);</span><span class="ln">});</span><span class="ln"> </span><span class="ln"><span class="k">require</span> __DIR__.<span class="s">'/settings.php'</span>;</span></code></pre>
+</div></div><div class="block"><h3>4. The list</h3><p>The search is a ref that starts from the prop. <code>watchDebounced</code> waits for a pause in the typing, then asks for the two props the search changes:</p><div class="codebox">
+<div class="filehead"><span class="path">resources/js/pages/guests/Index.vue</span><span class="badge new">new file</span></div>
+<pre class="code"><code><span class="k">&lt;script</span> <span class="v">setup</span> <span class="v">lang</span>=<span class="s">&quot;ts&quot;</span><span class="k">&gt;</span>
+<span class="k">import</span> { <span class="t">Head</span>, <span class="t">Link</span>, router } <span class="k">from</span> <span class="s">'@inertiajs/vue3'</span>;
+<span class="k">import</span> { watchDebounced } <span class="k">from</span> <span class="s">'@vueuse/core'</span>;
+<span class="k">import</span> { ref } <span class="k">from</span> <span class="s">'vue'</span>;
+<span class="k">import</span> { <span class="t">Input</span> } <span class="k">from</span> <span class="s">'@/components/ui/input'</span>;
+<span class="k">import</span> { index, show } <span class="k">from</span> <span class="s">'@/routes/guests'</span>;
+
+<span class="f">defineOptions</span>({
+    layout: {
+        breadcrumbs: [{ title: <span class="s">'Guests'</span>, href: <span class="f">index</span>() }],
+    },
+});
+
+<span class="k">type</span> <span class="t">Guest</span> = {
+    name: <span class="k">string</span>;
+    stays: <span class="k">number</span>;
+    <span class="c">/** The first day of their next stay that is not cancelled, as YYYY-MM-DD, or null. */</span>
+    nextStay: <span class="k">string</span> | <span class="k">null</span>;
+};
+
+<span class="k">const</span> props = defineProps&lt;{
+    guests: <span class="t">Guest</span>[];
+    search: <span class="k">string</span>;
+}&gt;();
+
+<span class="k">const</span> search = <span class="f">ref</span>(props.search);
+
+<span class="c">// The list follows the search box once typing stops. Only the two props it changes come back, and the</span>
+<span class="c">// history entry is replaced, so Back leaves the page instead of stepping through each letter.</span>
+<span class="f">watchDebounced</span>(
+    search,
+    (value) =&gt; {
+        router.<span class="f">get</span>(<span class="f">index</span>(), value === <span class="s">''</span> ? {} : { search: value }, {
+            only: [<span class="s">'guests'</span>, <span class="s">'search'</span>],
+            preserveState: <span class="k">true</span>,
+            preserveScroll: <span class="k">true</span>,
+            replace: <span class="k">true</span>,
+        });
+    },
+    { debounce: <span class="n">300</span> },
+);
+<span class="k">&lt;/script</span><span class="k">&gt;</span>
+
+<span class="k">&lt;template</span><span class="k">&gt;</span>
+    <span class="k">&lt;Head</span> <span class="v">title</span>=<span class="s">&quot;Guests&quot;</span> <span class="k">/&gt;</span>
+
+    <span class="k">&lt;div</span> <span class="v">class</span>=<span class="s">&quot;p-4&quot;</span><span class="k">&gt;</span>
+        <span class="k">&lt;div</span> <span class="v">class</span>=<span class="s">&quot;mb-4 grid max-w-sm gap-2 text-sm&quot;</span><span class="k">&gt;</span>
+            <span class="k">&lt;label</span> <span class="v">for</span>=<span class="s">&quot;search&quot;</span><span class="k">&gt;</span>Search by name<span class="k">&lt;/label</span><span class="k">&gt;</span>
+            <span class="k">&lt;Input</span> <span class="v">id</span>=<span class="s">&quot;search&quot;</span> <span class="f">v-model</span>=<span class="s">&quot;search&quot;</span> <span class="v">type</span>=<span class="s">&quot;search&quot;</span> <span class="k">/&gt;</span>
+        <span class="k">&lt;/div</span><span class="k">&gt;</span>
+
+        <span class="k">&lt;p</span> <span class="f">v-if</span>=<span class="s">&quot;guests.length === 0&quot;</span> <span class="v">class</span>=<span class="s">&quot;text-sm text-muted-foreground&quot;</span><span class="k">&gt;</span>
+            No guest matches “<span class="v">{{ search }}</span>”.
+        <span class="k">&lt;/p</span><span class="k">&gt;</span>
+        <span class="k">&lt;table</span> <span class="f">v-else</span> <span class="v">class</span>=<span class="s">&quot;w-full text-left text-sm&quot;</span><span class="k">&gt;</span>
+            <span class="k">&lt;caption</span> <span class="v">class</span>=<span class="s">&quot;mb-2 text-left text-muted-foreground&quot;</span><span class="k">&gt;</span>
+                <span class="v">{{ guests.length }}</span>
+                guests, by name
+            <span class="k">&lt;/caption</span><span class="k">&gt;</span>
+            <span class="k">&lt;thead</span><span class="k">&gt;</span>
+                <span class="k">&lt;tr</span> <span class="v">class</span>=<span class="s">&quot;border-b&quot;</span><span class="k">&gt;</span>
+                    <span class="k">&lt;th</span> <span class="v">scope</span>=<span class="s">&quot;col&quot;</span> <span class="v">class</span>=<span class="s">&quot;py-2&quot;</span><span class="k">&gt;</span>Guest<span class="k">&lt;/th</span><span class="k">&gt;</span>
+                    <span class="k">&lt;th</span> <span class="v">scope</span>=<span class="s">&quot;col&quot;</span><span class="k">&gt;</span>Stays<span class="k">&lt;/th</span><span class="k">&gt;</span>
+                    <span class="k">&lt;th</span> <span class="v">scope</span>=<span class="s">&quot;col&quot;</span><span class="k">&gt;</span>Next stay<span class="k">&lt;/th</span><span class="k">&gt;</span>
+                <span class="k">&lt;/tr</span><span class="k">&gt;</span>
+            <span class="k">&lt;/thead</span><span class="k">&gt;</span>
+            <span class="k">&lt;tbody</span><span class="k">&gt;</span>
+                <span class="k">&lt;tr</span> <span class="f">v-for</span>=<span class="s">&quot;guest in guests&quot;</span> <span class="f">:key</span>=<span class="s">&quot;guest.name&quot;</span> <span class="v">class</span>=<span class="s">&quot;border-b&quot;</span><span class="k">&gt;</span>
+                    <span class="k">&lt;th</span> <span class="v">scope</span>=<span class="s">&quot;row&quot;</span> <span class="v">class</span>=<span class="s">&quot;py-2 font-medium&quot;</span><span class="k">&gt;</span>
+                        <span class="k">&lt;Link</span>
+                            <span class="f">:href</span>=<span class="s">&quot;show({ guest: guest.name })&quot;</span>
+                            <span class="v">class</span>=<span class="s">&quot;underline-offset-4 hover:underline&quot;</span>
+                        <span class="k">&gt;</span>
+                            <span class="v">{{ guest.name }}</span>
+                        <span class="k">&lt;/Link</span><span class="k">&gt;</span>
+                    <span class="k">&lt;/th</span><span class="k">&gt;</span>
+                    <span class="k">&lt;td</span><span class="k">&gt;</span><span class="v">{{ guest.stays }}</span><span class="k">&lt;/td</span><span class="k">&gt;</span>
+                    <span class="k">&lt;td</span><span class="k">&gt;</span>
+                        <span class="k">&lt;time</span>
+                            <span class="f">v-if</span>=<span class="s">&quot;guest.nextStay&quot;</span>
+                            <span class="f">:datetime</span>=<span class="s">&quot;guest.nextStay&quot;</span>
+                            <span class="k">&gt;</span><span class="v">{{ guest.nextStay }}</span><span class="k">&lt;/time</span>
+                        <span class="k">&gt;</span>
+                        <span class="k">&lt;span</span> <span class="f">v-else</span> <span class="v">class</span>=<span class="s">&quot;text-muted-foreground&quot;</span><span class="k">&gt;</span>None<span class="k">&lt;/span</span><span class="k">&gt;</span>
+                    <span class="k">&lt;/td</span><span class="k">&gt;</span>
+                <span class="k">&lt;/tr</span><span class="k">&gt;</span>
+            <span class="k">&lt;/tbody</span><span class="k">&gt;</span>
+        <span class="k">&lt;/table</span><span class="k">&gt;</span>
+    <span class="k">&lt;/div</span><span class="k">&gt;</span>
+<span class="k">&lt;/template</span><span class="k">&gt;</span></code></pre>
+</div></div><div class="block"><h3>5. A guest’s page</h3><p><code>show({ guest: guest.name })</code> puts the name in the URL, encoded, so a name with spaces or accents is safe. The spend is shown only when the prop is not <code>null</code>: the page does not decide who may see it, the server already did.</p><div class="codebox">
+<div class="filehead"><span class="path">resources/js/pages/guests/Show.vue</span><span class="badge new">new file</span></div>
+<pre class="code"><code><span class="k">&lt;script</span> <span class="v">setup</span> <span class="v">lang</span>=<span class="s">&quot;ts&quot;</span><span class="k">&gt;</span>
+<span class="k">import</span> { <span class="t">Head</span>, <span class="t">Link</span>, setLayoutProps } <span class="k">from</span> <span class="s">'@inertiajs/vue3'</span>;
+<span class="k">import</span> { <span class="t">Badge</span> } <span class="k">from</span> <span class="s">'@/components/ui/badge'</span>;
+<span class="k">import</span> { nightsBetween, nightsLabel } <span class="k">from</span> <span class="s">'@/lib/dates'</span>;
+<span class="k">import</span> { formatCents } <span class="k">from</span> <span class="s">'@/lib/money'</span>;
+<span class="k">import</span> { show <span class="k">as</span> showBooking } <span class="k">from</span> <span class="s">'@/routes/bookings'</span>;
+<span class="k">import</span> { index, show } <span class="k">from</span> <span class="s">'@/routes/guests'</span>;
+<span class="k">import</span> <span class="k">type</span> { <span class="t">Booking</span> } <span class="k">from</span> <span class="s">'@/types'</span>;
+
+<span class="k">const</span> { name } = defineProps&lt;{
+    name: <span class="k">string</span>;
+    bookings: <span class="t">Booking</span>[];
+    <span class="c">/** What the stays that are not cancelled cost; null unless the user may see it. */</span>
+    spentCents: <span class="k">number</span> | <span class="k">null</span>;
+}&gt;();
+
+<span class="f">setLayoutProps</span>({
+    breadcrumbs: [
+        { title: <span class="s">'Guests'</span>, href: <span class="f">index</span>() },
+        { title: name, href: <span class="f">show</span>({ guest: name }) },
+    ],
+});
+<span class="k">&lt;/script</span><span class="k">&gt;</span>
+
+<span class="k">&lt;template</span><span class="k">&gt;</span>
+    <span class="k">&lt;Head</span> <span class="f">:title</span>=<span class="s">&quot;name&quot;</span> <span class="k">/&gt;</span>
+
+    <span class="k">&lt;div</span> <span class="v">class</span>=<span class="s">&quot;max-w-2xl p-4&quot;</span><span class="k">&gt;</span>
+        <span class="k">&lt;h1</span> <span class="v">class</span>=<span class="s">&quot;text-xl font-semibold&quot;</span><span class="k">&gt;</span><span class="v">{{ name }}</span><span class="k">&lt;/h1</span><span class="k">&gt;</span>
+        <span class="k">&lt;p</span>
+            <span class="f">v-if</span>=<span class="s">&quot;spentCents !== null&quot;</span>
+            <span class="v">class</span>=<span class="s">&quot;mt-1 text-sm text-muted-foreground&quot;</span>
+        <span class="k">&gt;</span>
+            <span class="v">{{ formatCents(spentCents) }}</span> over every stay that was not cancelled
+        <span class="k">&lt;/p</span><span class="k">&gt;</span>
+
+        <span class="k">&lt;table</span> <span class="v">class</span>=<span class="s">&quot;mt-6 w-full text-left text-sm&quot;</span><span class="k">&gt;</span>
+            <span class="k">&lt;caption</span> <span class="v">class</span>=<span class="s">&quot;mb-2 text-left text-muted-foreground&quot;</span><span class="k">&gt;</span>
+                <span class="v">{{ bookings.length }}</span>
+                bookings, the latest first
+            <span class="k">&lt;/caption</span><span class="k">&gt;</span>
+            <span class="k">&lt;thead</span><span class="k">&gt;</span>
+                <span class="k">&lt;tr</span> <span class="v">class</span>=<span class="s">&quot;border-b&quot;</span><span class="k">&gt;</span>
+                    <span class="k">&lt;th</span> <span class="v">scope</span>=<span class="s">&quot;col&quot;</span> <span class="v">class</span>=<span class="s">&quot;py-2&quot;</span><span class="k">&gt;</span>Arrives<span class="k">&lt;/th</span><span class="k">&gt;</span>
+                    <span class="k">&lt;th</span> <span class="v">scope</span>=<span class="s">&quot;col&quot;</span><span class="k">&gt;</span>Room<span class="k">&lt;/th</span><span class="k">&gt;</span>
+                    <span class="k">&lt;th</span> <span class="v">scope</span>=<span class="s">&quot;col&quot;</span><span class="k">&gt;</span>Stay<span class="k">&lt;/th</span><span class="k">&gt;</span>
+                    <span class="k">&lt;th</span> <span class="v">scope</span>=<span class="s">&quot;col&quot;</span><span class="k">&gt;</span>Status<span class="k">&lt;/th</span><span class="k">&gt;</span>
+                <span class="k">&lt;/tr</span><span class="k">&gt;</span>
+            <span class="k">&lt;/thead</span><span class="k">&gt;</span>
+            <span class="k">&lt;tbody</span><span class="k">&gt;</span>
+                <span class="k">&lt;tr</span>
+                    <span class="f">v-for</span>=<span class="s">&quot;booking in bookings&quot;</span>
+                    <span class="f">:key</span>=<span class="s">&quot;booking.id&quot;</span>
+                    <span class="v">class</span>=<span class="s">&quot;border-b&quot;</span>
+                <span class="k">&gt;</span>
+                    <span class="k">&lt;th</span> <span class="v">scope</span>=<span class="s">&quot;row&quot;</span> <span class="v">class</span>=<span class="s">&quot;py-2 font-medium&quot;</span><span class="k">&gt;</span>
+                        <span class="k">&lt;Link</span>
+                            <span class="f">:href</span>=<span class="s">&quot;showBooking(booking.id)&quot;</span>
+                            <span class="v">class</span>=<span class="s">&quot;underline-offset-4 hover:underline&quot;</span>
+                        <span class="k">&gt;</span>
+                            <span class="k">&lt;time</span> <span class="f">:datetime</span>=<span class="s">&quot;booking.checkIn&quot;</span><span class="k">&gt;</span>{{
+                                booking.checkIn
+                            }}<span class="k">&lt;/time</span><span class="k">&gt;</span>
+                        <span class="k">&lt;/Link</span><span class="k">&gt;</span>
+                    <span class="k">&lt;/th</span><span class="k">&gt;</span>
+                    <span class="k">&lt;td</span><span class="k">&gt;</span><span class="v">{{ booking.room }}</span><span class="k">&lt;/td</span><span class="k">&gt;</span>
+                    <span class="k">&lt;td</span><span class="k">&gt;</span>
+                        {{
+                            nightsLabel(
+                                nightsBetween(
+                                    booking.checkIn,
+                                    booking.checkOut,
+                                ),
+                            )
+                        }}
+                    <span class="k">&lt;/td</span><span class="k">&gt;</span>
+                    <span class="k">&lt;td</span><span class="k">&gt;</span>
+                        <span class="k">&lt;Badge</span> <span class="v">variant</span>=<span class="s">&quot;secondary&quot;</span><span class="k">&gt;</span><span class="v">{{ booking.status }}</span><span class="k">&lt;/Badge</span><span class="k">&gt;</span>
+                    <span class="k">&lt;/td</span><span class="k">&gt;</span>
+                <span class="k">&lt;/tr</span><span class="k">&gt;</span>
+            <span class="k">&lt;/tbody</span><span class="k">&gt;</span>
+        <span class="k">&lt;/table</span><span class="k">&gt;</span>
+    <span class="k">&lt;/div</span><span class="k">&gt;</span>
+<span class="k">&lt;/template</span><span class="k">&gt;</span></code></pre>
+</div></div><div class="block"><h3>6. The sidebar</h3><div class="codebox changed">
+<div class="filehead"><span class="path">resources/js/components/AppSidebar.vue</span><span class="badge">changed since Week 6 · Day 2: <span class="plus">+13</span> <span class="minus">−1</span></span></div>
+<pre class="code diff" data-copy="&lt;script setup lang=&quot;ts&quot;&gt;
+import { Link, usePage } from '@inertiajs/vue3';
+import {
+    BookOpen,
+    CalendarDays,
+    FolderGit2,
+    LayoutGrid,
+    Users,
+} from '@lucide/vue';
+import { computed } from 'vue';
+import AppLogo from '@/components/AppLogo.vue';
+import NavFooter from '@/components/NavFooter.vue';
+import NavMain from '@/components/NavMain.vue';
+import NavUser from '@/components/NavUser.vue';
+import {
+    Sidebar,
+    SidebarContent,
+    SidebarFooter,
+    SidebarHeader,
+    SidebarMenu,
+    SidebarMenuButton,
+    SidebarMenuItem,
+} from '@/components/ui/sidebar';
+import { dashboard } from '@/routes';
+import { index } from '@/routes/bookings';
+import { index as guests } from '@/routes/guests';
+import type { NavItem } from '@/types';
+
+const page = usePage();
+
+// A computed list, so the badge follows the count each page brings.
+const mainNavItems = computed((): NavItem[] =&gt; [
+    {
+        title: 'Dashboard',
+        href: dashboard(),
+        icon: LayoutGrid,
+    },
+    {
+        title: 'Bookings',
+        href: index(),
+        icon: CalendarDays,
+        badge: page.props.pendingBookings,
+    },
+    {
+        title: 'Guests',
+        href: guests(),
+        icon: Users,
+    },
+]);
+
+const footerNavItems: NavItem[] = [
+    {
+        title: 'Repository',
+        href: 'https://github.com/laravel/vue-starter-kit',
+        icon: FolderGit2,
+    },
+    {
+        title: 'Documentation',
+        href: 'https://laravel.com/docs/starter-kits#vue',
+        icon: BookOpen,
+    },
+];
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;Sidebar collapsible=&quot;icon&quot; variant=&quot;inset&quot;&gt;
+        &lt;SidebarHeader&gt;
+            &lt;SidebarMenu&gt;
+                &lt;SidebarMenuItem&gt;
+                    &lt;SidebarMenuButton size=&quot;lg&quot; as-child&gt;
+                        &lt;Link :href=&quot;dashboard()&quot;&gt;
+                            &lt;AppLogo /&gt;
+                        &lt;/Link&gt;
+                    &lt;/SidebarMenuButton&gt;
+                &lt;/SidebarMenuItem&gt;
+            &lt;/SidebarMenu&gt;
+        &lt;/SidebarHeader&gt;
+
+        &lt;SidebarContent&gt;
+            &lt;NavMain :items=&quot;mainNavItems&quot; /&gt;
+        &lt;/SidebarContent&gt;
+
+        &lt;SidebarFooter&gt;
+            &lt;NavFooter :items=&quot;footerNavItems&quot; /&gt;
+            &lt;NavUser /&gt;
+        &lt;/SidebarFooter&gt;
+    &lt;/Sidebar&gt;
+    &lt;slot /&gt;
+&lt;/template&gt;"><code><span class="ln"><span class="k">&lt;script</span> <span class="v">setup</span> <span class="v">lang</span>=<span class="s">&quot;ts&quot;</span><span class="k">&gt;</span></span><span class="ln"><span class="k">import</span> { <span class="t">Link</span>, usePage } <span class="k">from</span> <span class="s">'@inertiajs/vue3'</span>;</span><span class="ln del"><span class="k">import</span> { <span class="t">BookOpen</span>, <span class="t">CalendarDays</span>, <span class="t">FolderGit2</span>, <span class="t">LayoutGrid</span> } <span class="k">from</span> <span class="s">'@lucide/vue'</span>;</span><span class="ln add"><span class="k">import</span> {</span><span class="ln add">    <span class="t">BookOpen</span>,</span><span class="ln add">    <span class="t">CalendarDays</span>,</span><span class="ln add">    <span class="t">FolderGit2</span>,</span><span class="ln add">    <span class="t">LayoutGrid</span>,</span><span class="ln add">    <span class="t">Users</span>,</span><span class="ln add">} <span class="k">from</span> <span class="s">'@lucide/vue'</span>;</span><span class="ln"><span class="k">import</span> { computed } <span class="k">from</span> <span class="s">'vue'</span>;</span><span class="ln"><span class="k">import</span> <span class="t">AppLogo</span> <span class="k">from</span> <span class="s">'@/components/AppLogo.vue'</span>;</span><span class="ln"><span class="k">import</span> <span class="t">NavFooter</span> <span class="k">from</span> <span class="s">'@/components/NavFooter.vue'</span>;</span><details class="fold"><summary>10 unchanged lines</summary><span class="ln"><span class="k">import</span> <span class="t">NavMain</span> <span class="k">from</span> <span class="s">'@/components/NavMain.vue'</span>;</span><span class="ln"><span class="k">import</span> <span class="t">NavUser</span> <span class="k">from</span> <span class="s">'@/components/NavUser.vue'</span>;</span><span class="ln"><span class="k">import</span> {</span><span class="ln">    <span class="t">Sidebar</span>,</span><span class="ln">    <span class="t">SidebarContent</span>,</span><span class="ln">    <span class="t">SidebarFooter</span>,</span><span class="ln">    <span class="t">SidebarHeader</span>,</span><span class="ln">    <span class="t">SidebarMenu</span>,</span><span class="ln">    <span class="t">SidebarMenuButton</span>,</span><span class="ln">    <span class="t">SidebarMenuItem</span>,</span></details><span class="ln">} <span class="k">from</span> <span class="s">'@/components/ui/sidebar'</span>;</span><span class="ln"><span class="k">import</span> { dashboard } <span class="k">from</span> <span class="s">'@/routes'</span>;</span><span class="ln"><span class="k">import</span> { index } <span class="k">from</span> <span class="s">'@/routes/bookings'</span>;</span><span class="ln add"><span class="k">import</span> { index <span class="k">as</span> guests } <span class="k">from</span> <span class="s">'@/routes/guests'</span>;</span><span class="ln"><span class="k">import</span> <span class="k">type</span> { <span class="t">NavItem</span> } <span class="k">from</span> <span class="s">'@/types'</span>;</span><span class="ln"> </span><span class="ln"><span class="k">const</span> page = <span class="f">usePage</span>();</span><details class="fold"><summary>11 unchanged lines</summary><span class="ln"> </span><span class="ln"><span class="c">// A computed list, so the badge follows the count each page brings.</span></span><span class="ln"><span class="k">const</span> mainNavItems = <span class="f">computed</span>((): <span class="t">NavItem</span>[] =&gt; [</span><span class="ln">    {</span><span class="ln">        title: <span class="s">'Dashboard'</span>,</span><span class="ln">        href: <span class="f">dashboard</span>(),</span><span class="ln">        icon: <span class="t">LayoutGrid</span>,</span><span class="ln">    },</span><span class="ln">    {</span><span class="ln">        title: <span class="s">'Bookings'</span>,</span><span class="ln">        href: <span class="f">index</span>(),</span></details><span class="ln">        icon: <span class="t">CalendarDays</span>,</span><span class="ln">        badge: page.props.pendingBookings,</span><span class="ln">    },</span><span class="ln add">    {</span><span class="ln add">        title: <span class="s">'Guests'</span>,</span><span class="ln add">        href: <span class="f">guests</span>(),</span><span class="ln add">        icon: <span class="t">Users</span>,</span><span class="ln add">    },</span><span class="ln">]);</span><span class="ln"> </span><span class="ln"><span class="k">const</span> footerNavItems: <span class="t">NavItem</span>[] = [</span><details class="fold"><summary>38 unchanged lines</summary><span class="ln">    {</span><span class="ln">        title: <span class="s">'Repository'</span>,</span><span class="ln">        href: <span class="s">'https://github.com/laravel/vue-starter-kit'</span>,</span><span class="ln">        icon: <span class="t">FolderGit2</span>,</span><span class="ln">    },</span><span class="ln">    {</span><span class="ln">        title: <span class="s">'Documentation'</span>,</span><span class="ln">        href: <span class="s">'https://laravel.com/docs/starter-kits#vue'</span>,</span><span class="ln">        icon: <span class="t">BookOpen</span>,</span><span class="ln">    },</span><span class="ln">];</span><span class="ln"><span class="k">&lt;/script</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="k">&lt;template</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;Sidebar</span> <span class="v">collapsible</span>=<span class="s">&quot;icon&quot;</span> <span class="v">variant</span>=<span class="s">&quot;inset&quot;</span><span class="k">&gt;</span></span><span class="ln">        <span class="k">&lt;SidebarHeader</span><span class="k">&gt;</span></span><span class="ln">            <span class="k">&lt;SidebarMenu</span><span class="k">&gt;</span></span><span class="ln">                <span class="k">&lt;SidebarMenuItem</span><span class="k">&gt;</span></span><span class="ln">                    <span class="k">&lt;SidebarMenuButton</span> <span class="v">size</span>=<span class="s">&quot;lg&quot;</span> <span class="v">as-child</span><span class="k">&gt;</span></span><span class="ln">                        <span class="k">&lt;Link</span> <span class="f">:href</span>=<span class="s">&quot;dashboard()&quot;</span><span class="k">&gt;</span></span><span class="ln">                            <span class="k">&lt;AppLogo</span> <span class="k">/&gt;</span></span><span class="ln">                        <span class="k">&lt;/Link</span><span class="k">&gt;</span></span><span class="ln">                    <span class="k">&lt;/SidebarMenuButton</span><span class="k">&gt;</span></span><span class="ln">                <span class="k">&lt;/SidebarMenuItem</span><span class="k">&gt;</span></span><span class="ln">            <span class="k">&lt;/SidebarMenu</span><span class="k">&gt;</span></span><span class="ln">        <span class="k">&lt;/SidebarHeader</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln">        <span class="k">&lt;SidebarContent</span><span class="k">&gt;</span></span><span class="ln">            <span class="k">&lt;NavMain</span> <span class="f">:items</span>=<span class="s">&quot;mainNavItems&quot;</span> <span class="k">/&gt;</span></span><span class="ln">        <span class="k">&lt;/SidebarContent</span><span class="k">&gt;</span></span><span class="ln"> </span><span class="ln">        <span class="k">&lt;SidebarFooter</span><span class="k">&gt;</span></span><span class="ln">            <span class="k">&lt;NavFooter</span> <span class="f">:items</span>=<span class="s">&quot;footerNavItems&quot;</span> <span class="k">/&gt;</span></span><span class="ln">            <span class="k">&lt;NavUser</span> <span class="k">/&gt;</span></span><span class="ln">        <span class="k">&lt;/SidebarFooter</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;/Sidebar</span><span class="k">&gt;</span></span><span class="ln">    <span class="k">&lt;slot</span> <span class="k">/&gt;</span></span><span class="ln"><span class="k">&lt;/template</span><span class="k">&gt;</span></span></details></code></pre>
+</div><div class="output"><span>The search, a guest’s page as staff, and a name with no bookings</span><pre><code>$ curl -s -b cookies.txt -H 'X-Inertia: <span class="k">true</span>' -H 'X-Inertia-Version: 0ac405ab36b01378c83449058af7e2ef' -H 'X-Inertia-Partial-Data: guests,search' -H 'X-Inertia-Partial-Component: guests/Index' 'http://localhost:<span class="n">8000</span>/guests?search=haddad' | jq
+{
+  <span class="t">&quot;component&quot;</span>: <span class="s">&quot;guests/Index&quot;</span>,
+  <span class="t">&quot;props&quot;</span>: {
+    <span class="t">&quot;errors&quot;</span>: {},
+    <span class="t">&quot;guests&quot;</span>: [
+      {
+        <span class="t">&quot;name&quot;</span>: <span class="s">&quot;Sara Haddad&quot;</span>,
+        <span class="t">&quot;stays&quot;</span>: <span class="n">1</span>,
+        <span class="t">&quot;nextStay&quot;</span>: <span class="s">&quot;2027-01-14&quot;</span>
+      }
+    ],
+    <span class="t">&quot;search&quot;</span>: <span class="s">&quot;haddad&quot;</span>
+  },
+  <span class="t">&quot;url&quot;</span>: <span class="s">&quot;/guests?search=haddad&quot;</span>,
+  <span class="t">&quot;version&quot;</span>: <span class="s">&quot;0ac405ab36b01378c83449058af7e2ef&quot;</span>,
+  <span class="t">&quot;sharedProps&quot;</span>: [
+    <span class="s">&quot;errors&quot;</span>,
+    <span class="s">&quot;name&quot;</span>,
+    <span class="s">&quot;auth&quot;</span>,
+    <span class="s">&quot;sidebarOpen&quot;</span>,
+    <span class="s">&quot;pendingBookings&quot;</span>
+  ]
+}
+
+$ curl -s -b cookies.txt -H 'X-Inertia: <span class="k">true</span>' -H 'X-Inertia-Version: 0ac405ab36b01378c83449058af7e2ef' 'http://localhost:<span class="n">8000</span>/guests/Sara%20Haddad' | jq '.props.spentCents'
+<span class="k">null</span>
+
+$ curl -s -b cookies.txt -o /dev/<span class="k">null</span> -w '%{http_code}\n' 'http://localhost:<span class="n">8000</span>/guests/Nobody'
+<span class="n">404</span></code></pre></div></div><div class="block"><h3>7. The tests</h3><p>Each line of the brief is a test. The helper makes a stay with only the fields that matter to the test, so each one reads as what it checks:</p><div class="codebox">
+<div class="filehead"><span class="path">tests/Feature/GuestTest.php</span><span class="badge new">new file</span></div>
+<pre class="code"><code>&lt;?php
+
+<span class="k">use</span> <span class="t">App</span>\<span class="t">Enums</span>\<span class="t">BookingStatus</span>;
+<span class="k">use</span> <span class="t">App</span>\<span class="t">Models</span>\<span class="t">Booking</span>;
+<span class="k">use</span> <span class="t">App</span>\<span class="t">Models</span>\<span class="t">User</span>;
+<span class="k">use</span> <span class="t">Inertia</span>\<span class="t">Testing</span>\<span class="t">AssertableInertia</span> <span class="k">as</span> <span class="t">Assert</span>;
+
+<span class="c">/**</span>
+<span class="c"> * @param  array&lt;string, mixed&gt;  $attributes</span>
+<span class="c"> */</span>
+<span class="k">function</span> <span class="f">stay</span>(<span class="k">string</span> <span class="v">$guest</span>, <span class="k">string</span> <span class="v">$checkIn</span>, <span class="k">string</span> <span class="v">$checkOut</span>, <span class="k">array</span> <span class="v">$attributes</span> = []): <span class="t">Booking</span>
+{
+    <span class="k">return</span> <span class="t">Booking</span>::<span class="f">factory</span>()-&gt;<span class="f">create</span>([
+        <span class="s">'guest'</span> =&gt; <span class="v">$guest</span>,
+        <span class="s">'room'</span> =&gt; <span class="s">'Loft'</span>,
+        <span class="s">'check_in'</span> =&gt; <span class="v">$checkIn</span>,
+        <span class="s">'check_out'</span> =&gt; <span class="v">$checkOut</span>,
+        <span class="s">'nightly_rate_cents'</span> =&gt; <span class="n">18000</span>,
+        <span class="s">'status'</span> =&gt; <span class="t">BookingStatus</span>::<span class="t">Confirmed</span>,
+        ...<span class="v">$attributes</span>,
+    ]);
+}
+
+<span class="f">test</span>(<span class="s">'guests are sent to the sign-in page'</span>, <span class="k">function</span> () {
+    <span class="k">$this</span>-&gt;<span class="f">get</span>(<span class="f">route</span>(<span class="s">'guests.index'</span>))-&gt;<span class="f">assertRedirect</span>(<span class="f">route</span>(<span class="s">'login'</span>));
+});
+
+<span class="f">test</span>(<span class="s">'each guest appears once, with their stays and their next one'</span>, <span class="k">function</span> () {
+    <span class="f">stay</span>(<span class="s">'Sara Haddad'</span>, <span class="s">'2027-01-14'</span>, <span class="s">'2027-01-17'</span>);
+    <span class="f">stay</span>(<span class="s">'Sara Haddad'</span>, <span class="s">'2027-01-03'</span>, <span class="s">'2027-01-05'</span>, [<span class="s">'status'</span> =&gt; <span class="t">BookingStatus</span>::<span class="t">Cancelled</span>]);
+    <span class="f">stay</span>(<span class="s">'Tom Becker'</span>, <span class="s">'2027-02-01'</span>, <span class="s">'2027-02-02'</span>);
+
+    <span class="k">$this</span>-&gt;<span class="f">actingAs</span>(<span class="t">User</span>::<span class="f">factory</span>()-&gt;<span class="f">create</span>())
+        -&gt;<span class="f">get</span>(<span class="f">route</span>(<span class="s">'guests.index'</span>))
+        -&gt;<span class="f">assertInertia</span>(<span class="k">fn</span> (<span class="t">Assert</span> <span class="v">$page</span>) =&gt; <span class="v">$page</span>
+            -&gt;<span class="f">component</span>(<span class="s">'guests/Index'</span>)
+            -&gt;<span class="f">has</span>(<span class="s">'guests'</span>, <span class="n">2</span>)
+            -&gt;<span class="f">where</span>(<span class="s">'guests.0'</span>, [<span class="s">'name'</span> =&gt; <span class="s">'Sara Haddad'</span>, <span class="s">'stays'</span> =&gt; <span class="n">2</span>, <span class="s">'nextStay'</span> =&gt; <span class="s">'2027-01-14'</span>])
+            -&gt;<span class="f">where</span>(<span class="s">'guests.1.name'</span>, <span class="s">'Tom Becker'</span>)
+        );
+});
+
+<span class="f">test</span>(<span class="s">'the search matches part of a name'</span>, <span class="k">function</span> () {
+    <span class="f">stay</span>(<span class="s">'Sara Haddad'</span>, <span class="s">'2027-01-14'</span>, <span class="s">'2027-01-17'</span>);
+    <span class="f">stay</span>(<span class="s">'Tom Becker'</span>, <span class="s">'2027-02-01'</span>, <span class="s">'2027-02-02'</span>);
+
+    <span class="k">$this</span>-&gt;<span class="f">actingAs</span>(<span class="t">User</span>::<span class="f">factory</span>()-&gt;<span class="f">create</span>())
+        -&gt;<span class="f">get</span>(<span class="f">route</span>(<span class="s">'guests.index'</span>, [<span class="s">'search'</span> =&gt; <span class="s">'beck'</span>]))
+        -&gt;<span class="f">assertInertia</span>(<span class="k">fn</span> (<span class="t">Assert</span> <span class="v">$page</span>) =&gt; <span class="v">$page</span>
+            -&gt;<span class="f">has</span>(<span class="s">'guests'</span>, <span class="n">1</span>)
+            -&gt;<span class="f">where</span>(<span class="s">'guests.0.name'</span>, <span class="s">'Tom Becker'</span>)
+            -&gt;<span class="f">where</span>(<span class="s">'search'</span>, <span class="s">'beck'</span>)
+        );
+});
+
+<span class="f">test</span>(<span class="s">'a name with no bookings is not a guest'</span>, <span class="k">function</span> () {
+    <span class="k">$this</span>-&gt;<span class="f">actingAs</span>(<span class="t">User</span>::<span class="f">factory</span>()-&gt;<span class="f">create</span>())
+        -&gt;<span class="f">get</span>(<span class="f">route</span>(<span class="s">'guests.show'</span>, [<span class="s">'guest'</span> =&gt; <span class="s">'Nobody'</span>]))
+        -&gt;<span class="f">assertNotFound</span>();
+});
+
+<span class="f">test</span>(<span class="s">'only a manager sees what a guest has spent, without cancelled stays'</span>, <span class="k">function</span> () {
+    <span class="f">stay</span>(<span class="s">'Sara Haddad'</span>, <span class="s">'2027-01-14'</span>, <span class="s">'2027-01-17'</span>);
+    <span class="f">stay</span>(<span class="s">'Sara Haddad'</span>, <span class="s">'2027-03-01'</span>, <span class="s">'2027-03-02'</span>, [<span class="s">'status'</span> =&gt; <span class="t">BookingStatus</span>::<span class="t">Cancelled</span>]);
+
+    <span class="k">$this</span>-&gt;<span class="f">actingAs</span>(<span class="t">User</span>::<span class="f">factory</span>()-&gt;<span class="f">create</span>())
+        -&gt;<span class="f">get</span>(<span class="f">route</span>(<span class="s">'guests.show'</span>, [<span class="s">'guest'</span> =&gt; <span class="s">'Sara Haddad'</span>]))
+        -&gt;<span class="f">assertInertia</span>(<span class="k">fn</span> (<span class="t">Assert</span> <span class="v">$page</span>) =&gt; <span class="v">$page</span>
+            -&gt;<span class="f">component</span>(<span class="s">'guests/Show'</span>)
+            -&gt;<span class="f">has</span>(<span class="s">'bookings'</span>, <span class="n">2</span>)
+            -&gt;<span class="f">where</span>(<span class="s">'spentCents'</span>, <span class="k">null</span>)
+        );
+
+    <span class="k">$this</span>-&gt;<span class="f">actingAs</span>(<span class="t">User</span>::<span class="f">factory</span>()-&gt;<span class="f">manager</span>()-&gt;<span class="f">create</span>())
+        -&gt;<span class="f">get</span>(<span class="f">route</span>(<span class="s">'guests.show'</span>, [<span class="s">'guest'</span> =&gt; <span class="s">'Sara Haddad'</span>]))
+        -&gt;<span class="f">assertInertia</span>(<span class="k">fn</span> (<span class="t">Assert</span> <span class="v">$page</span>) =&gt; <span class="v">$page</span>-&gt;<span class="f">where</span>(<span class="s">'spentCents'</span>, <span class="n">3</span> * <span class="n">18000</span>));
+});</code></pre>
+</div><div class="output"><span>$ php artisan test</span><pre><code><span class="g">   PASS  Tests\Unit\ExampleTest</span>
+<span class="g">  ✓ that true is true</span>
+<span class="g"></span>
+<span class="g">   PASS  Tests\Feature\Auth\AuthenticationTest</span>
+<span class="g">  ✓ login screen can be rendered                                                             0.18s</span>
+<span class="g">  ✓ users can authenticate using the login screen                                            0.03s</span>
+<span class="g">  ✓ users with two factor enabled are redirected to two factor challenge                     0.01s</span>
+<span class="g">  ✓ users can not authenticate with invalid password                                         0.21s</span>
+<span class="g">  ✓ users can logout                                                                         0.01s</span>
+<span class="g">  ✓ users are rate limited                                                                   0.01s</span>
+<span class="g"></span>
+<span class="g">   PASS  Tests\Feature\Auth\EmailVerificationTest</span>
+<span class="g">  ✓ email verification screen can be rendered                                                0.02s</span>
+<span class="g">  ✓ unverified users are redirected to the email verification prompt                         0.01s</span>
+<span class="g">  ✓ email can be verified                                                                    0.01s</span>
+<span class="g">  ✓ email is not verified with invalid hash                                                  0.01s</span>
+<span class="g">  ✓ email is not verified with invalid user id                                               0.01s</span>
+<span class="g">  ✓ verified user is redirected to dashboard from verification prompt                        0.01s</span>
+<span class="g">  ✓ already verified user visiting verification link is redirected without firing event aga… 0.01s</span>
+<span class="g"></span>
+<span class="g">   PASS  Tests\Feature\Auth\PasswordConfirmationTest</span>
+<span class="g">  ✓ confirm password screen can be rendered                                                  0.02s</span>
+<span class="g">  ✓ password confirmation requires authentication                                            0.01s</span>
+<span class="g"></span>
+<span class="g">   PASS  Tests\Feature\Auth\PasswordResetTest</span>
+<span class="g">  ✓ reset password link screen can be rendered                                               0.01s</span>
+<span class="g">  ✓ reset password link can be requested                                                     0.22s</span>
+<span class="g">  ✓ reset password screen can be rendered                                                    0.22s</span>
+<span class="g">  ✓ password can be reset with valid token                                                   0.22s</span>
+<span class="g">  ✓ password cannot be reset with invalid token                                              0.22s</span>
+<span class="g"></span>
+<span class="g">   PASS  Tests\Feature\Auth\RegistrationTest</span>
+<span class="g">  ✓ registration screen can be rendered                                                      0.02s</span>
+<span class="g">  ✓ new users can register                                                                   0.04s</span>
+<span class="g"></span>
+<span class="g">   PASS  Tests\Feature\Auth\TwoFactorChallengeTest</span>
+<span class="g">  ✓ two factor challenge redirects to login when not authenticated                           0.01s</span>
+<span class="g">  ✓ two factor challenge can be rendered                                                     0.02s</span>
+<span class="g"></span>
+<span class="g">   PASS  Tests\Feature\Auth\VerificationNotificationTest</span>
+<span class="g">  ✓ sends verification notification                                                          0.02s</span>
+<span class="g">  ✓ does not send verification notification if email is verified                             0.01s</span>
+<span class="g"></span>
+<span class="g">   PASS  Tests\Feature\BookingTest</span>
+<span class="g">  ✓ guests are sent to the sign-in page                                                      0.01s</span>
+<span class="g">  ✓ the list sends the first page of bookings, in the order guests arrive                    0.02s</span>
+<span class="g">  ✓ the list shows one status when the query string names it                                 0.01s</span>
+<span class="g">  ✓ a new booking is pending and takes its room's rate                                       0.01s</span>
+<span class="g">  ✓ a booking cannot share a night with another in the same room                             0.01s</span>
+<span class="g">  ✓ a stay may begin on the day another one ends                                             0.01s</span>
+<span class="g">  ✓ a booking's page sends the room's next stays after the page                              0.02s</span>
+<span class="g">  ✓ staff may not confirm a booking                                                          0.01s</span>
+<span class="g">  ✓ a manager confirms a pending booking                                                     0.01s</span>
+<span class="g">  ✓ a cancelled booking stays cancelled                                                      0.01s</span>
+<span class="g"></span>
+<span class="g">   PASS  Tests\Feature\DashboardTest</span>
+<span class="g">  ✓ guests are redirected to the login page                                                  0.01s</span>
+<span class="g">  ✓ authenticated users can visit the dashboard                                              0.01s</span>
+<span class="g"></span>
+<span class="g">   PASS  Tests\Feature\ExampleTest</span>
+<span class="g">  ✓ returns a successful response                                                            0.03s</span>
+<span class="g"></span>
+<span class="g">   PASS  Tests\Feature\GuestTest</span>
+<span class="g">  ✓ guests are sent to the sign-in page                                                      0.01s</span>
+<span class="g">  ✓ each guest appears once, with their stays and their next one                             0.02s</span>
+<span class="g">  ✓ the search matches part of a name                                                        0.01s</span>
+<span class="g">  ✓ a name with no bookings is not a guest                                                   0.01s</span>
+<span class="g">  ✓ only a manager sees what a guest has spent, without cancelled stays                      0.02s</span>
+<span class="g"></span>
+<span class="g">   PASS  Tests\Feature\Settings\ProfileUpdateTest</span>
+<span class="g">  ✓ profile page is displayed                                                                0.01s</span>
+<span class="g">  ✓ profile information can be updated                                                       0.01s</span>
+<span class="g">  ✓ email is stored in lowercase so the user can still log in                                0.02s</span>
+<span class="g">  ✓ email must be unique regardless of case                                                  0.01s</span>
+<span class="g">  ✓ email verification status is unchanged when the email address is unchanged               0.01s</span>
+<span class="g">  ✓ user can delete their account                                                            0.01s</span>
+<span class="g">  ✓ correct password must be provided to delete account                                      0.01s</span>
+<span class="g"></span>
+<span class="g">   PASS  Tests\Feature\Settings\SecurityTest</span>
+<span class="g">  ✓ security page is displayed                                                               0.02s</span>
+<span class="g">  ✓ security page requires password confirmation when enabled                                0.01s</span>
+<span class="g">  ✓ security page renders without two factor when feature is disabled                        0.01s</span>
+<span class="g">  ✓ password can be updated                                                                  0.01s</span>
+<span class="g">  ✓ correct password must be provided to update password                                     0.02s</span>
+<span class="c"></span>
+<span class="c">  Tests:    57 passed (267 assertions)</span>
+<span class="c">  Duration: 2.07s</span></code></pre></div></div></div></section>
+<section id="check-your-version"><h2>Check your version</h2><div class="blocks"><div class="block"><div class="tablewrap"><table><thead><tr><th scope="col">Try</th><th scope="col">Expect</th></tr></thead>
+<tbody><tr><th scope="row">Open the guests list as the test user</th><td>Each name once, with the number of stays and the day of the next stay that is not cancelled</td></tr><tr><th scope="row">Type part of a name, with the network tab open</th><td>One request after you stop typing, with <code>X-Inertia-Partial-Data: guests,search</code>; the sidebar stays as it was</td></tr><tr><th scope="row">Search, then press Back</th><td>The page before the guests list, not the list with fewer letters</td></tr><tr><th scope="row">Open a guest’s page as <code>staff@example.com</code>, and look at the page object</th><td><code>spentCents</code> is <code>null</code> in what the server sent, not only hidden</td></tr><tr><th scope="row"><code>curl -i</code> <code>/guests/Nobody</code> with a signed-in session</th><td>404</td></tr><tr><th scope="row"><code>composer ci:check</code></th><td>Pint, PHPStan, <code>vp check</code>, vue-tsc and every test pass</td></tr></tbody></table></div></div></div></section>
+<section class="remember" id="remember"><h2>Remember</h2><ul><li>A record that is only a name is grouped in the query, and its limits are known: two people with one name are one guest.</li><li>What only some users may see is left out by the server, not hidden by the page.</li></ul>
+<button type="button" class="donebtn" data-scene="41" hidden>Mark this day as done</button></section>
+<section class="nextup"><p>Tomorrow: the checkpoint. Broken versions of the app to fix, and when to pick Inertia, an API with a separate app, or Blade.</p><nav class="pager" aria-label="Lessons">
+<a rel="prev" href="../40-ssr-tests-and-deploy/"><small>← Week 6 · Day 5</small>SSR, tests and the final deploy</a>
+<a rel="next" href="../42-checkpoint-6/"><small>Week 6 · Day 7 →</small>Week 6 checkpoint</a>
+</nav></section></article>
+</main>
+<footer class="credit">By <a href="https://sha-hin.dev" data-umami-event="Visit portfolio">Mohamed Shahin</a> · PHP / Laravel developer · <a href="https://github.com/sha-hin/vue-playbook" data-umami-event="View source">Source on GitHub</a></footer>
+</div>
+<script id="course-data" type="application/json">{"lessons":[{"n":0,"title":"Day 0: Set up your machine","tags":["Node.js","npm","Vue (Official)","Vue DevTools"],"slug":"00-setup","ready":true,"label":"Day 0"},{"n":1,"title":"Create the app","tags":["create-vue","Vite","single-file components","\u003cscript setup>","{{ }} interpolation","vue-tsc","scoped styles"],"slug":"01-create-the-app","ready":true,"label":"Week 1 · Day 1"},{"n":2,"title":"A live rooms counter","tags":["ref",".value","reactivity","Ref\u003cT>","union types"],"slug":"02-rooms-counter","ready":true,"label":"Week 1 · Day 2"},{"n":3,"title":"Booking details","tags":["interface","import type","reactive","destructuring","computed"],"slug":"03-booking-details","ready":true,"label":"Week 1 · Day 3"},{"n":4,"title":"The bookings list","tags":["literal types","v-for",":key","v-bind",":class","v-if","v-show"],"slug":"04-bookings-list","ready":true,"label":"Week 1 · Day 4"},{"n":5,"title":"Search and filters","tags":["@click","event modifiers","v-model","watch","localStorage"],"slug":"05-search-and-filters","ready":true,"label":"Week 1 · Day 5"},{"n":6,"title":"Build the arrivals board","tags":["v-model","computed","v-for",":disabled"],"slug":"06-build-arrivals-board","ready":true,"label":"Week 1 · Day 6"},{"n":7,"title":"Week 1 checkpoint","tags":["reactivity","computed","watch"],"slug":"07-checkpoint-1","ready":true,"label":"Week 1 · Day 7"},{"n":8,"title":"A BookingCard component","tags":["components","defineProps","props","one-way data flow"],"slug":"08-booking-card","ready":true,"label":"Week 2 · Day 1"},{"n":9,"title":"Card actions and a date picker","tags":["defineEmits","emits","defineModel","v-model on components"],"slug":"09-card-actions-date-picker","ready":true,"label":"Week 2 · Day 2"},{"n":10,"title":"A modal and a table for any content","tags":["slots","named slots","scoped slots"],"slug":"10-modal-and-table","ready":true,"label":"Week 2 · Day 3"},{"n":11,"title":"Focus, click-outside and a theme","tags":["onMounted","onUnmounted","useTemplateRef","provide","inject","InjectionKey"],"slug":"11-focus-and-theme","ready":true,"label":"Week 2 · Day 4"},{"n":12,"title":"useFetch and useDebounce","tags":["composables","generics","MaybeRefOrGetter","toValue"],"slug":"12-composables","ready":true,"label":"Week 2 · Day 5"},{"n":13,"title":"Build the booking drawer","tags":["components","slots","emits"],"slug":"13-build-booking-drawer","ready":true,"label":"Week 2 · Day 6"},{"n":14,"title":"Week 2 checkpoint","tags":["props","emits","lifecycle"],"slug":"14-checkpoint-2","ready":true,"label":"Week 2 · Day 7"},{"n":15,"title":"Bookings from an API","tags":["fetch","mock API","AbortController","loading states"],"slug":"15-bookings-from-an-api","ready":true,"label":"Week 3 · Day 1"},{"n":16,"title":"The list and details pages","tags":["Vue Router","routes","route params","query strings","RouterLink"],"slug":"16-list-and-details-pages","ready":true,"label":"Week 3 · Day 2"},{"n":17,"title":"A dashboard layout and a protected area","tags":["nested routes","lazy routes","navigation guards","beforeEach"],"slug":"17-layout-and-protected-area","ready":true,"label":"Week 3 · Day 3"},{"n":18,"title":"The signed-in user and shared state","tags":["Pinia","defineStore","getters","actions","storeToRefs","401"],"slug":"18-shared-state","ready":true,"label":"Week 3 · Day 4"},{"n":19,"title":"The booking form","tags":["forms","validation errors","422","Partial","Pick"],"slug":"19-booking-form","ready":true,"label":"Week 3 · Day 5"},{"n":20,"title":"Build the guests pages","tags":["Vue Router","Pinia","fetch"],"slug":"20-build-guests-pages","ready":true,"label":"Week 3 · Day 6"},{"n":21,"title":"Week 3 checkpoint","tags":["failure handling","race conditions"],"slug":"21-checkpoint-3","ready":true,"label":"Week 3 · Day 7"},{"n":22,"title":"Nothing fails silently","tags":["onErrorCaptured","app.config.errorHandler","error handling"],"slug":"22-no-silent-failures","ready":true,"label":"Week 4 · Day 1"},{"n":23,"title":"Thousands of bookings, smoothly","tags":["shallowRef","v-memo","KeepAlive","defineAsyncComponent","bundle size"],"slug":"23-thousands-of-bookings","ready":true,"label":"Week 4 · Day 2"},{"n":24,"title":"Async pages and accessible forms","tags":["Suspense","async setup","accessibility","focus management"],"slug":"24-async-pages-accessible-forms","ready":true,"label":"Week 4 · Day 3"},{"n":25,"title":"A test suite","tags":["Vitest","Vue Test Utils","mount","testing composables","testing Pinia"],"slug":"25-test-suite","ready":true,"label":"Week 4 · Day 4"},{"n":26,"title":"Deploy the SPA","tags":["import.meta.env","vite build","static hosting","SPA fallback"],"slug":"26-deploy-the-spa","ready":true,"label":"Week 4 · Day 5"},{"n":27,"title":"Build the occupancy report","tags":["performance","Vitest","accessibility"],"slug":"27-build-occupancy-report","ready":true,"label":"Week 4 · Day 6"},{"n":28,"title":"Week 4 checkpoint","tags":["testing","error handling"],"slug":"28-checkpoint-4","ready":true,"label":"Week 4 · Day 7"},{"n":29,"title":"Public pages rendered on the server","tags":["SSR","createSSRApp","renderToString","CSR vs SSR"],"slug":"29-server-rendered-pages","ready":true,"label":"Week 5 · Day 1"},{"n":30,"title":"The Vite SSR build","tags":["Vite SSR","entry-server","entry-client","ssrLoadModule"],"slug":"30-vite-ssr-build","ready":true,"label":"Week 5 · Day 2"},{"n":31,"title":"Hydration and browser-only code","tags":["hydration","hydration mismatch","browser-only code"],"slug":"31-hydration","ready":true,"label":"Week 5 · Day 3"},{"n":32,"title":"Router and store on the server","tags":["app per request","state serialization","router on the server","Pinia SSR"],"slug":"32-state-per-request","ready":true,"label":"Week 5 · Day 4"},{"n":33,"title":"SEO for the public pages","tags":["head management","meta tags","SEO","Nuxt"],"slug":"33-seo","ready":true,"label":"Week 5 · Day 5"},{"n":34,"title":"Build the public room pages","tags":["SSR","hydration","SEO"],"slug":"34-build-public-room-pages","ready":true,"label":"Week 5 · Day 6"},{"n":35,"title":"Week 5 checkpoint","tags":["state per request","hydration"],"slug":"35-checkpoint-5","ready":true,"label":"Week 5 · Day 7"},{"n":36,"title":"The app on Laravel with Inertia","tags":["Inertia","createInertiaApp","Inertia::render","persistent layouts"],"slug":"36-laravel-and-inertia","ready":true,"label":"Week 6 · Day 1"},{"n":37,"title":"Navigation, shared data and typed routes","tags":["Link","router.visit","prefetching","HandleInertiaRequests","Wayfinder"],"slug":"37-navigation-and-shared-data","ready":true,"label":"Week 6 · Day 2"},{"n":38,"title":"Forms and data loading","tags":["useForm","Form component","partial reloads","deferred props","polling"],"slug":"38-forms-and-data-loading","ready":true,"label":"Week 6 · Day 3"},{"n":39,"title":"Optimistic updates and permissions","tags":["optimistic updates","useHttp","policies","authorization"],"slug":"39-optimistic-updates-and-permissions","ready":true,"label":"Week 6 · Day 4"},{"n":40,"title":"SSR, tests and the final deploy","tags":["Inertia SSR","assertInertia","deployment","asset versioning"],"slug":"40-ssr-tests-and-deploy","ready":true,"label":"Week 6 · Day 5"},{"n":41,"title":"Build the guests area on Inertia","tags":["Inertia","policies","useForm"],"slug":"41-build-guests-on-inertia","ready":true,"label":"Week 6 · Day 6"},{"n":42,"title":"Week 6 checkpoint","tags":["assertInertia","architecture"],"slug":"42-checkpoint-6","ready":true,"label":"Week 6 · Day 7"}],"concepts":[{"name":"create-vue","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"Vite","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"single-file components","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"\u003cscript setup>","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"{{ }} interpolation","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"vue-tsc","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"scoped styles","lesson":1,"title":"Create the app","slug":"01-create-the-app","ready":true},{"name":"ref","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":".value","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"reactivity","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"Ref\u003cT>","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"union types","lesson":2,"title":"A live rooms counter","slug":"02-rooms-counter","ready":true},{"name":"interface","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"import type","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"reactive","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"destructuring","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"computed","lesson":3,"title":"Booking details","slug":"03-booking-details","ready":true},{"name":"literal types","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-for","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":":key","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-bind","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":":class","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-if","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"v-show","lesson":4,"title":"The bookings list","slug":"04-bookings-list","ready":true},{"name":"@click","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"event modifiers","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"v-model","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"watch","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":"localStorage","lesson":5,"title":"Search and filters","slug":"05-search-and-filters","ready":true},{"name":":disabled","lesson":6,"title":"Build the arrivals board","slug":"06-build-arrivals-board","ready":true},{"name":"components","lesson":8,"title":"A BookingCard component","slug":"08-booking-card","ready":true},{"name":"defineProps","lesson":8,"title":"A BookingCard component","slug":"08-booking-card","ready":true},{"name":"props","lesson":8,"title":"A BookingCard component","slug":"08-booking-card","ready":true},{"name":"one-way data flow","lesson":8,"title":"A BookingCard component","slug":"08-booking-card","ready":true},{"name":"defineEmits","lesson":9,"title":"Card actions and a date picker","slug":"09-card-actions-date-picker","ready":true},{"name":"emits","lesson":9,"title":"Card actions and a date picker","slug":"09-card-actions-date-picker","ready":true},{"name":"defineModel","lesson":9,"title":"Card actions and a date picker","slug":"09-card-actions-date-picker","ready":true},{"name":"v-model on components","lesson":9,"title":"Card actions and a date picker","slug":"09-card-actions-date-picker","ready":true},{"name":"slots","lesson":10,"title":"A modal and a table for any content","slug":"10-modal-and-table","ready":true},{"name":"named slots","lesson":10,"title":"A modal and a table for any content","slug":"10-modal-and-table","ready":true},{"name":"scoped slots","lesson":10,"title":"A modal and a table for any content","slug":"10-modal-and-table","ready":true},{"name":"onMounted","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"onUnmounted","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"useTemplateRef","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"provide","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"inject","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"InjectionKey","lesson":11,"title":"Focus, click-outside and a theme","slug":"11-focus-and-theme","ready":true},{"name":"composables","lesson":12,"title":"useFetch and useDebounce","slug":"12-composables","ready":true},{"name":"generics","lesson":12,"title":"useFetch and useDebounce","slug":"12-composables","ready":true},{"name":"MaybeRefOrGetter","lesson":12,"title":"useFetch and useDebounce","slug":"12-composables","ready":true},{"name":"toValue","lesson":12,"title":"useFetch and useDebounce","slug":"12-composables","ready":true},{"name":"lifecycle","lesson":14,"title":"Week 2 checkpoint","slug":"14-checkpoint-2","ready":true},{"name":"fetch","lesson":15,"title":"Bookings from an API","slug":"15-bookings-from-an-api","ready":true},{"name":"mock API","lesson":15,"title":"Bookings from an API","slug":"15-bookings-from-an-api","ready":true},{"name":"AbortController","lesson":15,"title":"Bookings from an API","slug":"15-bookings-from-an-api","ready":true},{"name":"loading states","lesson":15,"title":"Bookings from an API","slug":"15-bookings-from-an-api","ready":true},{"name":"Vue Router","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"routes","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"route params","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"query strings","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"RouterLink","lesson":16,"title":"The list and details pages","slug":"16-list-and-details-pages","ready":true},{"name":"nested routes","lesson":17,"title":"A dashboard layout and a protected area","slug":"17-layout-and-protected-area","ready":true},{"name":"lazy routes","lesson":17,"title":"A dashboard layout and a protected area","slug":"17-layout-and-protected-area","ready":true},{"name":"navigation guards","lesson":17,"title":"A dashboard layout and a protected area","slug":"17-layout-and-protected-area","ready":true},{"name":"beforeEach","lesson":17,"title":"A dashboard layout and a protected area","slug":"17-layout-and-protected-area","ready":true},{"name":"Pinia","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"defineStore","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"getters","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"actions","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"storeToRefs","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"401","lesson":18,"title":"The signed-in user and shared state","slug":"18-shared-state","ready":true},{"name":"forms","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"validation errors","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"422","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"Partial","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"Pick","lesson":19,"title":"The booking form","slug":"19-booking-form","ready":true},{"name":"failure handling","lesson":21,"title":"Week 3 checkpoint","slug":"21-checkpoint-3","ready":true},{"name":"race conditions","lesson":21,"title":"Week 3 checkpoint","slug":"21-checkpoint-3","ready":true},{"name":"onErrorCaptured","lesson":22,"title":"Nothing fails silently","slug":"22-no-silent-failures","ready":true},{"name":"app.config.errorHandler","lesson":22,"title":"Nothing fails silently","slug":"22-no-silent-failures","ready":true},{"name":"error handling","lesson":22,"title":"Nothing fails silently","slug":"22-no-silent-failures","ready":true},{"name":"shallowRef","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"v-memo","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"KeepAlive","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"defineAsyncComponent","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"bundle size","lesson":23,"title":"Thousands of bookings, smoothly","slug":"23-thousands-of-bookings","ready":true},{"name":"Suspense","lesson":24,"title":"Async pages and accessible forms","slug":"24-async-pages-accessible-forms","ready":true},{"name":"async setup","lesson":24,"title":"Async pages and accessible forms","slug":"24-async-pages-accessible-forms","ready":true},{"name":"accessibility","lesson":24,"title":"Async pages and accessible forms","slug":"24-async-pages-accessible-forms","ready":true},{"name":"focus management","lesson":24,"title":"Async pages and accessible forms","slug":"24-async-pages-accessible-forms","ready":true},{"name":"Vitest","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"Vue Test Utils","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"mount","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"testing composables","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"testing Pinia","lesson":25,"title":"A test suite","slug":"25-test-suite","ready":true},{"name":"import.meta.env","lesson":26,"title":"Deploy the SPA","slug":"26-deploy-the-spa","ready":true},{"name":"vite build","lesson":26,"title":"Deploy the SPA","slug":"26-deploy-the-spa","ready":true},{"name":"static hosting","lesson":26,"title":"Deploy the SPA","slug":"26-deploy-the-spa","ready":true},{"name":"SPA fallback","lesson":26,"title":"Deploy the SPA","slug":"26-deploy-the-spa","ready":true},{"name":"performance","lesson":27,"title":"Build the occupancy report","slug":"27-build-occupancy-report","ready":true},{"name":"testing","lesson":28,"title":"Week 4 checkpoint","slug":"28-checkpoint-4","ready":true},{"name":"SSR","lesson":29,"title":"Public pages rendered on the server","slug":"29-server-rendered-pages","ready":true},{"name":"createSSRApp","lesson":29,"title":"Public pages rendered on the server","slug":"29-server-rendered-pages","ready":true},{"name":"renderToString","lesson":29,"title":"Public pages rendered on the server","slug":"29-server-rendered-pages","ready":true},{"name":"CSR vs SSR","lesson":29,"title":"Public pages rendered on the server","slug":"29-server-rendered-pages","ready":true},{"name":"Vite SSR","lesson":30,"title":"The Vite SSR build","slug":"30-vite-ssr-build","ready":true},{"name":"entry-server","lesson":30,"title":"The Vite SSR build","slug":"30-vite-ssr-build","ready":true},{"name":"entry-client","lesson":30,"title":"The Vite SSR build","slug":"30-vite-ssr-build","ready":true},{"name":"ssrLoadModule","lesson":30,"title":"The Vite SSR build","slug":"30-vite-ssr-build","ready":true},{"name":"hydration","lesson":31,"title":"Hydration and browser-only code","slug":"31-hydration","ready":true},{"name":"hydration mismatch","lesson":31,"title":"Hydration and browser-only code","slug":"31-hydration","ready":true},{"name":"browser-only code","lesson":31,"title":"Hydration and browser-only code","slug":"31-hydration","ready":true},{"name":"app per request","lesson":32,"title":"Router and store on the server","slug":"32-state-per-request","ready":true},{"name":"state serialization","lesson":32,"title":"Router and store on the server","slug":"32-state-per-request","ready":true},{"name":"router on the server","lesson":32,"title":"Router and store on the server","slug":"32-state-per-request","ready":true},{"name":"Pinia SSR","lesson":32,"title":"Router and store on the server","slug":"32-state-per-request","ready":true},{"name":"head management","lesson":33,"title":"SEO for the public pages","slug":"33-seo","ready":true},{"name":"meta tags","lesson":33,"title":"SEO for the public pages","slug":"33-seo","ready":true},{"name":"SEO","lesson":33,"title":"SEO for the public pages","slug":"33-seo","ready":true},{"name":"Nuxt","lesson":33,"title":"SEO for the public pages","slug":"33-seo","ready":true},{"name":"state per request","lesson":35,"title":"Week 5 checkpoint","slug":"35-checkpoint-5","ready":true},{"name":"Inertia","lesson":36,"title":"The app on Laravel with Inertia","slug":"36-laravel-and-inertia","ready":true},{"name":"createInertiaApp","lesson":36,"title":"The app on Laravel with Inertia","slug":"36-laravel-and-inertia","ready":true},{"name":"Inertia::render","lesson":36,"title":"The app on Laravel with Inertia","slug":"36-laravel-and-inertia","ready":true},{"name":"persistent layouts","lesson":36,"title":"The app on Laravel with Inertia","slug":"36-laravel-and-inertia","ready":true},{"name":"Link","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":true},{"name":"router.visit","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":true},{"name":"prefetching","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":true},{"name":"HandleInertiaRequests","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":true},{"name":"Wayfinder","lesson":37,"title":"Navigation, shared data and typed routes","slug":"37-navigation-and-shared-data","ready":true},{"name":"useForm","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":true},{"name":"Form component","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":true},{"name":"partial reloads","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":true},{"name":"deferred props","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":true},{"name":"polling","lesson":38,"title":"Forms and data loading","slug":"38-forms-and-data-loading","ready":true},{"name":"optimistic updates","lesson":39,"title":"Optimistic updates and permissions","slug":"39-optimistic-updates-and-permissions","ready":true},{"name":"useHttp","lesson":39,"title":"Optimistic updates and permissions","slug":"39-optimistic-updates-and-permissions","ready":true},{"name":"policies","lesson":39,"title":"Optimistic updates and permissions","slug":"39-optimistic-updates-and-permissions","ready":true},{"name":"authorization","lesson":39,"title":"Optimistic updates and permissions","slug":"39-optimistic-updates-and-permissions","ready":true},{"name":"Inertia SSR","lesson":40,"title":"SSR, tests and the final deploy","slug":"40-ssr-tests-and-deploy","ready":true},{"name":"assertInertia","lesson":40,"title":"SSR, tests and the final deploy","slug":"40-ssr-tests-and-deploy","ready":true},{"name":"deployment","lesson":40,"title":"SSR, tests and the final deploy","slug":"40-ssr-tests-and-deploy","ready":true},{"name":"asset versioning","lesson":40,"title":"SSR, tests and the final deploy","slug":"40-ssr-tests-and-deploy","ready":true},{"name":"architecture","lesson":42,"title":"Week 6 checkpoint","slug":"42-checkpoint-6","ready":true}]}</script>
+<script src="../assets/site.js?v=9ff7050848" defer></script>
+</body>
+</html>

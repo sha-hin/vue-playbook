@@ -39,6 +39,7 @@ By [Mohamed Shahin](https://sha-hin.dev).
 node build/check.mjs   # first run: installs the scaffold's locked dependencies
 node build/fmt.mjs     # Prettier on the lesson code, in place
 node build/check.mjs   # checks every version of the app, records the reports, builds the demos
+node build/check-laravel.mjs   # the same for Week 6's Laravel app (needs PHP 8.3+ and Composer)
 node build/build.mjs   # regenerates the pages, sitemap and 404
 ```
 
@@ -47,6 +48,11 @@ node build/build.mjs   # regenerates the pages, sitemap and 404
 Prettier, oxlint, ESLint and vue-tsc; if a block marked `broken` passes, or fails with a different
 error; or if a demo does not build cleanly. `build.mjs` refuses to build a page whose code has no
 recorded result.
+
+Week 6 builds a second app from the Laravel Vue starter kit in
+[`build/fixtures/laravel`](build/fixtures/laravel). `check-laravel.mjs` runs on it what the kit's
+`composer ci:check` runs: the build, `vp check`, vue-tsc, Pint, PHPStan and Pest, and records what
+`php artisan serve` answers where a lesson shows it.
 
 Requires Node.js 26.
 

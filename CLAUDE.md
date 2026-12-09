@@ -50,6 +50,14 @@
   fix has `against: 'previous'`, so the fix is shown as a change to the broken version.
 - Production quality even when small: strict types, return types on functions, every failure handled or
   reported (a feature that degrades logs why), accessible markup (labels, `type="button"`, real elements).
+- Week 6 builds a second app, the Laravel Vue starter kit as `laravel new bookings --vue --pest
+  --database=sqlite --npm --no-boost` wrote it (`build/fixtures/laravel`, its git-tracked files). A lesson
+  with `app: 'laravel'` adds to it; `node build/check-laravel.mjs` checks it as `composer ci:check` does
+  (`npm run build`, `npm run check`, `npm run types:check`, Pint, PHPStan, Pest), each report under its
+  own label. `broken` names the tool that must fail (`'types'`, `'lint'`, `'pint'`, `'phpstan'`, `'test'`).
+  `run: 'php artisan …'` records a command; `serve: [{ path, inertia, show, only, component, trim, pick,
+  method, body, status }]` starts `php artisan serve` on a freshly seeded database and records the
+  answers as curl would show them, signed in with `serveAs`. The kit’s style: 4 spaces and semicolons.
 - Every report on the site is the tool’s real output, recorded by `build/check.mjs`; never write vue-tsc or
   ESLint output by hand. Terminal output from setup commands (`output:`) must be copied from a real run.
 - Facts about tools (versions, APIs, tutorial steps, guide pages) are checked against the real thing
@@ -63,5 +71,6 @@
 ```bash
 node build/fmt.mjs     # Prettier on every block it can rewrite in place
 node build/check.mjs   # type-check, lint, format-check and build every version of the app; records the results
+node build/check-laravel.mjs   # the same for the Week 6 Laravel app
 node build/build.mjs   # regenerates the pages, sitemap and 404 from the recorded results
 ```

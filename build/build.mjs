@@ -58,23 +58,28 @@ if (missing.length) throw new Error(`Run node build/check.mjs first. No recorded
 // the scaffold's version the first time. A broken block or a practice solution is compared too, but the
 // next block is compared with the last version that worked.
 const SCAFFOLD = scaffoldFiles();
+const STARTER_KIT = scaffoldFiles('laravel');
 // On a checkpoint, a broken version is shown without marks (`noDiff`: the marks would point at the bug),
 // and its solution is compared with the broken version (`against: 'previous'`).
-const lastSeen = new Map(Object.entries(SCAFFOLD).map(([p, code]) => [p, { code, where: 'the scaffold' }]));
+// Keys are the file's path, after `laravel:` for the Laravel app's.
+const lastSeen = new Map([
+  ...Object.entries(SCAFFOLD).map(([p, code]) => [p, { code, where: 'the scaffold' }]),
+  ...Object.entries(STARTER_KIT).map(([p, code]) => [`laravel:${p}`, { code, where: 'the starter kit' }]),
+]);
 const lastShown = new Map();
 for (const [, body, where] of pages) {
   for (const b of codeBlocks(body)) {
     if (!isProject(b) || b.hideCode) continue;
-    const key = filePathOf(b);
+    const key = b.app === 'laravel' ? `laravel:${filePathOf(b)}` : filePathOf(b);
     const shown = lastShown.get(key);
     lastShown.set(key, b.code);
     if (b.noDiff) continue;
     if (b.against === 'previous') { if (shown !== undefined && shown !== b.code) { b.prev = shown; b.prevWhere = 'the broken version'; } continue; }
     const seen = lastSeen.get(key);
     const same = seen && seen.code.replace(/\n$/, '') === b.code.replace(/\n$/, '');
-    if (seen && !same) { b.prev = seen.code; b.prevWhere = seen.where === where ? 'the version above' : seen.where === 'the scaffold' ? 'the scaffold' : seen.where; }
+    if (seen && !same) { b.prev = seen.code; b.prevWhere = seen.where === where ? 'the version above' : seen.where; }
     else if (!seen) b.isNew = true;
-    else b.unchanged = same && seen.where === 'the scaffold';
+    else b.unchanged = same && (seen.where === 'the scaffold' || seen.where === 'the starter kit');
     if ((!b.broken || b.keep) && !b.aside) lastSeen.set(key, { code: b.code, where });
   }
 }
@@ -177,7 +182,7 @@ function codeBlock(b) {
 </div>`;
   } else {
     const html = codeHtml(code.replace(/\n$/, ''), lang);
-    const badge = brokenBadge || (isNew && b.project ? '<span class="badge new">new file</span>' : b.unchanged ? '<span class="badge">as the scaffold wrote it</span>' : '');
+    const badge = brokenBadge || (isNew && b.project ? '<span class="badge new">new file</span>' : b.unchanged ? `<span class="badge">as the ${b.app === 'laravel' ? 'starter kit' : 'scaffold'} wrote it</span>` : '');
     box = `<div class="codebox${broken ? ' broken' : ''}">
 <div class="filehead"><span class="path">${esc(path || 'code')}</span>${badge}</div>
 <pre class="code${broken ? ' rejected' : ''}"><code>${html}</code></pre>
@@ -194,6 +199,8 @@ function resultHtml(b) {
   const r = b.result;
   if (!r) return '';
   let html = '';
+  // The Laravel app's checker records each report with its own command (build/check-laravel.mjs).
+  for (const x of r.reports || []) html += outputBox(x.label, codeHtml(x.text, x.lang), x.kind || '');
   if (r.types) html += outputBox('$ npx vue-tsc --build', codeHtml(r.types, 'tsc'), 'compiler');
   if (r.lint) html += outputBox('$ npx eslint .', codeHtml(r.lint, 'eslint'), 'compiler');
   if (r.serve) html += outputBox(b.serveLabel || '$ npm run build && npm run preview', codeHtml(r.serve, 'html'), b.broken === 'server' ? 'compiler' : '');
